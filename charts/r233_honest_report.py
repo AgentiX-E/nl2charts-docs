@@ -50,7 +50,7 @@ def text2sql(path):
     fig, (left, right) = plt.subplots(
         1, 2, figsize=(12.6, 5.4), dpi=170, gridspec_kw={'width_ratios': [1, 1.15]}
     )
-    fig.suptitle('Text2SQL — accuracy vs cost (standing numbers, round 232: OpenSearch-SQL source audit — all mechanisms already ported)',
+    fig.suptitle('Text2SQL — accuracy vs cost (standing numbers; round 233: no SQL-side change — Text2Viz NaN% fix only)',
                  fontsize=11.5, color=INK, y=0.98)
 
     left.set_title('Spider 1.0 dev — exact match (%)', color=INK, fontsize=10)
