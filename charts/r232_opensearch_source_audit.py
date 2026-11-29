@@ -82,7 +82,7 @@ def text2sql(path):
     right.set_ylabel('dev EX (%)')
     right.set_xscale('log'); right.set_ylim(58, 84); right.set_xlim(0.6, 14)
     right.grid(color=GRID, lw=0.7); right.set_axisbelow(True)
-    right.text(0.55, 59.4,
+    right.text(0.03, 0.97,
                'r232 SOURCE AUDIT @eaed67e8 (MIT):\n'
                '• CoT triples + SQL-Like → ported\n'
                '• few-shot + division rewrite → ported\n'
@@ -92,7 +92,7 @@ def text2sql(path):
                'All confirmed in source, all covered.\n'
                'Unpinned on purpose (GPT-4o number).\n'
                'Gap = generation side, not unread code.',
-               fontsize=6.0, color=GATE, va='bottom',
+               fontsize=5.6, color=GATE, va='top', transform=right.transAxes,
                bbox=dict(boxstyle='round,pad=0.3', fc='#fdf2f0', ec=GATE, lw=0.6, alpha=0.95))
 
     fig.tight_layout(rect=[0, 0, 1, 0.95])
