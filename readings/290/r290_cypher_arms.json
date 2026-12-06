@@ -1,0 +1,59 @@
+{
+ "arms": [
+  [
+   "rules",
+   3,
+   20,
+   0.0
+  ],
+  [
+   "rules-llm",
+   5,
+   20,
+   0.0058
+  ],
+  [
+   "llm-first",
+   13,
+   20,
+   0.039
+  ]
+ ],
+ "rivals": [
+  [
+   "gpt-4.1 \u00b7 json \u00b7 pruned",
+   30,
+   30
+  ],
+  [
+   "gpt-4.1 \u00b7 xml \u00b7 pruned",
+   30,
+   30
+  ],
+  [
+   "gemini-2.0-flash \u00b7 yaml \u00b7 pruned",
+   30,
+   30
+  ],
+  [
+   "devstral-medium \u00b7 json \u00b7 pruned",
+   29,
+   30
+  ],
+  [
+   "gpt-4.1 \u00b7 json \u00b7 full schema",
+   29,
+   30
+  ],
+  [
+   "gemini-2.0-flash \u00b7 json \u00b7 full",
+   27,
+   30
+  ],
+  [
+   "gpt-4.1-nano \u00b7 json \u00b7 full",
+   14,
+   30
+  ]
+ ]
+}
