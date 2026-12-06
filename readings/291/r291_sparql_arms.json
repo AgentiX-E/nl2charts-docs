@@ -1,0 +1,52 @@
+{
+  "suite": "sparql",
+  "questions": 20,
+  "arms": [
+    {
+      "arm": "rules",
+      "passed": 1,
+      "total": 20,
+      "yuan": 0.0
+    },
+    {
+      "arm": "rules-llm",
+      "passed": 13,
+      "total": 20,
+      "yuan": 0.038
+    },
+    {
+      "arm": "llm",
+      "passed": 19,
+      "total": 20,
+      "yuan": 0.058
+    }
+  ],
+  "progression": {
+    "rules": [
+      1,
+      1,
+      1
+    ],
+    "rules-llm": [
+      4,
+      10,
+      13
+    ],
+    "llm": [
+      3,
+      14,
+      19
+    ]
+  },
+  "stages": [
+    "predicates only",
+    "predicates and individuals",
+    "compared by identity"
+  ],
+  "runs": {
+    "first": 47700916206,
+    "second": 47702636966,
+    "third": 47703839655
+  },
+  "note": "The third row repairs the instrument's comparison, not the pipeline; see \u8fdb\u5ea6\u8ffd\u8e2a\u62a5\u544a 2.313 \u00a74."
+}
