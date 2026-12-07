@@ -1,0 +1,90 @@
+{
+  "suite": "sparql",
+  "questions": 20,
+  "arms": [
+    {
+      "arm": "rules",
+      "passed": 1,
+      "total": 20,
+      "yuan": 0.0
+    },
+    {
+      "arm": "rules-llm",
+      "passed": 14,
+      "total": 20,
+      "yuan": 0.04
+    },
+    {
+      "arm": "llm (full schema)",
+      "passed": 20,
+      "total": 20,
+      "yuan": 0.062
+    },
+    {
+      "arm": "llm-pruned",
+      "passed": 20,
+      "total": 20,
+      "yuan": 0.025
+    }
+  ],
+  "runs": {
+    "rules": [
+      1,
+      1,
+      1
+    ],
+    "rules-llm": [
+      11,
+      13,
+      14
+    ],
+    "llm (full)": [
+      16,
+      19,
+      20
+    ],
+    "llm-pruned": [
+      15,
+      16,
+      20
+    ]
+  },
+  "commits": [
+    "582a524c",
+    "4c559eab",
+    "d16bef2e"
+  ],
+  "tokens": {
+    "582a524c": {
+      "llm": [
+        20472,
+        900
+      ],
+      "llm-pruned": [
+        6213,
+        988
+      ]
+    },
+    "4c559eab": {
+      "llm": [
+        25592,
+        1182
+      ],
+      "llm-pruned": [
+        6787,
+        1178
+      ]
+    },
+    "d16bef2e": {
+      "llm": [
+        26532,
+        1177
+      ],
+      "llm-pruned": [
+        7727,
+        1175
+      ]
+    }
+  },
+  "note": "Row 2 is the one that looks like pruning failing; the three questions it lost were a range no prompt stated. Row 3 proves it: both arms 20/20."
+}
