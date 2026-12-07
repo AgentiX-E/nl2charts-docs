@@ -1,0 +1,68 @@
+{
+  "suite": "cypher",
+  "questions": 20,
+  "run": "47729916808",
+  "commit": "aedb96a6",
+  "arms": [
+    {
+      "arm": "rules",
+      "samples": [
+        0
+      ],
+      "mean": 0.0,
+      "low": 0,
+      "high": 0,
+      "yuan_per_sample": 0.0
+    },
+    {
+      "arm": "rules-llm",
+      "samples": [
+        7,
+        7,
+        7
+      ],
+      "mean": 7.0,
+      "low": 7,
+      "high": 7,
+      "yuan_per_sample": 0.01984
+    },
+    {
+      "arm": "llm (ddl)",
+      "samples": [
+        17,
+        17,
+        16
+      ],
+      "mean": 16.667,
+      "low": 16,
+      "high": 17,
+      "yuan_per_sample": 0.03966
+    },
+    {
+      "arm": "llm-pattern",
+      "samples": [
+        14,
+        16,
+        17
+      ],
+      "mean": 15.667,
+      "low": 14,
+      "high": 17,
+      "yuan_per_sample": 0.03893
+    }
+  ],
+  "misses": {
+    "llm (ddl)": [
+      "exact-long-comments-alfredo (reversed commentHasCreator, empty result)",
+      "bool-justine-safari-post (reversed postHasCreator, false against a true gold)",
+      "hop-johansson-knows-tallinn-graduate (correct persons, one extra identifier column)"
+    ],
+    "llm-pattern": [
+      "exact-commenters-on-cate-posts (undirected commentHasCreator, replyOfPost hop dropped)",
+      "bool-justine-safari-post (same reversal as the DDL arm)",
+      "hop-johansson-knows-tallinn-graduate (same extra column)",
+      "hop-member-forum-tags (sampled: hasInterest chain instead of hasMember)"
+    ]
+  },
+  "total_cost_yuan": 0.2953
+}
