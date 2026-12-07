@@ -1,0 +1,145 @@
+{
+  "round": 294,
+  "dispatch": {
+    "seven_arm": 47736168126,
+    "repair_v2": 47739554324
+  },
+  "arms": [
+    {
+      "arm": "llm",
+      "samples": [
+        16,
+        17,
+        17
+      ],
+      "mean": 16.67,
+      "yuan": 0.0397
+    },
+    {
+      "arm": "llm-stated",
+      "samples": [
+        16,
+        16,
+        15
+      ],
+      "mean": 15.67,
+      "yuan": 0.0411
+    },
+    {
+      "arm": "llm-columns",
+      "samples": [
+        13,
+        15,
+        13
+      ],
+      "mean": 13.67,
+      "yuan": 0.0412
+    },
+    {
+      "arm": "llm-both",
+      "samples": [
+        16,
+        15,
+        16
+      ],
+      "mean": 15.67,
+      "yuan": 0.0425
+    },
+    {
+      "arm": "llm-pattern",
+      "samples": [
+        14,
+        16,
+        16
+      ],
+      "mean": 15.33,
+      "yuan": 0.039
+    },
+    {
+      "arm": "llm-repair",
+      "samples": [
+        18,
+        19,
+        19
+      ],
+      "mean": 18.67,
+      "yuan": 0.0396
+    },
+    {
+      "arm": "rules-llm",
+      "samples": [
+        7,
+        7,
+        7
+      ],
+      "mean": 7.0,
+      "yuan": 0.0198
+    },
+    {
+      "arm": "rules",
+      "samples": [
+        0
+      ],
+      "mean": 0.0,
+      "yuan": 0.0
+    }
+  ],
+  "cases": {
+    "bool-justine-safari-post": {
+      "llm": 0,
+      "llm-stated": 0,
+      "llm-columns": 0,
+      "llm-both": 0,
+      "llm-pattern": 0,
+      "llm-repair": 3
+    },
+    "exact-long-comments-alfredo": {
+      "llm": 0,
+      "llm-stated": 0,
+      "llm-columns": 1,
+      "llm-both": 0,
+      "llm-pattern": 2,
+      "llm-repair": 3
+    },
+    "exact-commenters-on-cate-posts": {
+      "llm": 3,
+      "llm-stated": 0,
+      "llm-columns": 0,
+      "llm-both": 2,
+      "llm-pattern": 0,
+      "llm-repair": 3
+    },
+    "bool-paris-cate-interest": {
+      "llm": 3,
+      "llm-stated": 3,
+      "llm-columns": 1,
+      "llm-both": 0,
+      "llm-pattern": 3,
+      "llm-repair": 3
+    },
+    "hop-most-comments-by-place": {
+      "llm": 3,
+      "llm-stated": 3,
+      "llm-columns": 0,
+      "llm-both": 3,
+      "llm-pattern": 3,
+      "llm-repair": 3
+    },
+    "hop-toronto-churchill-comment": {
+      "llm": 2,
+      "llm-stated": 2,
+      "llm-columns": 1,
+      "llm-both": 3,
+      "llm-pattern": 2,
+      "llm-repair": 2
+    },
+    "hop-johansson-knows-tallinn-graduate": {
+      "llm": 0,
+      "llm-stated": 0,
+      "llm-columns": 0,
+      "llm-both": 0,
+      "llm-pattern": 0,
+      "llm-repair": 0
+    }
+  }
+}
