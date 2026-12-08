@@ -1,0 +1,103 @@
+{
+  "graphs": [
+    {
+      "graph": "nba",
+      "before": 195,
+      "after": 201,
+      "total": 270,
+      "gained": 8,
+      "lost": 2
+    },
+    {
+      "graph": "company",
+      "before": 223,
+      "after": 223,
+      "total": 347,
+      "gained": 4,
+      "lost": 4
+    },
+    {
+      "graph": "flight_accident",
+      "before": 159,
+      "after": 158,
+      "total": 189,
+      "gained": 1,
+      "lost": 2
+    },
+    {
+      "graph": "fictional_character",
+      "before": 215,
+      "after": 224,
+      "total": 385,
+      "gained": 15,
+      "lost": 6
+    },
+    {
+      "graph": "geography",
+      "before": 237,
+      "after": 238,
+      "total": 366,
+      "gained": 5,
+      "lost": 4
+    },
+    {
+      "graph": "politics",
+      "before": 258,
+      "after": 261,
+      "total": 390,
+      "gained": 11,
+      "lost": 8
+    },
+    {
+      "graph": "movie",
+      "before": 292,
+      "after": 293,
+      "total": 401,
+      "gained": 3,
+      "lost": 2
+    }
+  ],
+  "pooled": {
+    "total": 2348,
+    "correct": 1598,
+    "exPercent": 68.06,
+    "gained": 47,
+    "lost": 28,
+    "p": "0.037",
+    "yuan": 11.81,
+    "cost": 0.005
+  },
+  "rivals": [
+    {
+      "system": "CypherGuard",
+      "score": 88.5,
+      "kind": "correction"
+    },
+    {
+      "system": "CypherSmith",
+      "score": 74.8,
+      "kind": "trained"
+    },
+    {
+      "system": "Cypher-RI",
+      "score": 69.59,
+      "kind": "trained"
+    },
+    {
+      "system": "zero-shot baseline",
+      "score": 63.42,
+      "kind": "zero-shot"
+    },
+    {
+      "system": "claude-3.5-sonnet",
+      "score": 61.58,
+      "kind": "zero-shot"
+    },
+    {
+      "system": "gpt-4o",
+      "score": 60.18,
+      "kind": "zero-shot"
+    }
+  ],
+  "detail": "round 316 · all 2,348 released questions over all seven released graphs, one dispatch on one commit (03d2ffdf, run 48159589202), arm llm-link, deepseek-chat, three passes, ¥11.81 (¥0.0050 per question). Paired against round 315 question by question: 1,579 → 1,598, +47/-28, McNemar exact p = 0.037. The fix moved the label table from a statement to an offset, so a constant written inside an EXISTS can be respelled the way the store spells it; the case class on nba went 9 → 0. The 28 losses are the other side of the same mechanism: a repair that fires on more statements has more chances to respell one that was already right."
+}
