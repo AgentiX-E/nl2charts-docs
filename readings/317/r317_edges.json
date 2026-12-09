@@ -1,0 +1,138 @@
+{
+  "graph": "nba",
+  "questions": 270,
+  "residual": 69,
+  "kinds": [
+    {
+      "kind": "constant",
+      "total": 1,
+      "edgeless": 0,
+      "sameEdges": 0,
+      "sameProjection": 0,
+      "different": 1
+    },
+    {
+      "kind": "edge-property",
+      "total": 3,
+      "edgeless": 0,
+      "sameEdges": 2,
+      "sameProjection": 2,
+      "different": 1
+    },
+    {
+      "kind": "distinct",
+      "total": 29,
+      "edgeless": 1,
+      "sameEdges": 23,
+      "sameProjection": 17,
+      "different": 5
+    },
+    {
+      "kind": "structure",
+      "total": 35,
+      "edgeless": 9,
+      "sameEdges": 15,
+      "sameProjection": 15,
+      "different": 11
+    }
+  ],
+  "mechanism": {
+    "identity": 8,
+    "list": 4,
+    "relationship": 1,
+    "exclusion": 2
+  },
+  "scatter": [
+    {
+      "qid": "5d04cdc7",
+      "repeats": 4,
+      "deficit": 4,
+      "mechanism": "identity"
+    },
+    {
+      "qid": "54f574bd",
+      "repeats": 0,
+      "deficit": 1,
+      "mechanism": "list"
+    },
+    {
+      "qid": "59cf99b7",
+      "repeats": 1,
+      "deficit": 1,
+      "mechanism": "identity"
+    },
+    {
+      "qid": "64b5710f",
+      "repeats": 0,
+      "deficit": 0,
+      "mechanism": "relationship"
+    },
+    {
+      "qid": "6ca84420",
+      "repeats": 9,
+      "deficit": 9,
+      "mechanism": "identity"
+    },
+    {
+      "qid": "cda3e6ed",
+      "repeats": 0,
+      "deficit": 12,
+      "mechanism": "list"
+    },
+    {
+      "qid": "adc5d3af",
+      "repeats": 4,
+      "deficit": 4,
+      "mechanism": "identity"
+    },
+    {
+      "qid": "6544cdcb",
+      "repeats": 0,
+      "deficit": 0,
+      "mechanism": "list"
+    },
+    {
+      "qid": "e66f1f03",
+      "repeats": 0,
+      "deficit": 40,
+      "mechanism": "list"
+    },
+    {
+      "qid": "92ad9905",
+      "repeats": 4,
+      "deficit": 4,
+      "mechanism": "identity"
+    },
+    {
+      "qid": "1299c4cf",
+      "repeats": 7,
+      "deficit": 8,
+      "mechanism": "identity"
+    },
+    {
+      "qid": "4615e1e9",
+      "repeats": 2,
+      "deficit": 2,
+      "mechanism": "identity"
+    },
+    {
+      "qid": "b36d681d",
+      "repeats": 6,
+      "deficit": 6,
+      "mechanism": "identity"
+    },
+    {
+      "qid": "49b5b6a9",
+      "repeats": 0,
+      "deficit": 0,
+      "mechanism": "exclusion"
+    },
+    {
+      "qid": "2a814f17",
+      "repeats": 0,
+      "deficit": 1,
+      "mechanism": "exclusion"
+    }
+  ],
+  "detail": "Round 317, the nba residual: 69 of 270 questions did not pass. Left — each kind, split by whether the statement traverses the human query’s edges; an edge is left -[type]-> right with every anchor named from a label the statement writes for that variable. Right — the eight questions that group by a property where the human query groups by the node, plotted as rows missing against rows in the released answer whose first column repeats, plus the one question that excludes a row the question asked for. Points on the diagonal are a collapse of two nodes that share a name; the point below it is a deletion. Cost of this round: 0 CNY, because every number is read from the artifact the round-316 dispatch already wrote."
+}
