@@ -1,0 +1,20 @@
+{
+  "graph": "nba",
+  "questions": 270,
+  "passed": 201,
+  "residual": 69,
+  "withStatement": 68,
+  "kinds": [
+    { "kind": "structure", "total": 35, "rewritable": 13 },
+    { "kind": "distinct", "total": 29, "rewritable": 9 },
+    { "kind": "edge-property", "total": 3, "rewritable": 0 },
+    { "kind": "constant", "total": 1, "rewritable": 0 }
+  ],
+  "funnel": [
+    { "label": "did not pass, and carry a statement", "count": 68 },
+    { "label": "…and the rule rewrites the projection", "count": 22 },
+    { "label": "…and walk the human query's edges, same width", "count": 16 },
+    { "label": "…and the rows missing are the repeated names", "count": 11 }
+  ],
+  "detail": "Round 318. Left: the 68 nba residuals that carry a statement, by the kind the census files them under, split by whether the grouping rule rewrites the projection. Right: the same 68 narrowed step by step to the questions whose row deficit is exactly the number of rows in the released answer whose first column repeats — the arithmetic ceiling for one dispatch of the llm-node arm. Nothing here was re-run: every number is read from the round-316 artifact and the released corpus, so the cost of the round's measurement is zero. The dispatch that prices the rule is separate and is not in this figure."
+}
