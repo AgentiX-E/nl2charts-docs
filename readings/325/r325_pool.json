@@ -112,5 +112,24 @@
     "psjs": 0.6966,
     "executablePercent": 97.92,
     "failures": 161
+  },
+  "failures": {
+    "total": 539,
+    "ran-but-unequal": 271,
+    "NL2C_E_EMPTY_RESULT": 252,
+    "NL2C_E_ENGINE_FAILED": 15,
+    "NL2C_E_INVALID_INPUT": 1,
+    "emptyResultAllHaveNonEmptyGold": true,
+    "literalNotInGold": {
+      "failures": 141,
+      "passes": 27,
+      "emptyResultWithExtraLiteral": 102,
+      "emptyResultParseable": 247
+    },
+    "placeholderCopying": {
+      "statementsWithPlaceholderNames": 1,
+      "emptyResultWithV1": 0
+    },
+    "note": "the 252 empty-result rejections all have a non-empty gold answer, so EX counting them as failures is right; a literal the gold does not have covers 26% of failures against 1.5% of passes, and is the largest named cause priced without a dispatch"
   }
 }
