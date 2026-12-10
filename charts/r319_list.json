@@ -1,0 +1,95 @@
+{
+  "round": 319,
+  "graph": "nba",
+  "commit": "05f1ad67",
+  "samples": 3,
+  "arms": [
+    {
+      "arm": "llm-node",
+      "passed": 208,
+      "total": 270,
+      "exPercent": 77.04,
+      "exPerSample": [
+        76.67,
+        77.78,
+        76.3
+      ],
+      "promptTokens": 470466,
+      "completionTokens": 58277,
+      "yuan": 1.407148,
+      "run": 48437925699
+    },
+    {
+      "arm": "llm-list",
+      "passed": 217,
+      "total": 270,
+      "exPercent": 80.37,
+      "exPerSample": [
+        79.63,
+        80.0,
+        79.26
+      ],
+      "promptTokens": 470466,
+      "completionTokens": 58375,
+      "yuan": 1.407932,
+      "run": 48437931164
+    },
+    {
+      "arm": "llm-listddl",
+      "passed": 212,
+      "total": 270,
+      "exPercent": 78.52,
+      "exPerSample": [
+        77.78,
+        79.63,
+        78.89
+      ],
+      "promptTokens": 471494,
+      "completionTokens": 58169,
+      "yuan": 1.40834,
+      "run": 48437936173
+    }
+  ],
+  "paired": {
+    "node_vs_list": {
+      "gained": 12,
+      "lost": 3,
+      "mcnemarP": 0.0352
+    },
+    "node_vs_listddl": {
+      "gained": 11,
+      "lost": 7,
+      "mcnemarP": 0.4807
+    },
+    "family": {
+      "gained": 7,
+      "lost": 0,
+      "signTestP": 0.0156
+    }
+  },
+  "family": [
+    "eec765d7",
+    "54f574bd",
+    "a0e95770",
+    "cda3e6ed",
+    "25f770ce",
+    "6544cdcb",
+    "e66f1f03",
+    "a657a788",
+    "a7bfa0a6"
+  ],
+  "localProof": {
+    "residuals": 62,
+    "goldAgrees": 43,
+    "modelAgrees": 2,
+    "ruleAgrees": 7,
+    "ruleFiresOn": 8,
+    "unwind": 6,
+    "member": 1
+  },
+  "counterExample": {
+    "qid": "35d4cf0b",
+    "why": "a value question keeps the list in one cell; the flatten turned it into two rows"
+  },
+  "costYuan": 4.22
+}
