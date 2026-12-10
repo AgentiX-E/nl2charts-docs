@@ -1,0 +1,119 @@
+{
+  "round": 326,
+  "graph": "fictional_character",
+  "commit": "44217c9b85c0b0f536e1674b16f71c2a273fa7ba",
+  "samples": 3,
+  "shots": 3,
+  "questions": 385,
+  "arms": {
+    "mask": {
+      "correct": 222,
+      "exPercent": 57.66,
+      "psjs": 0.7082,
+      "executable": 0.9792,
+      "run": 48581890210,
+      "yuan": 2.3665
+    },
+    "resolve": {
+      "correct": 229,
+      "exPercent": 59.48,
+      "psjs": 0.7399,
+      "executable": 0.9792,
+      "run": 48581930674,
+      "yuan": 2.3665
+    }
+  },
+  "pair": {
+    "won": 12,
+    "lost": 5,
+    "mcnemarExactP": 0.1435
+  },
+  "fired": {
+    "questions": 16,
+    "passed": 9,
+    "failed": 4,
+    "unexecutable": 2,
+    "rejected": 1,
+    "allWereWrongUnderMask": true,
+    "winsOutsideFiredSet": 3
+  },
+  "pool": {
+    "control": {
+      "arm": "llm-link-exemplar-mask",
+      "run": 48587727307,
+      "correct": 1814,
+      "total": 2348,
+      "exPercent": 77.26,
+      "psjs": 0.8403,
+      "executable": 0.9928,
+      "yuan": 15.749124
+    },
+    "resolve": {
+      "arm": "llm-link-exemplar-mask-resolve",
+      "run": 48587307239,
+      "correct": 1860,
+      "total": 2348,
+      "exPercent": 79.22,
+      "psjs": 0.8642,
+      "executable": 0.9945,
+      "yuan": 15.744498
+    },
+    "pair": {
+      "won": 67,
+      "lost": 21,
+      "mcnemarExactP": 9.2e-07
+    },
+    "fired": {
+      "questions": 56,
+      "passed": 47,
+      "wereWrongUnderControl": 53,
+      "stillWrong": 9,
+      "alreadyRight": 3,
+      "wentFromRightToWrong": 0
+    },
+    "graphs": [
+      {
+        "graph": "movie",
+        "control": 334,
+        "resolve": 334,
+        "total": 401
+      },
+      {
+        "graph": "politics",
+        "control": 297,
+        "resolve": 299,
+        "total": 390
+      },
+      {
+        "graph": "fictional_character",
+        "control": 224,
+        "resolve": 232,
+        "total": 385
+      },
+      {
+        "graph": "geography",
+        "control": 272,
+        "resolve": 292,
+        "total": 366
+      },
+      {
+        "graph": "company",
+        "control": 257,
+        "resolve": 272,
+        "total": 347
+      },
+      {
+        "graph": "nba",
+        "control": 257,
+        "resolve": 258,
+        "total": 270
+      },
+      {
+        "graph": "flight_accident",
+        "control": 173,
+        "resolve": 173,
+        "total": 189
+      }
+    ]
+  }
+}
