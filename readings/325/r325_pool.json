@@ -1,0 +1,116 @@
+{
+  "round": 325,
+  "arm": "llm-link-exemplar-mask",
+  "shots": 3,
+  "graph": "all",
+  "commit": "3796a22cb324d6214a38177c6e994c3a2717abe9",
+  "run": 48548688820,
+  "reading": {
+    "correct": 1809,
+    "total": 2348,
+    "exPercent": 77.04,
+    "exPerSample": [
+      76.96,
+      76.58,
+      77.04
+    ],
+    "meanOfGraphRates": 78.77,
+    "psjs": 0.833976008347016,
+    "psjsCensus": {
+      "identical": 0,
+      "scored": 2330,
+      "exception": 17,
+      "absent": 1
+    },
+    "executable": 0.9940374787052811,
+    "executableCensus": {
+      "ran": 2334,
+      "failed": 13,
+      "absent": 1
+    },
+    "spend": {
+      "promptTokens": 5752275,
+      "completionTokens": 531568,
+      "yuan": 15.757094
+    }
+  },
+  "graphs": [
+    {
+      "graph": "movie",
+      "correct": 335,
+      "total": 401,
+      "exPercent": 83.54
+    },
+    {
+      "graph": "politics",
+      "correct": 299,
+      "total": 390,
+      "exPercent": 76.67
+    },
+    {
+      "graph": "fictional_character",
+      "correct": 224,
+      "total": 385,
+      "exPercent": 58.18
+    },
+    {
+      "graph": "geography",
+      "correct": 267,
+      "total": 366,
+      "exPercent": 72.95
+    },
+    {
+      "graph": "company",
+      "correct": 254,
+      "total": 347,
+      "exPercent": 73.2
+    },
+    {
+      "graph": "nba",
+      "correct": 256,
+      "total": 270,
+      "exPercent": 94.81
+    },
+    {
+      "graph": "flight_accident",
+      "correct": 174,
+      "total": 189,
+      "exPercent": 92.06
+    }
+  ],
+  "baseline": {
+    "arm": "llm-link",
+    "commit": "1e47ab17",
+    "correct": 1596,
+    "total": 2348,
+    "exPercent": 67.97
+  },
+  "paired": {
+    "both": 1454,
+    "won": 355,
+    "lost": 142,
+    "mcnemarExactP": "4.4e-22"
+  },
+  "pairedPopulatedFrom": "per-question cases of both pools (r323 shards at 1e47ab17, r325 shards at 3796a22c)",
+  "promotion": {
+    "file": "eval/graph/default-arm.json",
+    "arm": "llm-link-exemplar-mask",
+    "shots": 3,
+    "criteria": "three columns over one denominator, >= +1.00pp of EX",
+    "deltaExPp": 9.07,
+    "deltaPsjsPp": 1.1,
+    "deltaExecutablePp": 0.08
+  },
+  "cost": {
+    "yuanPerQuestion": 0.0067,
+    "baselineYuanPerQuestion": 0.005,
+    "yuanPerPointOfEx": 0.43
+  },
+  "weakestGraph": {
+    "graph": "fictional_character",
+    "exPercent": 58.18,
+    "psjs": 0.6966,
+    "executablePercent": 97.92,
+    "failures": 161
+  }
+}
