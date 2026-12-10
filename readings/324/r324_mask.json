@@ -1,0 +1,50 @@
+{
+  "round": 324,
+  "arm": "llm-link-exemplar-mask",
+  "graph": "nba",
+  "commit": "8707d4e80024a95d893ff95ce2e4468261bdb4f2",
+  "run": 48541616775,
+  "reading": {
+    "correct": 229,
+    "total": 270,
+    "exPercent": 84.81,
+    "exPerSample": [
+      84.44,
+      84.07,
+      84.81
+    ],
+    "psjs": 0.862058813974706,
+    "executable": 0.8925925925925926,
+    "spend": {
+      "promptTokens": 638526,
+      "completionTokens": 52642,
+      "yuan": 1.698188
+    }
+  },
+  "baseline": {
+    "arm": "llm-link",
+    "commit": "1e47ab17",
+    "correct": 204,
+    "total": 270,
+    "exPercent": 75.56
+  },
+  "paired": {
+    "both": 175,
+    "won": 54,
+    "lost": 29,
+    "mcnemarExactP": 0.008
+  },
+  "failures": {
+    "NL2C_E_INVALID_INPUT": 28,
+    "ran-but-unequal": 9,
+    "NL2C_E_EMPTY_RESULT": 3,
+    "NL2C_E_ENGINE_FAILED": 1,
+    "note": "all 28 rejected are CALL { ... UNION ... }; on those 28 the baseline passed 26; the read-only guard counted CALL as a write, fixed in 3796a22c"
+  },
+  "reach": {
+    "questions": 270,
+    "withExamples": 269,
+    "perQuestion": 3,
+    "crossSchema": true
+  }
+}
