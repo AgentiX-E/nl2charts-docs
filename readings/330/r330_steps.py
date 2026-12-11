@@ -52,9 +52,9 @@ for index, value in measured:
     left.annotate(
         f"{value:.2f}%",
         xy=(index, value),
-        xytext=(12, -4) if lowest else (0, 9),
+        xytext=(0, -17) if lowest else (0, 9),
         textcoords="offset points",
-        ha="left" if lowest else "center",
+        ha="center",
         fontsize=10.5,
         color=INK,
         fontweight="bold",
@@ -65,7 +65,11 @@ for index, rung in enumerate(RUNGS):
     if rung[1] is not None:
         continue
     left.axvline(index, color=GRID, linewidth=1.1, linestyle=(0, (4, 4)), zorder=1)
-    left.text(index, 66.35, "no pooled\nreading", ha="center", va="bottom", fontsize=8.2, color=MUTED)
+    if rung[0] == "llm-link-exemplar":
+        # Not a hole: run 48714114402 refused this arm on all seven graphs before the first call.
+        left.text(index, 66.35, "blocked", ha="center", va="bottom", fontsize=8.6, color=GAP, fontweight="bold")
+    else:
+        left.text(index, 66.35, "no pooled\nreading", ha="center", va="bottom", fontsize=8.2, color=MUTED)
 
 STEPS = [
     # (from, to, points, sigma, paired)
@@ -159,7 +163,8 @@ fig.suptitle(
 fig.text(
     0.012,
     0.015,
-    "Left: `pnpm bench:graph:ladder` over eval/graph/real-metrics.json; the two holes are rungs never read on the pool.\n"
+    "Left: `pnpm bench:graph:ladder` over eval/graph/real-metrics.json. Of the two rungs without a reading, `llm` is unbought and\n"
+    "`llm-link-exemplar` is blocked (run 48714114402): an unmasked block cannot cross the schema boundary the released split sets.\n"
     "Right: exact McNemar over the same 2,348 questions, 3 passes, deepseek-chat; the two steps add to the two-rung comparison.",
     fontsize=8.6,
     color=MUTED,
