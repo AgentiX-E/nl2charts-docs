@@ -1,0 +1,65 @@
+{
+  "what": "The Text2Sparql board read whole for the first time: 62 questions had never been scored because one graph's file ends inside its last IRI.",
+  "corpus": "eval/.cache/spider4sparql/dev.json",
+  "answersDigest": {
+    "algorithm": "sha256",
+    "hex": "f24ebdc783316426626f60902bbda8a5acfd2af80791da401c4f5ddcba327112",
+    "bytes": 523758
+  },
+  "before": {
+    "readable": 972,
+    "correct": 630,
+    "accuracyPercent": 60.93,
+    "neverScored": 62
+  },
+  "after": {
+    "readable": 1034,
+    "correct": 677,
+    "accuracyPercent": 65.47,
+    "neverScored": 0
+  },
+  "recovered": {
+    "answeredAndMatched": 15,
+    "bothSidesEmpty": 32,
+    "wrong": 15,
+    "correct": 47
+  },
+  "decomposition": {
+    "fromAnswersPercentagePoints": 1.45,
+    "fromMeasurementPercentagePoints": 3.09
+  },
+  "blankGolds": {
+    "questions": 162,
+    "scoredCorrect": 89,
+    "ofThemOnWta1": 32,
+    "note": "wta_1's materialisation holds no rdf:type triple at all, so every class-scoped question on it can only be answered with nothing. The board's rule scores two empty results equal, which is right and is not a measurement of the model."
+  },
+  "judgeable": {
+    "correct": 588,
+    "scored": 872,
+    "accuracyPercent": 67.43
+  },
+  "buckets": {
+    "equal": 677,
+    "answer-would-not-run:other": 11,
+    "answer-returned-nothing": 63,
+    "columns-differ": 29,
+    "columns-projection:model-more": 32,
+    "columns-projection:gold-more": 19,
+    "columns-reordered": 41,
+    "row-count-differs": 84,
+    "duplicates-differ": 8,
+    "values-differ": 64,
+    "gold-would-not-run": 6
+  },
+  "graphUnreadableResolved": {
+    "file": "eval/.cache/spider4sparql/kg/materialized_triples/wta_1.ttl",
+    "characters": 2228224,
+    "lastCharacters": "<http://valuenet/ontop/matches#loser_id> \"201493\"^^<http://www",
+    "droppedByTheCut": 107,
+    "triplesAfterCut": 21667,
+    "typedSubjects": 0,
+    "note": "The cut is in the archive: the file's timestamp is the release's. Cutting at 'the last line ending in a full stop' does nothing here, because the line does end in one \u2014 inside the IRI \u2014 which is why the loader asks the parser about up to eight candidate prefixes, longest first."
+  },
+  "noModelWasCalled": true
+}

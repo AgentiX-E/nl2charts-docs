@@ -1,0 +1,53 @@
+{
+  "what": "The SPARQL HTTP port, pointed at a real server for the first time. Everything it claimed had been checked against a fake `fetch`.",
+  "measuredOn": "2026-12-13, docker 27.5.1, image stain/jena-fuseki:latest, dataset ds (tdb2)",
+  "graph": {
+    "file": "eval/.cache/spider4sparql/kg/materialized_triples/concert_singer.ttl",
+    "uploaded": "POST /ds/data?default, content-type text/turtle, basic auth",
+    "status": 200,
+    "triplesOnServer": 212
+  },
+  "statements": [
+    {
+      "head": "SELECT",
+      "statement": "SELECT ?name WHERE { ?s <http://valuenet/ontop/singer#name> ?name } ORDER BY ?name",
+      "fuseki": { "rows": 6, "first": [["Joe Sharp"], ["John Nizinik"]] },
+      "embedded": { "rows": 6, "first": [{ "name": "Joe Sharp" }, { "name": "John Nizinik" }] },
+      "agree": true
+    },
+    {
+      "head": "ASK",
+      "statement": "ASK { <http://valuenet/ontop/singer/singer_id=1> <http://valuenet/ontop/singer#name> ?n }",
+      "fuseki": { "answer": true },
+      "embedded": { "answer": true },
+      "agree": true
+    },
+    {
+      "head": "CONSTRUCT",
+      "statement": "CONSTRUCT { ?s <http://valuenet/ontop/singer#name> ?n } WHERE { ?s <http://valuenet/ontop/singer#name> ?n }",
+      "fuseki": { "triples": 6, "mediaType": "application/n-triples" },
+      "embedded": { "triples": 6 },
+      "agree": true
+    },
+    {
+      "head": "SELECT",
+      "statement": "SELECT ?name WHERE { ?s <http://valuenet/ontop/singer#name> ?name . FILTER(?name = \"Nobody At All\") }",
+      "fuseki": { "rows": 0 },
+      "embedded": { "rows": 0 },
+      "agree": true
+    },
+    {
+      "head": "INSERT DATA",
+      "statement": "INSERT DATA { <http://ex/a> <http://ex/b> <http://ex/c> }",
+      "fuseki": null,
+      "refusedBeforeTheRequest": true,
+      "refusal": "refused a sparql statement: banned word: insert"
+    }
+  ],
+  "consequence": "Four statements, four agreements, and the write never left the process. The port's protocol claims (sparql-results+json for SELECT/ASK, n-triples for CONSTRUCT, the head read from the statement) are now measured against a server rather than against a mock that was written from the same reading of the spec.",
+  "notMeasured": [
+    "a Cypher endpoint (Neo4j) — the container needs 500 MB and the port's shape is already covered by a fake and by the four SPARQL statements",
+    "authentication beyond basic auth (an API key header, a tenant header) — both are passthrough headers, and the fake covers the passthrough",
+    "a server that answers slowly enough to exercise timeoutMs"
+  ]
+}
