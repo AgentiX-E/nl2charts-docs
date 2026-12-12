@@ -1,0 +1,140 @@
+{
+  "corpus": "eval/.cache/spider4sparql/dev.json",
+  "answersDigest": {
+    "algorithm": "sha256",
+    "hex": "f24ebdc783316426626f60902bbda8a5acfd2af80791da401c4f5ddcba327112",
+    "bytes": 523758
+  },
+  "asked": 1034,
+  "scored": 972,
+  "blankGolds": 118,
+  "note": "Round 345: the round-342 answer file replayed with the predicate-set census added. All twelve buckets reproduce the committed table exactly, so the census is about the same answers; only the reading of the 64 `values-differ` questions is new.",
+  "buckets": {
+    "equal": 630,
+    "answer-would-not-run:other": 8,
+    "answer-returned-nothing": 61,
+    "columns-differ": 29,
+    "columns-projection:model-more": 29,
+    "columns-projection:gold-more": 12,
+    "columns-reordered": 41,
+    "row-count-differs": 84,
+    "duplicates-differ": 8,
+    "values-differ": 64,
+    "gold-would-not-run": 6,
+    "graph-unreadable": 62
+  },
+  "values": {
+    "correct": {
+      "equal": 442,
+      "subset": 58,
+      "superset": 17,
+      "mixed": 113
+    },
+    "failing": {
+      "relations": {
+        "equal": 13,
+        "subset": 4,
+        "superset": 4,
+        "mixed": 43
+      },
+      "missing": {
+        "class": 0,
+        "literal": 0,
+        "join": 59,
+        "path": 0
+      },
+      "literals": {
+        "stated": 0,
+        "unstated": 0
+      },
+      "substituted": 73
+    }
+  },
+  "identicalSetInFailing": [
+    {
+      "index": 22,
+      "kind": "equal",
+      "question": "How many concerts occurred in 2014 or 2015?"
+    },
+    {
+      "index": 120,
+      "kind": "equal",
+      "question": "What is the smallest weight of the car produced with 8 cylinders on 1974 ?"
+    },
+    {
+      "index": 121,
+      "kind": "equal",
+      "question": "What is the minimum weight of the car with 8 cylinders produced in 1974 ?"
+    },
+    {
+      "index": 146,
+      "kind": "equal",
+      "question": "how many cars were produced in 1980?"
+    },
+    {
+      "index": 147,
+      "kind": "equal",
+      "question": "In 1980, how many cars were made?"
+    },
+    {
+      "index": 160,
+      "kind": "equal",
+      "question": "How many cars have a larger accelerate than the car with the largest horsepower?"
+    },
+    {
+      "index": 161,
+      "kind": "equal",
+      "question": "What is the number of cars with a greater accelerate than the one with the most horsepower?"
+    },
+    {
+      "index": 162,
+      "kind": "subset",
+      "question": "How many countries has more than 2 car makers ?"
+    },
+    {
+      "index": 163,
+      "kind": "subset",
+      "question": "What is the number of countries with more than 2 car makers ?"
+    },
+    {
+      "index": 339,
+      "kind": "equal",
+      "question": "Return the template type code of the template that is used by a document named Data base."
+    },
+    {
+      "index": 429,
+      "kind": "equal",
+      "question": "How many museums were opened after 2013 or before 2008?"
+    },
+    {
+      "index": 504,
+      "kind": "subset",
+      "question": "How many battles did not lose any ship with tonnage '225'?"
+    },
+    {
+      "index": 542,
+      "kind": "subset",
+      "question": "Which student has enrolled for the most times in any program? List the id, first name, middle name, last name, the number of enrollments and student id"
+    },
+    {
+      "index": 670,
+      "kind": "equal",
+      "question": "What is the average earnings of poker players with height higher than 200?"
+    },
+    {
+      "index": 875,
+      "kind": "equal",
+      "question": "How many high schoolers are there in grade 9 or 10?"
+    },
+    {
+      "index": 876,
+      "kind": "equal",
+      "question": "Count the number of high schoolers in grades 9 or 10."
+    },
+    {
+      "index": 913,
+      "kind": "equal",
+      "question": "How many likes does Kyle have?"
+    }
+  ]
+}

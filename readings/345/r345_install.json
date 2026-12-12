@@ -1,0 +1,53 @@
+{
+  "what": "What a host sees when an optional driver is installed and its install script does not run.",
+  "measuredOn": "2026-12-12, Node 22.13.1, npm 10.x, in a clean directory",
+  "lbug": {
+    "version": "0.14.3",
+    "tarball": {
+      "files": 5898,
+      "prebuilt": [
+        "prebuilt/lbugjs-darwin-arm64.node",
+        "prebuilt/lbugjs-linux-arm64.node",
+        "prebuilt/lbugjs-linux-x64.node",
+        "prebuilt/lbugjs-win32-x64.node"
+      ],
+      "entryPoint": null,
+      "installScript": "node install.js",
+      "whatTheScriptDoes": "copies prebuilt/lbugjs-<platform>-<arch>.node to lbugjs.node and copies the JS files out of lbug-source/tools/nodejs_api/src_js"
+    },
+    "installWithScripts": {
+      "command": "npm install lbug@0.14.3",
+      "packages": 85,
+      "seconds": 7,
+      "query": "MATCH (p:P) RETURN p.name AS name ORDER BY name",
+      "rows": [{"name": "a"}, {"name": "b"}],
+      "api": "async: await connection.query(), await result.getAll()"
+    },
+    "installWithScriptsBlocked": {
+      "command": "npm install lbug@0.14.3 --ignore-scripts",
+      "packages": 85,
+      "rootDotNode": "absent",
+      "import": {
+        "name": "Error",
+        "code": "ERR_MODULE_NOT_FOUND",
+        "message": "Cannot find module '/tmp/r345blocked/node_modules/lbug/index.mjs' imported from /tmp/r345blocked/[eval]"
+      }
+    }
+  },
+  "npmPack": {
+    "command": "npm pack (packages/node)",
+    "tarballBytes": 49915,
+    "install": {
+      "command": "npm install ./agentix-e-nl2charts-node-1.0.0.tgz",
+      "code": "EUNSUPPORTEDPROTOCOL",
+      "message": "Unsupported URL Type \"workspace:\": workspace:*"
+    }
+  },
+  "pnpmPack": {
+    "command": "pnpm pack (packages/node)",
+    "tarballBytes": 53966,
+    "dependencies": {"@agentix-e/nl2charts-core": "1.0.0", "@agentix-e/nl2charts-spec": "1.0.0"},
+    "note": "pnpm rewrites workspace:* to the version; npm leaves it, and the tarball is then uninstallable. Publishing goes through pnpm."
+  },
+  "consequence": "The refusal used to say 'not installed: add lbug as a dependency of the host' for the blocked-script case, which is advice the caller has already followed. importOptionalDriver now classifies the failure by its text and prints either 'not installed: add <package>' or 'installed but was never prepared: allow the install script and reinstall'."
+}
