@@ -35,7 +35,7 @@ assert ceiling["correct"] == 630
 assert counts["columns-differ"] == 29
 assert counts["columns-projection:model-more"] == projection["modelMore"] == 29
 assert counts["columns-projection:gold-more"] == projection["goldMore"] == 12
-assert ceiling["semanticCorrect"] == 712 and ceiling["adoptableCorrect"] == 659
+assert ceiling["semanticCorrect"] == 712 and ceiling["questionSideCorrect"] == 659
 assert ceiling["answerWrong"] + ceiling["convention"]["columnOrder"] + projection["total"] == 1034 - 630 - ceiling["unreachable"]["total"]
 
 figure, (left, right) = plt.subplots(1, 2, figsize=(13.6, 5.6), gridspec_kw={"width_ratios": [1.45, 1]})
@@ -66,7 +66,7 @@ ax.text(0, 0.52, "41 of the 70 hold the gold's rows: 29 + 12 is a disagreement a
 ax = right
 bars = [
     ("as quoted  ·  all 1,034", ledger["accuracyPercent"], "#7f8c8d", False),
-    ("a question-side rule adopts 29", ceiling["adoptablePercent"], GREEN, True),
+    ("the question-side ceiling is 29 (unreachable)", ceiling["questionSidePercent"], GREEN, True),
     ("the column-order rule takes 41", ceiling["reachablePercent"], BLUE, True),
     ("if conventions were forgiven", ceiling["semanticPercent"], RED, True),
 ]
@@ -88,8 +88,8 @@ ax.set_title("one arm, four readings", fontsize=10.8, color=INK, loc="left", pad
 figure.text(0.012, 0.036,
             "Round 342 · the same 1,034 questions and the same 630 answers; nothing was re-scored and no model was called for this figure. "
             "`sameResult` still compares arity and position, so the 41 projection cases\n"
-            "stay wrong on the board. The difference between the green and blue bars is the difference between a rule that serves the question "
-            "(drop a column nobody asked for) and one that serves the\nannotation (follow the gold generator's projection order). Red is not an "
+            "stay wrong on the board. Green is an upper bound and not a plan: round 343 counted the habit behind it at 258 correct answers against "
+            "29 wrong, so the rule it\nassumed was cancelled. Blue is the opposite convention — follow the gold generator's projection order. Red is not an "
             "achievable score: it is what the board would read if both conventions were set aside. Sources:\n"
             "eval/baseline/spider4sparql-arm.json and eval/baseline/spider4sparql-failures.json.",
             fontsize=7.5, color=INK, alpha=0.75, linespacing=1.55)
