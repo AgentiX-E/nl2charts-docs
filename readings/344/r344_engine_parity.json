@@ -1,0 +1,183 @@
+{
+  "fixture": {
+    "City": 3,
+    "Country": 2,
+    "Road": 1
+  },
+  "engines": {
+    "kuzu": {
+      "version": "0.11.3",
+      "readings": {
+        "multi-label": {
+          "query": "MATCH (c:City:Country) RETURN c.id AS id",
+          "rows": [
+            {
+              "id": "k1"
+            },
+            {
+              "id": "k2"
+            },
+            {
+              "id": "c1"
+            },
+            {
+              "id": "c2"
+            },
+            {
+              "id": "c3"
+            }
+          ]
+        },
+        "multi-label-reversed": {
+          "query": "MATCH (c:Country:City) RETURN c.id AS id",
+          "rows": [
+            {
+              "id": "k1"
+            },
+            {
+              "id": "k2"
+            },
+            {
+              "id": "c1"
+            },
+            {
+              "id": "c2"
+            },
+            {
+              "id": "c3"
+            }
+          ]
+        },
+        "substring-zero": {
+          "query": "RETURN substring(\"Beijing\", 0, 3) AS s",
+          "rows": [
+            {
+              "s": ""
+            }
+          ]
+        },
+        "node-identity": {
+          "query": "MATCH (c:City {id: 'c1'}) RETURN id(c) AS i",
+          "rows": [
+            {
+              "i": {
+                "offset": 0,
+                "table": 0
+              }
+            }
+          ]
+        },
+        "relationship-value": {
+          "query": "MATCH (:City)-[r:Road]->(:City) RETURN r AS r",
+          "rows": [
+            {
+              "r": {
+                "km": 1200,
+                "_src": {
+                  "offset": 0,
+                  "table": 0
+                },
+                "_dst": {
+                  "offset": 1,
+                  "table": 0
+                },
+                "_label": "Road",
+                "_id": {
+                  "offset": 0,
+                  "table": 2
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ladybug": {
+      "version": "0.14.3",
+      "readings": {
+        "multi-label": {
+          "query": "MATCH (c:City:Country) RETURN c.id AS id",
+          "rows": [
+            {
+              "id": "k1"
+            },
+            {
+              "id": "k2"
+            },
+            {
+              "id": "c1"
+            },
+            {
+              "id": "c2"
+            },
+            {
+              "id": "c3"
+            }
+          ]
+        },
+        "multi-label-reversed": {
+          "query": "MATCH (c:Country:City) RETURN c.id AS id",
+          "rows": [
+            {
+              "id": "k1"
+            },
+            {
+              "id": "k2"
+            },
+            {
+              "id": "c1"
+            },
+            {
+              "id": "c2"
+            },
+            {
+              "id": "c3"
+            }
+          ]
+        },
+        "substring-zero": {
+          "query": "RETURN substring(\"Beijing\", 0, 3) AS s",
+          "rows": [
+            {
+              "s": ""
+            }
+          ]
+        },
+        "node-identity": {
+          "query": "MATCH (c:City {id: 'c1'}) RETURN id(c) AS i",
+          "rows": [
+            {
+              "i": {
+                "offset": 0,
+                "table": 0
+              }
+            }
+          ]
+        },
+        "relationship-value": {
+          "query": "MATCH (:City)-[r:Road]->(:City) RETURN r AS r",
+          "rows": [
+            {
+              "r": {
+                "km": 1200,
+                "_src": {
+                  "offset": 0,
+                  "table": 0
+                },
+                "_dst": {
+                  "offset": 1,
+                  "table": 0
+                },
+                "_label": "Road",
+                "_id": {
+                  "offset": 0,
+                  "table": 2
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
