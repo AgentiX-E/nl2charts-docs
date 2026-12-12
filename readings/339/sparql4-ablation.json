@@ -1,0 +1,102 @@
+{
+  "before": "eval/baseline/spider4sparql-failures.json",
+  "after": "this repository (one call per question, deepseek-chat)",
+  "buckets": [
+    {
+      "bucket": "equal",
+      "held": 550,
+      "fixed": 0,
+      "stillWrong": 503,
+      "broken": 47,
+      "unsettled": 0,
+      "mcnemarExactP": 1.4210854715201947e-14
+    },
+    {
+      "bucket": "answer-would-not-run:bare-hash",
+      "held": 52,
+      "fixed": 32,
+      "stillWrong": 20,
+      "broken": 0,
+      "unsettled": 0,
+      "mcnemarExactP": 4.656612873077388e-10
+    },
+    {
+      "bucket": "answer-returned-nothing",
+      "held": 126,
+      "fixed": 55,
+      "stillWrong": 71,
+      "broken": 0,
+      "unsettled": 0,
+      "mcnemarExactP": 5.551115123125816e-17
+    },
+    {
+      "bucket": "columns-differ",
+      "held": 78,
+      "fixed": 24,
+      "stillWrong": 54,
+      "broken": 0,
+      "unsettled": 0,
+      "mcnemarExactP": 1.1920928955078144e-7
+    },
+    {
+      "bucket": "row-count-differs",
+      "held": 69,
+      "fixed": 9,
+      "stillWrong": 60,
+      "broken": 0,
+      "unsettled": 0,
+      "mcnemarExactP": 0.003906250000000001
+    },
+    {
+      "bucket": "duplicates-differ",
+      "held": 2,
+      "fixed": 0,
+      "stillWrong": 2,
+      "broken": 0,
+      "unsettled": 0,
+      "mcnemarExactP": 1
+    },
+    {
+      "bucket": "values-differ",
+      "held": 88,
+      "fixed": 13,
+      "stillWrong": 75,
+      "broken": 0,
+      "unsettled": 0,
+      "mcnemarExactP": 0.00024414062500000016
+    },
+    {
+      "bucket": "no-query",
+      "held": 1,
+      "fixed": 0,
+      "stillWrong": 1,
+      "broken": 0,
+      "unsettled": 0,
+      "mcnemarExactP": 1
+    },
+    {
+      "bucket": "gold-would-not-run",
+      "held": 6,
+      "fixed": 0,
+      "stillWrong": 0,
+      "broken": 0,
+      "unsettled": 6,
+      "mcnemarExactP": 1
+    },
+    {
+      "bucket": "graph-unreadable",
+      "held": 62,
+      "fixed": 0,
+      "stillWrong": 0,
+      "broken": 0,
+      "unsettled": 62,
+      "mcnemarExactP": 1
+    }
+  ],
+  "fixed": 133,
+  "broken": 47,
+  "equalBefore": 550,
+  "equalAfter": 636,
+  "net": 86,
+  "mcnemarExactP": 1.0416197275300705e-10
+}
