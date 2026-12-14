@@ -1,0 +1,81 @@
+{
+  "corpus": "bird-mini-dev",
+  "split": "minidev",
+  "model": "deepseek-chat",
+  "maxRows": 10000,
+  "rows": 500,
+  "repeats": 2,
+  "digest": "7f9b2384df7fd655",
+  "questions": 498,
+  "evaluated": 496,
+  "excluded": [
+    {
+      "id": 701,
+      "db": "codebase_community",
+      "error": "OperationalError: interrupted"
+    },
+    {
+      "id": 518,
+      "db": "card_games",
+      "error": "OperationalError: interrupted"
+    }
+  ],
+  "arms": [
+    {
+      "arm": "catalog",
+      "expectedSource": "server",
+      "observedSources": {
+        "server": 496
+      },
+      "total": 496,
+      "passed": 315,
+      "strictPassed": 283,
+      "accuracy": 0.6350806451612904,
+      "wilson": {
+        "low": 0.5918257804134565,
+        "high": 0.6762591488921476
+      },
+      "calls": 503,
+      "tokens": {
+        "prompt": 1307347,
+        "completion": 140335,
+        "cached": 1174144,
+        "unbilled": 0
+      }
+    },
+    {
+      "arm": "corpus",
+      "expectedSource": "caller",
+      "observedSources": {
+        "caller": 494
+      },
+      "total": 496,
+      "passed": 320,
+      "strictPassed": 289,
+      "accuracy": 0.6451612903225806,
+      "wilson": {
+        "low": 0.6020848992625155,
+        "high": 0.6860063680509693
+      },
+      "calls": 512,
+      "tokens": {
+        "prompt": 1875347,
+        "completion": 136091,
+        "cached": 1763926,
+        "unbilled": 0
+      }
+    }
+  ],
+  "paired": {
+    "onlyCatalog": 17,
+    "onlyCorpus": 22,
+    "both": 298,
+    "neither": 159,
+    "total": 496,
+    "discordant": 39,
+    "deltaPp": 1.0080645161290258,
+    "p": 0.5223973804968468
+  },
+  "verdict": "catalog-sufficient-or-indistinguishable",
+  "preregistration": "Paired per question on BIRD Mini-Dev, same commit, model and maxRows. If corpus EX - catalog EX > 0 and exact McNemar p < 0.05, the verdict is catalog-insufficient; otherwise catalog-sufficient-or-indistinguishable. Schema sources are proven by the payload: catalog arm schemaSource=server, corpus arm schemaSource=caller."
+}
