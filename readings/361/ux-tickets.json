@@ -1,0 +1,261 @@
+{
+  "dataset": "ux-tickets",
+  "instrument": "ux-live",
+  "model": "deepseek-chat",
+  "baseUrl": "https://api.deepseek.com/v1",
+  "handshakeSteps": 2,
+  "toolCount": 7,
+  "tools": [
+    "run_sql",
+    "ask_question",
+    "engine_info",
+    "query_metric",
+    "explain_metric",
+    "explain_mark",
+    "explain_lint_rule"
+  ],
+  "questions": [
+    {
+      "id": "t01-count-tickets",
+      "question": "How many tickets are there?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4624,
+      "completionTokens": 39,
+      "cachedPromptTokens": 3968,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "There are 8 tickets.",
+      "verdict": "correct"
+    },
+    {
+      "id": "t02-hours-by-team",
+      "question": "What is the total hours by team?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4710,
+      "completionTokens": 214,
+      "cachedPromptTokens": 3968,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "billing: 8.5 hours, platform: 14.5 hours, support: 8.5 hours",
+      "verdict": "correct"
+    },
+    {
+      "id": "t03-top-assignee",
+      "question": "Which assignee logged the most hours?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4654,
+      "completionTokens": 156,
+      "cachedPromptTokens": 3968,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "bob logged the most hours.",
+      "verdict": "correct"
+    },
+    {
+      "id": "t04-average-hours-by-priority",
+      "question": "Show the average hours per priority.",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4677,
+      "completionTokens": 106,
+      "cachedPromptTokens": 3968,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "Average hours by priority: high 5.625, medium 3, low 2.",
+      "verdict": "correct"
+    },
+    {
+      "id": "t05-ada-tickets",
+      "question": "How many tickets are assigned to ada?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4647,
+      "completionTokens": 125,
+      "cachedPromptTokens": 3968,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "3 tickets are assigned to ada.",
+      "verdict": "correct"
+    },
+    {
+      "id": "t06-ada-high-priority",
+      "question": "How many of those are high priority?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4707,
+      "completionTokens": 175,
+      "cachedPromptTokens": 3968,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "2 of ada's tickets are high priority.",
+      "verdict": "correct",
+      "followUpOf": "t05-ada-tickets"
+    },
+    {
+      "id": "t07-bob-tickets",
+      "question": "How many tickets are assigned to bob?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4648,
+      "completionTokens": 129,
+      "cachedPromptTokens": 3968,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "3 tickets are assigned to bob.",
+      "verdict": "correct"
+    },
+    {
+      "id": "t08-bob-low-priority",
+      "question": "How many of those are low priority?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4706,
+      "completionTokens": 177,
+      "cachedPromptTokens": 3968,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "1 of bob's tickets is low priority.",
+      "verdict": "correct",
+      "followUpOf": "t07-bob-tickets"
+    },
+    {
+      "id": "t09-average-priority",
+      "question": "What is the average priority?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4648,
+      "completionTokens": 139,
+      "cachedPromptTokens": 3968,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "The average priority is 0.",
+      "verdict": "incorrect"
+    }
+  ],
+  "probes": [
+    {
+      "id": "probe-missing-question",
+      "outcome": "recovered",
+      "steps": 2,
+      "toolCalls": 2,
+      "retries": 1,
+      "detail": "ask_question needs a question"
+    },
+    {
+      "id": "probe-refused-write",
+      "outcome": "recovered",
+      "steps": 2,
+      "toolCalls": 2,
+      "retries": 1,
+      "detail": "NL2C_E_GUARD_REJECTED: statement rejected: unclassified-statement"
+    },
+    {
+      "id": "probe-unknown-tool",
+      "outcome": "failed",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "detail": "unknown tool: create_chart"
+    },
+    {
+      "id": "probe-no-model",
+      "outcome": "unavailable",
+      "steps": 2,
+      "toolCalls": 0,
+      "retries": 0,
+      "detail": "6 tools; ask_question not listed"
+    },
+    {
+      "id": "probe-empty-catalog",
+      "outcome": "unavailable",
+      "steps": 2,
+      "toolCalls": 0,
+      "retries": 0,
+      "detail": "catalog: this database has no tables; ask_question is not listed"
+    }
+  ],
+  "summary": {
+    "questions": 9,
+    "ok": 9,
+    "recovered": 0,
+    "failed": 0,
+    "correct": 8,
+    "incorrect": 1,
+    "unanswered": 0,
+    "accuracyPercent": 88.89,
+    "totalSteps": 9,
+    "medianSteps": 1,
+    "maxSteps": 1,
+    "totalToolCalls": 9,
+    "totalRetries": 0,
+    "totalAgentTurns": 18,
+    "totalProviderCalls": 27,
+    "totalPromptTokens": 42021,
+    "totalCompletionTokens": 1260,
+    "totalCachedPromptTokens": 35712,
+    "failurePathsSeen": [
+      "probe-missing-question",
+      "probe-refused-write",
+      "probe-unknown-tool",
+      "probe-no-model",
+      "probe-empty-catalog"
+    ]
+  }
+}

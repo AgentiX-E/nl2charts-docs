@@ -1,0 +1,117 @@
+{
+  "question": "Does the frozen accuracy-cost figure for Text2Cypher agree with the ledger, and which published rows were missing?",
+  "chain": [
+    {
+      "key": "pooled",
+      "label": "llm-link",
+      "run": 48491822784,
+      "commit": "1e47ab17",
+      "correct": 1596,
+      "total": 2348,
+      "exPercent": 67.97,
+      "yuan": 11.819,
+      "yuanPerQuestion": 0.0050336
+    },
+    {
+      "key": "pooled-list",
+      "label": "+ list rendering",
+      "run": 48571357844,
+      "commit": "f2816110",
+      "correct": 1677,
+      "total": 2348,
+      "exPercent": 71.42,
+      "yuan": 11.8304,
+      "yuanPerQuestion": 0.0050385
+    },
+    {
+      "key": "pooled-mask-326",
+      "label": "+ masked examples",
+      "run": 48587727307,
+      "commit": "44217c9b",
+      "correct": 1814,
+      "total": 2348,
+      "exPercent": 77.26,
+      "yuan": 15.749124,
+      "yuanPerQuestion": 0.0067075
+    },
+    {
+      "key": "pooled-resolve",
+      "label": "+ value resolution",
+      "run": 48587307239,
+      "commit": "44217c9b",
+      "correct": 1860,
+      "total": 2348,
+      "exPercent": 79.22,
+      "yuan": 15.744498,
+      "yuanPerQuestion": 0.0067055
+    },
+    {
+      "key": "pooled-quoting-330",
+      "label": "+ dialect quoting (ships)",
+      "run": 48704588163,
+      "commit": "6863161e",
+      "correct": 1899,
+      "total": 2348,
+      "exPercent": 80.88,
+      "yuan": 17.5311,
+      "yuanPerQuestion": 0.0074664
+    }
+  ],
+  "delta": {
+    "exPoints": 12.91,
+    "yuanPerQuestion": 0.002433
+  },
+  "rivals": [
+    {
+      "name": "CypherGuard",
+      "exPercent": 88.5,
+      "kind": "training-free: gpt-5.4-mini + database-grounded correction",
+      "source": "docs/benchmarks.md competitor table / arXiv 2610.41755 (per docs-src \u6280\u672f\u8bbe\u8ba1\u65b9\u6848)"
+    },
+    {
+      "name": "CypherSmith",
+      "exPercent": 74.8,
+      "kind": "fine-tuned",
+      "source": "docs/benchmarks.md competitor table"
+    },
+    {
+      "name": "Cypher-RI",
+      "exPercent": 69.59,
+      "kind": "RL fine-tuned",
+      "source": "docs/benchmarks.md competitor table"
+    },
+    {
+      "name": "gpt-5.4-mini zero-shot",
+      "exPercent": 63.42,
+      "kind": "zero-shot reader without PSJS",
+      "source": "docs-src \u6280\u672f\u8bbe\u8ba1\u65b9\u6848 (arXiv 2610.41755)"
+    },
+    {
+      "name": "Neo4j Text2Cypher (best of two)",
+      "exPercent": 62.51,
+      "kind": "vendor, cloud",
+      "source": "docs-src \u6280\u672f\u8bbe\u8ba1\u65b9\u6848 (arXiv 2610.41755)"
+    },
+    {
+      "name": "claude-3.5-sonnet",
+      "exPercent": 61.58,
+      "kind": "zero-shot",
+      "source": "docs/benchmarks.md"
+    },
+    {
+      "name": "gpt-4o",
+      "exPercent": 60.18,
+      "kind": "zero-shot",
+      "source": "docs/benchmarks.md"
+    },
+    {
+      "name": "Neo4j Text2Cypher",
+      "exPercent": 56.33,
+      "kind": "vendor, cloud",
+      "source": "docs-src \u6280\u672f\u8bbe\u8ba1\u65b9\u6848 (arXiv 2610.41755)"
+    }
+  ],
+  "finding": "All five paid chain points match eval/graph/real-metrics.json exactly (EX, run, yuan, yuan/question); delta +12.91pp for 0.002433 CNY/question. The round-352 figure omitted four published rows that docs/benchmarks.md records: gpt-4o 60.18, claude-3.5-sonnet 61.58, CypherSmith 74.80 and Cypher-RI 69.59. The corrected figure charts/r361_cypher_cost.png draws all eight published rows in the no-cost band (no x axis).",
+  "figure": "charts/r361_cypher_cost.png",
+  "modelCalls": 0
+}

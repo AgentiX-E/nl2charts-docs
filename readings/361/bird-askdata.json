@@ -1,0 +1,134 @@
+{
+  "run": 49415389833,
+  "workflow": "bird-dev",
+  "head": "6c0f8d10",
+  "modelInput": "deepseek-chat",
+  "servedModels": [
+    "deepseek-flash"
+  ],
+  "split": "dev",
+  "judged": 1532,
+  "exported": 1534,
+  "arms": [
+    {
+      "arm": "macsql-prompt",
+      "passed": 991,
+      "total": 1532,
+      "accuracyPercent": 64.69,
+      "accuracy": 0.6468668407310705,
+      "wilson": {
+        "low": 0.6225932670313428,
+        "high": 0.6704056984869762
+      },
+      "strictPassed": 897,
+      "calls": {
+        "mean": 1,
+        "max": 1
+      },
+      "servedModels": {
+        "deepseek-flash": 1532
+      },
+      "promptTokensMean": 3694,
+      "cachedTokensMean": 3511,
+      "completionTokensMean": 228,
+      "promptCharsMean": 12623,
+      "errors": {
+        "execution": 19,
+        "guard": 0,
+        "llm": 0,
+        "truncated": 0,
+        "shape": 0,
+        "harness": 0,
+        "other": 0,
+        "columnCount": 80,
+        "values": 442
+      },
+      "costYuanListPrice": 3.57
+    },
+    {
+      "arm": "macsql-askdata",
+      "passed": 984,
+      "total": 1532,
+      "accuracyPercent": 64.23,
+      "accuracy": 0.6422976501305483,
+      "wilson": {
+        "low": 0.6179666565200339,
+        "high": 0.6659167856266042
+      },
+      "strictPassed": 897,
+      "calls": {
+        "mean": 1,
+        "max": 1
+      },
+      "servedModels": {
+        "deepseek-flash": 1532
+      },
+      "promptTokensMean": 3302,
+      "cachedTokensMean": 195,
+      "completionTokensMean": 165,
+      "promptCharsMean": 12154,
+      "errors": {
+        "execution": 22,
+        "guard": 0,
+        "llm": 0,
+        "truncated": 0,
+        "shape": 2,
+        "harness": 0,
+        "other": 0,
+        "columnCount": 83,
+        "values": 441
+      },
+      "demonstrations": {
+        "cases": 1532,
+        "blocks": 1520,
+        "examples": 12159,
+        "rewritten": 0
+      },
+      "costYuanListPrice": 11.55
+    }
+  ],
+  "paired": {
+    "left": "macsql-prompt",
+    "right": "macsql-askdata",
+    "win": 77,
+    "loss": 84,
+    "both": 907,
+    "neither": 464,
+    "deltaPp": -0.46,
+    "mcnemarExactP": 0.6364457777116774
+  },
+  "preregisteredCriteria": {
+    "accuracy": {
+      "bar": ">= +2.0pp and exact McNemar p < 0.05",
+      "observed": "-0.46pp, p = 0.636",
+      "verdict": "fail"
+    },
+    "callsMean": {
+      "bar": "1.00",
+      "observed": 1.0,
+      "verdict": "pass"
+    },
+    "promptTokens": {
+      "bar": "<= +120% vs macsql-prompt",
+      "observed": "-10.6% (3302 vs 3694)",
+      "verdict": "pass-by-bar"
+    },
+    "demonstrationsFired": {
+      "bar": "non-zero",
+      "observed": {
+        "cases": 1532,
+        "blocks": 1520,
+        "examples": 12159,
+        "rewritten": 0
+      },
+      "verdict": "pass"
+    }
+  },
+  "verdict": "fail: retire the unpublished-demonstrations route with a paired number",
+  "auditFinding": {
+    "promptTokensPerCase": "3302 vs 3694 (-10.6%)",
+    "cachedPromptPerCase": "195 vs 3511 (5.9% vs 95.1%)",
+    "listPriceCostYuan": "askdata ~11.52 vs prompt ~3.57 (3.2x) because retrieved demonstrations vary per question and break the shared prefix cache",
+    "note": "the pre-registered token guard watched prompt tokens, not cached share or billed cost"
+  }
+}
