@@ -1,0 +1,38 @@
+{
+  "run": 49405874114,
+  "commit": "01a7118c",
+  "firstRun": 49405368702,
+  "model": "deepseek-chat",
+  "baseUrl": "https://api.deepseek.com/v1",
+  "artifact": "ux-live-reading",
+  "summary": {
+    "questions": 12,
+    "ok": 12,
+    "recovered": 0,
+    "failed": 0,
+    "totalSteps": 12,
+    "medianSteps": 1,
+    "maxSteps": 1,
+    "totalToolCalls": 12,
+    "totalRetries": 0,
+    "totalAgentTurns": 24,
+    "totalProviderCalls": 36,
+    "totalPromptTokens": 55982,
+    "totalCompletionTokens": 1857,
+    "totalCachedPromptTokens": 49280,
+    "failurePathsSeen": [
+      "probe-missing-question",
+      "probe-refused-write",
+      "probe-unknown-tool",
+      "probe-no-model",
+      "probe-empty-catalog"
+    ]
+  },
+  "costYuan": 0.0302312,
+  "price": {
+    "inputPerM": 2,
+    "cachedPerM": 0.04,
+    "outputPerM": 8
+  },
+  "cachedShare": 0.8802829480904576
+}
