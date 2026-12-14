@@ -1,0 +1,64 @@
+{
+  "run": 49412290847,
+  "commit": "54446f4f",
+  "model": "deepseek-chat",
+  "baseUrl": "https://api.deepseek.com/v1",
+  "artifact": "ux-live-reading",
+  "summary": {
+    "questions": 12,
+    "ok": 12,
+    "recovered": 0,
+    "failed": 0,
+    "correct": 12,
+    "incorrect": 0,
+    "unanswered": 0,
+    "accuracyPercent": 100,
+    "totalSteps": 13,
+    "medianSteps": 1,
+    "maxSteps": 2,
+    "totalToolCalls": 13,
+    "totalRetries": 1,
+    "totalAgentTurns": 25,
+    "totalProviderCalls": 38,
+    "totalPromptTokens": 59851,
+    "totalCompletionTokens": 1631,
+    "totalCachedPromptTokens": 52992,
+    "failurePathsSeen": [
+      "probe-missing-question",
+      "probe-refused-write",
+      "probe-unknown-tool",
+      "probe-no-model",
+      "probe-empty-catalog"
+    ]
+  },
+  "costYuan": 0.0288857,
+  "price": {
+    "inputPerM": 2,
+    "cachedPerM": 0.04,
+    "outputPerM": 8
+  },
+  "cachedShare": 0.885398740204842,
+  "judge": {
+    "kind": "fixed gold, deterministic, zero model calls",
+    "verdicts": {
+      "q01-count-orders": "correct",
+      "q02-revenue-by-region": "correct",
+      "q03-average-by-channel": "correct",
+      "q04-top-region": "correct",
+      "q05-web-orders": "correct",
+      "q06-distinct-channels": "correct",
+      "q07-north-quantity": "correct",
+      "q08-largest-amount": "correct",
+      "q09-count-regions": "correct",
+      "q10-monthly-revenue": "correct",
+      "q11-store-total": "correct",
+      "q12-unanswerable": "correct"
+    },
+    "regradeOfRound359Artifact": {
+      "source": "readings/359/ux-live.json",
+      "correct": 11,
+      "incorrect": 1,
+      "incorrectId": "q10-monthly-revenue"
+    }
+  }
+}

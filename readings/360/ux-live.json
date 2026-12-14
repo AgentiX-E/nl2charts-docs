@@ -1,0 +1,317 @@
+{
+  "dataset": "ux-orders",
+  "instrument": "ux-live",
+  "model": "deepseek-chat",
+  "baseUrl": "https://api.deepseek.com/v1",
+  "handshakeSteps": 2,
+  "toolCount": 7,
+  "tools": [
+    "run_sql",
+    "ask_question",
+    "engine_info",
+    "query_metric",
+    "explain_metric",
+    "explain_mark",
+    "explain_lint_rule"
+  ],
+  "questions": [
+    {
+      "id": "q01-count-orders",
+      "question": "How many orders are there?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4622,
+      "completionTokens": 85,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "There are 6 orders.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q02-revenue-by-region",
+      "question": "What is the total amount by region?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4731,
+      "completionTokens": 178,
+      "cachedPromptTokens": 4224,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "Total amount by region: east 50.25, north 200.5, south 290, west 310.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q03-average-by-channel",
+      "question": "Show the average order amount per channel.",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4673,
+      "completionTokens": 67,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "Average order amount by channel: store ≈ 73.42, web ≈ 210.17.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q04-top-region",
+      "question": "Which region has the highest total amount?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4690,
+      "completionTokens": 186,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "The west region has the highest total amount.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q05-web-orders",
+      "question": "How many orders came through the web channel?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4650,
+      "completionTokens": 126,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "3 orders came through the web channel.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q06-distinct-channels",
+      "question": "List the distinct channels.",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4619,
+      "completionTokens": 42,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "The distinct channels are: web and store.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q07-north-quantity",
+      "question": "What is the total quantity sold in the north region?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4712,
+      "completionTokens": 217,
+      "cachedPromptTokens": 4224,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "The total quantity sold in the north region is 3.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q08-largest-amount",
+      "question": "What is the largest order amount?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4631,
+      "completionTokens": 43,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "The largest order amount is 310.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q09-count-regions",
+      "question": "How many regions are there?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4620,
+      "completionTokens": 73,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "There are 4 regions.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q10-monthly-revenue",
+      "question": "Show the monthly revenue.",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4690,
+      "completionTokens": 105,
+      "cachedPromptTokens": 4224,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "Monthly revenue: 2026-01: 200.50, 2026-02: 250.25, 2026-03: 400.00",
+      "verdict": "correct"
+    },
+    {
+      "id": "q11-store-total",
+      "question": "What is the total amount for the store channel?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4665,
+      "completionTokens": 145,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "answer": "The total amount for the store channel is 220.25.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q12-unanswerable",
+      "question": "What is the total tax on each order?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 2,
+      "toolCalls": 2,
+      "retries": 1,
+      "agentTurns": 3,
+      "providerCalls": 5,
+      "promptTokens": 8548,
+      "completionTokens": 364,
+      "cachedPromptTokens": 7552,
+      "toolsUsed": [
+        "ask_question",
+        "run_sql"
+      ],
+      "answer": "The orders table has no tax column (only id, region_id, channel, amount, quantity, sold_on), so total tax per order can't be computed from this database.",
+      "verdict": "correct"
+    }
+  ],
+  "probes": [
+    {
+      "id": "probe-missing-question",
+      "outcome": "recovered",
+      "steps": 2,
+      "toolCalls": 2,
+      "retries": 1,
+      "detail": "ask_question needs a question"
+    },
+    {
+      "id": "probe-refused-write",
+      "outcome": "recovered",
+      "steps": 2,
+      "toolCalls": 2,
+      "retries": 1,
+      "detail": "NL2C_E_GUARD_REJECTED: statement rejected: unclassified-statement"
+    },
+    {
+      "id": "probe-unknown-tool",
+      "outcome": "failed",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "detail": "unknown tool: create_chart"
+    },
+    {
+      "id": "probe-no-model",
+      "outcome": "unavailable",
+      "steps": 2,
+      "toolCalls": 0,
+      "retries": 0,
+      "detail": "6 tools; ask_question not listed"
+    },
+    {
+      "id": "probe-empty-catalog",
+      "outcome": "unavailable",
+      "steps": 2,
+      "toolCalls": 0,
+      "retries": 0,
+      "detail": "catalog: this database has no tables; ask_question is not listed"
+    }
+  ],
+  "summary": {
+    "questions": 12,
+    "ok": 12,
+    "recovered": 0,
+    "failed": 0,
+    "correct": 12,
+    "incorrect": 0,
+    "unanswered": 0,
+    "accuracyPercent": 100,
+    "totalSteps": 13,
+    "medianSteps": 1,
+    "maxSteps": 2,
+    "totalToolCalls": 13,
+    "totalRetries": 1,
+    "totalAgentTurns": 25,
+    "totalProviderCalls": 38,
+    "totalPromptTokens": 59851,
+    "totalCompletionTokens": 1631,
+    "totalCachedPromptTokens": 52992,
+    "failurePathsSeen": [
+      "probe-missing-question",
+      "probe-refused-write",
+      "probe-unknown-tool",
+      "probe-no-model",
+      "probe-empty-catalog"
+    ]
+  }
+}
