@@ -1,0 +1,14 @@
+{
+  "note": "Zero-call failure inventory of the frozen BIRD dev artifact used in round 362; no model call, no re-run.",
+  "source": "eval artifact of run 44991167518 (BIRD dev, macsql-prompt, 1,532 judged)",
+  "arm": "macsql-prompt",
+  "passed": 1010,
+  "total": 1532,
+  "accuracyPercent": 65.9269,
+  "failures": {
+    "values": 418,
+    "column-count": 76,
+    "refused": 28,
+    "total": 522
+  }
+}
