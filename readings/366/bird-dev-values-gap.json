@@ -1,0 +1,1795 @@
+{
+  "round": 366,
+  "calls": 0,
+  "kind": "text2sql-values-gap",
+  "corpus": "BIRD dev (1,532 questions; 437 values failures of macsql-prompt)",
+  "sourceRun": 49462063252,
+  "sourceArtifacts": "macsql-prompt dev prediction (997/1532 = 65.08%)",
+  "instrument": "eval/bird/values-gap.ts --scope values",
+  "criterion": "round 365 gate: deterministic zero-call mechanism beyond the product reaching >= 16 questions (+1.0pp)",
+  "reading": {
+    "split": "dev",
+    "arm": "macsql-prompt",
+    "scope": "values",
+    "population": "failures",
+    "rows": [
+      {
+        "id": "4",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "15",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "16",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "18",
+        "bucket": "tables"
+      },
+      {
+        "id": "19",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "22",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "23",
+        "bucket": "projection"
+      },
+      {
+        "id": "24",
+        "bucket": "predicate"
+      },
+      {
+        "id": "25",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "26",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "27",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "28",
+        "bucket": "projection"
+      },
+      {
+        "id": "30",
+        "bucket": "predicate"
+      },
+      {
+        "id": "33",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "37",
+        "bucket": "predicate"
+      },
+      {
+        "id": "41",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "43",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "50",
+        "bucket": "predicate"
+      },
+      {
+        "id": "53",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "54",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "57",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "65",
+        "bucket": "predicate"
+      },
+      {
+        "id": "66",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "73",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "76",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "77",
+        "bucket": "projection"
+      },
+      {
+        "id": "81",
+        "bucket": "tables"
+      },
+      {
+        "id": "85",
+        "bucket": "predicate"
+      },
+      {
+        "id": "86",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "88",
+        "bucket": "projection"
+      },
+      {
+        "id": "89",
+        "bucket": "literal-case"
+      },
+      {
+        "id": "93",
+        "bucket": "literal-case"
+      },
+      {
+        "id": "94",
+        "bucket": "tables"
+      },
+      {
+        "id": "95",
+        "bucket": "tables"
+      },
+      {
+        "id": "98",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "99",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "101",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "102",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "108",
+        "bucket": "tables"
+      },
+      {
+        "id": "110",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "111",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "114",
+        "bucket": "tables"
+      },
+      {
+        "id": "115",
+        "bucket": "predicate"
+      },
+      {
+        "id": "118",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "124",
+        "bucket": "projection"
+      },
+      {
+        "id": "128",
+        "bucket": "tables"
+      },
+      {
+        "id": "129",
+        "bucket": "predicate"
+      },
+      {
+        "id": "130",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "131",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "135",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "142",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "144",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "145",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "150",
+        "bucket": "literal-case"
+      },
+      {
+        "id": "163",
+        "bucket": "tables"
+      },
+      {
+        "id": "169",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "171",
+        "bucket": "predicate"
+      },
+      {
+        "id": "173",
+        "bucket": "tables"
+      },
+      {
+        "id": "174",
+        "bucket": "tables"
+      },
+      {
+        "id": "179",
+        "bucket": "tables"
+      },
+      {
+        "id": "180",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "182",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "186",
+        "bucket": "tables"
+      },
+      {
+        "id": "189",
+        "bucket": "tables"
+      },
+      {
+        "id": "197",
+        "bucket": "predicate"
+      },
+      {
+        "id": "198",
+        "bucket": "predicate"
+      },
+      {
+        "id": "201",
+        "bucket": "predicate"
+      },
+      {
+        "id": "207",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "214",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "218",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "219",
+        "bucket": "tables"
+      },
+      {
+        "id": "221",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "224",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "234",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "237",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "239",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "245",
+        "bucket": "predicate"
+      },
+      {
+        "id": "247",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "251",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "254",
+        "bucket": "tables"
+      },
+      {
+        "id": "259",
+        "bucket": "tables"
+      },
+      {
+        "id": "260",
+        "bucket": "tables"
+      },
+      {
+        "id": "263",
+        "bucket": "tables"
+      },
+      {
+        "id": "269",
+        "bucket": "tables"
+      },
+      {
+        "id": "273",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "286",
+        "bucket": "tables"
+      },
+      {
+        "id": "287",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "298",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "308",
+        "bucket": "predicate"
+      },
+      {
+        "id": "310",
+        "bucket": "predicate"
+      },
+      {
+        "id": "311",
+        "bucket": "tables"
+      },
+      {
+        "id": "317",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "326",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "328",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "330",
+        "bucket": "tables"
+      },
+      {
+        "id": "332",
+        "bucket": "tables"
+      },
+      {
+        "id": "335",
+        "bucket": "tables"
+      },
+      {
+        "id": "338",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "340",
+        "bucket": "projection"
+      },
+      {
+        "id": "341",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "342",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "343",
+        "bucket": "predicate"
+      },
+      {
+        "id": "344",
+        "bucket": "projection"
+      },
+      {
+        "id": "349",
+        "bucket": "predicate"
+      },
+      {
+        "id": "352",
+        "bucket": "tables"
+      },
+      {
+        "id": "354",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "357",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "359",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "360",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "361",
+        "bucket": "literal-case"
+      },
+      {
+        "id": "363",
+        "bucket": "literal-case"
+      },
+      {
+        "id": "376",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "383",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "384",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "387",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "388",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "389",
+        "bucket": "projection"
+      },
+      {
+        "id": "392",
+        "bucket": "window"
+      },
+      {
+        "id": "398",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "400",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "402",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "403",
+        "bucket": "predicate"
+      },
+      {
+        "id": "405",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "406",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "408",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "410",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "411",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "412",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "415",
+        "bucket": "literal-case"
+      },
+      {
+        "id": "417",
+        "bucket": "predicate"
+      },
+      {
+        "id": "424",
+        "bucket": "predicate"
+      },
+      {
+        "id": "425",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "428",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "429",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "430",
+        "bucket": "projection"
+      },
+      {
+        "id": "431",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "432",
+        "bucket": "grain"
+      },
+      {
+        "id": "433",
+        "bucket": "predicate"
+      },
+      {
+        "id": "434",
+        "bucket": "predicate"
+      },
+      {
+        "id": "437",
+        "bucket": "projection"
+      },
+      {
+        "id": "440",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "441",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "442",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "443",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "444",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "447",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "448",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "451",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "453",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "454",
+        "bucket": "predicate"
+      },
+      {
+        "id": "458",
+        "bucket": "predicate"
+      },
+      {
+        "id": "463",
+        "bucket": "predicate"
+      },
+      {
+        "id": "465",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "469",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "473",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "476",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "482",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "484",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "494",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "498",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "499",
+        "bucket": "predicate"
+      },
+      {
+        "id": "500",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "514",
+        "bucket": "predicate"
+      },
+      {
+        "id": "515",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "517",
+        "bucket": "literal-case"
+      },
+      {
+        "id": "519",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "520",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "523",
+        "bucket": "predicate"
+      },
+      {
+        "id": "525",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "529",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "530",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "533",
+        "bucket": "predicate"
+      },
+      {
+        "id": "571",
+        "bucket": "predicate"
+      },
+      {
+        "id": "580",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "581",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "582",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "584",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "587",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "593",
+        "bucket": "predicate"
+      },
+      {
+        "id": "594",
+        "bucket": "tables"
+      },
+      {
+        "id": "595",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "596",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "599",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "602",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "603",
+        "bucket": "tables"
+      },
+      {
+        "id": "605",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "608",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "610",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "616",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "617",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "631",
+        "bucket": "tables"
+      },
+      {
+        "id": "632",
+        "bucket": "tables"
+      },
+      {
+        "id": "639",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "640",
+        "bucket": "tables"
+      },
+      {
+        "id": "646",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "649",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "650",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "652",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "653",
+        "bucket": "tables"
+      },
+      {
+        "id": "656",
+        "bucket": "tables"
+      },
+      {
+        "id": "667",
+        "bucket": "window"
+      },
+      {
+        "id": "671",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "672",
+        "bucket": "predicate"
+      },
+      {
+        "id": "679",
+        "bucket": "tables"
+      },
+      {
+        "id": "682",
+        "bucket": "tables"
+      },
+      {
+        "id": "683",
+        "bucket": "predicate"
+      },
+      {
+        "id": "686",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "687",
+        "bucket": "predicate"
+      },
+      {
+        "id": "689",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "694",
+        "bucket": "tables"
+      },
+      {
+        "id": "696",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "700",
+        "bucket": "predicate"
+      },
+      {
+        "id": "709",
+        "bucket": "predicate"
+      },
+      {
+        "id": "710",
+        "bucket": "predicate"
+      },
+      {
+        "id": "711",
+        "bucket": "projection"
+      },
+      {
+        "id": "720",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "736",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "741",
+        "bucket": "grain"
+      },
+      {
+        "id": "743",
+        "bucket": "predicate"
+      },
+      {
+        "id": "758",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "765",
+        "bucket": "literal-case"
+      },
+      {
+        "id": "766",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "769",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "772",
+        "bucket": "tables"
+      },
+      {
+        "id": "788",
+        "bucket": "predicate"
+      },
+      {
+        "id": "794",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "802",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "803",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "805",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "810",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "812",
+        "bucket": "predicate"
+      },
+      {
+        "id": "832",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "837",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "842",
+        "bucket": "literal-case"
+      },
+      {
+        "id": "847",
+        "bucket": "predicate"
+      },
+      {
+        "id": "849",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "852",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "855",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "860",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "871",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "873",
+        "bucket": "projection"
+      },
+      {
+        "id": "879",
+        "bucket": "predicate"
+      },
+      {
+        "id": "889",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "891",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "893",
+        "bucket": "tables"
+      },
+      {
+        "id": "896",
+        "bucket": "tables"
+      },
+      {
+        "id": "902",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "903",
+        "bucket": "tables"
+      },
+      {
+        "id": "905",
+        "bucket": "tables"
+      },
+      {
+        "id": "913",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "921",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "922",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "924",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "927",
+        "bucket": "predicate"
+      },
+      {
+        "id": "930",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "936",
+        "bucket": "projection"
+      },
+      {
+        "id": "937",
+        "bucket": "predicate"
+      },
+      {
+        "id": "943",
+        "bucket": "predicate"
+      },
+      {
+        "id": "944",
+        "bucket": "tables"
+      },
+      {
+        "id": "948",
+        "bucket": "tables"
+      },
+      {
+        "id": "949",
+        "bucket": "tables"
+      },
+      {
+        "id": "950",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "951",
+        "bucket": "tables"
+      },
+      {
+        "id": "952",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "954",
+        "bucket": "projection"
+      },
+      {
+        "id": "955",
+        "bucket": "tables"
+      },
+      {
+        "id": "956",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "957",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "959",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "962",
+        "bucket": "predicate"
+      },
+      {
+        "id": "963",
+        "bucket": "predicate"
+      },
+      {
+        "id": "964",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "966",
+        "bucket": "tables"
+      },
+      {
+        "id": "974",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "975",
+        "bucket": "predicate"
+      },
+      {
+        "id": "976",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "979",
+        "bucket": "predicate"
+      },
+      {
+        "id": "984",
+        "bucket": "predicate"
+      },
+      {
+        "id": "987",
+        "bucket": "predicate"
+      },
+      {
+        "id": "995",
+        "bucket": "tables"
+      },
+      {
+        "id": "996",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "998",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1000",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1004",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1005",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1006",
+        "bucket": "window"
+      },
+      {
+        "id": "1007",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1010",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1012",
+        "bucket": "tables"
+      },
+      {
+        "id": "1013",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1014",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1015",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1016",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1017",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1023",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1024",
+        "bucket": "projection"
+      },
+      {
+        "id": "1026",
+        "bucket": "grain"
+      },
+      {
+        "id": "1027",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1028",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1029",
+        "bucket": "tables"
+      },
+      {
+        "id": "1032",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1034",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1041",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1042",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1058",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1061",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1068",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1092",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1093",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1107",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1108",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1113",
+        "bucket": "projection"
+      },
+      {
+        "id": "1118",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1119",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1120",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1121",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1126",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1131",
+        "bucket": "tables"
+      },
+      {
+        "id": "1135",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1136",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1137",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1142",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1143",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1146",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1148",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1152",
+        "bucket": "projection"
+      },
+      {
+        "id": "1160",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1166",
+        "bucket": "projection"
+      },
+      {
+        "id": "1170",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1175",
+        "bucket": "tables"
+      },
+      {
+        "id": "1177",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1178",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1182",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1185",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1186",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1189",
+        "bucket": "unclassified"
+      },
+      {
+        "id": "1197",
+        "bucket": "projection"
+      },
+      {
+        "id": "1203",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1204",
+        "bucket": "projection"
+      },
+      {
+        "id": "1205",
+        "bucket": "projection"
+      },
+      {
+        "id": "1211",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1216",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1218",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1219",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1222",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1225",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1233",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1235",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1236",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1242",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1243",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1245",
+        "bucket": "tables"
+      },
+      {
+        "id": "1247",
+        "bucket": "unclassified"
+      },
+      {
+        "id": "1248",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1249",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1250",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1251",
+        "bucket": "tables"
+      },
+      {
+        "id": "1252",
+        "bucket": "tables"
+      },
+      {
+        "id": "1253",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1254",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1255",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1256",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1261",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1264",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1265",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1273",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1278",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1279",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1280",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1283",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1284",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1285",
+        "bucket": "projection"
+      },
+      {
+        "id": "1286",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1287",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1289",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1290",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1291",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1295",
+        "bucket": "tables"
+      },
+      {
+        "id": "1296",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1297",
+        "bucket": "tables"
+      },
+      {
+        "id": "1298",
+        "bucket": "tables"
+      },
+      {
+        "id": "1299",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1300",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1302",
+        "bucket": "tables"
+      },
+      {
+        "id": "1304",
+        "bucket": "tables"
+      },
+      {
+        "id": "1305",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1306",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1308",
+        "bucket": "tables"
+      },
+      {
+        "id": "1314",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1318",
+        "bucket": "grain"
+      },
+      {
+        "id": "1322",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1339",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1350",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1365",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1376",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1388",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1389",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1391",
+        "bucket": "tables"
+      },
+      {
+        "id": "1399",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1404",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1421",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1425",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1433",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1434",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1441",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1442",
+        "bucket": "tables"
+      },
+      {
+        "id": "1450",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1453",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1454",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1456",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1458",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1467",
+        "bucket": "projection"
+      },
+      {
+        "id": "1470",
+        "bucket": "tables"
+      },
+      {
+        "id": "1472",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1473",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1477",
+        "bucket": "tables"
+      },
+      {
+        "id": "1480",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1484",
+        "bucket": "literal-case"
+      },
+      {
+        "id": "1490",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1491",
+        "bucket": "filter-wide"
+      },
+      {
+        "id": "1496",
+        "bucket": "grain"
+      },
+      {
+        "id": "1498",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1501",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1505",
+        "bucket": "predicate"
+      },
+      {
+        "id": "1510",
+        "bucket": "projection"
+      },
+      {
+        "id": "1511",
+        "bucket": "tables"
+      },
+      {
+        "id": "1512",
+        "bucket": "window"
+      },
+      {
+        "id": "1520",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1523",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1524",
+        "bucket": "filter-narrow"
+      },
+      {
+        "id": "1525",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1526",
+        "bucket": "literal-missing"
+      },
+      {
+        "id": "1527",
+        "bucket": "window"
+      },
+      {
+        "id": "1528",
+        "bucket": "literal-case"
+      },
+      {
+        "id": "1529",
+        "bucket": "tables"
+      },
+      {
+        "id": "1530",
+        "bucket": "aggregate"
+      },
+      {
+        "id": "1531",
+        "bucket": "tables"
+      }
+    ],
+    "tally": {
+      "total": 437,
+      "buckets": {
+        "no-statement": 0,
+        "filter-narrow": 61,
+        "filter-wide": 108,
+        "scale": 0,
+        "literal-missing": 36,
+        "literal-case": 11,
+        "tables": 67,
+        "predicate": 81,
+        "aggregate": 37,
+        "grain": 5,
+        "projection": 24,
+        "window": 5,
+        "equivalent": 0,
+        "unclassified": 2
+      },
+      "classified": 435,
+      "coverage": 0.9954233409610984
+    },
+    "drops": {
+      "unknownQuestion": 0,
+      "unretained": 0,
+      "otherBucket": 98,
+      "engineRefused": 0,
+      "goldFailed": 0
+    },
+    "problems": []
+  }
+}

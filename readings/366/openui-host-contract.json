@@ -1,0 +1,73 @@
+{
+  "round": 366,
+  "calls": 0,
+  "kind": "openui-host-integration-contract",
+  "issue": "AgentiX-E/nl2charts#3 (six points) and AgentiX-E/nl2charts-docs#1 (host integration chapter)",
+  "files": {
+    "packages/openui/src/contract.ts": [
+      "componentSignaturesHash",
+      "presentationCodesHash",
+      "hostContractDigest"
+    ],
+    "packages/openui/src/host.ts": [
+      "createHostDataRegistry",
+      "HostDataRegistry"
+    ],
+    "packages/core/src/normalize.ts": [
+      "RowHashOptions",
+      "hashRows order option"
+    ],
+    "packages/openui/src/adapter.ts": [
+      "CompileChartRequest.queryRefOrder"
+    ],
+    "packages/openui/src/numeric-guard.ts": [
+      "isDataComponent"
+    ],
+    "packages/openui/README.md": [
+      "Embedding from source",
+      "Pinning the host contract",
+      "The data registry belongs to a render session",
+      "queryRef derivation",
+      "The guard and the specs"
+    ],
+    "docs/guide/76-host-integration-contract.md": "new ten-section chapter plus what a host must not do",
+    "docs/guide/70-bring-your-own-backend.md": "paragraph on pinning the digest, scoped registry and sorted queryRef",
+    "tsconfig.json": "paths for @agentix-e/nl2charts-openui/host and /react"
+  },
+  "digests": {
+    "presentContractHash": "8184e0b1",
+    "componentSignaturesHash": "f9ef6df8",
+    "presentationCodesHash": "c7cc4cb4",
+    "hostContractDigest": "aeedf9e7"
+  },
+  "contractExports": 27,
+  "tests": {
+    "errors-prompt-contract.test.ts": "four digests stable, eight-hex, pairwise distinct",
+    "host.test.ts": [
+      "registry isolation and empty-ref refusal",
+      "tsconfig host and react paths resolve to their files",
+      "README embed-from-source lists and resolves all 27 names"
+    ],
+    "numeric-guard.test.ts": [
+      "isDataComponent agrees with COMPONENT_SPECS",
+      "legacy five names pinned"
+    ],
+    "normalize.test.ts": [
+      "hashRows sorted order"
+    ],
+    "adapter.test.ts": [
+      "queryRefOrder default and sorted"
+    ]
+  },
+  "gates": {
+    "exportsSymbols": 986,
+    "openuiBudget": {
+      "previous": 26500,
+      "current": 26618,
+      "ceiling": 27500,
+      "deltaBytes": 118
+    },
+    "commands": "246 commands in 96 documents"
+  },
+  "decision": "all six points of #3 landed together with the documentation chapter for #1; no public npm package published"
+}

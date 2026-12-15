@@ -1,0 +1,305 @@
+{
+  "round": 366,
+  "calls": 0,
+  "kind": "text2sql-literal-gap",
+  "corpus": "BIRD dev (61 filter-narrow cases of macsql-prompt)",
+  "sourceRun": 49462063252,
+  "sourceArtifacts": "macsql-prompt dev prediction (997/1532 = 65.08%)",
+  "instrument": "eval/bird/literal-gap.ts --arm macsql-prompt",
+  "criterion": "count literal comparison sites in the filter-narrow failures and how many a grounding edit can repair",
+  "reading": {
+    "split": "dev",
+    "arm": "macsql-prompt",
+    "tally": {
+      "total": 38,
+      "kinds": {
+        "case": 13,
+        "padding": 1,
+        "parenthetical": 0,
+        "absent": 24
+      },
+      "repairable": 14
+    },
+    "unread": 0,
+    "drops": {
+      "passed": 997,
+      "otherArm": 1532,
+      "otherReason": 98,
+      "unretained": 0,
+      "unknownQuestion": 0,
+      "goldFailed": 0,
+      "engineRefused": 0,
+      "notEmpty": 376
+    },
+    "rows": [
+      {
+        "id": "73",
+        "db": "california_schools",
+        "column": "SOCType",
+        "literal": "Youth Authority Facilities (CEA)",
+        "kind": "absent"
+      },
+      {
+        "id": "86",
+        "db": "california_schools",
+        "column": "CharterNum",
+        "literal": "40",
+        "kind": "padding"
+      },
+      {
+        "id": "180",
+        "db": "financial",
+        "column": "A3",
+        "literal": "East Bohemia",
+        "kind": "case"
+      },
+      {
+        "id": "180",
+        "db": "financial",
+        "column": "birth_date",
+        "literal": "1983-01-01",
+        "kind": "absent"
+      },
+      {
+        "id": "180",
+        "db": "financial",
+        "column": "birth_date",
+        "literal": "1987-12-31",
+        "kind": "absent"
+      },
+      {
+        "id": "406",
+        "db": "card_games",
+        "column": "status",
+        "literal": "legal",
+        "kind": "case"
+      },
+      {
+        "id": "410",
+        "db": "card_games",
+        "column": "status",
+        "literal": "legal",
+        "kind": "case"
+      },
+      {
+        "id": "411",
+        "db": "card_games",
+        "column": "text",
+        "literal": "Das perfekte Gegenmittel zu einer dichten Formation",
+        "kind": "absent"
+      },
+      {
+        "id": "440",
+        "db": "card_games",
+        "column": "name",
+        "literal": "A Pedra Fellwar",
+        "kind": "absent"
+      },
+      {
+        "id": "498",
+        "db": "card_games",
+        "column": "name",
+        "literal": "Tendo Ice Bridge",
+        "kind": "absent"
+      },
+      {
+        "id": "515",
+        "db": "card_games",
+        "column": "status",
+        "literal": "legal",
+        "kind": "case"
+      },
+      {
+        "id": "525",
+        "db": "card_games",
+        "column": "status",
+        "literal": "banned",
+        "kind": "case"
+      },
+      {
+        "id": "525",
+        "db": "card_games",
+        "column": "status",
+        "literal": "restricted",
+        "kind": "case"
+      },
+      {
+        "id": "581",
+        "db": "codebase_community",
+        "column": "Title",
+        "literal": "Open source tools for visualizing multi-dimensional data",
+        "kind": "absent"
+      },
+      {
+        "id": "616",
+        "db": "codebase_community",
+        "column": "CreaionDate",
+        "literal": "2010-07-19 19:19:56.0",
+        "kind": "absent"
+      },
+      {
+        "id": "617",
+        "db": "codebase_community",
+        "column": "CreaionDate",
+        "literal": "2010-07-19 19:37:33.0",
+        "kind": "absent"
+      },
+      {
+        "id": "650",
+        "db": "codebase_community",
+        "column": "Name",
+        "literal": "Outliers",
+        "kind": "case"
+      },
+      {
+        "id": "758",
+        "db": "superhero",
+        "column": "race",
+        "literal": "human",
+        "kind": "case"
+      },
+      {
+        "id": "766",
+        "db": "superhero",
+        "column": "attribute_name",
+        "literal": "strength",
+        "kind": "case"
+      },
+      {
+        "id": "766",
+        "db": "superhero",
+        "column": "attribute_name",
+        "literal": "strength",
+        "kind": "case"
+      },
+      {
+        "id": "769",
+        "db": "superhero",
+        "column": "attribute_name",
+        "literal": "durability",
+        "kind": "case"
+      },
+      {
+        "id": "769",
+        "db": "superhero",
+        "column": "attribute_name",
+        "literal": "durability",
+        "kind": "case"
+      },
+      {
+        "id": "803",
+        "db": "superhero",
+        "column": "power_name",
+        "literal": "cryokinesis",
+        "kind": "case"
+      },
+      {
+        "id": "860",
+        "db": "formula_1",
+        "column": "q2",
+        "literal": "0:01:40",
+        "kind": "absent"
+      },
+      {
+        "id": "871",
+        "db": "formula_1",
+        "column": "q2",
+        "literal": "0:01:15",
+        "kind": "absent"
+      },
+      {
+        "id": "922",
+        "db": "formula_1",
+        "column": "name",
+        "literal": "Abu Dhabi Circuit",
+        "kind": "absent"
+      },
+      {
+        "id": "924",
+        "db": "formula_1",
+        "column": "name",
+        "literal": "Barcelona-Catalunya",
+        "kind": "absent"
+      },
+      {
+        "id": "964",
+        "db": "formula_1",
+        "column": "nationality",
+        "literal": "America",
+        "kind": "absent"
+      },
+      {
+        "id": "1013",
+        "db": "formula_1",
+        "column": "name",
+        "literal": "Austrian Grand Prix Circuit",
+        "kind": "absent"
+      },
+      {
+        "id": "1015",
+        "db": "formula_1",
+        "column": "name",
+        "literal": "Austrian Grand Prix Circuit",
+        "kind": "absent"
+      },
+      {
+        "id": "1015",
+        "db": "formula_1",
+        "column": "name",
+        "literal": "Austrian Grand Prix Circuit",
+        "kind": "absent"
+      },
+      {
+        "id": "1016",
+        "db": "formula_1",
+        "column": "name",
+        "literal": "Austrian Grand Prix Circuit",
+        "kind": "absent"
+      },
+      {
+        "id": "1017",
+        "db": "formula_1",
+        "column": "fastestLapTime",
+        "literal": "1:29.488",
+        "kind": "absent"
+      },
+      {
+        "id": "1108",
+        "db": "european_football_2",
+        "column": "date",
+        "literal": "2012-02-22",
+        "kind": "absent"
+      },
+      {
+        "id": "1177",
+        "db": "thrombosis_prediction",
+        "column": "Date",
+        "literal": "1995-9-4",
+        "kind": "absent"
+      },
+      {
+        "id": "1314",
+        "db": "student_club",
+        "column": "department",
+        "literal": "Art and Design",
+        "kind": "absent"
+      },
+      {
+        "id": "1350",
+        "db": "student_club",
+        "column": "expense_date",
+        "literal": "2019-8-20",
+        "kind": "absent"
+      },
+      {
+        "id": "1434",
+        "db": "student_club",
+        "column": "city",
+        "literal": "San Juan Municipio",
+        "kind": "absent"
+      }
+    ],
+    "narrowCases": 61,
+    "problems": []
+  }
+}

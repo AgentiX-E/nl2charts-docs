@@ -1,0 +1,79 @@
+{
+  "round": 366,
+  "calls": 0,
+  "kind": "text2sparql-join-retention",
+  "corpus": "Spider4SPARQL dev (1,034 questions)",
+  "sourceRun": 48946348339,
+  "answersDigest": "95c2fa6b87661429e9ec0b0bae1aec114938d3c2d465caffe47c1c73bfab5942",
+  "instrument": "eval/text2sparql/retention.ts",
+  "criterion": "round 365 gate: deterministic join/predicate retention reaching >= 11 questions (+1.0pp of 1,034) without flipping the 687 equal answers; otherwise close",
+  "reading": {
+    "corpus": "eval/.cache/spider4sparql/dev.json",
+    "answers": "eval/out/sparql4-arm-vocabulary.json",
+    "answersDigest": {
+      "algorithm": "sha256",
+      "hex": "95c2fa6b87661429e9ec0b0bae1aec114938d3c2d465caffe47c1c73bfab5942",
+      "bytes": 512287
+    },
+    "asked": 1034,
+    "scored": 1034,
+    "baseline": {
+      "equal": 687,
+      "values-differ": 66,
+      "row-count-differs": 85,
+      "answer-returned-nothing": 49,
+      "duplicates-differ": 8,
+      "columns-reordered": 41,
+      "columns-projection:gold-more": 19,
+      "answer-would-not-run:other": 11,
+      "columns-projection:model-more": 33,
+      "columns-differ": 29,
+      "gold-would-not-run": 6
+    },
+    "target": {
+      "values-differ": 66,
+      "row-count-differs": 85
+    },
+    "rules": [
+      {
+        "rule": "add-distinct",
+        "kind": "deterministic",
+        "changed": 925,
+        "wins": 5,
+        "losses": 14,
+        "winsByBaseline": {
+          "duplicates-differ": 5
+        }
+      },
+      {
+        "rule": "drop-distinct",
+        "kind": "deterministic",
+        "changed": 109,
+        "wins": 3,
+        "losses": 31,
+        "winsByBaseline": {
+          "duplicates-differ": 3
+        }
+      },
+      {
+        "rule": "oracle-join-insert",
+        "kind": "ceiling",
+        "changed": 90,
+        "wins": 25,
+        "losses": 0,
+        "winsByBaseline": {
+          "values-differ": 7,
+          "row-count-differs": 18
+        }
+      }
+    ],
+    "decision": {
+      "bar": 11,
+      "bestRule": "add-distinct",
+      "bestWins": 5,
+      "bestLosses": 14,
+      "closes": true
+    }
+  },
+  "decision": "bar 11; best deterministic add-distinct 5 wins / 14 losses; oracle-join-insert ceiling 25 wins; axis closes without spend"
+}
