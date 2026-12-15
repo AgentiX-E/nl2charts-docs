@@ -1,0 +1,65 @@
+{
+  "round": 369,
+  "calls": 0,
+  "kind": "bird-residual-coverage-audit",
+  "split": "dev",
+  "arm": "macsql-prompt",
+  "sourceRun": 49462063252,
+  "instrument": "eval/bird/residual-audit.ts",
+  "reading": {
+    "split": "dev",
+    "arm": "macsql-prompt",
+    "scored": 1532,
+    "passed": 997,
+    "failing": 535,
+    "shapes": {
+      "error": 23,
+      "empty": 61,
+      "row-count": 129,
+      "column-count": 54,
+      "scale": 0,
+      "values": 268
+    },
+    "reported": {
+      "match": 997,
+      "values": 437,
+      "column-count": 75,
+      "error": 23
+    },
+    "crossTab": {
+      "row-count": {
+        "values": 108,
+        "column-count": 21
+      },
+      "values": {
+        "values": 268
+      },
+      "column-count": {
+        "column-count": 54
+      },
+      "empty": {
+        "values": 61
+      },
+      "error": {
+        "error": 23
+      }
+    },
+    "drops": {
+      "unknownQuestion": 0,
+      "emptyPrediction": 0,
+      "goldFailed": 0
+    },
+    "levers": {
+      "error": "bird-error-rewrite",
+      "empty": "shape-rewrite",
+      "row-count": "shape-rewrite",
+      "column-count": "shape-rewrite",
+      "scale": null,
+      "values": "values-rewrite"
+    },
+    "uncovered": [],
+    "unclassified": 0
+  },
+  "conclusion": "All 535 failing cases are classified by the five-shape partition (error/empty/row-count/column-count/values); unclassified 0, uncovered [] — every non-empty shape maps to a closed text2sql lever, and scale is a zero reading rather than an unread axis. No unpriced zero-call axis remains on BIRD dev.",
+  "note": "This run (49462063252, 997/1,532 = 65.08%) is the shape-pricing dispatch used in rounds 366-368; the canonical dev reading remains run 44991167518 (1,010/1,532 = 65.93%). The two same-parameter dispatches differ by 66 flips (4.31%) of sampling variance."
+}

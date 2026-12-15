@@ -1,0 +1,45 @@
+{
+  "round": 369,
+  "calls": 0,
+  "kind": "product-combination-audit",
+  "checks": {
+    "shippedRecipe": {
+      "name": "SHIPPED_SQL",
+      "arm": "macsql-prompt",
+      "schemaLines": 400,
+      "linking": false,
+      "repairs": 0,
+      "dialects": [
+        "SQLite"
+      ],
+      "reading": "BIRD dev 1,532, run 44991167518: 1,010 = 65.93% vs assembled 980 = 63.97%, paired 119:89, p = 0.0441, 134 tokens/case",
+      "docs": "docs/benchmarks.md and docs/guide/66-shipping-the-measured-combination.md cite the same canonical run and numbers",
+      "parityTest": "packages/ai/test/recipe.test.ts and test/graph-recipe-parity.test.ts pin the recipe to the arm table"
+    },
+    "shapePricingArtifact": {
+      "run": 49462063252,
+      "arm": "macsql-prompt",
+      "correct": 997,
+      "total": 1532,
+      "accuracy": 65.08,
+      "note": "second dispatch used for zero-call shape pricing in rounds 366-368; the canonical dev reading remains run 44991167518 1,010/1,532 = 65.93% (two dispatches differ by 66 flips, 4.31%)"
+    },
+    "readme": {
+      "text2cypherHeadline": "84.24% against 80.88% (1,978/2,348; 151 won, 72 lost, p = 1.31e-7) in README.md and guide 66",
+      "guideLinks": {
+        "linked": 76,
+        "onDisk": 76,
+        "missing": [],
+        "broken": []
+      }
+    },
+    "gates": {
+      "gate:config": "17 levers over 5 groups, 3 consumers, every path documented once; 9 mutations refused",
+      "gate:knowledge": "4 pages agree with 22 marks, 15 rules, 15 codes (+3 presentation); 10 tampered renders refused",
+      "gate:exports": "986 symbols across 9 packages, no drift",
+      "gate:budgets": "10 packages within budget (spec 15934/16500, core 42987/43000, ai 177157/179000, node 51528/52000, chart 51095/52000, mcp 16615/17500, studio 7207/8000, devkit 14789/15200, openui 26618/27500, cli 6754/7000 gzip)",
+      "gate:closed-levers": "20/20 after residual-rewrite",
+      "gate:commands": "253 commands in 96 documents, every one registered (5 self-checks passed); the two new bench scripts are registered in package.json and the doc-referenced command set is unchanged"
+    }
+  }
+}

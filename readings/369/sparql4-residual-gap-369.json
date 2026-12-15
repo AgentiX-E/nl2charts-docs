@@ -1,0 +1,184 @@
+{
+  "round": 369,
+  "calls": 0,
+  "kind": "text2sparql-residual-axis",
+  "corpus": "Spider4SPARQL dev (1,034 questions)",
+  "sourceRun": 48946348339,
+  "answersDigest": "95c2fa6b87661429e9ec0b0bae1aec114938d3c2d465caffe47c1c73bfab5942",
+  "instrument": "eval/text2sparql/residual-gap.ts",
+  "criterion": "round 367 gate: deterministic zero-call edit reaching >= 11 questions (+1.0pp of 1,034) without losses; otherwise close",
+  "reading": {
+    "corpus": "eval/.cache/spider4sparql/dev.json",
+    "answers": "eval/out/sparql4-arm-vocabulary.json",
+    "answersDigest": {
+      "algorithm": "sha256",
+      "hex": "95c2fa6b87661429e9ec0b0bae1aec114938d3c2d465caffe47c1c73bfab5942",
+      "bytes": 512287
+    },
+    "asked": 1034,
+    "scored": 1034,
+    "baseline": {
+      "equal": 687,
+      "values-differ": 66,
+      "row-count-differs": 85,
+      "answer-returned-nothing": 49,
+      "duplicates-differ": 8,
+      "columns-reordered": 41,
+      "columns-projection:gold-more": 19,
+      "answer-would-not-run:other": 11,
+      "columns-projection:model-more": 33,
+      "columns-differ": 29,
+      "gold-would-not-run": 6
+    },
+    "target": {
+      "values-differ": 66,
+      "row-count-differs": 85
+    },
+    "classes": {
+      "limit": 13,
+      "distinct": 13,
+      "aggregate-missing": 5,
+      "aggregate-extra": 0,
+      "count-distinct": 15,
+      "grouping": 9,
+      "ordering": 1,
+      "literal-case": 1,
+      "literal-missing": 6,
+      "predicate-subset": 6,
+      "predicate-superset": 3,
+      "predicate-mixed": 53,
+      "other-structure": 26
+    },
+    "classesByBucket": {
+      "row-count-differs": {
+        "limit": 11,
+        "distinct": 11,
+        "aggregate-missing": 5,
+        "aggregate-extra": 0,
+        "count-distinct": 4,
+        "grouping": 9,
+        "ordering": 1,
+        "literal-case": 1,
+        "literal-missing": 0,
+        "predicate-subset": 4,
+        "predicate-superset": 0,
+        "predicate-mixed": 20,
+        "other-structure": 19
+      },
+      "values-differ": {
+        "limit": 2,
+        "distinct": 2,
+        "aggregate-missing": 0,
+        "aggregate-extra": 0,
+        "count-distinct": 11,
+        "grouping": 0,
+        "ordering": 0,
+        "literal-case": 0,
+        "literal-missing": 6,
+        "predicate-subset": 2,
+        "predicate-superset": 3,
+        "predicate-mixed": 33,
+        "other-structure": 7
+      }
+    },
+    "rules": [
+      {
+        "rule": "drop-limit",
+        "kind": "deterministic",
+        "changed": 200,
+        "wins": 0,
+        "losses": 84,
+        "winsByBaseline": {}
+      },
+      {
+        "rule": "lowercase-literals",
+        "kind": "deterministic",
+        "changed": 294,
+        "wins": 31,
+        "losses": 146,
+        "winsByBaseline": {
+          "values-differ": 9,
+          "row-count-differs": 22
+        }
+      },
+      {
+        "rule": "add-distinct",
+        "kind": "deterministic",
+        "changed": 925,
+        "wins": 5,
+        "losses": 14,
+        "winsByBaseline": {
+          "duplicates-differ": 5
+        }
+      },
+      {
+        "rule": "drop-distinct",
+        "kind": "deterministic",
+        "changed": 109,
+        "wins": 3,
+        "losses": 31,
+        "winsByBaseline": {
+          "duplicates-differ": 3
+        }
+      },
+      {
+        "rule": "drop-count-distinct",
+        "kind": "deterministic",
+        "changed": 83,
+        "wins": 8,
+        "losses": 17,
+        "winsByBaseline": {
+          "values-differ": 6,
+          "row-count-differs": 2
+        }
+      },
+      {
+        "rule": "oracle-gold-limit",
+        "kind": "ceiling",
+        "changed": 13,
+        "wins": 6,
+        "losses": 0,
+        "winsByBaseline": {
+          "row-count-differs": 6
+        }
+      },
+      {
+        "rule": "oracle-gold-distinct",
+        "kind": "ceiling",
+        "changed": 13,
+        "wins": 0,
+        "losses": 0,
+        "winsByBaseline": {}
+      },
+      {
+        "rule": "oracle-gold-literals",
+        "kind": "ceiling",
+        "changed": 5,
+        "wins": 3,
+        "losses": 0,
+        "winsByBaseline": {
+          "values-differ": 2,
+          "row-count-differs": 1
+        }
+      },
+      {
+        "rule": "oracle-gold-pattern",
+        "kind": "ceiling",
+        "changed": 151,
+        "wins": 46,
+        "losses": 0,
+        "winsByBaseline": {
+          "values-differ": 11,
+          "row-count-differs": 35
+        }
+      }
+    ],
+    "decision": {
+      "bar": 11,
+      "bestRule": "lowercase-literals",
+      "bestWins": 31,
+      "bestLosses": 146,
+      "closes": true
+    }
+  }
+}

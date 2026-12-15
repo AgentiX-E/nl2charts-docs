@@ -1,0 +1,27 @@
+{
+  "round": 369,
+  "calls": 0,
+  "kind": "security-posture",
+  "repositories": [
+    "AgentiX-E/nl2charts",
+    "AgentiX-E/nl2charts-docs"
+  ],
+  "checks": {
+    "openPullRequests": {
+      "nl2charts": 0,
+      "nl2charts-docs": 0
+    },
+    "openIssues": {
+      "nl2charts": [
+        "#1 bench readback",
+        "#2 bench readback"
+      ],
+      "nl2charts-docs": []
+    },
+    "dependabotAlerts": "disabled (GET /dependabot/alerts 403 'Dependabot alerts are disabled for this repository' on both repositories)",
+    "codeScanning": "no analysis found (GET /code-scanning/alerts 404); default-setup state not-configured",
+    "workflows": "25 workflow files; no CodeQL workflow added while code scanning is unconfigured",
+    "secrets": "gate:secrets green; no API key or PAT committed"
+  },
+  "action": "requires a token with repository administration permission to enable Dependabot alerts or CodeQL default setup; no secret committed"
+}
