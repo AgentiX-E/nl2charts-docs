@@ -1,0 +1,53 @@
+{
+  "round": 371,
+  "calls": 0,
+  "kind": "coverage-tail-convergence",
+  "main": {
+    "before": {
+      "files": 437,
+      "tests": "11886 passed | 35 skipped",
+      "statements": {"pct": 99.24, "covered": 16099, "total": 16222},
+      "branches": {"pct": 97.46, "covered": 8568, "total": 8791},
+      "functions": {"pct": 99.6, "covered": 1009, "total": 1013},
+      "lines": {"pct": 99.24, "covered": 16099, "total": 16222}
+    },
+    "after": {
+      "files": 437,
+      "tests": "11900 passed | 35 skipped",
+      "statements": {"pct": 99.4, "covered": 16133, "total": 16229},
+      "branches": {"pct": 97.64, "covered": 8614, "total": 8822},
+      "functions": {"pct": 99.6, "covered": 1009, "total": 1013},
+      "lines": {"pct": 99.4, "covered": 16133, "total": 16229}
+    },
+    "testsAdded": {
+      "packages/ai/test/graph-repair.test.ts": ["literalEnd -1 and full span", "unterminated literal tail kept by repairCypherQuoting", "unclosed CALL subquery scope skipped by labelLookup"],
+      "packages/ai/test/aggregate-type.test.ts": ["parentheses that do not wrap the whole argument", "quoted identifier arithmetic accepted; string literal declines"],
+      "packages/ai/test/graph-list.test.ts": ["unterminated literal leaves membership rewrite untouched"],
+      "packages/ai/test/graph-link.test.ts": ["undirected pattern declared from candidate label relinks", "undirected pattern of undeclared type skipped", "undirected pattern candidate does not take part in refused"],
+      "packages/ai/test/sparql-terms.test.ts": ["backslash outside a literal skips one character"],
+      "packages/cli/test/main.test.ts": ["catalog read failure warns on stderr and lists six tools"],
+      "packages/mcp/test/semantic-tools.test.ts": ["non-Error rejection reported as the failure message"]
+    },
+    "remainingUncovered": {
+      "lines": 96,
+      "postgres": 45,
+      "mysql": 41,
+      "note": "86 live-server lines are covered in CI quality workflow service containers (PG_TEST_URL, MYSQL_TEST_URL), skipped locally without a server",
+      "defensive": {
+        "packages/core/src/semantic/plan.ts": "predicate table mismatch (predicatesFor filters by table before Builder.read; unreachable through buildPlan)",
+        "packages/core/src/semantic/intent.ts": "duplicate column ref check after the same refAt value was already validated",
+        "packages/core/src/guard.ts": "non-LexError rethrow (tokenize only throws LexError)",
+        "packages/node/src/graph-engines.ts": "object node property declines the bulk loader"
+      }
+    }
+  },
+  "eval": {
+    "files": 245,
+    "lines": 99.68,
+    "statements": 99.68,
+    "functions": 100,
+    "branches": 98.65,
+    "covered": {"statements": 56148, "total": 56323},
+    "unchangedTotals": true
+  }
+}

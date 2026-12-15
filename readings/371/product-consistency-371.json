@@ -1,0 +1,28 @@
+{
+  "round": 371,
+  "calls": 0,
+  "kind": "product-combination-consistency",
+  "shippedRecipe": {
+    "constant": "SHIPPED_SQL",
+    "arm": "macsql-prompt",
+    "template": "macsql-bird",
+    "schemaLines": 400,
+    "linking": false,
+    "repairs": 0,
+    "dialects": ["SQLite"],
+    "reading": {"run": 44991167518, "correct": 1010, "total": 1532, "accuracyPct": 65.93, "assembledCorrect": 980, "p": 0.0441, "tokensPerCase": 134},
+    "sameSource": ["eval/bird/shipment.json", "docs/benchmarks.md", "docs/guide/66-shipping-the-measured-combination.md", "packages/ai/test/recipe.test.ts", "test/graph-recipe-parity.test.ts"]
+  },
+  "documentation": {
+    "readmeText2CypherHeadline": "84.24% (1,978/2,348 against 80.88%) present and agrees with guide 66",
+    "guide66SqlReading": "65.93% / 1,010 present",
+    "readmeGuideLinks": {"unique": 76, "missing": []}
+  },
+  "gates": {
+    "exports": "986 symbols across 9 packages, no drift",
+    "commands": "258 commands in 96 documents, 5 self-checks",
+    "closedLevers": "21/21",
+    "secrets": "1,145 tracked files",
+    "workflows": 25
+  }
+}

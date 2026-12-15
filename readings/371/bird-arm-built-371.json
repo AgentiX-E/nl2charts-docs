@@ -1,0 +1,24 @@
+{
+  "round": 371,
+  "calls": 0,
+  "kind": "bird-preregistered-arm-built",
+  "arm": "macsql-prompt-reasoning",
+  "parent": "macsql-prompt",
+  "status": "implemented-not-dispatched",
+  "oneLever": "reasoning",
+  "change": {
+    "packages/ai/src/template.ts": "MacSqlPromptInput carries reasoning?: 'sql-like'; assertTemplateCarries allows it on macsql-bird only; renderMacSqlBirdPrompt refuses other templates and inserts SQL_LIKE_RULES before the closing instruction",
+    "packages/ai/src/pipeline.ts": "buildSqlPrompt forwards reasoning into renderMacSqlBirdPrompt on the template path",
+    "eval/bird/run.ts": "arm macsql-prompt-reasoning added to ARMS and ON_DEMAND_ARMS with the pre-registration bar and budget"
+  },
+  "tests": {
+    "packages/ai/test/template.test.ts": "working-note rules present, placed before closing, closing intact, refused on macsql-bird-qp and macsql-mschema, forwarded by buildSqlPrompt, conflict list still refuses other templates",
+    "test/bird-arms.test.ts": "arm differs from macsql-prompt by exactly one lever (reasoning), promptFor returns template macsql-bird + reasoning sql-like, ON_DEMAND note mentions pre-registration"
+  },
+  "preRegistration": {
+    "source": "readings/370/bird-next-mechanism-preregistration-370.json",
+    "bars": ["+1.0pp (>=16 of 1532) exact McNemar p < 0.05", "one call per case and prompt guard", "no regression > 1.0pp on values/row-count/column-count/empty shapes", "failure retires as sql-like-prompt"],
+    "budgetCny": 11.49,
+    "dispatched": false
+  }
+}
