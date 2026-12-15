@@ -1,0 +1,104 @@
+{
+  "round": 364,
+  "calls": 0,
+  "scope": "Text2SQL shipped recipe vs the product call chain, and the graph recipe against the MCP graph tools",
+  "shippedRecipe": {
+    "name": "shipped-sql",
+    "arm": "macsql-prompt",
+    "template": "macsql-bird",
+    "descriptions": true,
+    "foreignKeys": false,
+    "samples": false,
+    "schemaLines": 400,
+    "linking": false,
+    "dialects": [
+      "SQLite"
+    ],
+    "reading": {
+      "run": 44991167518,
+      "split": "dev",
+      "total": 1532,
+      "challenger": 1010,
+      "incumbent": 980,
+      "deltaPp": 1.96,
+      "paired": {
+        "onlyChallenger": 119,
+        "onlyIncumbent": 89
+      },
+      "p": 0.0441,
+      "ci": [
+        0.12,
+        3.8
+      ]
+    }
+  },
+  "agrees": {
+    "gateShipment": "PASS: 1 decision accepted (macsql-prompt, +1.96pp, p=0.0441, cost=0.23x, needs=1.00pp, ship)",
+    "productCallSite": "packages/mcp/src/ask.ts is the only createPipeline caller",
+    "forwards": [
+      "prompt: shipped.options",
+      "linking: shipped.linking"
+    ],
+    "payload": [
+      "promptRecipe",
+      "promptFallback (only when dialect forces assembled)"
+    ],
+    "test": "packages/mcp/test/ask-tool.test.ts pins rendered messages to resolvePrompt(SHIPPED_SQL, ...)",
+    "domainRewrite": "shippedEdit('ground-shipped').enabled, backed by the edits ledger (14 wins / 0 losses ungated, 7 gated)"
+  },
+  "divergences": [
+    {
+      "id": "text2sql-repair-budget",
+      "finding": "askQuestion always attaches an execute probe and omits maxRepairs, so createPipeline's default of 3 repair turns applies",
+      "descriptionSays": "repaired once if the engine refuses it",
+      "pipelineDefaultMaxRepairs": 3,
+      "shippedArmRepairs": 0,
+      "onlyRepairReading": {
+        "arm": "macsql-prompt+repair",
+        "run": 45866761911,
+        "repairs": 1,
+        "parent": {
+          "correct": 999,
+          "total": 1532,
+          "ex": 0.6521
+        },
+        "candidate": {
+          "correct": 1019,
+          "total": 1532,
+          "ex": 0.6651
+        },
+        "deltaCorrect": 20,
+        "deltaPp": 1.31,
+        "paired": {
+          "won": 46,
+          "lost": 26
+        },
+        "p": 0.0245,
+        "callsPerCase": {
+          "parent": 1.0,
+          "candidate": 1.015
+        }
+      },
+      "noLedgerPinsDefault": true
+    },
+    {
+      "id": "graph-recipe-not-consumed-by-mcp",
+      "finding": "MCP askGraph passes only ports, maxRows and render; GraphToolOptions has no generator/provider and never passes delegate, strategy, emptyRetry or arrowProbe, and never imports shippedGraphOptions",
+      "graphRecipeArm": "llm-link-exemplar-mask-resolve-retry",
+      "shippedArmEx": 0.8087734241908007,
+      "shippedArmCorrect": 1899,
+      "shippedArmTotal": 2348,
+      "mcpGraphToolOptions": [
+        "ports",
+        "render?",
+        "maxRows?"
+      ],
+      "rulesOnlyPlacement": "0.00/20 on the LDBC questions (ten answered, ten refused)",
+      "reachableThroughMcp": false
+    }
+  ],
+  "nextRound": [
+    "Align the ask_question description with the pipeline's actual repair budget and pin the non-prompt switches of the product chain in a ledger or gate before changing any of them.",
+    "Wire the MCP graph tools to a caller-supplied generator/provider built from shippedGraphOptions (plus the arrowProbe verdict), with a recipe-parity test and the public export update."
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "round": 364,
+  "calls": 0,
+  "corpus": "CypherBench test (2,348 questions)",
+  "shards": "readings/330 frozen bench:graph test artifacts",
+  "criterion": "error-rewrite pre-registered >= +1.0pp EX, exact McNemar p < 0.05, costCheck pass",
+  "inventory": {
+    "total": 2348,
+    "engineErrors": 12,
+    "rewritable": 11,
+    "byClass": {
+      "syntax": 3,
+      "reference": 2,
+      "scope": 6,
+      "typing": 0,
+      "pattern": 0,
+      "aggregation": 0,
+      "resource": 1,
+      "availability": 0
+    },
+    "engineCeilingPp": 0.5110732538330494,
+    "rewritableCeilingPp": 0.46848381601362865,
+    "criterionPp": 1,
+    "criterionReachable": false,
+    "entries": [
+      {
+        "graph": "company",
+        "qid": "87e3ee59-713e-4680-b3aa-2602cfbd3c0f",
+        "passes": 1,
+        "error": "Variable `Company` not defined (line 1, column 136 (offset: 135))\n\"MATCH (n:`Person`)<-[:`foundedBy`]-(:`Company` {`name`: 'Viacom'}) OPTIONAL MATCH (n)<-[:`hasCEO`]-(:`Company`) WITH n, count(DISTINCT `Company`) AS num RETURN n.`name`, num\"\n                                                                                                                                        ^",
+        "diagnosis": {
+          "class": "reference",
+          "code": "reference.variable",
+          "rewritable": true,
+          "diagnosis": "A variable used in the statement was never bound."
+        }
+      },
+      {
+        "graph": "company",
+        "qid": "e9588566-08f0-4473-81e6-67e507817fcf",
+        "passes": 0,
+        "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: c (line 1, column 109 (offset: 108))\n\"MATCH (c:`Company`)-[:`foundedBy`]->(p:`Person`)<-[:`hasBoardMember`]-(c) RETURN DISTINCT c.`name` ORDER BY c.`launch_year` ASC\"\n                                                                                                             ^",
+        "diagnosis": {
+          "class": "scope",
+          "code": "scope.distinct-variable",
+          "rewritable": true,
+          "diagnosis": "A variable used after WITH DISTINCT or an aggregation was not carried through the WITH."
+        }
+      },
+      {
+        "graph": "fictional_character",
+        "qid": "ea4bcc71-4a4a-4158-8620-489cab5d0d30",
+        "passes": 0,
+        "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: l (line 1, column 105 (offset: 104))\n\"MATCH (c:`Character`)-[:`hasFather`]->(f:`Character`)-[:`bornIn`]->(l:`Location`) WITH DISTINCT f WHERE l.`name` = 'The Riverlands' RETURN f.`name`\"\n                                                                                                         ^",
+        "diagnosis": {
+          "class": "scope",
+          "code": "scope.distinct-variable",
+          "rewritable": true,
+          "diagnosis": "A variable used after WITH DISTINCT or an aggregation was not carried through the WITH."
+        }
+      },
+      {
+        "graph": "fictional_character",
+        "qid": "e40876f0-0191-4d81-9de4-878564c7983e",
+        "passes": 0,
+        "error": "Invalid input 'an': expected an expression, ',' or '}' (line 1, column 95 (offset: 94))\n\"MATCH (c:`Character`) WHERE EXISTS { MATCH (c)-[:`diedIn`]->(l:`Location` {`name`: 'Chang\\'an'an'}) } OR EXISTS { MATCH (c)-[:`hasStudent`]->(s:`Character` {`name`: 'Gu Yong'}) } RETURN count(DISTINCT c)\"\n                                                                                               ^",
+        "diagnosis": {
+          "class": "syntax",
+          "code": "syntax.invalid-input",
+          "rewritable": true,
+          "diagnosis": "The parser rejected a token; check quoting, escaping and the clause punctuation around the reported position."
+        }
+      },
+      {
+        "graph": "fictional_character",
+        "qid": "71da344b-a0e3-4866-8274-b47009ca35fc",
+        "passes": 0,
+        "error": "Invalid input 'an': expected an expression, ',' or '}' (line 1, column 70 (offset: 69))\n\"MATCH (n:`Character`)-[:`diedIn`]->(l:`Location` {`name`: 'Chang\\'an'an'}), (m0:`Character` {`name`: 'Gu Yong'})-[:`hasStudent`]->(n) RETURN n.`name`\"\n                                                                      ^",
+        "diagnosis": {
+          "class": "syntax",
+          "code": "syntax.invalid-input",
+          "rewritable": true,
+          "diagnosis": "The parser rejected a token; check quoting, escaping and the clause punctuation around the reported position."
+        }
+      },
+      {
+        "graph": "geography",
+        "qid": "e2e3d0a0-75cd-4922-bd83-817780d7f067",
+        "passes": 0,
+        "error": "Query cannot conclude with WITH (must be a RETURN clause, a FINISH clause, an update clause, a unit subquery call, or a procedure call with no YIELD). (line 1, column 108 (offset: 107))\n\"MATCH (r:`River`)-[:`flowsThrough`]->(c:`Country`) WHERE r.`name` = 'Mangpa River' OR r.`name` = 'Lancang' WITH DISTINCT c UNION MATCH (d:`DrainageBasin`)-[:`locatedIn`]->(c:`Country`) WHERE d.`name` = 'Yellow River Basin' WITH DISTINCT c RETURN count(DISTINCT c)\"\n                                                                                                            ^",
+        "diagnosis": {
+          "class": "scope",
+          "code": "scope.terminal-with",
+          "rewritable": true,
+          "diagnosis": "The query ends with WITH; a terminal RETURN is missing."
+        }
+      },
+      {
+        "graph": "geography",
+        "qid": "4d4a75cb-6449-424e-aaba-1ff7057f0dd9",
+        "passes": 0,
+        "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: c2 (line 1, column 173 (offset: 172))\n\"MATCH (c1:`Country` {`name`: 'Cameroon'})<-[:`flowsThrough`]-(r:`River`)-[:`flowsThrough`]->(c2:`Country`) WHERE c2.`name` <> 'Cameroon' RETURN DISTINCT c2.`name` ORDER BY c2.`area_km2` DESC\"\n                                                                                                                                                                             ^",
+        "diagnosis": {
+          "class": "scope",
+          "code": "scope.distinct-variable",
+          "rewritable": true,
+          "diagnosis": "A variable used after WITH DISTINCT or an aggregation was not carried through the WITH."
+        }
+      },
+      {
+        "graph": "geography",
+        "qid": "774005ce-a252-4262-ba7e-50715502d8a9",
+        "passes": 0,
+        "error": "http://127.0.0.1:7474 did not answer: The operation was aborted due to timeout",
+        "diagnosis": {
+          "class": "resource",
+          "code": "resource.timeout",
+          "rewritable": false,
+          "diagnosis": "The store timed out; the statement is not known to be malformed."
+        }
+      },
+      {
+        "graph": "movie",
+        "qid": "dfe29560-5178-4ab0-b53e-014e32ce1f81",
+        "passes": 0,
+        "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: c (line 1, column 150 (offset: 149))\n\"MATCH (m:`Movie`)-[:`directedBy`]->(p:`Person`), (m)-[:`releasedIn`]->(c:`Country`) WITH DISTINCT p WHERE p.`date_of_death` = date('2006-11-20') AND c.`name` = 'Canada' RETURN p.`name`\"\n                                                                                                                                                      ^",
+        "diagnosis": {
+          "class": "scope",
+          "code": "scope.distinct-variable",
+          "rewritable": true,
+          "diagnosis": "A variable used after WITH DISTINCT or an aggregation was not carried through the WITH."
+        }
+      },
+      {
+        "graph": "nba",
+        "qid": "7117ce19-29c8-45ae-8b6d-f02c7f5149f9",
+        "passes": 1,
+        "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: p0 (line 1, column 172 (offset: 171))\n\"MATCH (p0:`Player`)-[:`playsFor`]->(t:`Team`)<-[:`playsFor`]-(p1:`Player` {`name`: 'Billy Donovan'}) WHERE p0.`name` <> 'Billy Donovan' RETURN DISTINCT p0.`name` ORDER BY p0.`date_of_birth` DESC LIMIT 1\"\n                                                                                                                                                                            ^",
+        "diagnosis": {
+          "class": "scope",
+          "code": "scope.distinct-variable",
+          "rewritable": true,
+          "diagnosis": "A variable used after WITH DISTINCT or an aggregation was not carried through the WITH."
+        }
+      },
+      {
+        "graph": "nba",
+        "qid": "a7bfa0a6-69dc-4639-bccf-6ff8dafc2b6b",
+        "passes": 0,
+        "error": "Invalid input 's': expected an expression, ',' or '}' (line 1, column 84 (offset: 83))\n\"MATCH (p:`Player`)-[:`receivesAward`]->(a:`Award` {`name`: 'Big Ten Conference Men's Basketball Coach of the Year'}) MATCH (p)-[:`playsFor`]->(t:`Team`) WITH DISTINCT t RETURN DISTINCT t.`owners`\"\n                                                                                    ^",
+        "diagnosis": {
+          "class": "syntax",
+          "code": "syntax.invalid-input",
+          "rewritable": true,
+          "diagnosis": "The parser rejected a token; check quoting, escaping and the clause punctuation around the reported position."
+        }
+      },
+      {
+        "graph": "politics",
+        "qid": "dcbf541b-efeb-4095-bd30-9c8fe6a76adb",
+        "passes": 1,
+        "error": "Variable `hasHeadOfState` not defined (line 1, column 82 (offset: 81))\n\"MATCH (`Country` {`name`: 'Belarus'})-[:`hasHeadOfState`]->(`Politician`) WHERE (`hasHeadOfState`.`end_year` IS NULL OR `hasHeadOfState`.`end_year` >= 2024) RETURN `Politician`.`name`\"\n                                                                                  ^",
+        "diagnosis": {
+          "class": "reference",
+          "code": "reference.variable",
+          "rewritable": true,
+          "diagnosis": "A variable used in the statement was never bound."
+        }
+      }
+    ]
+  }
+}

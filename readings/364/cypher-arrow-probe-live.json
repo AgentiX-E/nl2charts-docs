@@ -1,0 +1,305 @@
+{
+  "round": 364,
+  "kind": "text2cypher-live-reading",
+  "arm": "llm-link-exemplar-mask-resolve-retry-arrow",
+  "previousArm": "llm-link-exemplar-mask-resolve-retry",
+  "run": 49479122908,
+  "commit": "c32218cc14d46658b59845866f74637e1f233423",
+  "baseline": {
+    "arm": "llm-link-exemplar-mask-resolve-retry",
+    "run": 48704588163,
+    "commit": "6863161eb0ac60d4eab0b98ae3f819199904f128",
+    "correct": 1899,
+    "total": 2348,
+    "ex": 0.8087734241908007,
+    "exPercent": 80.88,
+    "meanOfGraphRates": 82.29,
+    "psjs": {
+      "rate": 0.8815770186002498,
+      "total": 2348,
+      "census": {
+        "identical": 0,
+        "scored": 2334,
+        "exception": 12,
+        "absent": 2
+      }
+    },
+    "executable": {
+      "rate": 0.9940374787052811,
+      "total": 2348,
+      "census": {
+        "ran": 2334,
+        "failed": 12,
+        "absent": 2
+      }
+    },
+    "spend": {
+      "promptTokens": 6460448,
+      "completionTokens": 576271,
+      "cachedPromptTokens": 4959396,
+      "yuan": 17.5311
+    },
+    "graphs": [
+      {
+        "graph": "movie",
+        "correct": 345,
+        "total": 401,
+        "ex": 0.8603491271820449
+      },
+      {
+        "graph": "politics",
+        "correct": 308,
+        "total": 390,
+        "ex": 0.7897435897435897
+      },
+      {
+        "graph": "fictional_character",
+        "correct": 243,
+        "total": 385,
+        "ex": 0.6311688311688312
+      },
+      {
+        "graph": "geography",
+        "correct": 297,
+        "total": 366,
+        "ex": 0.8114754098360656
+      },
+      {
+        "graph": "company",
+        "correct": 274,
+        "total": 347,
+        "ex": 0.7896253602305475
+      },
+      {
+        "graph": "nba",
+        "correct": 257,
+        "total": 270,
+        "ex": 0.9518518518518518
+      },
+      {
+        "graph": "flight_accident",
+        "correct": 175,
+        "total": 189,
+        "ex": 0.9259259259259259
+      }
+    ]
+  },
+  "reading": {
+    "graph": "all",
+    "model": "deepseek-chat",
+    "samples": 3,
+    "shots": 3,
+    "correct": 1978,
+    "total": 2348,
+    "ex": 0.8424190800681431,
+    "exPercent": 84.24,
+    "exPerSample": [
+      83.77,
+      83.86,
+      83.94
+    ],
+    "meanOfGraphRates": 85.45,
+    "graphs": [
+      {
+        "graph": "movie",
+        "correct": 347,
+        "total": 401,
+        "ex": 0.8653366583541147
+      },
+      {
+        "graph": "politics",
+        "correct": 326,
+        "total": 390,
+        "ex": 0.8358974358974359
+      },
+      {
+        "graph": "fictional_character",
+        "correct": 269,
+        "total": 385,
+        "ex": 0.6987012987012987
+      },
+      {
+        "graph": "geography",
+        "correct": 304,
+        "total": 366,
+        "ex": 0.8306010928961749
+      },
+      {
+        "graph": "company",
+        "correct": 295,
+        "total": 347,
+        "ex": 0.8501440922190202
+      },
+      {
+        "graph": "nba",
+        "correct": 259,
+        "total": 270,
+        "ex": 0.9592592592592593
+      },
+      {
+        "graph": "flight_accident",
+        "correct": 178,
+        "total": 189,
+        "ex": 0.9417989417989417
+      }
+    ],
+    "psjs": {
+      "rate": 0.900072190651598,
+      "total": 2348,
+      "census": {
+        "identical": 0,
+        "scored": 2336,
+        "exception": 10,
+        "absent": 2
+      }
+    },
+    "executable": {
+      "rate": 0.995741056218058,
+      "total": 2348,
+      "census": {
+        "ran": 2338,
+        "failed": 8,
+        "absent": 2
+      }
+    },
+    "spend": {
+      "promptTokens": 6240957,
+      "completionTokens": 537913,
+      "cachedPromptTokens": 4336792,
+      "yuan": 16.7852
+    }
+  },
+  "paired": {
+    "against": "pooled-quoting-330",
+    "won": 151,
+    "lost": 72,
+    "p": 1.3132519198366209e-07,
+    "deltaCorrect": 79,
+    "deltaPp": 3.3646,
+    "allGraphsRose": true
+  },
+  "arrowProbe": {
+    "adopted": 75,
+    "correctAfter": 69,
+    "keptAlreadyCorrect": 27,
+    "gained": 42,
+    "lost": 3,
+    "stillWrong": 3,
+    "lostCases": [
+      {
+        "qid": "508698f3-4267-42aa-aba6-047d7bfe1f42",
+        "graph": "politics"
+      },
+      {
+        "qid": "c439d1cf-943e-4d7a-9cf5-54ba21cfe625",
+        "graph": "politics"
+      },
+      {
+        "qid": "f4b9b803-4378-4e40-a01f-a79ef631d092",
+        "graph": "politics"
+      }
+    ],
+    "lostReason": "The gold counted a directed hasHeadOfState / hasDiplomaticRelationWith relationship as undirected; reversal changed count(DISTINCT m0).",
+    "byGraph": [
+      {
+        "graph": "movie",
+        "adopted": 6,
+        "gained": 1,
+        "lost": 0
+      },
+      {
+        "graph": "politics",
+        "adopted": 21,
+        "gained": 11,
+        "lost": 3
+      },
+      {
+        "graph": "fictional_character",
+        "adopted": 25,
+        "gained": 21,
+        "lost": 0
+      },
+      {
+        "graph": "geography",
+        "adopted": 5,
+        "gained": 2,
+        "lost": 0
+      },
+      {
+        "graph": "company",
+        "adopted": 18,
+        "gained": 7,
+        "lost": 0
+      },
+      {
+        "graph": "nba",
+        "adopted": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "graph": "flight_accident",
+        "adopted": 0,
+        "gained": 0,
+        "lost": 0
+      }
+    ],
+    "nonProbe": {
+      "won": 109,
+      "lost": 69,
+      "net": 40,
+      "note": "endpoint run-to-run variance on the 2,273 unaffected questions"
+    }
+  },
+  "booleanGold": {
+    "total": 29,
+    "keptCorrect": 29,
+    "flipped": 0
+  },
+  "criteria": [
+    {
+      "id": "ex-gain",
+      "preRegistered": "EX >= +0.5pp with exact McNemar p < 0.05",
+      "observed": "+3.36pp, 151 won / 72 lost, p = 1.31e-7; probe-attributed 42:3 = +1.79pp",
+      "pass": true
+    },
+    {
+      "id": "no-new-calls",
+      "preRegistered": "no additional LLM calls (calls.mean must not rise)",
+      "observed": "probe intercepts EMPTY before retry, saving the turn on every adopted reversal; prompt tokens 0.966x, list spend 0.9575x",
+      "pass": true
+    },
+    {
+      "id": "boolean-no",
+      "preRegistered": "boolean 'no' answers must not flip",
+      "observed": "29/29 boolean-gold questions kept correct",
+      "pass": true
+    }
+  ],
+  "promotion": {
+    "gate": "promote.ts --check / --adopt",
+    "bar": "EX >= +1.00pp and PSJS/executable guards within 1.96 sigma",
+    "adopted": true,
+    "command": "pnpm -s tsx eval/graph/promote.ts --adopt llm-link-exemplar-mask-resolve-retry-arrow",
+    "moved": [
+      "eval/graph/default-arm.json",
+      "packages/ai/src/graph-recipe.ts (GRAPH_RECIPE.arrowProbe = true)",
+      ".github/workflows/graph-real.yml default arm",
+      "eval/graph/ladder.ts seventh rung",
+      "eval/graph/endpoint.ts fifth endpoint arm"
+    ],
+    "defaultArm": "llm-link-exemplar-mask-resolve-retry-arrow"
+  },
+  "distanceToRival": {
+    "rival": "CypherGuard",
+    "rivalEx": 88.5,
+    "gapPp": 4.26,
+    "rivalPsjs": 0.933,
+    "psjsGap": 0.033
+  },
+  "audit": {
+    "text2sqlRecipe": "readings/364/text2sql-recipe-audit.json",
+    "errorRewrite": "readings/364/error-rewrite-inventory.json",
+    "productSideGap": "packages/mcp/src/graph-tools.ts does not read shippedGraphOptions(); ask_cypher/ask_sparql cannot reach the promoted arm — round 365 item 1"
+  }
+}
