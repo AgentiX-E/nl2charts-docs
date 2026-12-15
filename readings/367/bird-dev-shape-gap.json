@@ -1,0 +1,145 @@
+{
+  "round": 367,
+  "calls": 0,
+  "kind": "text2sql-shape-gap",
+  "corpus": "BIRD dev (1,532 questions; 535 failures of macsql-prompt)",
+  "sourceRun": 49462063252,
+  "sourceArtifacts": "macsql-prompt dev prediction (997/1532 = 65.08%)",
+  "instrument": "eval/bird/shape-gap.ts --arm macsql-prompt",
+  "criterion": "round 366 gate: deterministic zero-call row-count/column-count/empty edit reaching >= 16 questions (+1.0pp of 1,532) without loss; otherwise close",
+  "reading": {
+    "split": "dev",
+    "arm": "macsql-prompt",
+    "artifact": "/workspace/tmp/bird-dev-49462063252/bird-eval.json",
+    "scored": 1532,
+    "failing": 535,
+    "shapes": {
+      "error": 23,
+      "empty": 61,
+      "row-count": 129,
+      "column-count": 54,
+      "scale": 0,
+      "values": 268
+    },
+    "drops": {
+      "unknownQuestion": 0,
+      "emptyPrediction": 0,
+      "goldFailed": 0
+    },
+    "rowCount": {
+      "total": 129,
+      "more": 79,
+      "fewer": 50,
+      "buckets": {
+        "predicate": 55,
+        "tables": 34,
+        "literal-missing": 17,
+        "aggregate": 7,
+        "projection": 13,
+        "window": 1,
+        "grain": 2
+      }
+    },
+    "columnCount": {
+      "total": 54,
+      "wide": 26,
+      "narrow": 28,
+      "recovered": 12,
+      "unexplored": 2,
+      "buckets": {
+        "projection": 16,
+        "predicate": 16,
+        "literal-missing": 2,
+        "tables": 15,
+        "aggregate": 5
+      }
+    },
+    "empty": {
+      "total": 61,
+      "buckets": {
+        "predicate": 22,
+        "tables": 9,
+        "literal-missing": 20,
+        "literal-case": 8,
+        "grain": 1,
+        "unclassified": 1
+      },
+      "literal": {
+        "sites": 38,
+        "unread": 0,
+        "kinds": {
+          "case": 13,
+          "padding": 1,
+          "parenthetical": 0,
+          "absent": 24
+        },
+        "repairable": 14
+      }
+    },
+    "rules": [
+      {
+        "rule": "add-distinct",
+        "kind": "deterministic",
+        "changed": 1441,
+        "wins": 1,
+        "losses": 8,
+        "winsByShape": {
+          "values": 1
+        }
+      },
+      {
+        "rule": "drop-distinct",
+        "kind": "deterministic",
+        "changed": 96,
+        "wins": 1,
+        "losses": 3,
+        "winsByShape": {
+          "values": 1
+        }
+      },
+      {
+        "rule": "drop-limit",
+        "kind": "deterministic",
+        "changed": 174,
+        "wins": 0,
+        "losses": 99,
+        "winsByShape": {}
+      },
+      {
+        "rule": "oracle-gold-distinct",
+        "kind": "ceiling",
+        "changed": 39,
+        "wins": 0,
+        "losses": 0,
+        "winsByShape": {}
+      },
+      {
+        "rule": "oracle-gold-limit",
+        "kind": "ceiling",
+        "changed": 24,
+        "wins": 14,
+        "losses": 0,
+        "winsByShape": {
+          "row-count": 14
+        }
+      },
+      {
+        "rule": "oracle-trim-columns",
+        "kind": "ceiling",
+        "changed": 26,
+        "wins": 12,
+        "losses": 0,
+        "winsByShape": {
+          "column-count": 12
+        }
+      }
+    ],
+    "decision": {
+      "bar": 16,
+      "bestRule": "add-distinct",
+      "bestWins": 1,
+      "bestLosses": 8,
+      "closes": true
+    }
+  }
+}

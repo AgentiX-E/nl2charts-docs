@@ -1,0 +1,949 @@
+{
+  "round": 367,
+  "calls": 0,
+  "kind": "text2sql-column-width",
+  "corpus": "BIRD dev (75 column-count judge reasons of macsql-prompt)",
+  "sourceRun": 49462063252,
+  "instrument": "eval/bird/width.ts --arm macsql-prompt",
+  "criterion": "judge-reason denominator beside the re-execution shape taxonomy; both recorded",
+  "reading": {
+    "split": "dev",
+    "arm": "macsql-prompt",
+    "scored": 1532,
+    "rows": [
+      {
+        "id": "17",
+        "goldWidth": 3,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "RANK() OVER (ORDER BY AvgScrWrite DESC) AS WritingScoreRank"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "36",
+        "goldWidth": 6,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "63",
+        "goldWidth": 4,
+        "predictedWidth": 8,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": false
+      },
+      {
+        "id": "87",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "T2.AdmEmail2"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "125",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "159",
+        "goldWidth": 1,
+        "predictedWidth": 10,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": false
+      },
+      {
+        "id": "165",
+        "goldWidth": 1,
+        "predictedWidth": 10,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "172",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "SUM(type = 'OWNER')",
+          "SUM(type = 'DISPONENT')"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "193",
+        "goldWidth": 3,
+        "predictedWidth": 2,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "T2.A2"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "211",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "T1.`atom_id2`"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "215",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "COUNT(DISTINCT CASE WHEN T1.element = 'i' THEN T1.atom_id ELSE NULL END) AS iodine_nums",
+          "COUNT(DISTINCT CASE WHEN T1.element = 's' THEN T1.atom_id ELSE NULL END) AS sulfur_nums"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "217",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "223",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "`atom_id2`"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "231",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "T2.`label`"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "252",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "T2.atom_id2"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "264",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "267",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "271",
+        "goldWidth": 3,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "T2.atom_id2",
+          "T1.element AS flag_have_CaCl"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "281",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "296",
+        "goldWidth": 3,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "309",
+        "goldWidth": 3,
+        "predictedWidth": 2,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "COUNT(DISTINCT T2.bond_type)"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "386",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "399",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "435",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "COUNT(`id`) AS card_count"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "445",
+        "goldWidth": 2,
+        "predictedWidth": 3,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "T1.type"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "446",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "CAST(SUM(CASE WHEN T1.convertedManaCost = 10 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.id)"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "586",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "600",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "628",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "Id"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "693",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "698",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "CommentCount",
+          "AnswerCount"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "726",
+        "goldWidth": 3,
+        "predictedWidth": 2,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "RANK() OVER (ORDER BY height_cm DESC) AS HeightRank"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "728",
+        "goldWidth": 3,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "colour.colour AS EyeColor",
+          "COUNT(superhero.id) AS Count",
+          "RANK() OVER (ORDER BY COUNT(superhero.id) DESC) AS PopularityRank"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "744",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "CASE\n    WHEN SUM(CASE WHEN T2.`publisher_name` = 'Marvel Comics' THEN 1 ELSE 0 END) >\n         SUM(CASE WHEN T2.`publisher_name` = 'DC Comics' THEN 1 ELSE 0 END)\n    THEN 'Marvel Comics'\n    ELSE 'DC Comics'\n  END AS publisher"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "829",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "851",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "866",
+        "goldWidth": 3,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "T2.forename",
+          "T2.surname"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "888",
+        "goldWidth": 2,
+        "predictedWidth": 3,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "T2.name"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "894",
+        "goldWidth": 4,
+        "predictedWidth": 3,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "908",
+        "goldWidth": 4,
+        "predictedWidth": 3,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "T3.lap"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "928",
+        "goldWidth": 3,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "T3.forename",
+          "T3.surname"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "958",
+        "goldWidth": 3,
+        "predictedWidth": 2,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "967",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "`code`"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "970",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "973",
+        "goldWidth": 1,
+        "predictedWidth": 3,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "978",
+        "goldWidth": 3,
+        "predictedWidth": 4,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "COUNT(T2.`raceId`) AS race_count"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "985",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "986",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "989",
+        "goldWidth": 1,
+        "predictedWidth": 3,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "T1.`forename`",
+          "T1.`surname`"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "992",
+        "goldWidth": 4,
+        "predictedWidth": 3,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "993",
+        "goldWidth": 3,
+        "predictedWidth": 4,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "location"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1002",
+        "goldWidth": 4,
+        "predictedWidth": 3,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1009",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "T1.driverId"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1011",
+        "goldWidth": 3,
+        "predictedWidth": 2,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1021",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "`height`"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1038",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "SUM(t2.home_team_goal) + SUM(t2.away_team_goal)"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1064",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "t1.id"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1144",
+        "goldWidth": 3,
+        "predictedWidth": 2,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "id"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1149",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1168",
+        "goldWidth": 3,
+        "predictedWidth": 2,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "STRFTIME('%Y', T2.`First Date`) - STRFTIME('%Y', T2.Birthday)"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1179",
+        "goldWidth": 3,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "`aCL IgA`",
+          "`aCL IgG`"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1217",
+        "goldWidth": 1,
+        "predictedWidth": 3,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1224",
+        "goldWidth": 4,
+        "predictedWidth": 3,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1241",
+        "goldWidth": 1,
+        "predictedWidth": 3,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1366",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1370",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "T2.expense_id"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1405",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "SUM(T2.amount)"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1407",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "`amount`"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1427",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1451",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1464",
+        "goldWidth": 3,
+        "predictedWidth": 2,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1482",
+        "goldWidth": 3,
+        "predictedWidth": 2,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [
+          "CAST((SUM(IIF(T1.Segment = 'SME' AND T2.Date LIKE '2013%', T2.Consumption, 0)) - SUM(IIF(T1.Segment = 'SME' AND T2.Date LIKE '2012%', T2.Consumption, 0))) AS FLOAT) * 100 / SUM(IIF(T1.Segment = 'SME' AND T2.Date LIKE '2012%', T2.Consumption, 0))",
+          "CAST(SUM(IIF(T1.Segment = 'LAM' AND T2.Date LIKE '2013%', T2.Consumption, 0)) - SUM(IIF(T1.Segment = 'LAM' AND T2.Date LIKE '2012%', T2.Consumption, 0)) AS FLOAT) * 100 / SUM(IIF(T1.Segment = 'LAM' AND T2.Date LIKE '2012%', T2.Consumption, 0))",
+          "CAST(SUM(IIF(T1.Segment = 'KAM' AND T2.Date LIKE '2013%', T2.Consumption, 0)) - SUM(IIF(T1.Segment = 'KAM' AND T2.Date LIKE '2012%', T2.Consumption, 0)) AS FLOAT) * 100 / SUM(IIF(T1.Segment = 'KAM' AND T2.Date LIKE '2012%', T2.Consumption, 0))"
+        ],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1486",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "CASE WHEN\n    (SELECT COUNT(*) FROM customers WHERE Segment = 'SME' AND Currency = 'CZK') >\n    (SELECT COUNT(*) FROM customers WHERE Segment = 'SME' AND Currency = 'EUR')\n  THEN 'Yes' ELSE 'No' END AS answer"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1503",
+        "goldWidth": 2,
+        "predictedWidth": 1,
+        "width": "narrow",
+        "recovered": false,
+        "dropped": [],
+        "missing": [],
+        "located": true,
+        "explored": true
+      },
+      {
+        "id": "1533",
+        "goldWidth": 1,
+        "predictedWidth": 2,
+        "width": "wide",
+        "recovered": true,
+        "dropped": [
+          "T1.`CustomerID`"
+        ],
+        "missing": [],
+        "located": true,
+        "explored": true
+      }
+    ],
+    "tally": {
+      "total": 75,
+      "wide": 35,
+      "narrow": 40,
+      "exact": 0,
+      "recovered": 16,
+      "unexplored": 2,
+      "ceilingPoints": 1.04
+    },
+    "drops": {
+      "unknownQuestion": 0,
+      "unretained": 0,
+      "engineRefused": 0,
+      "goldFailed": 0
+    },
+    "problems": []
+  }
+}

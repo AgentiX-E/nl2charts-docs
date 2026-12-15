@@ -1,0 +1,29 @@
+{
+  "round": 367,
+  "calls": 0,
+  "kind": "closed-levers-registry",
+  "registered": 17,
+  "ids": [
+    "backbone-wide",
+    "cross-vendor",
+    "decoding-mode",
+    "synthetic-examples",
+    "corpus-compound",
+    "candidate-pool-width",
+    "selector-redesign",
+    "opensearch-mechanisms",
+    "optional-advisor-parity",
+    "askdata-demonstrations",
+    "schema-enumerate",
+    "macsql-mschema",
+    "error-rewrite",
+    "values-rewrite",
+    "join-retention",
+    "projection-rewrite",
+    "shape-rewrite"
+  ],
+  "added": [
+    "projection-rewrite",
+    "shape-rewrite"
+  ]
+}

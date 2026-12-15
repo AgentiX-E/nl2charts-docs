@@ -1,0 +1,110 @@
+{
+  "round": 367,
+  "calls": 0,
+  "kind": "text2sparql-projection-axis",
+  "corpus": "Spider4SPARQL dev (1,034 questions)",
+  "sourceRun": 48946348339,
+  "answersDigest": "95c2fa6b87661429e9ec0b0bae1aec114938d3c2d465caffe47c1c73bfab5942",
+  "instrument": "eval/text2sparql/columns.ts",
+  "criterion": "round 366 gate: deterministic zero-call projection edit reaching >= 11 questions (+1.0pp of 1,034) without flipping the 687 equal answers and without losses; otherwise close",
+  "reading": {
+    "corpus": "eval/.cache/spider4sparql/dev.json",
+    "answers": "eval/out/sparql4-arm-vocabulary.json",
+    "answersDigest": {
+      "algorithm": "sha256",
+      "hex": "95c2fa6b87661429e9ec0b0bae1aec114938d3c2d465caffe47c1c73bfab5942",
+      "bytes": 512287
+    },
+    "asked": 1034,
+    "scored": 1034,
+    "baseline": {
+      "equal": 687,
+      "values-differ": 66,
+      "row-count-differs": 85,
+      "answer-returned-nothing": 49,
+      "duplicates-differ": 8,
+      "columns-reordered": 41,
+      "columns-projection:gold-more": 19,
+      "answer-would-not-run:other": 11,
+      "columns-projection:model-more": 33,
+      "columns-differ": 29,
+      "gold-would-not-run": 6
+    },
+    "target": {
+      "columns-reordered": 41,
+      "columns-projection:gold-more": 19,
+      "columns-projection:model-more": 33,
+      "columns-differ": 29
+    },
+    "equalWithAlias": 285,
+    "rules": [
+      {
+        "rule": "aggregates-first",
+        "kind": "deterministic",
+        "changed": 184,
+        "wins": 27,
+        "losses": 74,
+        "winsByBaseline": {
+          "columns-reordered": 27
+        }
+      },
+      {
+        "rule": "drop-unused-alias",
+        "kind": "deterministic",
+        "changed": 334,
+        "wins": 9,
+        "losses": 242,
+        "winsByBaseline": {
+          "columns-projection:model-more": 9
+        }
+      },
+      {
+        "rule": "project-order-aggregate",
+        "kind": "deterministic",
+        "changed": 16,
+        "wins": 2,
+        "losses": 3,
+        "winsByBaseline": {
+          "columns-projection:gold-more": 2
+        }
+      },
+      {
+        "rule": "oracle-reorder",
+        "kind": "ceiling",
+        "changed": 41,
+        "wins": 41,
+        "losses": 0,
+        "winsByBaseline": {
+          "columns-reordered": 41
+        }
+      },
+      {
+        "rule": "oracle-trim",
+        "kind": "ceiling",
+        "changed": 51,
+        "wins": 31,
+        "losses": 0,
+        "winsByBaseline": {
+          "columns-projection:model-more": 31
+        }
+      },
+      {
+        "rule": "oracle-add-aggregate",
+        "kind": "ceiling",
+        "changed": 11,
+        "wins": 6,
+        "losses": 0,
+        "winsByBaseline": {
+          "columns-projection:gold-more": 6
+        }
+      }
+    ],
+    "decision": {
+      "bar": 11,
+      "bestRule": "aggregates-first",
+      "bestWins": 27,
+      "bestLosses": 74,
+      "closes": true
+    }
+  }
+}
