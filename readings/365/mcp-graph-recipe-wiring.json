@@ -1,0 +1,32 @@
+{
+  "round": 365,
+  "calls": 0,
+  "kind": "mcp-graph-recipe-wiring",
+  "files": [
+    "packages/mcp/src/graph-tools.ts",
+    "packages/mcp/test/graph-tools.test.ts",
+    ".github/workflows/graph-endpoint.yml",
+    "test/graph-endpoint.test.ts"
+  ],
+  "recipe": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow",
+    "arrowProbe": true,
+    "emptyRetry": "diagnosed",
+    "strategy": "llm-first",
+    "switches": 11
+  },
+  "wiring": {
+    "withProvider": "graphGeneratorOptions() returns every shippedGraphOptions() switch except emptyRetry/arrowProbe plus provider and optional exemplars/exemplarNote/valueOwners/maxTokens/temperature; graphAskOptionsFor() passes delegate=createGraphLlmGenerator(generator), strategy='llm-first', emptyRetry='diagnosed', arrowProbe=true",
+    "withoutProvider": "ports/maxRows/render only; rule table unchanged; ask_question absent as before"
+  },
+  "evidenceRun": 49479122908,
+  "shippedArmExPercent": 84.24,
+  "shippedArmCorrect": 1978,
+  "shippedArmTotal": 2348,
+  "workflowShippedArm": "llm-link-exemplar-mask-resolve-retry-arrow",
+  "tests": {
+    "packages/mcp/test/graph-tools.test.ts": "32 tests, 6 in the shipped-recipe describe",
+    "test/graph-endpoint.test.ts": "endpoint workflow shipped arm equals default-arm.json arm"
+  },
+  "decision": "The 84.24% arm is reachable through MCP ask_cypher/ask_sparql when a provider is supplied; model-free deployments stay on the 0.00/20 rule-only path."
+}

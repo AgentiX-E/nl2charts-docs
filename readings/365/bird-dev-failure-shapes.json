@@ -1,0 +1,123 @@
+{
+  "round": 365,
+  "calls": 0,
+  "kind": "text2sql-failure-shapes",
+  "corpus": "BIRD dev (1,532 questions)",
+  "sourceRun": 49462063252,
+  "sourceCommit": "c5adcb6f",
+  "sourceArtifacts": "round 363 dev arms macsql-prompt (997/1532) and macsql-mschema (1011/1532)",
+  "instrument": "eval/bird/diagnose-corpus.ts",
+  "criterion": "next axis zero-call: classify 268 values failures; paid dispatch only if deterministic ceiling >= 16 questions (+1.0pp) with no extra model call",
+  "diagnosis": {
+    "split": "dev",
+    "arms": [
+      {
+        "arm": "macsql-prompt",
+        "failing": 535,
+        "examined": 535,
+        "drops": {
+          "unknownQuestion": 0,
+          "emptyPrediction": 0,
+          "goldFailed": 0
+        },
+        "shapes": {
+          "error": 23,
+          "empty": 61,
+          "row-count": 129,
+          "column-count": 54,
+          "scale": 0,
+          "values": 268
+        },
+        "errors": {
+          "other": 6,
+          "unknown-identifier": 10,
+          "syntax": 3,
+          "type": 4
+        },
+        "scaleFactors": [],
+        "emptyShare": 0.11401869158878504,
+        "literalMiss": {
+          "cases": 184,
+          "share": 0.34392523364485983,
+          "top": [
+            {
+              "literal": "1",
+              "cases": 75
+            },
+            {
+              "literal": "0",
+              "cases": 34
+            },
+            {
+              "literal": "'%Y'",
+              "cases": 13
+            },
+            {
+              "literal": "2",
+              "cases": 7
+            },
+            {
+              "literal": "60",
+              "cases": 7
+            }
+          ]
+        }
+      },
+      {
+        "arm": "macsql-mschema",
+        "failing": 521,
+        "examined": 521,
+        "drops": {
+          "unknownQuestion": 0,
+          "emptyPrediction": 0,
+          "goldFailed": 0
+        },
+        "shapes": {
+          "error": 16,
+          "empty": 62,
+          "row-count": 137,
+          "column-count": 51,
+          "scale": 0,
+          "values": 255
+        },
+        "errors": {
+          "unknown-identifier": 9,
+          "syntax": 3,
+          "type": 2,
+          "other": 2
+        },
+        "scaleFactors": [],
+        "emptyShare": 0.11900191938579655,
+        "literalMiss": {
+          "cases": 173,
+          "share": 0.33205374280230326,
+          "top": [
+            {
+              "literal": "1",
+              "cases": 70
+            },
+            {
+              "literal": "0",
+              "cases": 27
+            },
+            {
+              "literal": "'%Y'",
+              "cases": 11
+            },
+            {
+              "literal": "1000",
+              "cases": 7
+            },
+            {
+              "literal": "'NO'",
+              "cases": 6
+            }
+          ]
+        }
+      }
+    ],
+    "truncated": [],
+    "cap": 2000,
+    "measuredAt": "2026-12-15T08:16:47.272Z"
+  }
+}

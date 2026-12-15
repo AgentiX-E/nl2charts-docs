@@ -1,0 +1,31 @@
+{
+  "round": 365,
+  "calls": 0,
+  "kind": "text2sql-repair-budget",
+  "decision": "SqlRecipe.repairs = 0 for SHIPPED_SQL and ASSEMBLED_SQL; resolveShipment returns it; askQuestion forwards maxRepairs=shipped.repairs unless AskOptions.maxRepairs is set",
+  "evidence": {
+    "pooledRepairRun": 45866761911,
+    "pooledRepairArm": "macsql-prompt+repair (repairs:1)",
+    "pooledCorrect": 1019,
+    "pooledBaseline": 999,
+    "pooledDeltaPp": 1.31,
+    "pooledWins": 46,
+    "pooledLosses": 26,
+    "pooledP": 0.0245,
+    "changedPromptDeltaPp": 0.39,
+    "changedPromptP": 0.0703,
+    "secondDispatchDeltaPp": 0.98,
+    "secondDispatchP": 0.0627,
+    "adoptionBarPp": 1.0,
+    "note": "70% of the pooled +1.31pp came from resampling identical prompt bytes; the changed-prompt delta and second dispatch both missed the +1.0pp bar"
+  },
+  "productSurface": {
+    "mcp": "packages/mcp/src/ask.ts passes maxRepairs: shipped.repairs when AskOptions.maxRepairs is undefined; descriptions no longer claim a silent repair",
+    "cli": "--max-repairs <n> non-negative integer; absent keeps recipe 0; negative/fractional refused with exit 2",
+    "uxInstrument": "eval/ux/readings.ts and eval/ux/live.ts opt into --max-repairs 3 so the repair-path counters (sql-repair, repair-exhausted) remain measured; test/ux-readings.test.ts unchanged"
+  },
+  "budgets": {
+    "mcp": "16615 B gzip / 17500 B",
+    "cli": "6754 B gzip / 7000 B"
+  }
+}

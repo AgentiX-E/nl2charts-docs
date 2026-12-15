@@ -1,0 +1,345 @@
+{
+  "round": 365,
+  "calls": 20,
+  "kind": "text2cypher-endpoint-licence",
+  "run": 49498498170,
+  "commit": "8e976a26b318d9d9cf06824f6ed11e6c8564d8a6",
+  "workflow": "graph-endpoint",
+  "inputs": {
+    "arms": "shipped"
+  },
+  "note": "The first dispatch 49498019412 was cancelled after a selector bug was found: arms=shipped also ran rules and llm-link. The corrected run measures only the shipped arm.",
+  "selectorFixCommit": "bb79577",
+  "estimatedListSpendYuan": 0.13,
+  "summary": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow",
+    "model": "deepseek-chat",
+    "load": {
+      "constraints": 8,
+      "nodes": 8,
+      "edges": 19,
+      "skipped": 0,
+      "stored": 57
+    },
+    "goldIdentical": 20,
+    "goldTotal": 20,
+    "agreementIdentical": 20,
+    "agreementTotal": 20,
+    "verdicts": {
+      "passed": 19,
+      "rejected": 1
+    },
+    "rejectedQuestion": "hop-most-comments-by-place",
+    "rejectedError": "NL2C_E_EMPTY_RESULT"
+  },
+  "reading": {
+    "note": "instrument self-test, not a board reading: the `llm-link-exemplar-mask-resolve-retry-arrow` arm (deepseek-chat) over the LDBC fixture on two stores, asked once and executed on both, compared case by case. A difference is a finding about the vendored store; a match is the licence to trust the readings taken on it.",
+    "corpus": "ldbc / 20 questions",
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow",
+    "model": "deepseek-chat",
+    "load": {
+      "constraints": 8,
+      "nodes": 8,
+      "edges": 19,
+      "skipped": 0,
+      "stored": 57
+    },
+    "memory": [
+      {
+        "id": "exact-names-glasgow-napoleon",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`personIsLocatedIn`]->(`pl`:`Place`), (`p`)-[:`hasInterest`]->(`t`:`Tag`) WHERE `pl`.`name` = 'Glasgow' AND `t`.`name` = 'Napoleon' RETURN `p`.`firstName`, `p`.`lastName`"
+      },
+      {
+        "id": "exact-post-ids-lei-zhang-zulu",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Post`)-[:`postHasCreator`]->(`person`:`Person`) WHERE `person`.`firstName` = 'Lei' AND `person`.`lastName` = 'Zhang' AND `p`.`content` CONTAINS 'Zulu' RETURN `p`.`pid`"
+      },
+      {
+        "id": "exact-long-comments-alfredo",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`c`:`Comment`)-[:`commentHasCreator`]->(`p`:`Person`) WHERE `p`.`firstName` = 'Alfredo' AND `p`.`lastName` = 'Gomez' AND `c`.`length` > 100 RETURN `c`.`pid`"
+      },
+      {
+        "id": "exact-employees-nova-air-bravo",
+        "outcome": "passed",
+        "goldRows": 2,
+        "answerRows": 2,
+        "query": "MATCH (p:`Person`)-[:`workAt`]->(o:`Organisation`) WHERE o.`name` = 'Nova_Air' AND p.`lastName` = 'Bravo' RETURN p.`pid`"
+      },
+      {
+        "id": "exact-commenters-on-cate-posts",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)<-[:`commentHasCreator`]-(`c`:`Comment`)-[:`replyOfPost`]->(`po`:`Post`)-[:`postHasTag`]->(`t`:`Tag`) WHERE `t`.`name` = 'Cate_Blanchett' RETURN DISTINCT `p`.`pid`"
+      },
+      {
+        "id": "agg-top-employer-not-university",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (o:`Organisation`)<-[:`workAt`]-(p:`Person`) WHERE o.`type` <> 'university' RETURN o.`name` AS organisation, count(DISTINCT p) AS employees ORDER BY employees DESC LIMIT 1"
+      },
+      {
+        "id": "agg-athlete-tagclass-forums",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`f`:`Forum`)-[:`forumHasTag`]->(`t`:`Tag`)-[:`hasType`]->(`tc`:`Tagclass`) WHERE `tc`.`name` = 'Athlete' RETURN count(DISTINCT `f`) AS `forumCount`"
+      },
+      {
+        "id": "agg-oxford-shakespeare-interest",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (p:`Person`)-[:`studyAt`]->(o:`Organisation`), (p)-[:`hasInterest`]->(t:`Tag`) WHERE o.`name` = 'The_Oxford_Educational_Institutions' AND t.`name` = 'William_Shakespeare' RETURN count(DISTINCT p) AS `count`"
+      },
+      {
+        "id": "agg-mumbai-copernicus-posts",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Post`)-[:`postHasCreator`]->(`person`:`Person`)-[:`personIsLocatedIn`]->(`place`:`Place`) WHERE `p`.`content` CONTAINS 'Copernicus' AND `place`.`name` = 'Mumbai' RETURN COUNT(DISTINCT `p`) AS `count`"
+      },
+      {
+        "id": "agg-likes-on-rafael-comments",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`likeComment`]->(`c`:`Comment`)-[:`commentHasCreator`]->(`creator`:`Person`) WHERE `creator`.`firstName` = 'Rafael' AND `creator`.`lastName` = 'Alonso' RETURN count(DISTINCT `p`) AS `total`"
+      },
+      {
+        "id": "bool-bill-moore-liked-post",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (p:`Person`)-[r:`likePost`]->(post:`Post`) WHERE p.`firstName` = 'Bill' AND p.`lastName` = 'Moore' AND post.`pid` = 1649268446863 RETURN COUNT(r) > 0 AS `hasLiked`"
+      },
+      {
+        "id": "bool-paris-cate-interest",
+        "outcome": "passed",
+        "goldRows": 0,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`personIsLocatedIn`]->(`pl`:`Place`), (`p`)-[:`hasInterest`]->(`t`:`Tag`) WHERE `pl`.`name` = 'Paris' AND `t`.`name` = 'Cate_Blanchett' RETURN COUNT(`p`) > 0 AS `result`"
+      },
+      {
+        "id": "bool-amit-knows-mit-student",
+        "outcome": "passed",
+        "goldRows": 0,
+        "answerRows": 1,
+        "query": "MATCH (`p1`:`Person`)-[:`knows`]->(`p2`:`Person`)-[:`studyAt`]->(`o`:`Organisation`) WHERE `p1`.`firstName` = 'Amit' AND `p1`.`lastName` = 'Singh' AND `o`.`name` = 'MIT_School_of_Engineering' RETURN COUNT(*) > 0 AS `result`"
+      },
+      {
+        "id": "bool-gurung-moderates-norah-forum",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`hasModerator`]-(`f`:`Forum`)-[:`forumHasTag`]->(`t`:`Tag`) WHERE `p`.`lastName` = 'Gurung' AND `t`.`name` = 'Norah_Jones' RETURN COUNT(*) > 0 AS `result`"
+      },
+      {
+        "id": "bool-justine-safari-post",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`postHasCreator`]-(`post`:`Post`) WHERE `p`.`firstName` = 'Justine' AND `p`.`lastName` = 'Fenter' AND `post`.`browserUsed` = 'Safari' RETURN COUNT(`post`) > 0 AS `result`"
+      },
+      {
+        "id": "hop-johansson-knows-tallinn-graduate",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p1`:`Person`)-[:`knows`]->(`p2`:`Person`)-[:`studyAt`]->(`o`:`Organisation`)-[:`organisationIsLocatedIn`]->(`pl`:`Place`) WHERE `p1`.`lastName` = 'Johansson' AND `o`.`type` = 'university' AND `pl`.`name` = 'Tallinn' RETURN DISTINCT `p1`.`firstName`, `p1`.`lastName`"
+      },
+      {
+        "id": "hop-most-comments-by-place",
+        "outcome": "rejected",
+        "goldRows": 1,
+        "answerRows": 0,
+        "query": "MATCH (`c`:`Comment`)-[:`commentHasTag`]->(`t`:`Tag`)-[:`hasType`]->(`tc`:`Tagclass`), (`c`)-[:`commentIsLocatedIn`]->(`p`:`Place`) WHERE `t`.`name` CONTAINS 'Copernicus' OR `tc`.`name` CONTAINS 'Copernicus' RETURN `p`.`name`, count(DISTINCT `c`) AS `commentCount` ORDER BY `commentCount` DESC LIMIT 1",
+        "errorCode": "NL2C_E_EMPTY_RESULT"
+      },
+      {
+        "id": "hop-top-interest-at-iisc",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`studyAt`]->(`o`:`Organisation`), (`p`)-[:`hasInterest`]->(`t`:`Tag`) WHERE `o`.`name` = 'Indian_Institute_of_Science' RETURN `t`.`name` AS `tag`, COUNT(*) AS `cnt` ORDER BY `cnt` DESC LIMIT 1"
+      },
+      {
+        "id": "hop-member-forum-tags",
+        "outcome": "passed",
+        "goldRows": 2,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`hasMember`]-(`f`:`Forum`)-[:`forumHasTag`]->(`t`:`Tag`) WHERE `p`.`pid` = 10995116287854 RETURN COUNT(`f`) > 0 AS `result`"
+      },
+      {
+        "id": "hop-toronto-churchill-comment",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`personIsLocatedIn`]->(`pl`:`Place`), (`c`:`Comment`)-[:`commentHasCreator`]->(`p`), (`c`)-[:`commentHasTag`]->(`t`:`Tag`) WHERE `pl`.`name` = 'Toronto' AND `t`.`name` = 'Winston_Churchill' RETURN COUNT(`c`) > 0 AS `result`"
+      }
+    ],
+    "real": [
+      {
+        "id": "exact-names-glasgow-napoleon",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`personIsLocatedIn`]->(`pl`:`Place`), (`p`)-[:`hasInterest`]->(`t`:`Tag`) WHERE `pl`.`name` = 'Glasgow' AND `t`.`name` = 'Napoleon' RETURN `p`.`firstName`, `p`.`lastName`"
+      },
+      {
+        "id": "exact-post-ids-lei-zhang-zulu",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Post`)-[:`postHasCreator`]->(`person`:`Person`) WHERE `person`.`firstName` = 'Lei' AND `person`.`lastName` = 'Zhang' AND `p`.`content` CONTAINS 'Zulu' RETURN `p`.`pid`"
+      },
+      {
+        "id": "exact-long-comments-alfredo",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`c`:`Comment`)-[:`commentHasCreator`]->(`p`:`Person`) WHERE `p`.`firstName` = 'Alfredo' AND `p`.`lastName` = 'Gomez' AND `c`.`length` > 100 RETURN `c`.`pid`"
+      },
+      {
+        "id": "exact-employees-nova-air-bravo",
+        "outcome": "passed",
+        "goldRows": 2,
+        "answerRows": 2,
+        "query": "MATCH (p:`Person`)-[:`workAt`]->(o:`Organisation`) WHERE o.`name` = 'Nova_Air' AND p.`lastName` = 'Bravo' RETURN p.`pid`"
+      },
+      {
+        "id": "exact-commenters-on-cate-posts",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)<-[:`commentHasCreator`]-(`c`:`Comment`)-[:`replyOfPost`]->(`po`:`Post`)-[:`postHasTag`]->(`t`:`Tag`) WHERE `t`.`name` = 'Cate_Blanchett' RETURN DISTINCT `p`.`pid`"
+      },
+      {
+        "id": "agg-top-employer-not-university",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (o:`Organisation`)<-[:`workAt`]-(p:`Person`) WHERE o.`type` <> 'university' RETURN o.`name` AS organisation, count(DISTINCT p) AS employees ORDER BY employees DESC LIMIT 1"
+      },
+      {
+        "id": "agg-athlete-tagclass-forums",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`f`:`Forum`)-[:`forumHasTag`]->(`t`:`Tag`)-[:`hasType`]->(`tc`:`Tagclass`) WHERE `tc`.`name` = 'Athlete' RETURN count(DISTINCT `f`) AS `forumCount`"
+      },
+      {
+        "id": "agg-oxford-shakespeare-interest",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (p:`Person`)-[:`studyAt`]->(o:`Organisation`), (p)-[:`hasInterest`]->(t:`Tag`) WHERE o.`name` = 'The_Oxford_Educational_Institutions' AND t.`name` = 'William_Shakespeare' RETURN count(DISTINCT p) AS `count`"
+      },
+      {
+        "id": "agg-mumbai-copernicus-posts",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Post`)-[:`postHasCreator`]->(`person`:`Person`)-[:`personIsLocatedIn`]->(`place`:`Place`) WHERE `p`.`content` CONTAINS 'Copernicus' AND `place`.`name` = 'Mumbai' RETURN COUNT(DISTINCT `p`) AS `count`"
+      },
+      {
+        "id": "agg-likes-on-rafael-comments",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`likeComment`]->(`c`:`Comment`)-[:`commentHasCreator`]->(`creator`:`Person`) WHERE `creator`.`firstName` = 'Rafael' AND `creator`.`lastName` = 'Alonso' RETURN count(DISTINCT `p`) AS `total`"
+      },
+      {
+        "id": "bool-bill-moore-liked-post",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (p:`Person`)-[r:`likePost`]->(post:`Post`) WHERE p.`firstName` = 'Bill' AND p.`lastName` = 'Moore' AND post.`pid` = 1649268446863 RETURN COUNT(r) > 0 AS `hasLiked`"
+      },
+      {
+        "id": "bool-paris-cate-interest",
+        "outcome": "passed",
+        "goldRows": 0,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`personIsLocatedIn`]->(`pl`:`Place`), (`p`)-[:`hasInterest`]->(`t`:`Tag`) WHERE `pl`.`name` = 'Paris' AND `t`.`name` = 'Cate_Blanchett' RETURN COUNT(`p`) > 0 AS `result`"
+      },
+      {
+        "id": "bool-amit-knows-mit-student",
+        "outcome": "passed",
+        "goldRows": 0,
+        "answerRows": 1,
+        "query": "MATCH (`p1`:`Person`)-[:`knows`]->(`p2`:`Person`)-[:`studyAt`]->(`o`:`Organisation`) WHERE `p1`.`firstName` = 'Amit' AND `p1`.`lastName` = 'Singh' AND `o`.`name` = 'MIT_School_of_Engineering' RETURN COUNT(*) > 0 AS `result`"
+      },
+      {
+        "id": "bool-gurung-moderates-norah-forum",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`hasModerator`]-(`f`:`Forum`)-[:`forumHasTag`]->(`t`:`Tag`) WHERE `p`.`lastName` = 'Gurung' AND `t`.`name` = 'Norah_Jones' RETURN COUNT(*) > 0 AS `result`"
+      },
+      {
+        "id": "bool-justine-safari-post",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`postHasCreator`]-(`post`:`Post`) WHERE `p`.`firstName` = 'Justine' AND `p`.`lastName` = 'Fenter' AND `post`.`browserUsed` = 'Safari' RETURN COUNT(`post`) > 0 AS `result`"
+      },
+      {
+        "id": "hop-johansson-knows-tallinn-graduate",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p1`:`Person`)-[:`knows`]->(`p2`:`Person`)-[:`studyAt`]->(`o`:`Organisation`)-[:`organisationIsLocatedIn`]->(`pl`:`Place`) WHERE `p1`.`lastName` = 'Johansson' AND `o`.`type` = 'university' AND `pl`.`name` = 'Tallinn' RETURN DISTINCT `p1`.`firstName`, `p1`.`lastName`"
+      },
+      {
+        "id": "hop-most-comments-by-place",
+        "outcome": "rejected",
+        "goldRows": 1,
+        "answerRows": 0,
+        "query": "MATCH (`c`:`Comment`)-[:`commentHasTag`]->(`t`:`Tag`)-[:`hasType`]->(`tc`:`Tagclass`), (`c`)-[:`commentIsLocatedIn`]->(`p`:`Place`) WHERE `t`.`name` CONTAINS 'Copernicus' OR `tc`.`name` CONTAINS 'Copernicus' RETURN `p`.`name`, count(DISTINCT `c`) AS `commentCount` ORDER BY `commentCount` DESC LIMIT 1",
+        "errorCode": "NL2C_E_EMPTY_RESULT"
+      },
+      {
+        "id": "hop-top-interest-at-iisc",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`studyAt`]->(`o`:`Organisation`), (`p`)-[:`hasInterest`]->(`t`:`Tag`) WHERE `o`.`name` = 'Indian_Institute_of_Science' RETURN `t`.`name` AS `tag`, COUNT(*) AS `cnt` ORDER BY `cnt` DESC LIMIT 1"
+      },
+      {
+        "id": "hop-member-forum-tags",
+        "outcome": "passed",
+        "goldRows": 2,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`hasMember`]-(`f`:`Forum`)-[:`forumHasTag`]->(`t`:`Tag`) WHERE `p`.`pid` = 10995116287854 RETURN COUNT(`f`) > 0 AS `result`"
+      },
+      {
+        "id": "hop-toronto-churchill-comment",
+        "outcome": "passed",
+        "goldRows": 1,
+        "answerRows": 1,
+        "query": "MATCH (`p`:`Person`)-[:`personIsLocatedIn`]->(`pl`:`Place`), (`c`:`Comment`)-[:`commentHasCreator`]->(`p`), (`c`)-[:`commentHasTag`]->(`t`:`Tag`) WHERE `pl`.`name` = 'Toronto' AND `t`.`name` = 'Winston_Churchill' RETURN COUNT(`c`) > 0 AS `result`"
+      }
+    ],
+    "gold": {
+      "identical": 20,
+      "total": 20,
+      "differences": []
+    },
+    "agreement": {
+      "identical": 20,
+      "total": 20,
+      "differences": []
+    },
+    "store": "http://127.0.0.1:7474"
+  }
+}
