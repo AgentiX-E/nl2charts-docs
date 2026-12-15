@@ -1,0 +1,114 @@
+{
+  "round": 368,
+  "calls": 0,
+  "kind": "bird-error-axis",
+  "split": "dev",
+  "sourceRun": 49462063252,
+  "arm": "macsql-prompt",
+  "instrument": "eval/bird/error-gap.ts",
+  "criterion": "round 367 gate: deterministic zero-call edit reaching >= 16 questions (+1.0pp of 1,532) without losses; otherwise close",
+  "reading": {
+    "split": "dev",
+    "arm": "macsql-prompt",
+    "artifact": "/workspace/tmp/bird-dev-49462063252/bird-eval.json",
+    "scored": 1532,
+    "errors": 23,
+    "shapes": {
+      "unknown-identifier": 10,
+      "syntax": 3,
+      "grouping": 0,
+      "ambiguous": 0,
+      "type": 4,
+      "other": 6
+    },
+    "classes": {
+      "name-misqualified": 0,
+      "name-not-joined": 10,
+      "name-nowhere": 0,
+      "date-function": 3,
+      "other-function": 1,
+      "step-budget": 3,
+      "statement-count": 3,
+      "other": 3
+    },
+    "drops": {
+      "unknownQuestion": 0,
+      "emptyPrediction": 0,
+      "goldFailed": 0
+    },
+    "rules": [
+      {
+        "rule": "requalify",
+        "kind": "deterministic",
+        "changed": 2,
+        "wins": 0,
+        "losses": 0,
+        "winsByShape": {}
+      },
+      {
+        "rule": "date-strftime",
+        "kind": "deterministic",
+        "changed": 4,
+        "wins": 2,
+        "losses": 0,
+        "winsByShape": {
+          "type": 2
+        }
+      },
+      {
+        "rule": "first-statement",
+        "kind": "deterministic",
+        "changed": 3,
+        "wins": 0,
+        "losses": 0,
+        "winsByShape": {}
+      },
+      {
+        "rule": "last-statement",
+        "kind": "deterministic",
+        "changed": 3,
+        "wins": 0,
+        "losses": 0,
+        "winsByShape": {}
+      },
+      {
+        "rule": "close-cast",
+        "kind": "deterministic",
+        "changed": 2,
+        "wins": 0,
+        "losses": 0,
+        "winsByShape": {}
+      },
+      {
+        "rule": "oracle-from-gold",
+        "kind": "ceiling",
+        "changed": 17,
+        "wins": 3,
+        "losses": 0,
+        "winsByShape": {
+          "unknown-identifier": 2,
+          "other": 1
+        }
+      },
+      {
+        "rule": "oracle-gold-body",
+        "kind": "ceiling",
+        "changed": 19,
+        "wins": 10,
+        "losses": 0,
+        "winsByShape": {
+          "unknown-identifier": 7,
+          "type": 2,
+          "other": 1
+        }
+      }
+    ],
+    "decision": {
+      "bar": 16,
+      "bestRule": "date-strftime",
+      "bestWins": 2,
+      "bestLosses": 0,
+      "closes": true
+    }
+  }
+}

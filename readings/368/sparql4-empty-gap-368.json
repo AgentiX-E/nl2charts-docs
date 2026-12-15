@@ -1,0 +1,146 @@
+{
+  "round": 368,
+  "calls": 0,
+  "kind": "text2sparql-empty-axis",
+  "corpus": "Spider4SPARQL dev (1,034 questions)",
+  "sourceRun": 48946348339,
+  "answersDigest": "95c2fa6b87661429e9ec0b0bae1aec114938d3c2d465caffe47c1c73bfab5942",
+  "instrument": "eval/text2sparql/empty-gap.ts",
+  "criterion": "round 367 gate: deterministic zero-call edit reaching >= 11 questions (+1.0pp of 1,034) without flipping the 687 equal answers and without losses; otherwise close",
+  "reading": {
+    "corpus": "eval/.cache/spider4sparql/dev.json",
+    "answers": "eval/out/sparql4-arm-vocabulary.json",
+    "answersDigest": {
+      "algorithm": "sha256",
+      "hex": "95c2fa6b87661429e9ec0b0bae1aec114938d3c2d465caffe47c1c73bfab5942",
+      "bytes": 512287
+    },
+    "asked": 1034,
+    "scored": 1034,
+    "baseline": {
+      "equal": 687,
+      "values-differ": 66,
+      "row-count-differs": 85,
+      "answer-returned-nothing": 49,
+      "duplicates-differ": 8,
+      "columns-reordered": 41,
+      "columns-projection:gold-more": 19,
+      "answer-would-not-run:other": 11,
+      "columns-projection:model-more": 33,
+      "columns-differ": 29,
+      "gold-would-not-run": 6
+    },
+    "target": {
+      "answer-returned-nothing": 49,
+      "answer-would-not-run:other": 11
+    },
+    "classes": {
+      "limit": 13,
+      "optional": 0,
+      "literal-case": 0,
+      "literal-type": 0,
+      "literal-missing": 10,
+      "missing-predicate": 1,
+      "other-structure": 25,
+      "would-not-run": 11
+    },
+    "classesByBucket": {
+      "answer-returned-nothing": {
+        "limit": 13,
+        "optional": 0,
+        "literal-case": 0,
+        "literal-type": 0,
+        "literal-missing": 10,
+        "missing-predicate": 1,
+        "other-structure": 25,
+        "would-not-run": 0
+      },
+      "answer-would-not-run:other": {
+        "limit": 0,
+        "optional": 0,
+        "literal-case": 0,
+        "literal-type": 0,
+        "literal-missing": 0,
+        "missing-predicate": 0,
+        "other-structure": 0,
+        "would-not-run": 11
+      }
+    },
+    "rules": [
+      {
+        "rule": "drop-limit",
+        "kind": "deterministic",
+        "changed": 200,
+        "wins": 0,
+        "losses": 84,
+        "winsByBaseline": {}
+      },
+      {
+        "rule": "drop-filters",
+        "kind": "deterministic",
+        "changed": 209,
+        "wins": 3,
+        "losses": 110,
+        "winsByBaseline": {
+          "values-differ": 1,
+          "answer-returned-nothing": 1,
+          "row-count-differs": 1
+        }
+      },
+      {
+        "rule": "lowercase-literals",
+        "kind": "deterministic",
+        "changed": 294,
+        "wins": 31,
+        "losses": 146,
+        "winsByBaseline": {
+          "values-differ": 9,
+          "row-count-differs": 22
+        }
+      },
+      {
+        "rule": "oracle-gold-limit",
+        "kind": "ceiling",
+        "changed": 3,
+        "wins": 0,
+        "losses": 0,
+        "winsByBaseline": {}
+      },
+      {
+        "rule": "oracle-gold-literals",
+        "kind": "ceiling",
+        "changed": 6,
+        "wins": 3,
+        "losses": 0,
+        "winsByBaseline": {
+          "answer-returned-nothing": 3
+        }
+      },
+      {
+        "rule": "oracle-drop-filter",
+        "kind": "ceiling",
+        "changed": 14,
+        "wins": 2,
+        "losses": 0,
+        "winsByBaseline": {
+          "answer-returned-nothing": 2
+        }
+      },
+      {
+        "rule": "oracle-gold-pattern",
+        "kind": "ceiling",
+        "changed": 58,
+        "wins": 0,
+        "losses": 0,
+        "winsByBaseline": {}
+      }
+    ],
+    "decision": {
+      "bar": 11,
+      "bestRule": "lowercase-literals",
+      "bestWins": 31,
+      "bestLosses": 146,
+      "closes": true
+    }
+  }
+}

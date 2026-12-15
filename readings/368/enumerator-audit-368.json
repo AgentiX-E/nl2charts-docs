@@ -1,0 +1,45 @@
+{
+  "round": 368,
+  "calls": 0,
+  "kind": "enumerator-bounds-audit",
+  "board": {
+    "maxGoldWidth": 6,
+    "maxAnswerWidth": 12,
+    "reorderCeilingUnchanged": "oracle-reorder 41/41"
+  },
+  "findings": [
+    {
+      "file": "eval/text2sparql/columns.ts",
+      "symbol": "trimCandidates",
+      "defect": "unpruned include/skip prefix walk visited 2^65 nodes for a 65-item projection dropping 64 items; red probe timed out (exit 124 after 4s)",
+      "fix": "loop bound index <= items.length - needed",
+      "after": "trimCandidates(65 items, drop 64) returns 65 candidates in 3ms; trimCandidates(65 items, drop 1) returns 65",
+      "test": "test/text2sparql-columns.test.ts"
+    },
+    {
+      "file": "eval/text2sparql/columns.ts",
+      "symbol": "permutationToGold",
+      "defect": "unguarded width! permutation search; a 12-column answer (widest emitted) would enumerate 479M leaves",
+      "fix": "PERMUTATION_LIMIT = 8 (8! = 40,320 leaves)",
+      "after": "10-column mismatch probe returns undefined in 1ms; 8-column match still found; reorder ceiling runs where answer width equals gold width <= 6",
+      "test": "test/text2sparql-columns.test.ts"
+    }
+  ],
+  "alreadyBounded": [
+    {
+      "file": "eval/text2sparql/ea.ts",
+      "symbol": "permutationsOf",
+      "bound": "PROJECTION_LIMIT = 6"
+    },
+    {
+      "file": "eval/graph/ex.ts",
+      "symbol": "permutationsFor",
+      "bound": "maxPermutations ?? 5,040"
+    },
+    {
+      "file": "eval/bird/width.ts",
+      "symbol": "keeps",
+      "bound": "index <= count - needed (round 367); trimCeiling TRIM_TRIALS = 64"
+    }
+  ]
+}
