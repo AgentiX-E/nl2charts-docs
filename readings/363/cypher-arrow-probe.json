@@ -1,0 +1,240 @@
+{
+  "round": 363,
+  "calls": 0,
+  "corpus": "CypherBench test (2,348 questions)",
+  "shards": "readings/330 frozen bench:graph test artifacts",
+  "emptiesByGraph": {
+    "company": 18,
+    "fictional_character": 46,
+    "flight_accident": 2,
+    "geography": 26,
+    "movie": 23,
+    "nba": 1,
+    "politics": 32
+  },
+  "summary": {
+    "total": 2348,
+    "empties": 148,
+    "attempted": 32,
+    "adopted": 14,
+    "fixed": 12,
+    "adoptedWrong": 2,
+    "stillEmpty": 18,
+    "errors": 0,
+    "noArrows": 1,
+    "absent": 0,
+    "gainPp": 0.5110732538330494,
+    "p": 0.0004882812500000003,
+    "coveredGraphs": [
+      "nba",
+      "politics"
+    ],
+    "uncoveredGraphs": [
+      "company",
+      "fictional_character",
+      "flight_accident",
+      "geography",
+      "movie"
+    ],
+    "uncoveredEmpties": 115
+  },
+  "outcomes": [
+    {
+      "graph": "nba",
+      "qid": "57681808-232d-49c0-8d3f-452d7171c945",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "02b43331-3a6f-4c24-a401-8599f935ca51",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "5e8ad89e-6e97-43d3-9868-1d6a1e3dfb2e",
+      "status": "fixed",
+      "rows": 2
+    },
+    {
+      "graph": "politics",
+      "qid": "5a46adc7-4531-4102-982e-823cbaa9939c",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "1443c508-28e1-4a82-a313-13ef64d41983",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "89be43c3-a402-4279-9b90-b9041a225246",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "f145df08-cb8d-4cc0-9837-195de64aef9b",
+      "status": "fixed",
+      "rows": 6
+    },
+    {
+      "graph": "politics",
+      "qid": "4b55f3bc-18e7-4e65-8a92-401581d97d44",
+      "status": "adopted-wrong",
+      "rows": 7
+    },
+    {
+      "graph": "politics",
+      "qid": "6a2c4f7b-0eea-4e9e-8d5c-cfa52db5b228",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "59d393c0-4a91-438b-9184-881771b36590",
+      "status": "fixed",
+      "rows": 1
+    },
+    {
+      "graph": "politics",
+      "qid": "e7ec2afb-dea4-45f2-a909-604cfba33830",
+      "status": "adopted-wrong",
+      "rows": 183
+    },
+    {
+      "graph": "politics",
+      "qid": "a3d7c6c3-11bc-446b-819b-bb42a573a4df",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "98dcf4ff-6876-4dd4-bc76-cadb9b16f1dc",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "6cecc335-1a0b-4588-9329-b110a1f3a2db",
+      "status": "fixed",
+      "rows": 1
+    },
+    {
+      "graph": "politics",
+      "qid": "879bd88b-5e64-472f-a935-c0522b9d35ec",
+      "status": "fixed",
+      "rows": 1
+    },
+    {
+      "graph": "politics",
+      "qid": "d022fec9-acff-42e0-8ab7-c096d0ba28de",
+      "status": "fixed",
+      "rows": 1
+    },
+    {
+      "graph": "politics",
+      "qid": "f08a9ece-f59a-4211-b90f-8af23fec4a1d",
+      "status": "fixed",
+      "rows": 1
+    },
+    {
+      "graph": "politics",
+      "qid": "67fff591-2886-45dc-b1e6-73c39aa69738",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "f581a84f-3f27-4ce2-8d67-7607787ad278",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "293f16b9-33d2-4948-a814-91aced77b051",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "b45c932c-90c9-49a5-9064-b6a8a999e06d",
+      "status": "fixed",
+      "rows": 3
+    },
+    {
+      "graph": "politics",
+      "qid": "2635607b-3c0c-4aef-b787-796a8188e856",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "ce88c880-3dda-443d-a811-e308d49a0cf4",
+      "status": "fixed",
+      "rows": 2043
+    },
+    {
+      "graph": "politics",
+      "qid": "257760f2-0100-437e-aa69-7f2824f3ccb6",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "34ad291e-8063-4141-88bf-5386e41f7f24",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "eae360df-b629-465e-a27d-0ffd0c961ef8",
+      "status": "fixed",
+      "rows": 13
+    },
+    {
+      "graph": "politics",
+      "qid": "2d13f227-9fa4-4c1d-8cf7-1966434a1141",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "28640464-3d11-4f45-92c3-0320a04b36a0",
+      "status": "fixed",
+      "rows": 1
+    },
+    {
+      "graph": "politics",
+      "qid": "7ed17f41-9aee-4e10-9576-2ee84f7f1ee2",
+      "status": "no-arrows"
+    },
+    {
+      "graph": "politics",
+      "qid": "80d039fd-6af3-429a-9c09-1138565b510d",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "99ec8a64-7cee-4be0-a6c5-f93d997fec5f",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "bdbe3528-5bb6-4e06-ac69-821a1b0bc9e3",
+      "status": "still-empty",
+      "rows": 0
+    },
+    {
+      "graph": "politics",
+      "qid": "aac1df8c-e1f5-4e40-b996-6bafa69aad5c",
+      "status": "fixed",
+      "rows": 4
+    }
+  ]
+}

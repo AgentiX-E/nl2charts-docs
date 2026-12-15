@@ -1,0 +1,61 @@
+{
+  "run": 49471864777,
+  "commit": "0498b084",
+  "model": "deepseek-chat",
+  "baseUrl": "https://api.deepseek.com/v1",
+  "artifact": "ux-live-reading",
+  "dataset": "ux-tickets",
+  "summary": {
+    "questions": 9,
+    "ok": 8,
+    "recovered": 1,
+    "failed": 0,
+    "correct": 9,
+    "incorrect": 0,
+    "unanswered": 0,
+    "accuracyPercent": 100.0,
+    "totalSteps": 10,
+    "medianSteps": 1,
+    "maxSteps": 2,
+    "totalToolCalls": 10,
+    "totalRetries": 1,
+    "totalAgentTurns": 19,
+    "totalProviderCalls": 29,
+    "totalPromptTokens": 45426,
+    "totalCompletionTokens": 1505,
+    "totalCachedPromptTokens": 39808,
+    "failurePathsSeen": [
+      "tool-error-retried",
+      "probe-missing-question",
+      "probe-refused-write",
+      "probe-unknown-tool",
+      "probe-no-model",
+      "probe-empty-catalog"
+    ]
+  },
+  "costYuan": 0.02486832,
+  "price": {
+    "inputPerM": 2,
+    "cachedPerM": 0.04,
+    "outputPerM": 8
+  },
+  "cachedShare": 0.8763263329370845,
+  "judge": {
+    "kind": "fixed gold, deterministic, zero model calls",
+    "rawArtifact": {
+      "correct": 8,
+      "incorrect": 1,
+      "incorrectIds": [
+        "t09-average-priority"
+      ],
+      "note": "the workflow judge regex accepted \"not numeric\" but not \"not a number\" / \"no average\"; the recorded r2 answer is a correct refusal"
+    },
+    "rejudged": {
+      "correct": 9,
+      "incorrect": 0,
+      "unanswered": 0,
+      "accuracyPercent": 100.0,
+      "note": "zero-call rejudge of the same recorded answers with the fixed REFUSAL pattern in eval/ux/gold.ts; regression test in test/ux-gold.test.ts"
+    }
+  }
+}

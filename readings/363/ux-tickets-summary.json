@@ -1,0 +1,59 @@
+{
+  "run": 49464075322,
+  "commit": "c5adcb6f",
+  "model": "deepseek-chat",
+  "baseUrl": "https://api.deepseek.com/v1",
+  "artifact": "ux-live-reading",
+  "dataset": "ux-tickets",
+  "summary": {
+    "questions": 9,
+    "ok": 9,
+    "recovered": 0,
+    "failed": 0,
+    "correct": 8,
+    "incorrect": 1,
+    "unanswered": 0,
+    "accuracyPercent": 88.89,
+    "totalSteps": 9,
+    "medianSteps": 1,
+    "maxSteps": 1,
+    "totalToolCalls": 9,
+    "totalRetries": 0,
+    "totalAgentTurns": 18,
+    "totalProviderCalls": 27,
+    "totalPromptTokens": 42051,
+    "totalCompletionTokens": 1223,
+    "totalCachedPromptTokens": 36864,
+    "failurePathsSeen": [
+      "probe-missing-question",
+      "probe-refused-write",
+      "probe-unknown-tool",
+      "probe-no-model",
+      "probe-empty-catalog"
+    ]
+  },
+  "costYuan": 0.02163256,
+  "price": {
+    "inputPerM": 2,
+    "cachedPerM": 0.04,
+    "outputPerM": 8
+  },
+  "cachedShare": 0.8766497824070771,
+  "judge": {
+    "kind": "fixed gold, deterministic, zero model calls",
+    "verdicts": {
+      "t01-count-tickets": "correct",
+      "t02-hours-by-team": "correct",
+      "t03-top-assignee": "correct",
+      "t04-average-hours-by-priority": "correct",
+      "t05-ada-tickets": "correct",
+      "t06-ada-high-priority": "correct",
+      "t07-bob-tickets": "correct",
+      "t08-bob-low-priority": "correct",
+      "t09-average-priority": "incorrect"
+    },
+    "incorrect": [
+      "t09-average-priority"
+    ]
+  }
+}

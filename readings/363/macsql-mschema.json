@@ -1,0 +1,93 @@
+{
+  "run": 49462063252,
+  "workflow": "bird-dev",
+  "head": "c5adcb6f",
+  "modelInput": "deepseek-chat",
+  "servedModels": [
+    "deepseek-flash"
+  ],
+  "split": "dev",
+  "judged": 1532,
+  "exported": 1534,
+  "arms": [
+    {
+      "arm": "macsql-prompt",
+      "passed": 997,
+      "total": 1532,
+      "accuracyPercent": 65.08,
+      "accuracy": 0.6507832898172323,
+      "wilson": {
+        "low": 0.6265608300178016,
+        "high": 0.6742514412476726
+      },
+      "strictPassed": 901,
+      "exactMatchRate": 0.5881201044386423,
+      "calls": {
+        "mean": 1,
+        "max": 1
+      },
+      "servedModels": {
+        "deepseek-flash": 1532
+      },
+      "promptTokensMean": 3694,
+      "cachedTokensMean": 3511,
+      "completionTokensMean": 229,
+      "promptCharsMean": {
+        "mean": 12623,
+        "max": 20439
+      }
+    },
+    {
+      "arm": "macsql-mschema",
+      "passed": 1011,
+      "total": 1532,
+      "accuracyPercent": 65.99,
+      "accuracy": 0.6599216710182768,
+      "wilson": {
+        "low": 0.6358253655553385,
+        "high": 0.6832179524534978
+      },
+      "strictPassed": 919,
+      "exactMatchRate": 0.5998694516971279,
+      "calls": {
+        "mean": 1,
+        "max": 1
+      },
+      "servedModels": {
+        "deepseek-flash": 1532
+      },
+      "promptTokensMean": 3552,
+      "cachedTokensMean": 3242,
+      "completionTokensMean": 226,
+      "promptCharsMean": {
+        "mean": 12643,
+        "max": 20591
+      }
+    }
+  ],
+  "paired": {
+    "baseline": "macsql-prompt",
+    "candidate": "macsql-mschema",
+    "promptOnly": 29,
+    "candidateOnly": 43,
+    "deltaPp": 0.9138,
+    "mcnemarExactP": 0.12491820036863882
+  },
+  "costCheck": {
+    "ok": true,
+    "promptRatio": 0.9615592853275582,
+    "baselineCachedShare": 0.9504602057390362,
+    "cachedShare": 0.9127252252252253,
+    "costRatio": 1.093754810899574,
+    "baselineYuan": 0.00233844,
+    "candidateYuan": 0.00255768
+  },
+  "criteria": {
+    "accuracy_ge_2pp_and_p_lt_0.05": false,
+    "calls_mean_unchanged_1.00": true,
+    "costCheck_passes": true,
+    "lossless_renderer_guard": true
+  },
+  "verdict": "retired",
+  "closedLever": "macsql-mschema"
+}
