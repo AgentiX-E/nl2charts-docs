@@ -1,0 +1,67 @@
+{
+  "round": 370,
+  "calls": 0,
+  "kind": "bird-next-mechanism-preregistration",
+  "status": "registered-not-dispatched",
+  "premise": "round 369 closed every zero-call axis on BIRD dev: 535/535 failures classify into closed shapes (error 23, empty 61, row-count 129, column-count 54, scale 0, values 268) and every populated shape maps to a closed lever; the next paid arm must introduce a generation-side mechanism rather than re-classify a residual bucket",
+  "closedGenerationLevers": [
+    "backbone-wide",
+    "cross-vendor",
+    "decoding-mode",
+    "synthetic-examples",
+    "corpus-compound",
+    "candidate-pool-width",
+    "selector-redesign",
+    "opensearch-mechanisms",
+    "askdata-demonstrations",
+    "macsql-mschema",
+    "values-rewrite",
+    "shape-rewrite",
+    "bird-error-rewrite"
+  ],
+  "measuredAndRetired": {
+    "repairTurn": "+1.31pp overall p=0.0245 but own share +0.39pp p=0.0703; second turn +0.98pp p=0.0627; not adopted",
+    "schemaFiltering": "select-prune -1.50pp; macsql-tokens-300/400/800 -15.01/-13.19/-15.73pp",
+    "hint": "inline+evidence-nolink vs inline+evidence -1.04pp p=0.1523",
+    "emptyResultTurn": "select-mixed+empty +0.59pp/+0.46pp; inline+evidence+empty estimated +0.75pp, never dispatched",
+    "mschema": "macsql-mschema +0.06pp p=0.1249, not adopted",
+    "sqlLikeFewShot": "inline+icl-cot vs inline+icl -0.78pp p=0.256; inline+evidence+icl-cot vs inline+evidence+icl +0.26pp p=0.744; free-form decompose -1.1pp",
+    "selfConsistency": "select-rule modal 60.97% vs shortest 63.71%; 64.17 vs 63.67 p=0.749; taken and lost",
+    "candidatePool": "9 candidates +0.40pp p=0.860; askdata-shape -8.09pp"
+  },
+  "proposal": {
+    "arm": "macsql-prompt-reasoning",
+    "parent": "macsql-prompt",
+    "mechanism": "SQL-Like eight-label working-note block requested in the reply before the ```sql block, appended to the shipped MAC-SQL prompt (same card width 400, linking off, repairs 0, SQLite, one call per case)",
+    "format": "working notes are not executed; the final ```sql block remains a single SELECT",
+    "question": "does asking for the eight-label working notes (Intent/Tables/Joins/Filters/Group/Order/Limit) inside the shipped prompt raise BIRD dev execution accuracy over macsql-prompt?",
+    "whyUnmeasured": "the format was measured twice in the few-shot position (null) and the free-form step variant lost; the in-reply working-note position on the shipped recipe has never been dispatched, and the registered arm inline+reasoning sits on a weaker parent (inline+evidence, 61.10%) rather than the shipped recipe",
+    "prior": "weak: two null positions and one negative free-form variant; the mechanism's only claim is that the format constrains generation before the statement instead of after a retrieval hit"
+  },
+  "design": {
+    "split": "dev",
+    "questions": 1532,
+    "arms": ["macsql-prompt", "macsql-prompt-reasoning"],
+    "paired": "both arms in one artifact, exact McNemar on discordant pairs",
+    "callsPerCase": 1,
+    "tokenGuard": {
+      "criterion": "PROMPT_COST_CRITERION in eval/bird/spend.ts",
+      "maxPromptRatio": 1.2,
+      "maxCostRatio": 1.5,
+      "maxCachedDrop": 0.1
+    },
+    "cost": {
+      "perCaseCny": 0.0025,
+      "rawCny": 7.66,
+      "safetyFactor": 1.5,
+      "budgetCny": 11.49
+    }
+  },
+  "bars": [
+    "criterion 1: >= +1.0pp (>= 16 of 1,532) over macsql-prompt with exact McNemar p < 0.05",
+    "criterion 2: no extra model call per case and token guard passes (maxPromptRatio 1.2, maxCostRatio 1.5, maxCachedDrop 0.1)",
+    "criterion 3: the four non-error failure shapes (values, row-count, column-count, empty) do not regress by more than 1.0pp each",
+    "criterion 4: if criterion 1 fails the mechanism retires as sql-like-prompt in closed-levers with no second arm; if it passes, a second confirmatory dispatch is required before shipment"
+  ],
+  "decision": "no dispatch this round; requires explicit budget approval"
+}

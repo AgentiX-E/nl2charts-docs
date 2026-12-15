@@ -1,0 +1,106 @@
+{
+  "round": 370,
+  "calls": 0,
+  "kind": "text2sparql-small-buckets",
+  "corpus": "Spider4SPARQL dev (1,034 questions)",
+  "sourceRun": 48946348339,
+  "instrument": "eval/text2sparql/small-gap.ts",
+  "criterion": "round 370 gate: zero-call edit reaching >= 11 questions (+1.0pp of 1,034) without losses; otherwise close",
+  "reading": {
+    "corpus": "eval/.cache/spider4sparql/dev.json",
+    "answers": "eval/out/sparql4-arm-vocabulary.json",
+    "answersDigest": {
+      "algorithm": "sha256",
+      "hex": "95c2fa6b87661429e9ec0b0bae1aec114938d3c2d465caffe47c1c73bfab5942",
+      "bytes": 512287
+    },
+    "asked": 1034,
+    "scored": 1034,
+    "baseline": {
+      "equal": 687,
+      "values-differ": 66,
+      "row-count-differs": 85,
+      "answer-returned-nothing": 49,
+      "duplicates-differ": 8,
+      "columns-reordered": 41,
+      "columns-projection:gold-more": 19,
+      "answer-would-not-run:other": 11,
+      "columns-projection:model-more": 33,
+      "columns-differ": 29,
+      "gold-would-not-run": 6
+    },
+    "target": {
+      "duplicates-differ": 8,
+      "gold-would-not-run": 6
+    },
+    "duplicateClasses": {
+      "distinct-missing": 4,
+      "distinct-extra": 3,
+      "neither-distinct": 1,
+      "both-distinct": 0
+    },
+    "goldFailures": {
+      "stopped": 6,
+      "refused": 0
+    },
+    "rules": [
+      {
+        "rule": "add-distinct",
+        "kind": "deterministic",
+        "changed": 925,
+        "wins": 5,
+        "losses": 14,
+        "winsByBaseline": {
+          "duplicates-differ": 5
+        }
+      },
+      {
+        "rule": "drop-distinct",
+        "kind": "deterministic",
+        "changed": 109,
+        "wins": 3,
+        "losses": 31,
+        "winsByBaseline": {
+          "duplicates-differ": 3
+        }
+      },
+      {
+        "rule": "oracle-gold-distinct",
+        "kind": "ceiling",
+        "changed": 7,
+        "wins": 7,
+        "losses": 0,
+        "winsByBaseline": {
+          "duplicates-differ": 7
+        }
+      },
+      {
+        "rule": "oracle-distinct-choice",
+        "kind": "ceiling",
+        "changed": 8,
+        "wins": 8,
+        "losses": 0,
+        "winsByBaseline": {
+          "duplicates-differ": 8
+        }
+      }
+    ],
+    "decision": {
+      "bar": 11,
+      "bestRule": "add-distinct",
+      "bestWins": 5,
+      "bestLosses": 14,
+      "recoverable": 8,
+      "closes": true
+    }
+  },
+  "budgetProbe": {
+    "statementMs": 120000,
+    "probed": [
+      765,
+      766
+    ],
+    "result": "both gold statements still stopped at 120s (4x the 30s budget); answers executed with 1 row, equal false"
+  },
+  "conclusion": "Both remaining buckets close without spend: duplicates-differ 8 is below the 11-question bar even under the 8/8 oracle-distinct-choice ceiling, and add-distinct/drop-distinct win 5/3 while losing 14/31; gold-would-not-run 6 are all gold-statement timeouts at 30s, decided before the answer is read, not model-fixable. duplicates-rewrite registered in closed-levers (21/21)."
+}

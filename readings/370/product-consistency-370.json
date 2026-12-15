@@ -1,0 +1,45 @@
+{
+  "round": 370,
+  "calls": 0,
+  "kind": "product-combination-consistency",
+  "shippedRecipe": {
+    "constant": "SHIPPED_SQL",
+    "source": "packages/ai/src/recipe.ts",
+    "name": "shipped-sql",
+    "arm": "macsql-prompt",
+    "template": "macsql-bird",
+    "schemaLines": 400,
+    "linking": false,
+    "repairs": 0,
+    "dialects": ["SQLite"],
+    "reading": {
+      "run": 44991167518,
+      "passed": 1010,
+      "total": 1532,
+      "accuracyPct": 65.93,
+      "assembledPassed": 980,
+      "assembledAccuracyPct": 63.97,
+      "paired": "119:89",
+      "deltaPp": 1.96,
+      "p": 0.0441,
+      "tokensPerCase": 134
+    },
+    "sameSource": [
+      "eval/bird/shipment.json",
+      "docs/benchmarks.md",
+      "docs/guide/66-shipping-the-measured-combination.md",
+      "packages/ai/test/recipe.test.ts",
+      "test/graph-recipe-parity.test.ts"
+    ]
+  },
+  "documentation": {
+    "guide66Gap": "guide 66 covered the graph recipe and SqlRecipe.repairs but not the shipped SQL recipe's BIRD dev reading",
+    "guide66Fix": "added a paragraph citing run 44991167518 (1,010/1,532 = 65.93% vs assembled 980 = 63.97%, paired 119:89, +1.96pp, p = 0.0441, 134 tokens/case)",
+    "readmeText2CypherHeadline": "84.24% (1,978/2,348 against 80.88%), agrees with guide 66",
+    "readmeGuideLinks": {
+      "unique": 76,
+      "occurrences": 79,
+      "missing": []
+    }
+  }
+}
