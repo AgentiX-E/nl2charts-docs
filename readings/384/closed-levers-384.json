@@ -1,0 +1,13 @@
+{
+  "round": 384,
+  "registered": 23,
+  "total": 23,
+  "added": [
+    {
+      "id": "join-path-hint",
+      "domain": "text2sql",
+      "evidence": "49798399498; eval/baseline/bird-join-path-dev.json",
+      "reason": "Pre-registered in round 383 and dispatched on dev 1,532 (run 49798399498): 982 against 995, -0.85pp (43 won, 56 lost, net -13), exact McNemar p = 0.2276. Accuracy bar failed; budget bar passed (1 call/case, prompt 1.01x, cached 95.1% -> 94.3%, bill 1.01x); shape bar passed (values +0.20pp, row-count 0.00pp, column-count +0.26pp, empty 0.00pp). Retired with no second arm."
+    }
+  ]
+}

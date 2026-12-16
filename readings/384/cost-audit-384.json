@@ -1,0 +1,66 @@
+{
+  "round": 384,
+  "calls": 3064,
+  "kind": "single-paired-dev-dispatch-reading",
+  "run": "49798399498",
+  "commit": "6c29132da474329400dd3257a5f1532c339e9331",
+  "split": "dev",
+  "questions": 1532,
+  "model": "deepseek-chat",
+  "served": [
+    "deepseek-flash"
+  ],
+  "arms": [
+    {
+      "arm": "macsql-prompt",
+      "correct": 995,
+      "total": 1532,
+      "accuracyPct": 64.95,
+      "promptTokens": 3692,
+      "cachedTokens": 3511,
+      "completionTokens": 228,
+      "yuanPerCase": 0.00232644,
+      "yuanTotal": 3.5641060799999997
+    },
+    {
+      "arm": "join-path-hint",
+      "correct": 982,
+      "total": 1532,
+      "accuracyPct": 64.1,
+      "promptTokens": 3718,
+      "cachedTokens": 3507,
+      "completionTokens": 223,
+      "yuanPerCase": 0.00234628,
+      "yuanTotal": 3.5945009599999995
+    }
+  ],
+  "dispatch": {
+    "projectedYuan": 10.72,
+    "acceptCostYuan": 11.49,
+    "listPriceUpperBoundYuan": 7.15860704,
+    "costRatio": 1.008528051443407,
+    "promptRatio": 1.0070422535211268,
+    "cachedShare": {
+      "left": 0.9509750812567714,
+      "right": 0.943249058633674
+    },
+    "priceBasis": "deepseek-flash list price (input 2, cached 0.04, output 8 yuan per million tokens), peak-hour cache-miss column, an upper bound"
+  },
+  "verdict": {
+    "verdict": "close",
+    "action": "close-lever",
+    "lever": "join-path-hint",
+    "wins": 43,
+    "losses": 56,
+    "net": -13,
+    "deltaPp": -0.8485639686684074,
+    "p": 0.22762615711006742,
+    "accuracyBar": "FAIL",
+    "budgetBar": "PASS",
+    "shapesBar": "PASS"
+  },
+  "controls": {
+    "joinPathBlocks": 1176,
+    "surveyPredictedCases": 1178
+  }
+}
