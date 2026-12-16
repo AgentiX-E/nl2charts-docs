@@ -1,0 +1,50 @@
+{
+  "round": 387,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow",
+    "correct": 1978,
+    "total": 2348,
+    "pct": 84.24,
+    "run": 49479122908
+  },
+  "preregistration": {
+    "candidate": "capped two-hop relationship path block",
+    "dispatched": true,
+    "run": 49828321357,
+    "verdict": "close",
+    "retiredLever": "two-hop-path-block"
+  },
+  "totalClosedLevers": 24,
+  "closedByDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "readmeGuideLinks": {
+    "unique": 85,
+    "missing": []
+  },
+  "readmeSymbols": 994,
+  "apiExports": {
+    "symbols": 994,
+    "packages": 9
+  },
+  "bundleBudget": {
+    "ai": {
+      "before": 179000,
+      "after": 180000,
+      "measured": 179786
+    }
+  },
+  "headline": "84.24% (1,978/2,348) shipped; path-block arm 82.92% retired",
+  "consistent": true
+}

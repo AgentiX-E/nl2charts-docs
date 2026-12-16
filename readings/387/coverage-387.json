@@ -1,0 +1,78 @@
+{
+  "round": 387,
+  "main": {
+    "files": 446,
+    "tests": "12070 passed | 35 skipped",
+    "statements": {
+      "pct": 99.48,
+      "covered": 16259,
+      "total": 16343
+    },
+    "lines": {
+      "pct": 99.48,
+      "covered": 16259,
+      "total": 16343
+    },
+    "branches": {
+      "pct": 97.72,
+      "covered": 8710,
+      "total": 8913
+    },
+    "functions": {
+      "pct": 99.6,
+      "covered": 1016,
+      "total": 1020
+    },
+    "localResidualLines": 84,
+    "localResidualBreakdown": {
+      "liveServer": 84,
+      "defensive": 0,
+      "defensiveFiles": []
+    },
+    "ciStatements": {
+      "run": 49837238753,
+      "covered": 16343,
+      "total": 16343,
+      "pct": 100.0,
+      "uncoveredLines": []
+    },
+    "ciLines": {
+      "pct": 100.0,
+      "covered": 16343,
+      "total": 16343
+    },
+    "ciBranches": {
+      "pct": 97.99,
+      "covered": 8795,
+      "total": 8975
+    },
+    "ciFunctions": {
+      "pct": 99.9,
+      "covered": 1019,
+      "total": 1020
+    }
+  },
+  "eval": {
+    "files": 251,
+    "lines": 99.67,
+    "statements": 99.67,
+    "functions": 100,
+    "branches": 98.66,
+    "pathGap": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100
+    },
+    "graphPaths": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100
+    },
+    "newTests": {
+      "graphPaths": 7,
+      "twoHopPrereg": 3
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "round": 387,
+  "domain": "text2cypher",
+  "lever": "two-hop-path-block",
+  "wiringCheck": {
+    "renderedBlockMatchesPricing": true,
+    "promptDeltaEqualsBlockCharsPlusNewline": true,
+    "perGraphBlockChars": {
+      "movie": 0,
+      "politics": 575,
+      "fictional_character": 543,
+      "geography": 459,
+      "company": 502,
+      "nba": 428,
+      "flight_accident": 197
+    },
+    "moviePromptByteIdentical": true,
+    "sparqlRefused": true,
+    "conclusion": "No wiring or rendering bug: the prompt delta is exactly the pre-registered block plus one newline; movie has no two-hop chain and received an identical prompt."
+  },
+  "coverageSplit": {
+    "covered": {
+      "questions": 254,
+      "won": 7,
+      "lost": 14,
+      "both": 201,
+      "neither": 32
+    },
+    "uncovered": {
+      "questions": 2094,
+      "won": 40,
+      "lost": 64,
+      "both": 1699,
+      "neither": 291
+    },
+    "movieIdenticalPrompt": {
+      "questions": 401,
+      "won": 5,
+      "lost": 5
+    },
+    "byGraph": {
+      "geography": {
+        "coveredLost": 2,
+        "coveredWon": 3,
+        "uncoveredLost": 11,
+        "uncoveredWon": 1
+      },
+      "company": {
+        "coveredLost": 10,
+        "coveredWon": 2,
+        "uncoveredLost": 13,
+        "uncoveredWon": 2
+      },
+      "fictional_character": {
+        "coveredLost": 2,
+        "coveredWon": 1,
+        "uncoveredLost": 18,
+        "uncoveredWon": 11
+      },
+      "politics": {
+        "coveredLost": 0,
+        "coveredWon": 1,
+        "uncoveredLost": 10,
+        "uncoveredWon": 16
+      },
+      "nba": {
+        "coveredLost": 0,
+        "coveredWon": 0,
+        "uncoveredLost": 5,
+        "uncoveredWon": 1
+      },
+      "flight_accident": {
+        "coveredLost": 0,
+        "coveredWon": 0,
+        "uncoveredLost": 2,
+        "uncoveredWon": 4
+      }
+    }
+  },
+  "interpretation": "The block did not convert its 39 covered failures (7 won / 14 lost on covered questions) and coincided with net losses on 2,094 uncovered questions (40 won / 64 lost); the identical-prompt movie graph moved 5/5, showing run-to-run endpoint variance contributes but is far below the significant -1.32pp effect. Adding schema path text without a question-conditioned filter raises prompt length on six graphs and distracts more than it teaches.",
+  "nextDirection": "No further suffix-prompt block on the shipped prompt; next Text2Cypher mechanism must reduce prompt distraction or add a deterministic rewrite/candidate selection priced by zero-call replay before another paid dispatch."
+}

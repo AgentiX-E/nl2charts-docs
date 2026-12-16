@@ -1,0 +1,47 @@
+{
+  "round": 387,
+  "kind": "paid-dispatch",
+  "calls": "one graph-real dispatch: 7 shards x 2,348 questions x 3 samples",
+  "run": 49828321357,
+  "commit": "cd8f101587cd4d4dd50252a71cdfd3eb162aeb64",
+  "workflow": "graph-real",
+  "paidYuan": 18.5326,
+  "projectedYuan": 16.79,
+  "hardCapYuan": 25.18,
+  "baseline": {
+    "run": 49479122908,
+    "correct": 1978,
+    "total": 2348,
+    "pct": 84.24,
+    "yuan": 16.7852,
+    "promptTokens": 6240957,
+    "completionTokens": 537913,
+    "cachedPromptTokens": 4336792
+  },
+  "candidate": {
+    "correct": 1947,
+    "total": 2348,
+    "pct": 82.92,
+    "yuan": 18.5326,
+    "promptTokens": 7109924,
+    "completionTokens": 539093,
+    "cachedPromptTokens": 5270653
+  },
+  "ratios": {
+    "promptTokens": 1.1392,
+    "bill": 1.1041,
+    "cachedShareBaseline": 0.6949,
+    "cachedShareCandidate": 0.7413
+  },
+  "budgetBar": "passed (prompt <= 1.20x, cache drop <= 10pp, bill <= 1.50x)",
+  "accuracyBar": "failed (-1.32pp, p = 0.00705)",
+  "closedLevers": 24,
+  "otherPaidArms": 0,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "run": 44991167518
+  }
+}

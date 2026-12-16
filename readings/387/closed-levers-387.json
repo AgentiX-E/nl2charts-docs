@@ -1,0 +1,12 @@
+{
+  "round": 387,
+  "registered": 24,
+  "total": 24,
+  "added": [
+    {
+      "id": "two-hop-path-block",
+      "domain": "text2cypher",
+      "evidence": "49828321357; eval/baseline/cypher-two-hop-paths.json"
+    }
+  ]
+}
