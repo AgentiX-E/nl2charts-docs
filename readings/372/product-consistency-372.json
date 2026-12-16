@@ -1,0 +1,24 @@
+{
+  "round": 372,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 134,
+    "run": 44991167518
+  },
+  "sources": [
+    "eval/bird/shipment.json",
+    "docs/guide/66-shipping-the-measured-combination.md",
+    "docs/guide/05-natural-language.md",
+    "README.md",
+    "docs/benchmarks.md"
+  ],
+  "readmeGuideLinks": {
+    "unique": 85,
+    "missing": []
+  },
+  "text2cypherHeadline": "84.24% (1,978/2,348) vs 80.88% (151 won, 72 lost, p = 1.31e-7)",
+  "consistent": true
+}
