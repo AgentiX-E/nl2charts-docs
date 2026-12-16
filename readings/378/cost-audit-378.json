@@ -1,0 +1,26 @@
+{
+  "round": 378,
+  "calls": 0,
+  "kind": "promotion-seam-reasoning-lever",
+  "finding": "SqlRecipe and resolvePrompt could not express the reasoning: 'sql-like' lever that is the only difference between the pre-registered macsql-prompt-reasoning arm and SHIPPED_SQL; promoting the arm after its pre-registered bars passed would have required editing the seam at promotion time and could have silently diverged from the measured prompt",
+  "change": "SqlRecipe gains optional reasoning, resolvePrompt forwards it into PromptOptions (the existing assertTemplateCarries check refuses it on any skeleton without a slot); both shipped recipes leave it unset so their prompts are byte-identical; 3 contract tests pin recipe-to-arm prompt identity, shipped recipes without the lever, and the refusal on a non-carrying template",
+  "tests": {
+    "recipe": 3,
+    "totalAdded": 3
+  },
+  "preregDispatchSpendGuard": {
+    "command": "tsx eval/bird/spend.ts --model deepseek-chat --limit 3068 --arms macsql-prompt,macsql-prompt-reasoning",
+    "verdict": "ok",
+    "perCase": 0.0016,
+    "calls": 3068,
+    "safety": 1.5,
+    "projectedYuan": 7.46,
+    "budgetYuan": 10.0,
+    "preregistrationCeilingYuan": 11.49,
+    "basis": {
+      "arm": "macsql-prompt+repair",
+      "run": 45866761911,
+      "cases": 3064
+    }
+  }
+}
