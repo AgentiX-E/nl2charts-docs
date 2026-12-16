@@ -1,0 +1,44 @@
+{
+  "round": 382,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 134,
+    "run": 44991167518
+  },
+  "readmeGuideLinks": {
+    "unique": 85,
+    "missing": []
+  },
+  "readmeSymbols": 988,
+  "text2cypherHeadline": "84.24% (1,978/2,348) vs 80.88%",
+  "preregVerdict": {
+    "run": "49772626932",
+    "commit": "e7733c825d832cf9e2536b703d3944556b107c1d",
+    "left": "macsql-prompt",
+    "right": "macsql-prompt-reasoning",
+    "leftCorrect": 993,
+    "rightCorrect": 1006,
+    "deltaPp": 0.85,
+    "p": 0.3531,
+    "verdict": "close",
+    "action": "close-lever",
+    "lever": "sql-like-prompt",
+    "bars": {
+      "accuracy": false,
+      "budget": true,
+      "shapes": true
+    },
+    "shapes": {
+      "values": -1.17,
+      "row-count": 0.0,
+      "column-count": -0.65,
+      "empty": 0.0
+    },
+    "frozenReading": "eval/baseline/bird-reasoning-dev.json",
+    "closedLeverRegistered": true
+  },
+  "consistent": true
+}

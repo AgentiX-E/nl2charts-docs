@@ -1,0 +1,65 @@
+{
+  "round": 382,
+  "calls": 3068,
+  "kind": "preregistered-bird-working-note-dev-dispatch",
+  "run": "49772626932",
+  "workflow": "bird-dev",
+  "commit": "e7733c825d832cf9e2536b703d3944556b107c1d",
+  "split": "dev",
+  "questions": 1532,
+  "model": "deepseek-chat",
+  "served": [
+    "deepseek-flash"
+  ],
+  "arms": [
+    {
+      "arm": "macsql-prompt",
+      "passed": 993,
+      "accuracyPct": 64.82,
+      "callsMean": 1,
+      "promptTokens": 3694,
+      "cachedTokens": 3511,
+      "completionTokens": 228,
+      "cachedSharePct": 95.05,
+      "yuanPerCase": 0.0023304,
+      "yuanTotal": 3.57
+    },
+    {
+      "arm": "macsql-prompt-reasoning",
+      "passed": 1006,
+      "accuracyPct": 65.67,
+      "callsMean": 1,
+      "promptTokens": 3838,
+      "cachedTokens": 3546,
+      "completionTokens": 117,
+      "cachedSharePct": 92.39,
+      "yuanPerCase": 0.0016618,
+      "yuanTotal": 2.55
+    }
+  ],
+  "projectedYuan": 7.46,
+  "actualYuan": 6.12,
+  "savedVsProjectionYuan": 1.34,
+  "guard": {
+    "verdict": "ok",
+    "budgetYuan": 10.0,
+    "acceptCostYuan": 11.49,
+    "perCaseYuan": 0.0016,
+    "safety": 1.5,
+    "basisArm": "macsql-prompt+repair",
+    "basisRun": 45866761911
+  },
+  "paired": {
+    "wins": 90,
+    "losses": 77,
+    "net": 13,
+    "deltaPp": 0.85,
+    "p": 0.3531
+  },
+  "preregVerdict": "close",
+  "retiredLever": "sql-like-prompt",
+  "budgetPassed": true,
+  "shapeBarPassed": true,
+  "accuracyBarPassed": false,
+  "driftNote": "Same-run baseline 993/1532 = 64.82% against canonical 1010/1532 = 65.93% (run 44991167518) and 65.08% (run 49462063252), consistent with the known same-arm dispatch displacement; the verdict rests on the paired delta inside one artifact. Completion tokens a case moved from 134 in shipment.json to 228 at the same served model name; the budget bar prices the run as spent."
+}
