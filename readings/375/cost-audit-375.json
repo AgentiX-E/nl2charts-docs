@@ -1,0 +1,45 @@
+{
+  "round": 375,
+  "calls": 0,
+  "kind": "embedding-cache-boundary-and-eval-reuse-audit",
+  "bugFound": {
+    "location": "packages/ai/src/embedding.ts withEmbeddingCache",
+    "behaviour": "the result mapping read vectors back out of the bounded LRU after the batch was stored; a single request with more distinct texts than maxEntries evicted early entries while the same call was still filling and returned undefined at those positions, which would make cosine throw downstream",
+    "reproduction": "red-first test: maxEntries 2 with texts [alpha, beta, gamma] returned a vector list whose first element was undefined",
+    "fix": "resolve the call's vectors from a per-call Map (hits plus newly stored vectors) before returning, then let the LRU bound govern later calls; order, duplicates and dimensions unchanged",
+    "tests": "packages/ai/test/embedding.test.ts BUG GUARD (batch larger than bound returns every vector; oldest evicted and re-embedded on the next call)"
+  },
+  "evalReuse": {
+    "finding": "runPricing and runPartialCoverage rebuild a profile semantic index per question, so every question over the same database re-embedded the whole vocabulary text set",
+    "fix": "both run functions wrap the injected provider once per run with withEmbeddingCache; each vocabulary text is sent once per run and the report is byte-identical to the uncached run",
+    "locations": [
+      "eval/bird/value-pricing.ts runPricing",
+      "eval/bird/partial-coverage.ts runPartialCoverage"
+    ],
+    "tests": [
+      "test/value-pricing.test.ts: two questions over one database embed each vocabulary text once and produce the same report",
+      "test/partial-coverage.test.ts: same reuse and identical report"
+    ]
+  },
+  "tests": {
+    "embedding": 1,
+    "valuePricing": 1,
+    "partialCoverage": 1,
+    "totalAdded": 3
+  },
+  "preregDispatchSpendGuard": {
+    "command": "tsx eval/bird/spend.ts --model deepseek-chat --limit 3068 --arms macsql-prompt,macsql-prompt-reasoning",
+    "verdict": "ok",
+    "perCase": 0.0016,
+    "calls": 3068,
+    "safety": 1.5,
+    "projectedYuan": 7.46,
+    "budgetYuan": 10.0,
+    "preregistrationCeilingYuan": 11.49,
+    "basis": {
+      "arm": "macsql-prompt+repair",
+      "run": 45866761911,
+      "cases": 3064
+    }
+  }
+}
