@@ -1,0 +1,30 @@
+{
+  "round": 379,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 134,
+    "run": 44991167518
+  },
+  "readmeGuideLinks": {
+    "unique": 85,
+    "missing": []
+  },
+  "readmeSymbols": 988,
+  "text2cypherHeadline": "84.24% (1,978/2,348) vs 80.88%",
+  "promotionSeam": {
+    "recipeReasoningLever": true,
+    "shippedPromptUnchanged": true,
+    "preflight": {
+      "arm": "macsql-prompt-reasoning",
+      "devCases": 1534,
+      "identical": 1534,
+      "minidevCases": 500,
+      "identicalMinidev": 500,
+      "calls": 0
+    }
+  },
+  "consistent": true
+}

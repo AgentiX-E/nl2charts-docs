@@ -1,0 +1,33 @@
+{
+  "round": 379,
+  "calls": 0,
+  "kind": "promotion-preflight",
+  "finding": "The pre-registered macsql-prompt-reasoning arm could be stated as a recipe after round 378, but nothing compared the candidate recipe prompt with the arm prompt before promotion; a mismatch would have been discovered only on the commit that moved the product",
+  "change": "eval/bird/recipe.ts resolves recipes through resolvePrompt with the recipe as a parameter and runs PROMOTION_CANDIDATES through the same per-case buildAskMessages comparison as the shipped reading; pnpm bench:bird:recipe prints both readings with zero model calls and exits non-zero if either differs",
+  "tests": {
+    "recipe": 6,
+    "totalAdded": 6
+  },
+  "promotionPreflight": {
+    "arm": "macsql-prompt-reasoning",
+    "candidate": "SHIPPED_SQL + reasoning: sql-like",
+    "minidev": { "cases": 500, "identical": 500 },
+    "dev": { "cases": 1534, "identical": 1534 },
+    "calls": 0
+  },
+  "preregDispatchSpendGuard": {
+    "command": "tsx eval/bird/spend.ts --model deepseek-chat --limit 3068 --arms macsql-prompt,macsql-prompt-reasoning",
+    "verdict": "ok",
+    "perCase": 0.0016,
+    "calls": 3068,
+    "safety": 1.5,
+    "projectedYuan": 7.46,
+    "budgetYuan": 10.0,
+    "preregistrationCeilingYuan": 11.49,
+    "basis": {
+      "arm": "macsql-prompt+repair",
+      "run": 45866761911,
+      "cases": 3064
+    }
+  }
+}
