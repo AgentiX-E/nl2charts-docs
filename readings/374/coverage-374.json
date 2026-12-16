@@ -1,0 +1,53 @@
+{
+  "round": 374,
+  "main": {
+    "files": 438,
+    "tests": "11916 passed | 35 skipped",
+    "statements": {
+      "pct": 99.44,
+      "covered": 16196,
+      "total": 16286
+    },
+    "lines": {
+      "pct": 99.44,
+      "covered": 16196,
+      "total": 16286
+    },
+    "branches": {
+      "pct": 97.69,
+      "covered": 8658,
+      "total": 8862
+    },
+    "functions": {
+      "pct": 99.6,
+      "covered": 1013,
+      "total": 1017
+    },
+    "localResidualLines": 90,
+    "localResidualBreakdown": {
+      "liveServer": 84,
+      "defensive": 6,
+      "defensiveFiles": [
+        "packages/core/src/guard.ts",
+        "packages/core/src/semantic/plan.ts"
+      ]
+    },
+    "ciStatements": {
+      "run": 49704542400,
+      "covered": 16220,
+      "total": 16226,
+      "pct": 99.96,
+      "uncoveredLines": [
+        "packages/core/src/guard.ts",
+        "packages/core/src/semantic/plan.ts"
+      ]
+    }
+  },
+  "eval": {
+    "files": 245,
+    "lines": 99.68,
+    "statements": 99.68,
+    "functions": 100,
+    "branches": 98.65
+  }
+}

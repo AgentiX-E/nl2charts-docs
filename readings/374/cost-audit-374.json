@@ -1,0 +1,47 @@
+{
+  "round": 374,
+  "calls": 0,
+  "kind": "llm-cost-minimization-audit",
+  "finding": "createPipeline passed recallProvider directly into resolveExtraLinked, so vectorLinkedColumns re-embedded every schema column with purpose retrieval-document on every ask; identical bytes over an unchanged schema, no ranking change, repeated token and quota spend",
+  "fix": {
+    "function": "withEmbeddingCache",
+    "location": "packages/ai/src/embedding.ts",
+    "wiredIn": "packages/ai/src/pipeline.ts (one cache per createPipeline instance)",
+    "behaviour": [
+      "identical texts within a batch embedded once and returned at each original position",
+      "later asks send only uncached texts and report only that call's usage; all-hit asks omit usage",
+      "bounded LRU cache, default 4096 texts, maxEntries validated",
+      "provider failure is not cached; empty batch forwarded",
+      "short vector list from a provider refused"
+    ],
+    "publicApi": "gate:exports 986 -> 988 symbols (withEmbeddingCache, EmbeddingCacheOptions)"
+  },
+  "auditedNoChange": [
+    "shipped BIRD arm: 1 call/case, 134 tokens/case, prompt prefix cache order preserved",
+    "repair/audit/interpret/plan turns are opt-in",
+    "chart advisor: 96-token cap on chat endpoints",
+    "judge cache key covers model/decode/cap/temperature; workflow key includes model and think mode",
+    "spend guard: 1.5x safety multiple, workflow passes calls = questions x arms",
+    "bill/price: cache-hit price clamped, reasoning tokens not double charged"
+  ],
+  "tests": {
+    "embedding": 8,
+    "pipelineRecall": 1,
+    "totalAdded": 9
+  },
+  "preregDispatchSpendGuard": {
+    "command": "tsx eval/bird/spend.ts --model deepseek-chat --limit 3068 --arms macsql-prompt,macsql-prompt-reasoning",
+    "verdict": "ok",
+    "perCase": 0.0016,
+    "calls": 3068,
+    "safety": 1.5,
+    "projectedYuan": 7.46,
+    "budgetYuan": 10.0,
+    "preregistrationCeilingYuan": 11.49,
+    "basis": {
+      "arm": "macsql-prompt+repair",
+      "run": 45866761911,
+      "cases": 3064
+    }
+  }
+}
