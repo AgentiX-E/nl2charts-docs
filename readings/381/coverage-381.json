@@ -1,0 +1,63 @@
+{
+  "round": 381,
+  "main": {
+    "files": 438,
+    "tests": "11943 passed | 35 skipped",
+    "statements": {
+      "pct": 99.48,
+      "covered": 16202,
+      "total": 16286
+    },
+    "lines": {
+      "pct": 99.48,
+      "covered": 16202,
+      "total": 16286
+    },
+    "branches": {
+      "pct": 97.71,
+      "covered": 8665,
+      "total": 8868
+    },
+    "functions": {
+      "pct": 99.6,
+      "covered": 1013,
+      "total": 1017
+    },
+    "localResidualLines": 84,
+    "localResidualBreakdown": {
+      "liveServer": 84,
+      "defensive": 0,
+      "defensiveFiles": []
+    },
+    "ciStatements": {
+      "run": 49766149019,
+      "covered": 16286,
+      "total": 16286,
+      "pct": 100.0,
+      "uncoveredLines": []
+    },
+    "ciBranches": {
+      "pct": 97.98,
+      "covered": 8750,
+      "total": 8930
+    },
+    "ciFunctions": {
+      "pct": 99.9,
+      "covered": 1016,
+      "total": 1017
+    }
+  },
+  "eval": {
+    "files": 245,
+    "lines": 99.68,
+    "statements": 99.68,
+    "functions": 100,
+    "branches": 98.65,
+    "recipe": {
+      "lines": 99.2,
+      "statements": 99.2,
+      "functions": 100,
+      "branches": 98.66
+    }
+  }
+}

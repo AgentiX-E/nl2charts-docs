@@ -1,0 +1,34 @@
+{
+  "round": 381,
+  "calls": 0,
+  "kind": "promotion-preflight-lever-gap",
+  "finding": "The round 379/380 promotion preflight compared only rendered message bytes, so (1) a candidate recipe differing on repairs, the repair-turn budget spent after a refused statement, passed as identical on every case and (2) compareCase passed schemaLines: BIRD_SCHEMA_LINES as a payload override, masking a recipe that declared a different card width; runPromotion also did not check recipe.arm === candidate.arm and main ignored candidate problems in its exit code",
+  "change": "eval/bird/recipe.ts adds compareLevers(arm, recipe) checking repairs against the arm and schemaLines against BIRD_SCHEMA_LINES; compareCase resolves the recipe at its own width without the override; runRecipe and runPromotion report lever mismatches in problems; runPromotion reports a recipe arm that disagrees with the candidate; promotionLines prints problems and drops the clean sentence when any exist; main accepts an optional candidate list and exits non-zero on prompt differences or lever problems",
+  "tests": {
+    "birdRecipe": 7,
+    "totalAdded": 7
+  },
+  "promotionPreflight": {
+    "arm": "macsql-prompt-reasoning",
+    "candidate": "SHIPPED_SQL + reasoning: sql-like + supersedes: ['macsql-prompt']",
+    "minidev": { "cases": 500, "identical": 500 },
+    "dev": { "cases": 1534, "identical": 1534 },
+    "levers": "repairs 0, schemaLines 400 agree",
+    "calls": 0
+  },
+  "preregDispatchSpendGuard": {
+    "command": "tsx eval/bird/spend.ts --model deepseek-chat --limit 3068 --arms macsql-prompt,macsql-prompt-reasoning",
+    "verdict": "ok",
+    "perCase": 0.0016,
+    "calls": 3068,
+    "safety": 1.5,
+    "projectedYuan": 7.46,
+    "budgetYuan": 10.0,
+    "preregistrationCeilingYuan": 11.49,
+    "basis": {
+      "arm": "macsql-prompt+repair",
+      "run": 45866761911,
+      "cases": 3064
+    }
+  }
+}
