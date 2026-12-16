@@ -1,0 +1,33 @@
+{
+  "round": 385,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "preregistrations": {
+    "text2sparql": {
+      "candidate": "two-hop join path block",
+      "dispatched": false,
+      "decision": "not-dispatched",
+      "reason": "ceiling 10 net wins < 11 bar; type hint already shipped (59/59)"
+    },
+    "text2cypher": {
+      "candidate": "capped two-hop relationship path block",
+      "dispatched": false,
+      "decision": "not-dispatched",
+      "reason": "type/endpoint hint already shipped (18/18); five of seven schemas missing from cache"
+    }
+  },
+  "totalClosedLevers": 23,
+  "readmeGuideLinks": {
+    "unique": 85,
+    "missing": []
+  },
+  "readmeSymbols": 988,
+  "text2cypherHeadline": "84.24% (1,978/2,348) vs 80.88%",
+  "consistent": true
+}

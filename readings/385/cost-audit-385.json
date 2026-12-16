@@ -1,0 +1,52 @@
+{
+  "round": 385,
+  "kind": "zero-call-survey",
+  "calls": 0,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "run": 44991167518
+  },
+  "instruments": [
+    {
+      "file": "eval/text2sparql/hint-gap.ts",
+      "command": "pnpm bench:sparql:hint",
+      "questions": 1034,
+      "graphs": 20,
+      "paths": 21,
+      "graphsWithPaths": 7,
+      "maxGraphChars": 1260,
+      "meanCharsPerQuestion": 199.11,
+      "maxDdlRatio": 0.148,
+      "coveredQuestions": 22,
+      "coveredFailures": 10,
+      "barNetWins": 11,
+      "decision": "not-dispatched: ceiling 10 < 11"
+    },
+    {
+      "file": "eval/graph/path-gap.ts",
+      "command": "pnpm bench:graph:path",
+      "questions": 2348,
+      "multiHopQuestions": 1594,
+      "multiHopSharePct": 67.89,
+      "schemasLoaded": 2,
+      "schemasMissing": 5,
+      "schemaQuestions": 660,
+      "pathsUncapped": 30,
+      "maxGraphCharsUncapped": 2185,
+      "maxDdlRatioUncapped": 1.253,
+      "cap": 6,
+      "pathsCapped": 11,
+      "maxGraphCharsCapped": 575,
+      "maxDdlRatioCapped": 0.33,
+      "coveredQuestions": 71,
+      "decision": "pre-registered, not-dispatched: five schemas missing"
+    }
+  ],
+  "budgetReferences": {
+    "text2sparql": "2068 calls (1034 x 2 arms) at measured ¥0.00126/call = ¥2.60, x1.5 safety = ¥3.90 (no dispatch)",
+    "text2cypher": "4696 calls (2348 x 2 arms) at pooled measured ¥15.74/2348 questions = ¥31.48, x1.5 safety = ¥47.22 (no dispatch; provisional, five schemas missing)"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "round": 385,
+  "domain": "text2sparql",
+  "split": "dev",
+  "questions": 1034,
+  "graphs": 20,
+  "arm": "sparql-two-hop-paths",
+  "parent": "shipped sparql prompt",
+  "mechanism": "Append the ontology-derived two-hop join path block after the schema description; one call a case.",
+  "barGroundedIn": {
+    "closedLevers": 23,
+    "contractWithoutReading": "eval/text2sparql/ontology.ts (object properties carry target classes)",
+    "literature": "QRAKEN (empirical multi-hop TTQL patterns), SAGA (type-aware domain/range grounding)"
+  },
+  "candidates": [
+    {
+      "name": "type-constrained-property-hint",
+      "zeroCall": {
+        "objectProperties": 59,
+        "withTarget": 59,
+        "directionLinesInDdl": 59,
+        "alreadyRendered": true,
+        "extraBytes": 0
+      },
+      "decision": "rejected-already-shipped"
+    },
+    {
+      "name": "two-hop-join-path-block",
+      "instrument": "eval/text2sparql/hint-gap.ts",
+      "zeroCall": {
+        "paths": 21,
+        "graphsWithPaths": 7,
+        "maxGraphChars": 1260,
+        "meanCharsPerQuestion": 199.11,
+        "maxDdlRatio": 0.148,
+        "hops": {
+          "0": 667,
+          "1": 302,
+          "2": 59,
+          "3+": 6
+        },
+        "questionsWithTwoObjectEdges": 65,
+        "failuresWithTwoObjectEdges": 28,
+        "coveredQuestions": 22,
+        "coveredFailures": 10,
+        "ceilingNetWins": 10,
+        "barNetWins": 11
+      },
+      "decision": "not-dispatched-ceiling-below-bar"
+    }
+  ],
+  "bars": {
+    "accuracy": ">= +1.0pp (>=11 net wins of 1034) and exact McNemar p < 0.05",
+    "cost": "1 call/case, costCheck passes (prompt <= 1.20x, cache share drop <= 10pp, bill <= 1.50x)",
+    "shapes": "each of values, row-count, column-count, empty regresses by <= 1.0pp",
+    "procedure": "failure retires the mechanism into closed-levers with no second dispatch; passing requires a second confirming dispatch before promotion"
+  },
+  "budget": {
+    "projectedYuan": 2.6,
+    "hardCapYuan": 3.9,
+    "basis": "2068 calls (1034 x 2 arms) at the measured Spider4SPARQL rate 1.72/1369 calls, x1.5 safety; not requested because the ceiling is below the accuracy bar"
+  },
+  "dispatched": false,
+  "decision": "not-dispatched",
+  "reason": "The type hint adds zero bytes (already rendered). The path block's zero-call ceiling is 10 net wins, below the 11 required by the registered +1.0pp bar."
+}

@@ -1,0 +1,77 @@
+{
+  "round": 385,
+  "domain": "text2cypher",
+  "split": "test",
+  "questions": 2348,
+  "graphs": 7,
+  "arm": "cypher-two-hop-paths",
+  "parent": "shipped cypher prompt",
+  "mechanism": "Append a capped (6 path) directed two-hop relationship path block after the graph schema; one call a case.",
+  "barGroundedIn": {
+    "closedLevers": 23,
+    "contractWithoutReading": "schemaDdl(schema, 'cypher') renders relationship endpoints and properties",
+    "literature": "Text2Cypher++ (schema filtering), UniQGen (Chase & Backchase constraint-guided IR)"
+  },
+  "candidates": [
+    {
+      "name": "schema-constrained-property-hint",
+      "zeroCall": {
+        "schemasAudited": 2,
+        "declaredEndpoints": 18,
+        "endpointsInDdl": 18,
+        "alreadyRendered": true,
+        "extraBytes": 0
+      },
+      "decision": "rejected-already-shipped"
+    },
+    {
+      "name": "two-hop-relationship-path-block",
+      "instrument": "eval/graph/path-gap.ts",
+      "zeroCall": {
+        "questionsWithTwoRelationships": 1594,
+        "multiHopSharePct": 67.89,
+        "hops": {
+          "0": 267,
+          "1": 487,
+          "2": 1594,
+          "3+": 0
+        },
+        "distinctRelationTypes": 46,
+        "schemasLoaded": 2,
+        "schemasMissing": 5,
+        "schemaQuestions": 660,
+        "pathsUncapped": 30,
+        "maxGraphCharsUncapped": 2185,
+        "meanCharsPerQuestionUncapped": 1466.23,
+        "maxDdlRatioUncapped": 1.253,
+        "cap": 6,
+        "pathsCapped": 11,
+        "maxGraphCharsCapped": 575,
+        "meanCharsPerQuestionCapped": 514.86,
+        "maxDdlRatioCapped": 0.33,
+        "coveredQuestions": 71,
+        "coveredMultiHopQuestions": 71,
+        "barNetWins": 24
+      },
+      "decision": "pre-registered-not-dispatched-partial-corpus"
+    }
+  ],
+  "bars": {
+    "accuracy": ">= +1.0pp (>=24 net wins of 2348) and exact McNemar p < 0.05",
+    "cost": "1 call/case, costCheck passes (prompt <= 1.20x, cache share drop <= 10pp, bill <= 1.50x)",
+    "shapes": "each of values, row-count, column-count, empty regresses by <= 1.0pp",
+    "procedure": "failure retires the mechanism into closed-levers with no second dispatch; passing requires a second confirming dispatch before promotion"
+  },
+  "budget": {
+    "projectedYuan": 31.48,
+    "hardCapYuan": 47.22,
+    "basis": "4696 calls (2348 x 2 arms) at the pooled measured rate 15.74 per 2348 questions, x1.5 safety; provisional until the five remaining schemas enter the zero-call reading"
+  },
+  "openGap": [
+    "Five of seven schemas (company, geography, movie, fictional_character, flight_accident) are not in the local cache; only 660 of 2348 questions (28.1%) could be priced.",
+    "The block's coverage on the five missing graphs and its failure overlap must be measured before a dispatch is justified."
+  ],
+  "dispatched": false,
+  "decision": "not-dispatched",
+  "reason": "The endpoint/property hint adds zero bytes (already rendered). The two-hop block is capped at 575 characters (0.33x DDL) and covers 71 of 660 cached-schema questions (all multi-hop); five schemas are missing, so the full-corpus zero-call reading is incomplete."
+}
