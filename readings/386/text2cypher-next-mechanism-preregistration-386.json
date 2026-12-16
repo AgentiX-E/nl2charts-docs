@@ -1,0 +1,161 @@
+{
+  "round": 386,
+  "domain": "text2cypher",
+  "split": "test",
+  "questions": 2348,
+  "graphs": 7,
+  "arm": "cypher-two-hop-paths",
+  "parent": "shipped cypher prompt (llm-link-exemplar-mask-resolve-retry-arrow)",
+  "mechanism": "Append a capped (6 path) directed two-hop relationship path block after the graph schema; one call a case.",
+  "barGroundedIn": {
+    "closedLevers": 23,
+    "contractWithoutReading": "eval/graph/path-gap.ts; eval/graph/path-headroom.ts",
+    "literature": "QRAKEN (TTQL multi-hop patterns), Text2Cypher++ (schema filtering), UniQGen (Chase & Backchase)"
+  },
+  "zeroCall": {
+    "schemasLoaded": 7,
+    "schemasMissing": 0,
+    "endpointsDeclared": 61,
+    "endpointsInDdl": 61,
+    "alreadyRendered": true,
+    "distinctRelationTypes": 46,
+    "multiHopQuestions": 1594,
+    "multiHopSharePct": 67.89,
+    "pathsUncapped": 99,
+    "graphsWithPaths": 6,
+    "graphsWithoutPaths": [
+      "movie"
+    ],
+    "maxGraphCharsUncapped": 3384,
+    "meanCharsPerQuestionUncapped": 1221.35,
+    "maxDdlRatioUncapped": 2.729,
+    "cap": 6,
+    "pathsCapped": 30,
+    "maxGraphCharsCapped": 575,
+    "meanCharsPerQuestionCapped": 395.35,
+    "maxDdlRatioCapped": 0.539,
+    "coveredQuestions": 254,
+    "coveredWrong": 39,
+    "coveredRight": 215,
+    "ceilingNetWins": 39,
+    "barNetWins": 24,
+    "fixRateNeededForBar": 0.615,
+    "perGraph": {
+      "movie": {
+        "questions": 401,
+        "paths": 0,
+        "covered": 0,
+        "coveredWrong": 0
+      },
+      "politics": {
+        "questions": 390,
+        "paths": 25,
+        "covered": 42,
+        "coveredWrong": 4
+      },
+      "fictional_character": {
+        "questions": 385,
+        "paths": 47,
+        "covered": 32,
+        "coveredWrong": 7
+      },
+      "geography": {
+        "questions": 366,
+        "paths": 15,
+        "covered": 69,
+        "coveredWrong": 11
+      },
+      "company": {
+        "questions": 347,
+        "paths": 6,
+        "covered": 76,
+        "coveredWrong": 17
+      },
+      "nba": {
+        "questions": 270,
+        "paths": 5,
+        "covered": 29,
+        "coveredWrong": 0
+      },
+      "flight_accident": {
+        "questions": 189,
+        "paths": 1,
+        "covered": 6,
+        "coveredWrong": 0
+      }
+    },
+    "capTrade": [
+      {
+        "cap": 1,
+        "covered": 52,
+        "wrong": 6,
+        "maxChars": 197,
+        "meanChars": 145.66
+      },
+      {
+        "cap": 2,
+        "covered": 90,
+        "wrong": 10,
+        "maxChars": 257,
+        "meanChars": 195.01
+      },
+      {
+        "cap": 4,
+        "covered": 170,
+        "wrong": 23,
+        "maxChars": 420,
+        "meanChars": 299.56
+      },
+      {
+        "cap": 6,
+        "covered": 254,
+        "wrong": 39,
+        "maxChars": 575,
+        "meanChars": 395.35
+      },
+      {
+        "cap": 8,
+        "covered": 297,
+        "wrong": 41,
+        "maxChars": 732,
+        "meanChars": 463.24
+      },
+      {
+        "cap": 10,
+        "covered": 397,
+        "wrong": 53,
+        "maxChars": 909,
+        "meanChars": 535.33
+      },
+      {
+        "cap": 12,
+        "covered": 446,
+        "wrong": 71,
+        "maxChars": 1098,
+        "meanChars": 610.45
+      },
+      {
+        "cap": 25,
+        "covered": 635,
+        "wrong": 126,
+        "maxChars": 2185,
+        "meanChars": 972.12
+      }
+    ],
+    "outcomeSource": "run 49479122908 shards (real-<graph>.json), 1,978/2,348 correct"
+  },
+  "bars": {
+    "accuracy": ">= +1.0pp (>=24 net wins of 2348) and exact McNemar p < 0.05",
+    "cost": "1 call/case, costCheck passes (prompt <= 1.20x, cache share drop <= 10pp, bill <= 1.50x)",
+    "shapes": "each of values, row-count, column-count, empty regresses by <= 1.0pp",
+    "procedure": "failure retires the mechanism into closed-levers with no second dispatch; passing requires a second confirming dispatch before promotion"
+  },
+  "budget": {
+    "projectedYuan": 16.79,
+    "hardCapYuan": 25.18,
+    "basis": "one new arm on 2,348 questions x 3 samples at the shipped run 49479122908 measured bill 16.7852, x1.5 safety; paired against the frozen shipped shards; not dispatched until the arm is built"
+  },
+  "dispatched": false,
+  "decision": "pre-registered-ready-to-build",
+  "reason": "Full-corpus cap-6 block covers 254 questions with 39 current failures (ceiling +39 vs 24 bar); cap 6 stays within the prompt ratio bar (mean 395 chars vs 979 prompt tokens/question). The arm is not built yet, so no dispatch this round."
+}

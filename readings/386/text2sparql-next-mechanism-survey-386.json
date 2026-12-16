@@ -1,0 +1,63 @@
+{
+  "round": 386,
+  "domain": "text2sparql",
+  "calls": 0,
+  "closedLevers": 23,
+  "shippedFacts": {
+    "typeAndRangeGrounding": "rendered by schemaDdl (59/59 object properties carry target, round 385)",
+    "valueLists": "rendered per literal property by ontology.ts",
+    "schemaPruning": "on by default since round 292",
+    "promptRules": [
+      "grammar escape/class IRI",
+      "superlative ORDER BY LIMIT 1",
+      "literal spelling",
+      "projection order",
+      "count beside superlative"
+    ],
+    "deterministicCorrections": [
+      "grammar repair",
+      "vocabulary rewrite",
+      "empty-turn diagnosed turn"
+    ],
+    "multiHopPatternBlock": "ceiling 10 < 11 bar (round 385)"
+  },
+  "surveyed": [
+    {
+      "name": "QRAKEN",
+      "year": 2026,
+      "mechanism": "offline TTQL (multi-hop patterns, conditional frequencies, path-conditioned literals, class-property co-occurrence) + deterministic refinement",
+      "mapping": "multi-hop patterns measured and rejected (ceiling below bar); value lines already shipped; no reusable training-free artifact for co-occurrence on this archive",
+      "decision": "no-new-arm"
+    },
+    {
+      "name": "SAGA",
+      "year": 2026,
+      "mechanism": "schema-aware bidirectional type state and property domain/range filtering",
+      "mapping": "domain/range already rendered by schemaDdl; no executable LLM agent loop in the shipped one-call pipeline",
+      "decision": "no-new-arm"
+    },
+    {
+      "name": "D'Abramo et al. ICL",
+      "year": 2025,
+      "mechanism": "retrieved few-shot demonstrations and multiple hypotheses",
+      "mapping": "Spider4SPARQL archive on disk has dev only (no training split); using dev gold as examples would leak the board",
+      "decision": "blocked-no-train-split"
+    },
+    {
+      "name": "ARUQULA / AIRI pipeline",
+      "year": 2025,
+      "mechanism": "ReAct graph exploration, entity linking, ontology alignment, error-correction loop",
+      "mapping": "multi-turn agent costs multiple calls; the single-call board already ships deterministic repair and empty-turn fixes; entity linking not applicable to synthetic Ontop IRI pattern",
+      "decision": "no-new-arm"
+    },
+    {
+      "name": "SPARKLE",
+      "year": 2025,
+      "mechanism": "constrained decoding with knowledge-base integration",
+      "mapping": "requires decoder access; product is provider-agnostic chat completion",
+      "decision": "not-applicable"
+    }
+  ],
+  "decision": "no-new-arm",
+  "reason": "Every surveyed training-free mechanism maps to a shipped fact, a closed lever, or a dependency the archive/pipeline does not provide; no contract-backed prompt mechanism remains to pre-register this round."
+}

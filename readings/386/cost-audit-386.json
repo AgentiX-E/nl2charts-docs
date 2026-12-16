@@ -1,0 +1,29 @@
+{
+  "round": 386,
+  "kind": "zero-call-survey",
+  "calls": 0,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "run": 44991167518
+  },
+  "shippedCypher": {
+    "correct": 1978,
+    "total": 2348,
+    "pct": 84.24,
+    "run": 49479122908
+  },
+  "newInstrument": {
+    "file": "eval/graph/path-headroom.ts",
+    "command": "pnpm bench:graph:headroom",
+    "questions": 2348,
+    "schemas": 7,
+    "cap6Covered": 254,
+    "cap6CoveredWrong": 39,
+    "budgetProjectedYuan": 16.79,
+    "budgetHardCapYuan": 25.18,
+    "dispatched": false
+  }
+}

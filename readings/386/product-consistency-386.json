@@ -1,0 +1,34 @@
+{
+  "round": 386,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "registers": {
+    "text2cypher": {
+      "candidate": "capped two-hop relationship path block (cap 6)",
+      "dispatched": false,
+      "decision": "pre-registered-ready-to-build",
+      "ceilingNetWins": 39,
+      "barNetWins": 24,
+      "budgetProjectedYuan": 16.79,
+      "budgetHardCapYuan": 25.18
+    },
+    "text2sparql": {
+      "survey": "no-new-arm",
+      "dispatched": false
+    }
+  },
+  "totalClosedLevers": 23,
+  "readmeGuideLinks": {
+    "unique": 85,
+    "missing": []
+  },
+  "readmeSymbols": 988,
+  "text2cypherHeadline": "84.24% (1,978/2,348) vs 80.88%",
+  "consistent": true
+}
