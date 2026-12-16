@@ -1,0 +1,43 @@
+{
+  "round": 383,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518,
+    "tokensPerCaseMeaning": "bill-bearing tokens per case (cache-miss prompt + completion), corrected from case 0's 134"
+  },
+  "incumbentTokensPerCase": 736,
+  "billRatio": 0.43,
+  "freshnessAudit": {
+    "thresholdPct": 64.32,
+    "readings": 3,
+    "allAboveThreshold": true,
+    "promptTokensStable": true
+  },
+  "spendGuard": {
+    "verdict": "ok",
+    "basisRun": "49772626932",
+    "perCaseYuan": 0.0023,
+    "dispatchCalls": 3068,
+    "safety": 1.5,
+    "projectedYuan": 10.72,
+    "budgetYuan": 10.0,
+    "acceptCostYuan": 11.49
+  },
+  "readmeGuideLinks": {
+    "unique": 85,
+    "missing": []
+  },
+  "readmeSymbols": 988,
+  "text2cypherHeadline": "84.24% (1,978/2,348) vs 80.88%",
+  "preregistration": {
+    "arm": "join-path-hint",
+    "dispatched": false,
+    "projectedYuan": 10.72,
+    "hardCapYuan": 11.49
+  },
+  "consistent": true
+}

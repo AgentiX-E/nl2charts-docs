@@ -1,0 +1,26 @@
+{
+  "round": 383,
+  "domain": "text2sql",
+  "split": "dev",
+  "questions": 1532,
+  "arm": "join-path-hint",
+  "parent": "macsql-prompt",
+  "mechanism": "Inject the shortest FK join path block after the Evidence: section of the macsql-prompt card, derived from eval/bird/join-graph.ts; full card, 1 call/case.",
+  "barGroundedIn": {
+    "closedLevers": 22,
+    "contractWithoutReading": "eval/bird/join-graph.ts",
+    "literature": "SchemaGraphSQL (EACL 2026 Findings) FK-graph join-path generation"
+  },
+  "bars": {
+    "accuracy": ">= +1.0pp (>=16 net wins of 1532) and exact McNemar p < 0.05",
+    "cost": "1 call/case, costCheck passes (prompt <= 1.20x, cache share drop <= 10pp, bill <= 1.50x)",
+    "shapes": "each of values, row-count, column-count, empty regresses by <= 1.0pp",
+    "procedure": "failure retires the arm into closed-levers with no second dispatch; passing requires a second confirming dispatch before promotion"
+  },
+  "budget": {
+    "projectedYuan": 10.72,
+    "hardCapYuan": 11.49,
+    "basis": "3068 calls x ¥0.0023/case x 1.5 safety against the refreshed spend ledger (run 49772626932)"
+  },
+  "dispatched": false
+}

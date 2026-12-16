@@ -1,0 +1,90 @@
+{
+  "round": 383,
+  "calls": 0,
+  "kind": "zero-call-freshness-and-cost-ledger-audit",
+  "readings": [
+    {
+      "run": "44991167518",
+      "date": "2026-11-22",
+      "arm": "macsql-prompt",
+      "correct": 1010,
+      "total": 1532,
+      "accuracyPct": 65.93,
+      "promptTokens": 3694,
+      "cachedTokens": 3511,
+      "completionTokens": 134,
+      "billTokensPerCase": 317,
+      "headroomPp": 1.61
+    },
+    {
+      "run": "49462063252",
+      "date": "2026-12-15",
+      "arm": "macsql-prompt",
+      "correct": 997,
+      "total": 1532,
+      "accuracyPct": 65.08,
+      "promptTokens": 3694,
+      "cachedTokens": 3511,
+      "completionTokens": 229,
+      "billTokensPerCase": 412,
+      "headroomPp": 0.76
+    },
+    {
+      "run": "49772626932",
+      "date": "2026-12-16",
+      "arm": "macsql-prompt",
+      "correct": 993,
+      "total": 1532,
+      "accuracyPct": 64.82,
+      "promptTokens": 3694,
+      "cachedTokens": 3511,
+      "completionTokens": 228,
+      "billTokensPerCase": 411,
+      "headroomPp": 0.5
+    }
+  ],
+  "threshold": {
+    "floorPct": 65.9,
+    "tolerancePp": 1.58,
+    "thresholdPct": 64.32
+  },
+  "shipmentCorrection": {
+    "challenger": {
+      "from": 134,
+      "to": 317
+    },
+    "incumbent": {
+      "from": 587,
+      "to": 736
+    },
+    "costRatio": 0.43,
+    "billYuanPerCase": {
+      "challenger": 0.0015784,
+      "incumbent": 0.002456
+    },
+    "rootCause": "tokensPerCase carried case 0 (589 miss + 147 reply vs 183 + 134) instead of the arm means in run 44991167518",
+    "verdict": "shipment decision unchanged (macsql-prompt)"
+  },
+  "spendLedger": {
+    "model": "deepseek-chat",
+    "previousRun": "45866761911",
+    "refreshedRun": "49772626932",
+    "promptTokens": 3694,
+    "cachedTokens": 3511,
+    "completionTokens": 228,
+    "cases": 3064,
+    "perCaseYuan": 0.0023,
+    "dispatchCalls": 3068,
+    "safety": 1.5,
+    "projectionYuanBefore": 7.46,
+    "projectionYuanAfter": 10.72,
+    "budgetYuan": 10.0,
+    "acceptCostYuan": 11.49
+  },
+  "preregistration": {
+    "arm": "join-path-hint",
+    "dispatchYuan": 10.72,
+    "upperYuan": 11.49,
+    "dispatched": false
+  }
+}
