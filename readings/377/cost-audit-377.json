@@ -1,0 +1,26 @@
+{
+  "round": 377,
+  "calls": 0,
+  "kind": "dead-planner-guard-removal-and-predicate-routing-contract",
+  "finding": "the remaining 4 CI coverage lines in packages/core/src/semantic/plan.ts Builder.read were an unreachable table-mismatch guard: every read call passes predicatesFor(ctx, table), which builds RLS predicates with that table and filters ctx.predicates to predicate.table === table",
+  "change": "removed the unreachable throw, kept columnOf validation on every predicate, and added two real contract tests on the public buildPlan entry: a customers.segment filter is routed only to the joined customers read and never to the orders read; a context predicate naming an unread table is dropped before read instead of raising",
+  "tests": {
+    "semanticUnit": 2,
+    "totalAdded": 2
+  },
+  "preregDispatchSpendGuard": {
+    "command": "tsx eval/bird/spend.ts --model deepseek-chat --limit 3068 --arms macsql-prompt,macsql-prompt-reasoning",
+    "verdict": "ok",
+    "perCase": 0.0016,
+    "calls": 3068,
+    "safety": 1.5,
+    "projectedYuan": 7.46,
+    "budgetYuan": 10.0,
+    "preregistrationCeilingYuan": 11.49,
+    "basis": {
+      "arm": "macsql-prompt+repair",
+      "run": 45866761911,
+      "cases": 3064
+    }
+  }
+}
