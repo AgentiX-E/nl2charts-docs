@@ -1,0 +1,34 @@
+{
+  "round": 380,
+  "calls": 0,
+  "kind": "promotion-fold-bug",
+  "finding": "A zero-call audit of a hypothetical passing macsql-prompt-reasoning reading found two defects in the promotion path: adjudicateShipment read the current recipe table arm at each step so once SHIPPED_SQL.arm moved to the promoted arm the earlier row's challenger no longer resolved and the ledger folded back to assembled; and a row whose arm no recipe resolved was refused with unknown-arm without a problems entry, leaving an earlier shipped row to keep checkShipment green while the passing decision was never applied",
+  "change": "SqlRecipe gains optional supersedes listing the arms the combination replaced; recipeForArm resolves by arm or superseded arm; adjudicateShipment folds the arm left in place by each step and adjudicateDecision/adjudicateShipment/checkShipment accept an optional recipe list; checkShipment reports any unknown-arm ledger row as a problem; PROMOTION_CANDIDATES declares supersedes: ['macsql-prompt']",
+  "tests": {
+    "shipment": 3,
+    "shipInstrument": 1,
+    "shippedTree": 1,
+    "totalAdded": 5
+  },
+  "promotionPreflight": {
+    "arm": "macsql-prompt-reasoning",
+    "candidate": "SHIPPED_SQL + reasoning: sql-like + supersedes: ['macsql-prompt']",
+    "minidev": { "cases": 500, "identical": 500 },
+    "calls": 0
+  },
+  "preregDispatchSpendGuard": {
+    "command": "tsx eval/bird/spend.ts --model deepseek-chat --limit 3068 --arms macsql-prompt,macsql-prompt-reasoning",
+    "verdict": "ok",
+    "perCase": 0.0016,
+    "calls": 3068,
+    "safety": 1.5,
+    "projectedYuan": 7.46,
+    "budgetYuan": 10.0,
+    "preregistrationCeilingYuan": 11.49,
+    "basis": {
+      "arm": "macsql-prompt+repair",
+      "run": 45866761911,
+      "cases": 3064
+    }
+  }
+}
