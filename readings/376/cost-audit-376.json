@@ -1,0 +1,27 @@
+{
+  "round": 376,
+  "calls": 0,
+  "kind": "guard-error-path-contract-and-residual-trim",
+  "finding": "the 6-line CI coverage residual named two different kinds of line: guard.ts 304-305 is the rethrow in inspectSql's catch around tokenize (converts its own LexError into a refusal; any other failure is a caller error), while plan.ts 61-64 is a defensive predicate/table mismatch invariant inside the private Builder unreachable through public buildPlan",
+  "change": "added a real contract test in packages/core/test/guard.test.ts: a non-string JavaScript input raises TypeError inside tokenize and must surface as TypeError rather than being misreported as a lexical rejection; no mock, no shipped behaviour change",
+  "residual": "the 4 plan.ts defensive lines stay registered in place rather than deleted or ignored",
+  "tests": {
+    "guard": 1,
+    "totalAdded": 1
+  },
+  "preregDispatchSpendGuard": {
+    "command": "tsx eval/bird/spend.ts --model deepseek-chat --limit 3068 --arms macsql-prompt,macsql-prompt-reasoning",
+    "verdict": "ok",
+    "perCase": 0.0016,
+    "calls": 3068,
+    "safety": 1.5,
+    "projectedYuan": 7.46,
+    "budgetYuan": 10.0,
+    "preregistrationCeilingYuan": 11.49,
+    "basis": {
+      "arm": "macsql-prompt+repair",
+      "run": 45866761911,
+      "cases": 3064
+    }
+  }
+}
