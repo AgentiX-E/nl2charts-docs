@@ -1,0 +1,59 @@
+{
+  "round": 373,
+  "calls": 0,
+  "kind": "weak-strong-model-contract-audit",
+  "testFile": "packages/ai/test/model-families.test.ts",
+  "tests": [
+    "same messages and SQL for chat and reasoning providers; protocol-only field differences (temperature 0 vs absent, max_tokens 4096 vs 8192, thinking absent)",
+    "reasoning family drops thinking and temperature and the meter counts omitted {temperature:1, thinking:1}; reasoningTokens 30 metered beside completion",
+    "declared thinkingSwitch honoured: thinking {type:disabled} reaches the wire and omitted is empty",
+    "explicit null temperature absent and not counted as dropped"
+  ],
+  "shippedCodeChanged": false,
+  "residualDefensive": {
+    "lines": 6,
+    "files": {
+      "packages/core/src/guard.ts": "non-LexError rethrow (tokenize only throws LexError)",
+      "packages/core/src/semantic/plan.ts": "predicate table mismatch filtered by predicatesFor before Builder.read"
+    },
+    "action": "kept documented, not excluded, threshold unchanged"
+  },
+  "coverage": {
+    "files": 438,
+    "tests": "11907 passed | 35 skipped",
+    "statements": {
+      "pct": 99.44,
+      "covered": 16136,
+      "total": 16226
+    },
+    "branches": {
+      "pct": 97.68,
+      "covered": 8620,
+      "total": 8824
+    },
+    "functions": {
+      "pct": 99.6,
+      "covered": 1009,
+      "total": 1013
+    },
+    "lines": {
+      "pct": 99.44,
+      "covered": 16136,
+      "total": 16226
+    },
+    "ciStatements": {
+      "run": 49688284082,
+      "covered": 16220,
+      "total": 16226,
+      "pct": 99.96,
+      "note": "live-server lines covered by CI service containers"
+    }
+  },
+  "eval": {
+    "files": 245,
+    "lines": 99.68,
+    "statements": 99.68,
+    "functions": 100,
+    "branches": 98.65
+  }
+}
