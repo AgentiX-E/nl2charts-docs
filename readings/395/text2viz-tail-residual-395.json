@@ -1,0 +1,1286 @@
+{
+  "round": 395,
+  "domain": "text2viz",
+  "kind": "zero-call",
+  "tool": "bench:nvbench2:tail-residual",
+  "file": "eval/nvbench2/tail-residual.ts",
+  "arms": [
+    {
+      "artifact": "/workspace/tmp/arms/chat-dev/nvbench2-arm.json",
+      "label": "chat-dev",
+      "split": "dev",
+      "model": "deepseek-chat",
+      "census": {
+        "questions": 750,
+        "failed": 314,
+        "baseF1At3": 0.3195968253968263,
+        "buckets": {
+          "aggregate": 6,
+          "encoding-option": 12,
+          "unparseable": 2
+        },
+        "ceilingsPp": {
+          "aggregate": 0.8,
+          "encoding-option": 1.6,
+          "unparseable": 0.26666666666666666
+        },
+        "encodingDiagnostics": {
+          "total": 12,
+          "kinds": {
+            "sort": 4,
+            "bin": 4,
+            "timeUnit": 4,
+            "other": 0
+          },
+          "optionKeys": {
+            "sort": 4,
+            "timeUnit": 4,
+            "bin": 4
+          }
+        },
+        "aggregateDiagnostics": {
+          "total": 6,
+          "transitions": {
+            "y: \"sum\" -> undefined": 2,
+            "theta: \"sum\" -> undefined": 2,
+            "y: undefined -> \"sum\"": 1,
+            "x: undefined -> \"sum\"": 1
+          }
+        },
+        "unparseableDiagnostics": {
+          "total": 2,
+          "noPrediction": 2,
+          "noUsableGold": 0,
+          "failedCalls": 0,
+          "truncatedCalls": 0
+        }
+      },
+      "candidates": [
+        {
+          "candidate": "axis-sort-from-question",
+          "mechanism": "Sort a categorical axis by the quantitative measure in the direction the question names.",
+          "label": "chat-dev",
+          "split": "dev",
+          "questions": 750,
+          "changed": 5,
+          "wins": 2,
+          "losses": 0,
+          "base": {
+            "hit": {
+              "3": 0.5813333333333334
+            },
+            "recall": {
+              "3": 0.32508888888888887
+            },
+            "precision": {
+              "3": 0.33555555555555605
+            },
+            "f1": {
+              "3": 0.3195968253968263
+            },
+            "questions": 750
+          },
+          "arm": {
+            "hit": {
+              "3": 0.584
+            },
+            "recall": {
+              "3": 0.3262
+            },
+            "precision": {
+              "3": 0.3366666666666672
+            },
+            "f1": {
+              "3": 0.32070793650793744
+            },
+            "questions": 750
+          },
+          "deltaPp": 0.11111111111111183,
+          "comparison": {
+            "k": 3,
+            "base": 0.3195968253968263,
+            "arm": 0.32070793650793744,
+            "delta": 0.0011111111111111183,
+            "low": 0,
+            "high": 0.002888888888888941,
+            "questions": 750,
+            "resamples": 10000,
+            "separated": false
+          },
+          "shape": {
+            "base": {
+              "charts": 2613,
+              "malformed": 0,
+              "duplicateFields": 47
+            },
+            "arm": {
+              "charts": 2613,
+              "malformed": 0,
+              "duplicateFields": 47
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        },
+        {
+          "candidate": "bin-any-channel",
+          "mechanism": "Bin any unaggregated quantitative axis when the question asks for ranges or bins.",
+          "label": "chat-dev",
+          "split": "dev",
+          "questions": 750,
+          "changed": 40,
+          "wins": 3,
+          "losses": 1,
+          "base": {
+            "hit": {
+              "3": 0.5813333333333334
+            },
+            "recall": {
+              "3": 0.32508888888888887
+            },
+            "precision": {
+              "3": 0.33555555555555605
+            },
+            "f1": {
+              "3": 0.3195968253968263
+            },
+            "questions": 750
+          },
+          "arm": {
+            "hit": {
+              "3": 0.584
+            },
+            "recall": {
+              "3": 0.3262
+            },
+            "precision": {
+              "3": 0.3355555555555561
+            },
+            "f1": {
+              "3": 0.3202190476190486
+            },
+            "questions": 750
+          },
+          "deltaPp": 0.06222222222223017,
+          "comparison": {
+            "k": 3,
+            "base": 0.3195968253968263,
+            "arm": 0.3202190476190486,
+            "delta": 0.0006222222222223017,
+            "low": -0.001955555555555488,
+            "high": 0.0030222222222222594,
+            "questions": 750,
+            "resamples": 10000,
+            "separated": false
+          },
+          "shape": {
+            "base": {
+              "charts": 2613,
+              "malformed": 0,
+              "duplicateFields": 47
+            },
+            "arm": {
+              "charts": 2613,
+              "malformed": 0,
+              "duplicateFields": 47
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        },
+        {
+          "candidate": "date-name-time-unit-year",
+          "mechanism": "Set timeUnit year on a year or date-named axis that has no time unit.",
+          "label": "chat-dev",
+          "split": "dev",
+          "questions": 750,
+          "changed": 140,
+          "wins": 4,
+          "losses": 10,
+          "base": {
+            "hit": {
+              "3": 0.5813333333333334
+            },
+            "recall": {
+              "3": 0.32508888888888887
+            },
+            "precision": {
+              "3": 0.33555555555555605
+            },
+            "f1": {
+              "3": 0.3195968253968263
+            },
+            "questions": 750
+          },
+          "arm": {
+            "hit": {
+              "3": 0.5746666666666667
+            },
+            "recall": {
+              "3": 0.32308888888888887
+            },
+            "precision": {
+              "3": 0.33333333333333387
+            },
+            "f1": {
+              "3": 0.3175777777777787
+            },
+            "questions": 750
+          },
+          "deltaPp": -0.20190476190476425,
+          "comparison": {
+            "k": 3,
+            "base": 0.3195968253968263,
+            "arm": 0.3175777777777787,
+            "delta": -0.0020190476190476425,
+            "low": -0.005568253968254111,
+            "high": 0.0015492063492063557,
+            "questions": 750,
+            "resamples": 10000,
+            "separated": false
+          },
+          "shape": {
+            "base": {
+              "charts": 2613,
+              "malformed": 0,
+              "duplicateFields": 47
+            },
+            "arm": {
+              "charts": 2613,
+              "malformed": 0,
+              "duplicateFields": 47
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        },
+        {
+          "candidate": "drop-unaasked-sum",
+          "mechanism": "Drop a sum aggregate when the question asks for no aggregate.",
+          "label": "chat-dev",
+          "split": "dev",
+          "questions": 750,
+          "changed": 20,
+          "wins": 2,
+          "losses": 1,
+          "base": {
+            "hit": {
+              "3": 0.5813333333333334
+            },
+            "recall": {
+              "3": 0.32508888888888887
+            },
+            "precision": {
+              "3": 0.33555555555555605
+            },
+            "f1": {
+              "3": 0.3195968253968263
+            },
+            "questions": 750
+          },
+          "arm": {
+            "hit": {
+              "3": 0.584
+            },
+            "recall": {
+              "3": 0.3261555555555556
+            },
+            "precision": {
+              "3": 0.33688888888888946
+            },
+            "f1": {
+              "3": 0.32068571428571524
+            },
+            "questions": 750
+          },
+          "deltaPp": 0.1088888888888917,
+          "comparison": {
+            "k": 3,
+            "base": 0.3195968253968263,
+            "arm": 0.32068571428571524,
+            "delta": 0.001088888888888917,
+            "low": -0.0006666666666666488,
+            "high": 0.003555555555555534,
+            "questions": 750,
+            "resamples": 10000,
+            "separated": false
+          },
+          "shape": {
+            "base": {
+              "charts": 2613,
+              "malformed": 0,
+              "duplicateFields": 47
+            },
+            "arm": {
+              "charts": 2613,
+              "malformed": 0,
+              "duplicateFields": 47
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        }
+      ]
+    },
+    {
+      "artifact": "/workspace/tmp/arms/reasoner-dev/nvbench2-arm.json",
+      "label": "reasoner-dev",
+      "split": "dev",
+      "model": "deepseek-reasoner",
+      "census": {
+        "questions": 750,
+        "failed": 322,
+        "baseF1At3": 0.3492476190476193,
+        "buckets": {
+          "aggregate": 7,
+          "encoding-option": 13,
+          "unparseable": 12
+        },
+        "ceilingsPp": {
+          "aggregate": 0.9333333333333335,
+          "encoding-option": 1.7333333333333332,
+          "unparseable": 1.6
+        },
+        "encodingDiagnostics": {
+          "total": 13,
+          "kinds": {
+            "sort": 4,
+            "bin": 6,
+            "timeUnit": 4,
+            "other": 0
+          },
+          "optionKeys": {
+            "sort": 4,
+            "timeUnit": 4,
+            "bin": 6
+          }
+        },
+        "aggregateDiagnostics": {
+          "total": 7,
+          "transitions": {
+            "y: \"sum\" -> undefined": 1,
+            "theta: \"sum\" -> undefined": 2,
+            "y: undefined -> \"sum\"": 2,
+            "x: undefined -> \"sum\"": 2
+          }
+        },
+        "unparseableDiagnostics": {
+          "total": 12,
+          "noPrediction": 12,
+          "noUsableGold": 0,
+          "failedCalls": 0,
+          "truncatedCalls": 12
+        }
+      },
+      "candidates": [
+        {
+          "candidate": "axis-sort-from-question",
+          "mechanism": "Sort a categorical axis by the quantitative measure in the direction the question names.",
+          "label": "reasoner-dev",
+          "split": "dev",
+          "questions": 750,
+          "changed": 1,
+          "wins": 0,
+          "losses": 0,
+          "base": {
+            "hit": {
+              "3": 0.5706666666666667
+            },
+            "recall": {
+              "3": 0.31646666666666656
+            },
+            "precision": {
+              "3": 0.4524444444444444
+            },
+            "f1": {
+              "3": 0.3492476190476193
+            },
+            "questions": 750
+          },
+          "arm": {
+            "hit": {
+              "3": 0.5706666666666667
+            },
+            "recall": {
+              "3": 0.31646666666666656
+            },
+            "precision": {
+              "3": 0.4524444444444444
+            },
+            "f1": {
+              "3": 0.3492476190476193
+            },
+            "questions": 750
+          },
+          "deltaPp": 0,
+          "comparison": {
+            "k": 3,
+            "base": 0.3492476190476193,
+            "arm": 0.3492476190476193,
+            "delta": 0,
+            "low": 0,
+            "high": 0,
+            "questions": 750,
+            "resamples": 10000,
+            "separated": false
+          },
+          "shape": {
+            "base": {
+              "charts": 1518,
+              "malformed": 0,
+              "duplicateFields": 0
+            },
+            "arm": {
+              "charts": 1518,
+              "malformed": 0,
+              "duplicateFields": 0
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        },
+        {
+          "candidate": "bin-any-channel",
+          "mechanism": "Bin any unaggregated quantitative axis when the question asks for ranges or bins.",
+          "label": "reasoner-dev",
+          "split": "dev",
+          "questions": 750,
+          "changed": 21,
+          "wins": 2,
+          "losses": 1,
+          "base": {
+            "hit": {
+              "3": 0.5706666666666667
+            },
+            "recall": {
+              "3": 0.31646666666666656
+            },
+            "precision": {
+              "3": 0.4524444444444444
+            },
+            "f1": {
+              "3": 0.3492476190476193
+            },
+            "questions": 750
+          },
+          "arm": {
+            "hit": {
+              "3": 0.572
+            },
+            "recall": {
+              "3": 0.31624444444444433
+            },
+            "precision": {
+              "3": 0.4537777777777778
+            },
+            "f1": {
+              "3": 0.3494698412698415
+            },
+            "questions": 750
+          },
+          "deltaPp": 0.022222222222217924,
+          "comparison": {
+            "k": 3,
+            "base": 0.3492476190476193,
+            "arm": 0.3494698412698415,
+            "delta": 0.00022222222222217924,
+            "low": -0.003333333333333355,
+            "high": 0.0035555555555553675,
+            "questions": 750,
+            "resamples": 10000,
+            "separated": false
+          },
+          "shape": {
+            "base": {
+              "charts": 1518,
+              "malformed": 0,
+              "duplicateFields": 0
+            },
+            "arm": {
+              "charts": 1518,
+              "malformed": 0,
+              "duplicateFields": 0
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        },
+        {
+          "candidate": "date-name-time-unit-year",
+          "mechanism": "Set timeUnit year on a year or date-named axis that has no time unit.",
+          "label": "reasoner-dev",
+          "split": "dev",
+          "questions": 750,
+          "changed": 76,
+          "wins": 4,
+          "losses": 11,
+          "base": {
+            "hit": {
+              "3": 0.5706666666666667
+            },
+            "recall": {
+              "3": 0.31646666666666656
+            },
+            "precision": {
+              "3": 0.4524444444444444
+            },
+            "f1": {
+              "3": 0.3492476190476193
+            },
+            "questions": 750
+          },
+          "arm": {
+            "hit": {
+              "3": 0.5626666666666666
+            },
+            "recall": {
+              "3": 0.3130222222222221
+            },
+            "precision": {
+              "3": 0.4448888888888889
+            },
+            "f1": {
+              "3": 0.3447523809523813
+            },
+            "questions": 750
+          },
+          "deltaPp": -0.44952380952379967,
+          "comparison": {
+            "k": 3,
+            "base": 0.3492476190476193,
+            "arm": 0.3447523809523813,
+            "delta": -0.004495238095237997,
+            "low": -0.009968253968253848,
+            "high": 0.0004126984126984201,
+            "questions": 750,
+            "resamples": 10000,
+            "separated": false
+          },
+          "shape": {
+            "base": {
+              "charts": 1518,
+              "malformed": 0,
+              "duplicateFields": 0
+            },
+            "arm": {
+              "charts": 1518,
+              "malformed": 0,
+              "duplicateFields": 0
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        },
+        {
+          "candidate": "drop-unaasked-sum",
+          "mechanism": "Drop a sum aggregate when the question asks for no aggregate.",
+          "label": "reasoner-dev",
+          "split": "dev",
+          "questions": 750,
+          "changed": 16,
+          "wins": 3,
+          "losses": 2,
+          "base": {
+            "hit": {
+              "3": 0.5706666666666667
+            },
+            "recall": {
+              "3": 0.31646666666666656
+            },
+            "precision": {
+              "3": 0.4524444444444444
+            },
+            "f1": {
+              "3": 0.3492476190476193
+            },
+            "questions": 750
+          },
+          "arm": {
+            "hit": {
+              "3": 0.572
+            },
+            "recall": {
+              "3": 0.3171999999999999
+            },
+            "precision": {
+              "3": 0.45311111111111124
+            },
+            "f1": {
+              "3": 0.34996190476190503
+            },
+            "questions": 750
+          },
+          "deltaPp": 0.07142857142857229,
+          "comparison": {
+            "k": 3,
+            "base": 0.3492476190476193,
+            "arm": 0.34996190476190503,
+            "delta": 0.0007142857142857229,
+            "low": -0.0021111111111111747,
+            "high": 0.0037619047619046886,
+            "questions": 750,
+            "resamples": 10000,
+            "separated": false
+          },
+          "shape": {
+            "base": {
+              "charts": 1518,
+              "malformed": 0,
+              "duplicateFields": 0
+            },
+            "arm": {
+              "charts": 1518,
+              "malformed": 0,
+              "duplicateFields": 0
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        }
+      ]
+    },
+    {
+      "artifact": "/workspace/tmp/arms/chat-test/nvbench2-arm.json",
+      "label": "chat-test",
+      "split": "test",
+      "model": "deepseek-chat",
+      "census": {
+        "questions": 751,
+        "failed": 349,
+        "baseF1At3": 0.3301692980787532,
+        "buckets": {
+          "aggregate": 11,
+          "encoding-option": 7,
+          "unparseable": 1
+        },
+        "ceilingsPp": {
+          "aggregate": 1.4647137150466045,
+          "encoding-option": 0.9320905459387484,
+          "unparseable": 0.13315579227696406
+        },
+        "encodingDiagnostics": {
+          "total": 7,
+          "kinds": {
+            "sort": 3,
+            "bin": 4,
+            "timeUnit": 0,
+            "other": 0
+          },
+          "optionKeys": {
+            "sort": 3,
+            "bin": 4
+          }
+        },
+        "aggregateDiagnostics": {
+          "total": 11,
+          "transitions": {
+            "y: \"sum\" -> undefined": 2,
+            "theta: \"sum\" -> undefined": 4,
+            "theta: \"count\" -> undefined": 1,
+            "y: \"mean\" -> undefined": 1,
+            "theta: \"max\" -> \"sum\"": 1,
+            "y: undefined -> \"mean\"": 1,
+            "theta: \"mean\" -> undefined": 1
+          }
+        },
+        "unparseableDiagnostics": {
+          "total": 1,
+          "noPrediction": 1,
+          "noUsableGold": 0,
+          "failedCalls": 0,
+          "truncatedCalls": 0
+        }
+      },
+      "candidates": [
+        {
+          "candidate": "axis-sort-from-question",
+          "mechanism": "Sort a categorical axis by the quantitative measure in the direction the question names.",
+          "label": "chat-test",
+          "split": "test",
+          "questions": 751,
+          "changed": 6,
+          "wins": 1,
+          "losses": 0,
+          "base": {
+            "hit": {
+              "3": 0.5352862849533955
+            },
+            "recall": {
+              "3": 0.3340878828229024
+            },
+            "precision": {
+              "3": 0.3477585441633381
+            },
+            "f1": {
+              "3": 0.3301692980787532
+            },
+            "questions": 751
+          },
+          "arm": {
+            "hit": {
+              "3": 0.5366178428761651
+            },
+            "recall": {
+              "3": 0.33442077230359485
+            },
+            "precision": {
+              "3": 0.3482023968042613
+            },
+            "f1": {
+              "3": 0.33054974319954455
+            },
+            "questions": 751
+          },
+          "deltaPp": 0.03804451207913284,
+          "comparison": {
+            "k": 3,
+            "base": 0.3301692980787532,
+            "arm": 0.33054974319954455,
+            "delta": 0.0003804451207913284,
+            "low": 0,
+            "high": 0.0011413353623739853,
+            "questions": 751,
+            "resamples": 10000,
+            "separated": false
+          },
+          "shape": {
+            "base": {
+              "charts": 2124,
+              "malformed": 0,
+              "duplicateFields": 76
+            },
+            "arm": {
+              "charts": 2124,
+              "malformed": 0,
+              "duplicateFields": 76
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        },
+        {
+          "candidate": "bin-any-channel",
+          "mechanism": "Bin any unaggregated quantitative axis when the question asks for ranges or bins.",
+          "label": "chat-test",
+          "split": "test",
+          "questions": 751,
+          "changed": 26,
+          "wins": 0,
+          "losses": 2,
+          "base": {
+            "hit": {
+              "3": 0.5352862849533955
+            },
+            "recall": {
+              "3": 0.3340878828229024
+            },
+            "precision": {
+              "3": 0.3477585441633381
+            },
+            "f1": {
+              "3": 0.3301692980787532
+            },
+            "questions": 751
+          },
+          "arm": {
+            "hit": {
+              "3": 0.5326231691078562
+            },
+            "recall": {
+              "3": 0.332090545938748
+            },
+            "precision": {
+              "3": 0.3459831335996453
+            },
+            "f1": {
+              "3": 0.32830511698687576
+            },
+            "questions": 751
+          },
+          "deltaPp": -0.18641810918774704,
+          "comparison": {
+            "k": 3,
+            "base": 0.3301692980787532,
+            "arm": 0.32830511698687576,
+            "delta": -0.0018641810918774704,
+            "low": -0.005059920106524729,
+            "high": 0,
+            "questions": 751,
+            "resamples": 10000,
+            "separated": false
+          },
+          "shape": {
+            "base": {
+              "charts": 2124,
+              "malformed": 0,
+              "duplicateFields": 76
+            },
+            "arm": {
+              "charts": 2124,
+              "malformed": 0,
+              "duplicateFields": 76
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        },
+        {
+          "candidate": "date-name-time-unit-year",
+          "mechanism": "Set timeUnit year on a year or date-named axis that has no time unit.",
+          "label": "chat-test",
+          "split": "test",
+          "questions": 751,
+          "changed": 126,
+          "wins": 0,
+          "losses": 15,
+          "base": {
+            "hit": {
+              "3": 0.5352862849533955
+            },
+            "recall": {
+              "3": 0.3340878828229024
+            },
+            "precision": {
+              "3": 0.3477585441633381
+            },
+            "f1": {
+              "3": 0.3301692980787532
+            },
+            "questions": 751
+          },
+          "arm": {
+            "hit": {
+              "3": 0.5193075898801598
+            },
+            "recall": {
+              "3": 0.32525521526853046
+            },
+            "precision": {
+              "3": 0.33888149134487366
+            },
+            "f1": {
+              "3": 0.3217170756451726
+            },
+            "questions": 751
+          },
+          "deltaPp": -0.8452222433580625,
+          "comparison": {
+            "k": 3,
+            "base": 0.3301692980787532,
+            "arm": 0.3217170756451726,
+            "delta": -0.008452222433580625,
+            "low": -0.013648468708388928,
+            "high": -0.004203918584744171,
+            "questions": 751,
+            "resamples": 10000,
+            "separated": true
+          },
+          "shape": {
+            "base": {
+              "charts": 2124,
+              "malformed": 0,
+              "duplicateFields": 76
+            },
+            "arm": {
+              "charts": 2124,
+              "malformed": 0,
+              "duplicateFields": 76
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        },
+        {
+          "candidate": "drop-unaasked-sum",
+          "mechanism": "Drop a sum aggregate when the question asks for no aggregate.",
+          "label": "chat-test",
+          "split": "test",
+          "questions": 751,
+          "changed": 42,
+          "wins": 5,
+          "losses": 1,
+          "base": {
+            "hit": {
+              "3": 0.5352862849533955
+            },
+            "recall": {
+              "3": 0.3340878828229024
+            },
+            "precision": {
+              "3": 0.3477585441633381
+            },
+            "f1": {
+              "3": 0.3301692980787532
+            },
+            "questions": 751
+          },
+          "arm": {
+            "hit": {
+              "3": 0.5406125166444741
+            },
+            "recall": {
+              "3": 0.33768308921438045
+            },
+            "precision": {
+              "3": 0.3513093652907238
+            },
+            "f1": {
+              "3": 0.3336598820620137
+            },
+            "questions": 751
+          },
+          "deltaPp": 0.34905839832604646,
+          "comparison": {
+            "k": 3,
+            "base": 0.3301692980787532,
+            "arm": 0.3336598820620137,
+            "delta": 0.0034905839832604646,
+            "low": 0.00015217804831652026,
+            "high": 0.007875214000380493,
+            "questions": 751,
+            "resamples": 10000,
+            "separated": true
+          },
+          "shape": {
+            "base": {
+              "charts": 2124,
+              "malformed": 0,
+              "duplicateFields": 76
+            },
+            "arm": {
+              "charts": 2124,
+              "malformed": 0,
+              "duplicateFields": 76
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        }
+      ]
+    },
+    {
+      "artifact": "/workspace/tmp/arms/reasoner-test/nvbench2-arm.json",
+      "label": "reasoner-test",
+      "split": "test",
+      "model": "deepseek-reasoner",
+      "census": {
+        "questions": 751,
+        "failed": 365,
+        "baseF1At3": 0.3271732927525213,
+        "buckets": {
+          "aggregate": 10,
+          "encoding-option": 12,
+          "unparseable": 97
+        },
+        "ceilingsPp": {
+          "aggregate": 1.3315579227696404,
+          "encoding-option": 1.5978695073235687,
+          "unparseable": 12.916111850865514
+        },
+        "encodingDiagnostics": {
+          "total": 12,
+          "kinds": {
+            "sort": 7,
+            "bin": 5,
+            "timeUnit": 0,
+            "other": 0
+          },
+          "optionKeys": {
+            "sort": 7,
+            "bin": 5
+          }
+        },
+        "aggregateDiagnostics": {
+          "total": 10,
+          "transitions": {
+            "theta: \"sum\" -> undefined": 5,
+            "theta: \"max\" -> \"sum\"": 1,
+            "y: undefined -> \"sum\"": 3,
+            "y: undefined -> \"mean\"": 1
+          }
+        },
+        "unparseableDiagnostics": {
+          "total": 97,
+          "noPrediction": 97,
+          "noUsableGold": 0,
+          "failedCalls": 67,
+          "truncatedCalls": 30
+        }
+      },
+      "candidates": [
+        {
+          "candidate": "axis-sort-from-question",
+          "mechanism": "Sort a categorical axis by the quantitative measure in the direction the question names.",
+          "label": "reasoner-test",
+          "split": "test",
+          "questions": 751,
+          "changed": 4,
+          "wins": 1,
+          "losses": 0,
+          "base": {
+            "hit": {
+              "3": 0.5139813581890812
+            },
+            "recall": {
+              "3": 0.3112738570794493
+            },
+            "precision": {
+              "3": 0.39258766089658237
+            },
+            "f1": {
+              "3": 0.3271732927525213
+            },
+            "questions": 751
+          },
+          "arm": {
+            "hit": {
+              "3": 0.5153129161118508
+            },
+            "recall": {
+              "3": 0.31160674656014176
+            },
+            "precision": {
+              "3": 0.39391921881935205
+            },
+            "f1": {
+              "3": 0.3277059159216292
+            },
+            "questions": 751
+          },
+          "deltaPp": 0.05326231691078487,
+          "comparison": {
+            "k": 3,
+            "base": 0.3271732927525213,
+            "arm": 0.3277059159216292,
+            "delta": 0.0005326231691078487,
+            "low": 0,
+            "high": 0.0015978695073236016,
+            "questions": 751,
+            "resamples": 10000,
+            "separated": false
+          },
+          "shape": {
+            "base": {
+              "charts": 1456,
+              "malformed": 0,
+              "duplicateFields": 2
+            },
+            "arm": {
+              "charts": 1456,
+              "malformed": 0,
+              "duplicateFields": 2
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        },
+        {
+          "candidate": "bin-any-channel",
+          "mechanism": "Bin any unaggregated quantitative axis when the question asks for ranges or bins.",
+          "label": "reasoner-test",
+          "split": "test",
+          "questions": 751,
+          "changed": 11,
+          "wins": 0,
+          "losses": 2,
+          "base": {
+            "hit": {
+              "3": 0.5139813581890812
+            },
+            "recall": {
+              "3": 0.3112738570794493
+            },
+            "precision": {
+              "3": 0.39258766089658237
+            },
+            "f1": {
+              "3": 0.3271732927525213
+            },
+            "questions": 751
+          },
+          "arm": {
+            "hit": {
+              "3": 0.511318242343542
+            },
+            "recall": {
+              "3": 0.3092765201952949
+            },
+            "precision": {
+              "3": 0.3899245450510431
+            },
+            "f1": {
+              "3": 0.32495402954790525
+            },
+            "questions": 751
+          },
+          "deltaPp": -0.22192632046160732,
+          "comparison": {
+            "k": 3,
+            "base": 0.3271732927525213,
+            "arm": 0.32495402954790525,
+            "delta": -0.002219263204616073,
+            "low": -0.005770084332001824,
+            "high": 0,
+            "questions": 751,
+            "resamples": 10000,
+            "separated": false
+          },
+          "shape": {
+            "base": {
+              "charts": 1456,
+              "malformed": 0,
+              "duplicateFields": 2
+            },
+            "arm": {
+              "charts": 1456,
+              "malformed": 0,
+              "duplicateFields": 2
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        },
+        {
+          "candidate": "date-name-time-unit-year",
+          "mechanism": "Set timeUnit year on a year or date-named axis that has no time unit.",
+          "label": "reasoner-test",
+          "split": "test",
+          "questions": 751,
+          "changed": 53,
+          "wins": 0,
+          "losses": 12,
+          "base": {
+            "hit": {
+              "3": 0.5139813581890812
+            },
+            "recall": {
+              "3": 0.3112738570794493
+            },
+            "precision": {
+              "3": 0.39258766089658237
+            },
+            "f1": {
+              "3": 0.3271732927525213
+            },
+            "questions": 751
+          },
+          "arm": {
+            "hit": {
+              "3": 0.4993342210386152
+            },
+            "recall": {
+              "3": 0.3026409232134929
+            },
+            "precision": {
+              "3": 0.38171327119396375
+            },
+            "f1": {
+              "3": 0.3182645361739911
+            },
+            "questions": 751
+          },
+          "deltaPp": -0.8908756578530241,
+          "comparison": {
+            "k": 3,
+            "base": 0.3271732927525213,
+            "arm": 0.3182645361739911,
+            "delta": -0.008908756578530241,
+            "low": -0.014976856255151827,
+            "high": -0.003880540232071572,
+            "questions": 751,
+            "resamples": 10000,
+            "separated": true
+          },
+          "shape": {
+            "base": {
+              "charts": 1456,
+              "malformed": 0,
+              "duplicateFields": 2
+            },
+            "arm": {
+              "charts": 1456,
+              "malformed": 0,
+              "duplicateFields": 2
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        },
+        {
+          "candidate": "drop-unaasked-sum",
+          "mechanism": "Drop a sum aggregate when the question asks for no aggregate.",
+          "label": "reasoner-test",
+          "split": "test",
+          "questions": 751,
+          "changed": 21,
+          "wins": 3,
+          "losses": 4,
+          "base": {
+            "hit": {
+              "3": 0.5139813581890812
+            },
+            "recall": {
+              "3": 0.3112738570794493
+            },
+            "precision": {
+              "3": 0.39258766089658237
+            },
+            "f1": {
+              "3": 0.3271732927525213
+            },
+            "questions": 751
+          },
+          "arm": {
+            "hit": {
+              "3": 0.5126498002663116
+            },
+            "recall": {
+              "3": 0.31094096759875695
+            },
+            "precision": {
+              "3": 0.3934753661784288
+            },
+            "f1": {
+              "3": 0.3273761968169433
+            },
+            "questions": 751
+          },
+          "deltaPp": 0.02029040644219715,
+          "comparison": {
+            "k": 3,
+            "base": 0.3271732927525213,
+            "arm": 0.3273761968169433,
+            "delta": 0.0002029040644219715,
+            "low": -0.00395662925622986,
+            "high": 0.004616067465601392,
+            "questions": 751,
+            "resamples": 10000,
+            "separated": false
+          },
+          "shape": {
+            "base": {
+              "charts": 1456,
+              "malformed": 0,
+              "duplicateFields": 2
+            },
+            "arm": {
+              "charts": 1456,
+              "malformed": 0,
+              "duplicateFields": 2
+            },
+            "noRegression": true
+          },
+          "clearsBar": false
+        }
+      ]
+    }
+  ],
+  "verdict": {
+    "action": "no-new-arm",
+    "candidate": null,
+    "reason": "No candidate clears the dev +2.0pp separated bar without a test regression and a shape change; every tail bucket ceiling is below the bar on dev, so no arm is pre-registered."
+  },
+  "calls": 0,
+  "budgetYuan": 0,
+  "note": "Zero-call tail residual census over four frozen nvBench 2.0 artifacts: aggregate 6/7/11/10, encoding-option 12/13/7/12, unparseable 2/12/1/97. Every dev bucket ceiling is 0.80-1.73pp, below the +2.0pp dev bar before pricing. Four new candidates (axis-sort-from-question +0.11/+0.00, bin-any-channel +0.06/+0.02, date-name-time-unit-year -0.20/-0.45 regressing test, drop-unaasked-sum +0.11/+0.07) keep chart shape and stay below bar -> no-new-arm. reasoner-test 97 empty predictions come from 67 failed calls and 30 truncations (artifact-quality confound)."
+}

@@ -1,0 +1,13 @@
+{
+  "round": 395,
+  "total": 24,
+  "byDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "opened": 0,
+  "closed": 0,
+  "note": "No new closed lever in round 395; the tail residual and semantic audits registered no candidate and dispatched no arm."
+}

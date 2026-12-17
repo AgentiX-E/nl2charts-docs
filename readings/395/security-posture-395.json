@@ -1,0 +1,46 @@
+{
+  "round": 395,
+  "openPullRequests": {
+    "nl2charts": 0,
+    "nl2charts-docs": 0
+  },
+  "openIssues": {
+    "nl2charts": [
+      1,
+      2
+    ],
+    "nl2charts-docs": []
+  },
+  "dependabot": {
+    "status": 403,
+    "message": "Dependabot alerts are disabled for this repository.",
+    "repositories": [
+      "nl2charts",
+      "nl2charts-docs"
+    ]
+  },
+  "codeScanning": {
+    "status": 404,
+    "message": "no analysis found",
+    "repositories": [
+      "nl2charts",
+      "nl2charts-docs"
+    ]
+  },
+  "secretGuard": {
+    "files": 1195,
+    "clean": true,
+    "note": "1195 tracked at gate run; 4 new files added in the round are scanned at 1199 after staging"
+  },
+  "commands": {
+    "references": 312,
+    "documents": 96,
+    "unregistered": 0
+  },
+  "knowledge": {
+    "pages": 4,
+    "marks": 22,
+    "rules": 15,
+    "codes": 15
+  }
+}

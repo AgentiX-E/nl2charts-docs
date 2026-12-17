@@ -1,0 +1,97 @@
+{
+  "round": 395,
+  "kind": "contract-and-cost-audit",
+  "calls": 0,
+  "budgetYuan": 0,
+  "providerContract": {
+    "interfaces": [
+      "LlmProvider",
+      "EmbeddingProvider"
+    ],
+    "httpProvider": "packages/ai/src/provider.ts createHttpProvider (OpenAI-compatible)",
+    "embeddingProvider": "packages/ai/src/embedding.ts createHttpEmbeddingProvider/createHashEmbeddingProvider",
+    "cliKeyEnvOrder": [
+      "NL2CHARTS_API_KEY",
+      "DEEPSEEK_API_KEY",
+      "ZHIPU_API_KEY"
+    ],
+    "cliEndpoint": "requires explicit --llm; no default model or endpoint call from environment alone",
+    "keyAsFlag": false
+  },
+  "frozenArmCosts": {
+    "nvbench2": {
+      "chat-dev": {
+        "questions": 750,
+        "promptTokens": 831251,
+        "completionTokens": 145482,
+        "yuan": 2.826358,
+        "calls": 0,
+        "cacheHits": 750
+      },
+      "reasoner-dev": {
+        "questions": 750,
+        "promptTokens": 851284,
+        "completionTokens": 2251966,
+        "yuan": 19.718296,
+        "calls": 0,
+        "cacheHits": 750,
+        "truncated": 12
+      },
+      "chat-test": {
+        "questions": 751,
+        "promptTokens": 839686,
+        "completionTokens": 146767,
+        "yuan": 2.853508,
+        "calls": 751,
+        "cacheHits": 0
+      },
+      "reasoner-test": {
+        "questions": 751,
+        "promptTokens": 936680,
+        "completionTokens": 1245147,
+        "yuan": 11.834536,
+        "calls": 751,
+        "failed": 67,
+        "truncated": 30
+      }
+    },
+    "birdDev": {
+      "arm": "macsql-prompt",
+      "correct": 1010,
+      "total": 1532,
+      "pct": 65.93,
+      "tokensPerCase": 317,
+      "yuanPerCase": 0.00158,
+      "run": 44991167518
+    }
+  },
+  "shippedReadings": {
+    "text2sql": {
+      "correct": 1010,
+      "total": 1532,
+      "pct": 65.93,
+      "run": 44991167518
+    },
+    "text2cypher": {
+      "correct": 2017,
+      "total": 2348,
+      "pct": 85.9,
+      "run": 49479122908
+    },
+    "text2viz": {
+      "f1At3": {
+        "chat-dev": 31.96,
+        "reasoner-dev": 34.92,
+        "chat-test": 33.02,
+        "reasoner-test": 32.72
+      }
+    },
+    "text2sparql": {
+      "correct": 689,
+      "total": 1034,
+      "pct": 66.63,
+      "run": 48946348339
+    }
+  },
+  "note": "Zero-call contract and cost review. All product LLM traffic goes through the provider abstraction; CLI has no default endpoint/model and takes no key flag. Frozen nvBench cost fields are recorded per arm; reasoner-test cost excludes or cannot bound 67 failed calls and 30 truncations. This round spent 0 calls and 0 CNY."
+}

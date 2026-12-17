@@ -1,0 +1,127 @@
+{
+  "round": 395,
+  "main": {
+    "files": 463,
+    "tests": "12346 passed | 38 skipped",
+    "statements": {
+      "pct": 99.49,
+      "covered": 16617,
+      "total": 16701
+    },
+    "lines": {
+      "pct": 99.49,
+      "covered": 16617,
+      "total": 16701
+    },
+    "branches": {
+      "pct": 97.78,
+      "covered": 8961,
+      "total": 9164
+    },
+    "functions": {
+      "pct": 99.61,
+      "covered": 1043,
+      "total": 1047
+    },
+    "localResidualLines": 84,
+    "localResidualBreakdown": {
+      "liveServer": 84,
+      "defensive": 0,
+      "defensiveFiles": []
+    },
+    "ciCoveragePercent": 100
+  },
+  "eval": {
+    "files": 266,
+    "lines": 99.69,
+    "statements": 99.69,
+    "functions": 100,
+    "branches": 98.74,
+    "newTests": {
+      "nvbench2TailResidual": 19,
+      "text2sparqlSemantics": 10
+    },
+    "newEvalFiles": {
+      "eval/nvbench2/tail-residual.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/text2sparql/semantics.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      }
+    }
+  },
+  "packages": {
+    "ai": {
+      "statements": 100,
+      "branches": 97.18,
+      "functions": 99.78,
+      "lines": 100
+    },
+    "chart": {
+      "statements": 100,
+      "branches": 99.92,
+      "functions": 100,
+      "lines": 100
+    },
+    "cli": {
+      "statements": 100,
+      "branches": 99.15,
+      "functions": 100,
+      "lines": 100
+    },
+    "core": {
+      "statements": 100,
+      "branches": 98.06,
+      "functions": 100,
+      "lines": 100
+    },
+    "devkit": {
+      "statements": 100,
+      "branches": 99.36,
+      "functions": 100,
+      "lines": 100
+    },
+    "mcp": {
+      "statements": 100,
+      "branches": 97.77,
+      "functions": 100,
+      "lines": 100
+    },
+    "node": {
+      "statements": 95.34,
+      "branches": 96.28,
+      "functions": 97.79,
+      "lines": 95.34
+    },
+    "openui": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100
+    },
+    "spec": {
+      "statements": 100,
+      "branches": 98.32,
+      "functions": 100,
+      "lines": 100
+    },
+    "studio": {
+      "statements": 100,
+      "branches": 95.68,
+      "functions": 100,
+      "lines": 100
+    }
+  },
+  "budget": {
+    "chartGzipBytes": 54295,
+    "chartBudgetBytes": 55000,
+    "apiSymbols": 1007,
+    "apiPackages": 9
+  }
+}

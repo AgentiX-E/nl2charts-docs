@@ -1,0 +1,39 @@
+{
+  "round": 395,
+  "kind": "zero-call",
+  "calls": 0,
+  "paidYuan": 0,
+  "projectedYuan": 0,
+  "budgetApproved": false,
+  "dispatches": [],
+  "shippedReadings": {
+    "text2sql": {
+      "correct": 1010,
+      "total": 1532,
+      "pct": 65.93,
+      "run": 44991167518
+    },
+    "text2cypher": {
+      "correct": 2017,
+      "total": 2348,
+      "pct": 85.9,
+      "run": 49479122908
+    },
+    "text2viz": {
+      "f1At3": {
+        "chat-dev": 31.96,
+        "reasoner-dev": 34.92,
+        "chat-test": 33.02,
+        "reasoner-test": 32.72
+      }
+    },
+    "text2sparql": {
+      "correct": 689,
+      "total": 1034,
+      "pct": 66.63,
+      "run": 48946348339
+    }
+  },
+  "closedLevers": 24,
+  "note": "Zero model calls and zero paid dispatches: Text2Viz tail residual census with four priced candidates, Spider4SPARQL semantic residual audit with detector fix, LLM contract/cost review over frozen artifact metadata, local test/build gates. Budget 0 CNY spent."
+}

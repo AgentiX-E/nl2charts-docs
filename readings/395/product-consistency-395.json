@@ -1,0 +1,80 @@
+{
+  "round": 395,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "parent": "llm-link-exemplar-mask-resolve-retry-arrow",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "psjs": 0.9031882088753495,
+    "executable": 0.9948892674616695,
+    "run": 49479122908,
+    "clauseNormaliser": true
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "shippedF1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 32.72
+    },
+    "barsRead": 4,
+    "shapeNoRegression": true,
+    "budgetYuan": 0
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:nvbench2:tail-residual",
+      "file": "eval/nvbench2/tail-residual.ts",
+      "reading": "text2viz-tail-residual-395.json",
+      "calls": 0,
+      "verdict": "no-new-arm",
+      "candidate": null,
+      "arms": 4,
+      "candidates": 4,
+      "budgetYuan": 0
+    },
+    {
+      "command": "bench:sparql:semantics",
+      "file": "eval/text2sparql/semantics.ts",
+      "reading": "text2sparql-semantics-395.json",
+      "calls": 0,
+      "verdict": "no-mechanism",
+      "candidate": null,
+      "failures": 347,
+      "structuralAgree": 171,
+      "budgetYuan": 0
+    }
+  ],
+  "llmContractAudit": {
+    "reading": "llm-contract-audit-395.json",
+    "calls": 0,
+    "budgetYuan": 0,
+    "providerAbstraction": true,
+    "keyAsFlag": false
+  },
+  "productImplementation": [],
+  "totalClosedLevers": 24,
+  "closedByDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "apiExports": {
+    "symbols": 1007,
+    "packages": 9
+  },
+  "evalLedgerFiles": 266,
+  "headline": "Text2Viz tail residual census: aggregate 6/7/11/10, encoding-option 12/13/7/12, unparseable 2/12/1/97; every dev bucket ceiling 0.80-1.73pp below +2.0pp bar, four new candidates (best +0.11pp) all fail -> no-new-arm; reasoner-test 97 empty predictions explained by 67 failed calls + 30 truncations (artifact confound); Spider4SPARQL semantic audit: 171/347 failing statements structurally agree with gold, largest single-axis filter 36 content-bearing -> no-mechanism; class-assertion detector bug fixed (394 counts 340/666 -> 345/686, axis 7/21 -> 2/1; verdicts unchanged); LLM contract/cost audit zero calls; shipped scores unchanged",
+  "consistent": true
+}

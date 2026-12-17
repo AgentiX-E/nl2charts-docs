@@ -1,0 +1,836 @@
+{
+  "round": 395,
+  "domain": "text2sparql",
+  "kind": "zero-call",
+  "tool": "bench:sparql:semantics",
+  "file": "eval/text2sparql/semantics.ts",
+  "audit": {
+    "questions": 1034,
+    "equal": 687,
+    "failing": 347,
+    "structuralAgree": 171,
+    "buckets": {
+      "values-differ": {
+        "failing": 66,
+        "structuralAgree": 28,
+        "mismatches": {
+          "class-assertion": {
+            "missing": 0,
+            "extra": 0
+          },
+          "aggregate": {
+            "missing": 1,
+            "extra": 0
+          },
+          "group-by": {
+            "missing": 0,
+            "extra": 0
+          },
+          "order-by": {
+            "missing": 0,
+            "extra": 1
+          },
+          "limit": {
+            "missing": 0,
+            "extra": 1
+          },
+          "distinct": {
+            "missing": 2,
+            "extra": 11
+          },
+          "count-distinct": {
+            "missing": 0,
+            "extra": 11
+          },
+          "filter": {
+            "missing": 22,
+            "extra": 0
+          },
+          "subquery": {
+            "missing": 6,
+            "extra": 1
+          },
+          "union": {
+            "missing": 0,
+            "extra": 1
+          },
+          "optional": {
+            "missing": 0,
+            "extra": 2
+          },
+          "prefix": {
+            "missing": 4,
+            "extra": 0
+          },
+          "language-tag": {
+            "missing": 0,
+            "extra": 0
+          },
+          "label": {
+            "missing": 0,
+            "extra": 0
+          },
+          "year-function": {
+            "missing": 0,
+            "extra": 0
+          }
+        },
+        "singleAxis": {
+          "subquery": 1,
+          "filter": 17,
+          "prefix": 2,
+          "optional": 2
+        }
+      },
+      "row-count-differs": {
+        "failing": 85,
+        "structuralAgree": 35,
+        "mismatches": {
+          "class-assertion": {
+            "missing": 1,
+            "extra": 0
+          },
+          "aggregate": {
+            "missing": 10,
+            "extra": 0
+          },
+          "group-by": {
+            "missing": 4,
+            "extra": 0
+          },
+          "order-by": {
+            "missing": 0,
+            "extra": 8
+          },
+          "limit": {
+            "missing": 0,
+            "extra": 5
+          },
+          "distinct": {
+            "missing": 5,
+            "extra": 8
+          },
+          "count-distinct": {
+            "missing": 5,
+            "extra": 6
+          },
+          "filter": {
+            "missing": 17,
+            "extra": 5
+          },
+          "subquery": {
+            "missing": 18,
+            "extra": 9
+          },
+          "union": {
+            "missing": 1,
+            "extra": 0
+          },
+          "optional": {
+            "missing": 0,
+            "extra": 0
+          },
+          "prefix": {
+            "missing": 0,
+            "extra": 0
+          },
+          "language-tag": {
+            "missing": 0,
+            "extra": 0
+          },
+          "label": {
+            "missing": 0,
+            "extra": 0
+          },
+          "year-function": {
+            "missing": 0,
+            "extra": 0
+          }
+        },
+        "singleAxis": {
+          "group-by": 2,
+          "filter": 6,
+          "subquery": 10,
+          "order-by": 1
+        }
+      },
+      "answer-returned-nothing": {
+        "failing": 49,
+        "structuralAgree": 26,
+        "mismatches": {
+          "class-assertion": {
+            "missing": 0,
+            "extra": 0
+          },
+          "aggregate": {
+            "missing": 6,
+            "extra": 0
+          },
+          "group-by": {
+            "missing": 1,
+            "extra": 0
+          },
+          "order-by": {
+            "missing": 0,
+            "extra": 2
+          },
+          "limit": {
+            "missing": 0,
+            "extra": 2
+          },
+          "distinct": {
+            "missing": 6,
+            "extra": 1
+          },
+          "count-distinct": {
+            "missing": 0,
+            "extra": 0
+          },
+          "filter": {
+            "missing": 12,
+            "extra": 4
+          },
+          "subquery": {
+            "missing": 5,
+            "extra": 1
+          },
+          "union": {
+            "missing": 0,
+            "extra": 0
+          },
+          "optional": {
+            "missing": 0,
+            "extra": 0
+          },
+          "prefix": {
+            "missing": 0,
+            "extra": 0
+          },
+          "language-tag": {
+            "missing": 0,
+            "extra": 0
+          },
+          "label": {
+            "missing": 0,
+            "extra": 0
+          },
+          "year-function": {
+            "missing": 0,
+            "extra": 0
+          }
+        },
+        "singleAxis": {
+          "filter": 9,
+          "subquery": 1,
+          "distinct": 2
+        }
+      },
+      "duplicates-differ": {
+        "failing": 8,
+        "structuralAgree": 0,
+        "mismatches": {
+          "class-assertion": {
+            "missing": 0,
+            "extra": 0
+          },
+          "aggregate": {
+            "missing": 1,
+            "extra": 0
+          },
+          "group-by": {
+            "missing": 0,
+            "extra": 0
+          },
+          "order-by": {
+            "missing": 0,
+            "extra": 0
+          },
+          "limit": {
+            "missing": 0,
+            "extra": 0
+          },
+          "distinct": {
+            "missing": 4,
+            "extra": 3
+          },
+          "count-distinct": {
+            "missing": 0,
+            "extra": 0
+          },
+          "filter": {
+            "missing": 5,
+            "extra": 0
+          },
+          "subquery": {
+            "missing": 2,
+            "extra": 0
+          },
+          "union": {
+            "missing": 0,
+            "extra": 0
+          },
+          "optional": {
+            "missing": 0,
+            "extra": 0
+          },
+          "prefix": {
+            "missing": 0,
+            "extra": 0
+          },
+          "language-tag": {
+            "missing": 0,
+            "extra": 0
+          },
+          "label": {
+            "missing": 0,
+            "extra": 0
+          },
+          "year-function": {
+            "missing": 0,
+            "extra": 0
+          }
+        },
+        "singleAxis": {
+          "distinct": 1
+        }
+      },
+      "columns-reordered": {
+        "failing": 41,
+        "structuralAgree": 29,
+        "mismatches": {
+          "class-assertion": {
+            "missing": 0,
+            "extra": 0
+          },
+          "aggregate": {
+            "missing": 0,
+            "extra": 0
+          },
+          "group-by": {
+            "missing": 0,
+            "extra": 0
+          },
+          "order-by": {
+            "missing": 0,
+            "extra": 2
+          },
+          "limit": {
+            "missing": 0,
+            "extra": 0
+          },
+          "distinct": {
+            "missing": 0,
+            "extra": 1
+          },
+          "count-distinct": {
+            "missing": 0,
+            "extra": 1
+          },
+          "filter": {
+            "missing": 1,
+            "extra": 1
+          },
+          "subquery": {
+            "missing": 0,
+            "extra": 0
+          },
+          "union": {
+            "missing": 0,
+            "extra": 0
+          },
+          "optional": {
+            "missing": 0,
+            "extra": 0
+          },
+          "prefix": {
+            "missing": 7,
+            "extra": 0
+          },
+          "language-tag": {
+            "missing": 0,
+            "extra": 0
+          },
+          "label": {
+            "missing": 0,
+            "extra": 0
+          },
+          "year-function": {
+            "missing": 0,
+            "extra": 0
+          }
+        },
+        "singleAxis": {
+          "order-by": 2,
+          "prefix": 7,
+          "filter": 2
+        }
+      },
+      "columns-projection:gold-more": {
+        "failing": 19,
+        "structuralAgree": 7,
+        "mismatches": {
+          "class-assertion": {
+            "missing": 1,
+            "extra": 0
+          },
+          "aggregate": {
+            "missing": 4,
+            "extra": 0
+          },
+          "group-by": {
+            "missing": 4,
+            "extra": 1
+          },
+          "order-by": {
+            "missing": 0,
+            "extra": 1
+          },
+          "limit": {
+            "missing": 0,
+            "extra": 1
+          },
+          "distinct": {
+            "missing": 2,
+            "extra": 2
+          },
+          "count-distinct": {
+            "missing": 0,
+            "extra": 2
+          },
+          "filter": {
+            "missing": 1,
+            "extra": 0
+          },
+          "subquery": {
+            "missing": 1,
+            "extra": 2
+          },
+          "union": {
+            "missing": 0,
+            "extra": 1
+          },
+          "optional": {
+            "missing": 0,
+            "extra": 0
+          },
+          "prefix": {
+            "missing": 0,
+            "extra": 0
+          },
+          "language-tag": {
+            "missing": 0,
+            "extra": 0
+          },
+          "label": {
+            "missing": 0,
+            "extra": 0
+          },
+          "year-function": {
+            "missing": 0,
+            "extra": 0
+          }
+        },
+        "singleAxis": {
+          "subquery": 2,
+          "class-assertion": 1,
+          "union": 1,
+          "distinct": 2
+        }
+      },
+      "answer-would-not-run:other": {
+        "failing": 11,
+        "structuralAgree": 6,
+        "mismatches": {
+          "class-assertion": {
+            "missing": 0,
+            "extra": 0
+          },
+          "aggregate": {
+            "missing": 4,
+            "extra": 0
+          },
+          "group-by": {
+            "missing": 0,
+            "extra": 0
+          },
+          "order-by": {
+            "missing": 0,
+            "extra": 1
+          },
+          "limit": {
+            "missing": 0,
+            "extra": 1
+          },
+          "distinct": {
+            "missing": 0,
+            "extra": 0
+          },
+          "count-distinct": {
+            "missing": 0,
+            "extra": 0
+          },
+          "filter": {
+            "missing": 2,
+            "extra": 0
+          },
+          "subquery": {
+            "missing": 2,
+            "extra": 0
+          },
+          "union": {
+            "missing": 0,
+            "extra": 0
+          },
+          "optional": {
+            "missing": 0,
+            "extra": 0
+          },
+          "prefix": {
+            "missing": 0,
+            "extra": 0
+          },
+          "language-tag": {
+            "missing": 0,
+            "extra": 0
+          },
+          "label": {
+            "missing": 0,
+            "extra": 0
+          },
+          "year-function": {
+            "missing": 0,
+            "extra": 0
+          }
+        },
+        "singleAxis": {
+          "aggregate": 3
+        }
+      },
+      "columns-projection:model-more": {
+        "failing": 33,
+        "structuralAgree": 20,
+        "mismatches": {
+          "class-assertion": {
+            "missing": 0,
+            "extra": 0
+          },
+          "aggregate": {
+            "missing": 3,
+            "extra": 4
+          },
+          "group-by": {
+            "missing": 1,
+            "extra": 4
+          },
+          "order-by": {
+            "missing": 0,
+            "extra": 2
+          },
+          "limit": {
+            "missing": 0,
+            "extra": 2
+          },
+          "distinct": {
+            "missing": 0,
+            "extra": 0
+          },
+          "count-distinct": {
+            "missing": 0,
+            "extra": 0
+          },
+          "filter": {
+            "missing": 2,
+            "extra": 0
+          },
+          "subquery": {
+            "missing": 0,
+            "extra": 0
+          },
+          "union": {
+            "missing": 0,
+            "extra": 0
+          },
+          "optional": {
+            "missing": 0,
+            "extra": 0
+          },
+          "prefix": {
+            "missing": 4,
+            "extra": 0
+          },
+          "language-tag": {
+            "missing": 0,
+            "extra": 0
+          },
+          "label": {
+            "missing": 0,
+            "extra": 0
+          },
+          "year-function": {
+            "missing": 0,
+            "extra": 0
+          }
+        },
+        "singleAxis": {
+          "filter": 2,
+          "prefix": 4
+        }
+      },
+      "columns-differ": {
+        "failing": 29,
+        "structuralAgree": 20,
+        "mismatches": {
+          "class-assertion": {
+            "missing": 0,
+            "extra": 0
+          },
+          "aggregate": {
+            "missing": 2,
+            "extra": 1
+          },
+          "group-by": {
+            "missing": 0,
+            "extra": 1
+          },
+          "order-by": {
+            "missing": 0,
+            "extra": 4
+          },
+          "limit": {
+            "missing": 0,
+            "extra": 3
+          },
+          "distinct": {
+            "missing": 0,
+            "extra": 3
+          },
+          "count-distinct": {
+            "missing": 1,
+            "extra": 3
+          },
+          "filter": {
+            "missing": 1,
+            "extra": 1
+          },
+          "subquery": {
+            "missing": 1,
+            "extra": 2
+          },
+          "union": {
+            "missing": 0,
+            "extra": 3
+          },
+          "optional": {
+            "missing": 0,
+            "extra": 1
+          },
+          "prefix": {
+            "missing": 2,
+            "extra": 0
+          },
+          "language-tag": {
+            "missing": 0,
+            "extra": 0
+          },
+          "label": {
+            "missing": 0,
+            "extra": 0
+          },
+          "year-function": {
+            "missing": 0,
+            "extra": 0
+          }
+        },
+        "singleAxis": {
+          "prefix": 2,
+          "union": 1
+        }
+      },
+      "gold-would-not-run": {
+        "failing": 6,
+        "structuralAgree": 0,
+        "mismatches": {
+          "class-assertion": {
+            "missing": 0,
+            "extra": 0
+          },
+          "aggregate": {
+            "missing": 0,
+            "extra": 0
+          },
+          "group-by": {
+            "missing": 0,
+            "extra": 0
+          },
+          "order-by": {
+            "missing": 0,
+            "extra": 0
+          },
+          "limit": {
+            "missing": 0,
+            "extra": 0
+          },
+          "distinct": {
+            "missing": 2,
+            "extra": 0
+          },
+          "count-distinct": {
+            "missing": 0,
+            "extra": 0
+          },
+          "filter": {
+            "missing": 0,
+            "extra": 0
+          },
+          "subquery": {
+            "missing": 6,
+            "extra": 0
+          },
+          "union": {
+            "missing": 0,
+            "extra": 0
+          },
+          "optional": {
+            "missing": 0,
+            "extra": 0
+          },
+          "prefix": {
+            "missing": 0,
+            "extra": 0
+          },
+          "language-tag": {
+            "missing": 0,
+            "extra": 0
+          },
+          "label": {
+            "missing": 0,
+            "extra": 0
+          },
+          "year-function": {
+            "missing": 0,
+            "extra": 0
+          }
+        },
+        "singleAxis": {
+          "subquery": 4
+        }
+      }
+    },
+    "mismatches": {
+      "class-assertion": {
+        "missing": 2,
+        "extra": 0
+      },
+      "aggregate": {
+        "missing": 31,
+        "extra": 5
+      },
+      "group-by": {
+        "missing": 10,
+        "extra": 6
+      },
+      "order-by": {
+        "missing": 0,
+        "extra": 21
+      },
+      "limit": {
+        "missing": 0,
+        "extra": 15
+      },
+      "distinct": {
+        "missing": 21,
+        "extra": 29
+      },
+      "count-distinct": {
+        "missing": 6,
+        "extra": 23
+      },
+      "filter": {
+        "missing": 63,
+        "extra": 11
+      },
+      "subquery": {
+        "missing": 41,
+        "extra": 15
+      },
+      "union": {
+        "missing": 1,
+        "extra": 5
+      },
+      "optional": {
+        "missing": 0,
+        "extra": 3
+      },
+      "prefix": {
+        "missing": 17,
+        "extra": 0
+      },
+      "language-tag": {
+        "missing": 0,
+        "extra": 0
+      },
+      "label": {
+        "missing": 0,
+        "extra": 0
+      },
+      "year-function": {
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    "singleAxis": {
+      "class-assertion": 1,
+      "aggregate": 3,
+      "group-by": 2,
+      "order-by": 3,
+      "limit": 0,
+      "distinct": 5,
+      "count-distinct": 0,
+      "filter": 36,
+      "subquery": 18,
+      "union": 2,
+      "optional": 2,
+      "prefix": 15,
+      "language-tag": 0,
+      "label": 0,
+      "year-function": 0
+    },
+    "maxSingleAxis": {
+      "feature": "filter",
+      "count": 36
+    },
+    "bar": 11,
+    "verdict": {
+      "action": "no-mechanism",
+      "candidate": null,
+      "reason": "171 of 347 failing statements carry the same structural feature vector as gold; the largest single-axis mismatch is filter on 36 questions (bar 11), a content-bearing axis no gold-free statement rewrite can synthesize; no mechanism is pre-registered."
+    }
+  },
+  "structureDetectorFix": {
+    "finding": "structureFeatures class-assertion regex missed default-prefix a :Class used by gold queries",
+    "feature": "class-assertion",
+    "before": {
+      "failing": 340,
+      "equal": 666
+    },
+    "after": {
+      "failing": 345,
+      "equal": 686
+    },
+    "axis": "missing-class-assertion",
+    "axisBefore": {
+      "failing": 7,
+      "equal": 21
+    },
+    "axisAfter": {
+      "failing": 2,
+      "equal": 1
+    },
+    "candidatePricesUnchanged": true,
+    "verdictUnchanged": true,
+    "regressionTest": true
+  },
+  "calls": 0,
+  "budgetYuan": 0,
+  "note": "Zero-call semantic residual source audit: 171 of 347 frozen failing statements have the same structural feature vector as gold (values-differ 28/66, row-count-differs 35/85, answer-returned-nothing 26/49, columns-reordered 29/41); largest single-axis mismatch is filter on 36 questions, a content-bearing axis no gold-free rewrite can synthesize -> no-mechanism. Cross-check against gold exposed and fixed a class-assertion detector bug for default-prefix forms a :Class (round 394 counts corrected 340/666->345/686, axis 7/21->2/1; candidate prices and verdicts unchanged)."
+}
