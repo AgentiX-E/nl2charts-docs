@@ -1,0 +1,119 @@
+{
+  "round": 396,
+  "domain": "text2viz",
+  "kind": "zero-call",
+  "tool": "bench:nvbench2:reliability",
+  "file": "eval/nvbench2/reliability.ts",
+  "reviews": [
+    {
+      "artifact": "/workspace/tmp/arms/chat-dev/nvbench2-arm.json",
+      "label": "chat-dev",
+      "split": "dev",
+      "model": "deepseek-chat",
+      "census": {
+        "asked": 750,
+        "failed": 0,
+        "truncated": 0,
+        "unparseable": 0,
+        "replayed": 750,
+        "scoredQuestions": 750,
+        "perQuestionQuestions": 750,
+        "missingRows": 0,
+        "f1At3Reported": 0.2819555555555562,
+        "f1At3OverAsked": 0.2819555555555562,
+        "f1At3IfAllHit": 0.2819555555555562,
+        "hitAt3Reported": 0.5213333333333333,
+        "hitAt3OverAsked": 0.5213333333333333,
+        "hitAt3IfAllHit": 0.5213333333333333,
+        "failureCodes": {},
+        "coversAsked": true,
+        "status": "measurement"
+      }
+    },
+    {
+      "artifact": "/workspace/tmp/arms/reasoner-dev/nvbench2-arm.json",
+      "label": "reasoner-dev",
+      "split": "dev",
+      "model": "deepseek-reasoner",
+      "census": {
+        "asked": 750,
+        "failed": 0,
+        "truncated": 12,
+        "unparseable": 0,
+        "replayed": 750,
+        "scoredQuestions": 750,
+        "perQuestionQuestions": 750,
+        "missingRows": 0,
+        "f1At3Reported": 0.32229523809523847,
+        "f1At3OverAsked": 0.32229523809523847,
+        "f1At3IfAllHit": 0.32229523809523847,
+        "hitAt3Reported": 0.536,
+        "hitAt3OverAsked": 0.536,
+        "hitAt3IfAllHit": 0.536,
+        "failureCodes": {},
+        "coversAsked": true,
+        "status": "measurement"
+      }
+    },
+    {
+      "artifact": "/workspace/tmp/arms/chat-test/nvbench2-arm.json",
+      "label": "chat-test",
+      "split": "test",
+      "model": "deepseek-chat",
+      "census": {
+        "asked": 751,
+        "failed": 0,
+        "truncated": 0,
+        "unparseable": 0,
+        "replayed": 0,
+        "scoredQuestions": 751,
+        "perQuestionQuestions": 751,
+        "missingRows": 0,
+        "f1At3Reported": 0.3050472386024992,
+        "f1At3OverAsked": 0.3050472386024992,
+        "f1At3IfAllHit": 0.3050472386024992,
+        "hitAt3Reported": 0.5006657789613849,
+        "hitAt3OverAsked": 0.5006657789613849,
+        "hitAt3IfAllHit": 0.5006657789613849,
+        "failureCodes": {},
+        "coversAsked": true,
+        "status": "measurement"
+      }
+    },
+    {
+      "artifact": "/workspace/tmp/arms/reasoner-test/nvbench2-arm.json",
+      "label": "reasoner-test",
+      "split": "test",
+      "model": "deepseek-reasoner",
+      "census": {
+        "asked": 751,
+        "failed": 67,
+        "truncated": 30,
+        "unparseable": 0,
+        "replayed": 0,
+        "scoredQuestions": 684,
+        "perQuestionQuestions": 684,
+        "missingRows": 67,
+        "f1At3Reported": 0.3350041771094412,
+        "f1At3OverAsked": 0.30511698687464417,
+        "f1At3IfAllHit": 0.3943313677002101,
+        "hitAt3Reported": 0.5321637426900585,
+        "hitAt3OverAsked": 0.48468708388814913,
+        "hitAt3IfAllHit": 0.5739014647137151,
+        "failureCodes": {},
+        "coversAsked": false,
+        "status": "floor"
+      }
+    }
+  ],
+  "verdict": {
+    "action": "re-dispatch",
+    "labels": [
+      "reasoner-test"
+    ],
+    "reason": "reasoner-test (67 missing of 751) no longer cover the asked split; their reported figures are floors and only the missing questions need a re-dispatch with the fixed per-attempt deadline"
+  },
+  "calls": 0,
+  "budgetYuan": 0,
+  "note": "Zero-call nvBench 2.0 reliability audit over four frozen artifacts. reasoner-test: 684 scored of 751 asked (67 failed rows absent), reported F1@3 33.50% over scored, rescaled over asked floor 30.51% / ceiling 39.43% (hit@3 53.22% -> [48.47%, 57.39%]) -> status floor; the other three arms are measurements with zero missing rows. Verdict re-dispatch names only reasoner-test; 67 missing questions only, answer store replays the rest."
+}

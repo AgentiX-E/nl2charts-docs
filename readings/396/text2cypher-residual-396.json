@@ -1,0 +1,28 @@
+{
+  "round": 396,
+  "domain": "text2cypher",
+  "kind": "zero-call",
+  "tool": "bench:graph:clause-residual",
+  "status": "deferred",
+  "reason": "The planned post-clause residual sub-census needs the seven replay readings produced by bench:graph:clause-replay, which executes rewritten statements on a Neo4j 5.26 store; no engine is available in this offline environment, so the census is deferred rather than approximated from pre-normaliser recorded outcomes.",
+  "lastReading": {
+    "round": 391,
+    "questions": 2348,
+    "before": 1978,
+    "after": 2017,
+    "failures": 331,
+    "kinds": {
+      "structure": 217,
+      "constant": 81,
+      "distinct": 28,
+      "no-statement": 2,
+      "case": 2,
+      "edge-property": 1
+    },
+    "maxOpenCeiling": 7,
+    "barNetWins": 24,
+    "verdict": "no-preregistration"
+  },
+  "calls": 0,
+  "budgetYuan": 0
+}

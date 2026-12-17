@@ -1,0 +1,65 @@
+{
+  "round": 396,
+  "kind": "contract-and-cost-audit",
+  "calls": 0,
+  "budgetYuan": 0,
+  "providerContract": {
+    "interfaces": [
+      "LlmProvider",
+      "EmbeddingProvider"
+    ],
+    "customProviderCaptureTests": 32,
+    "capabilityTests": "packages/ai/test/model-capabilities.test.ts (chat vs reasoning families, declared budget and ceiling, request adaptation)",
+    "keyAsFlag": false,
+    "keyEnvOrder": [
+      "NL2CHARTS_API_KEY",
+      "DEEPSEEK_API_KEY",
+      "ZHIPU_API_KEY"
+    ]
+  },
+  "strongWeakEvidence": {
+    "nvbench2Dev": {
+      "chatAfterConstraint": 31.96,
+      "reasonerAfterConstraint": 34.92
+    },
+    "nvbench2Test": {
+      "chatAfterConstraint": 33.02,
+      "reasonerAfterConstraint": 32.72,
+      "reasonerStatus": "floor (67 missing rows; over-asked floor 30.51 pre-constraint)"
+    },
+    "tests": [
+      "test/bird-reasoning.test.ts",
+      "packages/ai/test/provider.test.ts"
+    ]
+  },
+  "shippedReadings": {
+    "text2sql": {
+      "correct": 1010,
+      "total": 1532,
+      "pct": 65.93,
+      "tokensPerCase": 317,
+      "run": 44991167518
+    },
+    "text2cypher": {
+      "correct": 2017,
+      "total": 2348,
+      "pct": 85.9,
+      "run": 49479122908
+    },
+    "text2viz": {
+      "f1At3": {
+        "chat-dev": 31.96,
+        "reasoner-dev": 34.92,
+        "chat-test": 33.02,
+        "reasoner-test": 32.72
+      }
+    },
+    "text2sparql": {
+      "correct": 689,
+      "total": 1034,
+      "pct": 66.63,
+      "run": 48946348339
+    }
+  },
+  "note": "Zero-call contract and cost review. The timeout retry adds no successful-path tokens: a retry happens only after the previous attempt produced no answer and therefore no bill."
+}

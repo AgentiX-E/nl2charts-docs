@@ -1,0 +1,76 @@
+{
+  "round": 396,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "psjs": 0.9031882088753495,
+    "executable": 0.9948892674616695,
+    "run": 49479122908,
+    "clauseNormaliser": true
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "shippedF1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 32.72
+    },
+    "reasonerTestStatus": "floor",
+    "reasonerTestReportedOverScored": {
+      "scored": 684,
+      "asked": 751,
+      "f1At3": 33.5,
+      "overAskedFloor": 30.51,
+      "overAskedCeiling": 39.43
+    }
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:nvbench2:reliability",
+      "file": "eval/nvbench2/reliability.ts",
+      "reading": "text2viz-reliability-396.json",
+      "calls": 0,
+      "verdict": "re-dispatch",
+      "arms": 4,
+      "budgetYuan": 0
+    }
+  ],
+  "platformFix": {
+    "reading": "provider-deadline-fix-396.json",
+    "bug": "single shared AbortController/timer across retries",
+    "fix": "per-attempt deadline; own timeout retried; caller abort final; timeoutMs=0 disables",
+    "newTests": 5
+  },
+  "deferred": [
+    {
+      "domain": "text2cypher",
+      "reading": "text2cypher-residual-396.json",
+      "reason": "clause-replay needs Neo4j 5.26 store unavailable offline"
+    }
+  ],
+  "totalClosedLevers": 24,
+  "closedByDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "apiExports": {
+    "symbols": 1007,
+    "packages": 9
+  },
+  "evalLedgerFiles": 267,
+  "headline": "Fixed a provider bug where one 60s deadline aborted the shared controller permanently so every retry failed at once (root cause of 67 missing rows in frozen reasoner-test); each HTTP attempt now has its own controller and timer, own timeouts retry like 429, caller abort never retries, timeoutMs=0 disables; arm artifacts record failureCodes; new zero-call reliability audit prices reasoner-test as a floor (33.50% reported over 684 scored -> [30.51%, 39.43%] over 751 asked) with verdict re-dispatch; 16 new tests, eval ledger 267 files, gate:all EXIT=0; shipped scores unchanged",
+  "consistent": true
+}

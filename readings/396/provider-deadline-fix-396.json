@@ -1,0 +1,21 @@
+{
+  "round": 396,
+  "domain": "platform",
+  "bug": "createHttpProvider armed one AbortController and one timer for the whole complete() call; after the first 60s deadline fired the controller stayed aborted, every retry failed immediately and the call gave up as NL2C_E_LLM_UNAVAILABLE, turning one slow question into a missing row.",
+  "fix": "One controller and one timer per attempt; a per-attempt timeout retries like a 429 on a fresh deadline; the caller's own abort signal is final and never retried; timeoutMs=0 disables the deadline; usage is still summed across attempts.",
+  "armDiagnostic": "eval/nvbench2/arm.ts records failureCodes beside failed (error code or unknown) so a floor can be attributed without re-running.",
+  "tests": {
+    "providerNew": 4,
+    "providerTotal": 89,
+    "armNew": 1,
+    "armTotal": 93
+  },
+  "filesChanged": [
+    "packages/ai/src/provider.ts",
+    "packages/ai/test/provider.test.ts",
+    "eval/nvbench2/arm.ts",
+    "test/nvbench2-arm.test.ts"
+  ],
+  "calls": 0,
+  "budgetYuan": 0
+}

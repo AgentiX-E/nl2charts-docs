@@ -1,0 +1,13 @@
+{
+  "round": 396,
+  "total": 24,
+  "byDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "opened": 0,
+  "closed": 0,
+  "note": "No new closed lever in round 396; the round fixed a transport deadline and recorded failure codes, and the reliability audit re-dispatches the 67 missing reasoner-test questions."
+}
