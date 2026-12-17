@@ -1,0 +1,34 @@
+{
+  "round": 388,
+  "openPullRequests": {
+    "nl2charts": 0,
+    "nl2charts-docs": 0
+  },
+  "openIssues": {
+    "nl2charts": [
+      1,
+      2
+    ],
+    "nl2charts-docs": []
+  },
+  "dependabot": {
+    "status": 403,
+    "message": "Dependabot alerts are disabled for this repository",
+    "repositories": [
+      "nl2charts",
+      "nl2charts-docs"
+    ]
+  },
+  "codeScanning": {
+    "status": 404,
+    "message": "no analysis found",
+    "repositories": [
+      "nl2charts",
+      "nl2charts-docs"
+    ]
+  },
+  "secretGuard": {
+    "files": 1165,
+    "clean": true
+  }
+}

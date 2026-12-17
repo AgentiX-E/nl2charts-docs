@@ -1,0 +1,179 @@
+{
+  "questions": 2348,
+  "failures": 370,
+  "graphs": {
+    "movie": {
+      "questions": 401,
+      "failures": 54,
+      "kinds": {
+        "no-statement": 0,
+        "constant": 20,
+        "case": 0,
+        "edge-property": 0,
+        "distinct": 4,
+        "structure": 30
+      }
+    },
+    "politics": {
+      "questions": 390,
+      "failures": 64,
+      "kinds": {
+        "no-statement": 0,
+        "constant": 11,
+        "case": 1,
+        "edge-property": 1,
+        "distinct": 5,
+        "structure": 46
+      }
+    },
+    "fictional_character": {
+      "questions": 385,
+      "failures": 116,
+      "kinds": {
+        "no-statement": 4,
+        "constant": 16,
+        "case": 1,
+        "edge-property": 0,
+        "distinct": 13,
+        "structure": 82
+      }
+    },
+    "geography": {
+      "questions": 366,
+      "failures": 62,
+      "kinds": {
+        "no-statement": 0,
+        "constant": 24,
+        "case": 0,
+        "edge-property": 0,
+        "distinct": 4,
+        "structure": 34
+      }
+    },
+    "company": {
+      "questions": 347,
+      "failures": 52,
+      "kinds": {
+        "no-statement": 0,
+        "constant": 6,
+        "case": 0,
+        "edge-property": 0,
+        "distinct": 4,
+        "structure": 42
+      }
+    },
+    "nba": {
+      "questions": 270,
+      "failures": 11,
+      "kinds": {
+        "no-statement": 1,
+        "constant": 0,
+        "case": 0,
+        "edge-property": 0,
+        "distinct": 1,
+        "structure": 9
+      }
+    },
+    "flight_accident": {
+      "questions": 189,
+      "failures": 11,
+      "kinds": {
+        "no-statement": 0,
+        "constant": 3,
+        "case": 0,
+        "edge-property": 0,
+        "distinct": 1,
+        "structure": 7
+      }
+    }
+  },
+  "kinds": {
+    "no-statement": 5,
+    "constant": 80,
+    "case": 2,
+    "edge-property": 1,
+    "distinct": 32,
+    "structure": 250
+  },
+  "subShapes": {
+    "structureTotal": 250,
+    "structureSameEdges": 61,
+    "structureSameEdgesSameProjection": 60,
+    "structureWider": 16,
+    "distinctTotal": 32,
+    "distinctSameEdges": 9,
+    "distinctSameEdgesSameProjection": 8
+  },
+  "pathTrigger": {
+    "triggeredQuestions": 188,
+    "triggeredFailures": 45,
+    "walkedFailures": 4,
+    "graphsWithPaths": 6
+  },
+  "candidates": [
+    {
+      "id": "case-recasing",
+      "mechanism": "Rewrite a constant to the stored casing when the only difference is case.",
+      "ceiling": 2,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "failures": 2
+      },
+      "note": "A deterministic edit to the rule table; the bucket is the whole ceiling."
+    },
+    {
+      "id": "distinct-add",
+      "mechanism": "Add DISTINCT where the human query deduplicates and the traversal and width already match.",
+      "ceiling": 8,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "kindDistinct": 32,
+        "sameEdges": 9,
+        "sameEdgesSameProjection": 8
+      },
+      "note": "Rows in this bucket can flip without changing anything but multiplicity; rows outside it cannot."
+    },
+    {
+      "id": "edge-property-constraint",
+      "mechanism": "Add a missing predicate on a relationship column the human query constrains.",
+      "ceiling": 1,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "failures": 1
+      },
+      "note": "A deterministic edit keyed on the relationship column; the bucket is the ceiling."
+    },
+    {
+      "id": "statement-recovery",
+      "mechanism": "Recover a statement for a question the pipeline refused before writing one.",
+      "ceiling": 5,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "failures": 5
+      },
+      "note": "The refused questions are the whole ceiling; the taxonomy already counts what an engine-error rewrite can reach."
+    },
+    {
+      "id": "question-conditioned-path-block",
+      "mechanism": "Append only the capped paths whose labels the question names.",
+      "ceiling": 4,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "triggeredQuestions": 188,
+        "triggeredFailures": 45,
+        "walkedFailures": 4
+      },
+      "note": "Triggered questions receive a block; only failures whose gold query walks a rendered path can be taught by it."
+    }
+  ],
+  "verdict": {
+    "action": "no-preregistration",
+    "candidate": null,
+    "reason": "No candidate clears the 24-net-win bar on this zero-call census; no arm is pre-registered and no dispatch is requested."
+  }
+}

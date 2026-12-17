@@ -1,0 +1,27 @@
+{
+  "round": 388,
+  "kind": "zero-call",
+  "calls": 0,
+  "paidYuan": 0,
+  "projectedYuan": 0,
+  "budgetApproved": false,
+  "dispatches": [],
+  "shippedReadings": {
+    "text2sql": {
+      "arm": "macsql-prompt",
+      "correct": 1010,
+      "total": 1532,
+      "pct": 65.93,
+      "run": 44991167518
+    },
+    "text2cypher": {
+      "arm": "llm-link-exemplar-mask-resolve-retry-arrow",
+      "correct": 1978,
+      "total": 2348,
+      "pct": 84.24,
+      "run": 49479122908
+    }
+  },
+  "closedLevers": 24,
+  "note": "Zero model calls and zero database executions: the two new tools read frozen artifacts. No paid arm was pre-registered because no candidate cleared its bar (Text2Cypher 24 net wins, Text2SQL 16 net wins)."
+}

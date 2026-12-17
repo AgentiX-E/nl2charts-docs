@@ -1,0 +1,62 @@
+{
+  "round": 388,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow",
+    "correct": 1978,
+    "total": 2348,
+    "pct": 84.24,
+    "run": 49479122908
+  },
+  "preregistration": {
+    "candidate": null,
+    "dispatched": false,
+    "verdict": "no-preregistration",
+    "retiredLever": null
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:graph:ceiling",
+      "file": "eval/graph/residual-ceiling.ts",
+      "reading": "text2cypher-residual-ceiling-388.json",
+      "calls": 0,
+      "verdict": "no-preregistration",
+      "topCeiling": 8,
+      "barNetWins": 24
+    },
+    {
+      "command": "bench:bird:mechanism",
+      "file": "eval/bird/mechanism-ceiling.ts",
+      "reading": "text2sql-mechanism-ceiling-388.json",
+      "calls": 0,
+      "verdict": "no-new-arm",
+      "admissibleCandidates": 0,
+      "barNetWins": 16
+    }
+  ],
+  "totalClosedLevers": 24,
+  "closedByDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "readmeGuideLinks": {
+    "unique": 85,
+    "missing": []
+  },
+  "readmeSymbols": 994,
+  "apiExports": {
+    "symbols": 994,
+    "packages": 9
+  },
+  "headline": "84.24% (1,978/2,348) shipped; zero-call ceilings below bar in both domains, no arm pre-registered",
+  "consistent": true
+}
