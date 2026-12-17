@@ -1,0 +1,321 @@
+{
+  "round": 392,
+  "domain": "text2viz",
+  "tool": "bench:nvbench2:residual",
+  "file": "eval/nvbench2/residual.ts",
+  "shippedConstraints": [
+    "count-group-color"
+  ],
+  "buckets": [
+    "mark",
+    "channel",
+    "field",
+    "aggregate",
+    "encoding-option",
+    "filter",
+    "other",
+    "unparseable"
+  ],
+  "arms": [
+    {
+      "arm": "chat-dev",
+      "split": "dev",
+      "model": "deepseek-chat",
+      "artifact": "/workspace/tmp/arms2/15033365825/nvbench2-arm.json",
+      "questions": 750,
+      "failed": 314,
+      "baseF1At3": 31.96,
+      "buckets": {
+        "mark": 65,
+        "channel": 69,
+        "field": 129,
+        "aggregate": 6,
+        "encoding-option": 12,
+        "filter": 31,
+        "other": 0,
+        "unparseable": 2
+      },
+      "candidates": [
+        {
+          "candidate": "arc-sort",
+          "mechanism": "Add the sort direction the question names to an arc colour channel.",
+          "changed": 12,
+          "wins": 2,
+          "losses": 0,
+          "deltaPp": 0.11,
+          "lowPp": 0,
+          "highPp": 0.27,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "rect-count-color",
+          "mechanism": "Add a count colour channel to a rect heat map that has x and y fields but no colour.",
+          "changed": 18,
+          "wins": 1,
+          "losses": 0,
+          "deltaPp": 0.04,
+          "lowPp": 0,
+          "highPp": 0.11,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "bin-ranges",
+          "mechanism": "Bin an unaggregated quantitative x axis when the question asks for ranges or bins.",
+          "changed": 22,
+          "wins": 3,
+          "losses": 0,
+          "deltaPp": 0.15,
+          "lowPp": 0,
+          "highPp": 0.35,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "residual-combined",
+          "mechanism": "Apply arc-sort, rect-count-color and bin-ranges in that order.",
+          "changed": 47,
+          "wins": 6,
+          "losses": 0,
+          "deltaPp": 0.3,
+          "lowPp": 0.09,
+          "highPp": 0.55,
+          "separated": true,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        }
+      ]
+    },
+    {
+      "arm": "reasoner-dev",
+      "split": "dev",
+      "model": "deepseek-reasoner",
+      "artifact": "/workspace/tmp/arms2/15031777124/nvbench2-arm.json",
+      "questions": 750,
+      "failed": 322,
+      "baseF1At3": 34.92,
+      "buckets": {
+        "mark": 65,
+        "channel": 70,
+        "field": 126,
+        "aggregate": 7,
+        "encoding-option": 13,
+        "filter": 29,
+        "other": 0,
+        "unparseable": 12
+      },
+      "candidates": [
+        {
+          "candidate": "arc-sort",
+          "mechanism": "Add the sort direction the question names to an arc colour channel.",
+          "changed": 4,
+          "wins": 1,
+          "losses": 0,
+          "deltaPp": 0.09,
+          "lowPp": 0,
+          "highPp": 0.27,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "rect-count-color",
+          "mechanism": "Add a count colour channel to a rect heat map that has x and y fields but no colour.",
+          "changed": 9,
+          "wins": 3,
+          "losses": 0,
+          "deltaPp": 0.32,
+          "lowPp": 0,
+          "highPp": 0.74,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "bin-ranges",
+          "mechanism": "Bin an unaggregated quantitative x axis when the question asks for ranges or bins.",
+          "changed": 13,
+          "wins": 2,
+          "losses": 0,
+          "deltaPp": 0.16,
+          "lowPp": 0,
+          "highPp": 0.4,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "residual-combined",
+          "mechanism": "Apply arc-sort, rect-count-color and bin-ranges in that order.",
+          "changed": 26,
+          "wins": 6,
+          "losses": 0,
+          "deltaPp": 0.57,
+          "lowPp": 0.16,
+          "highPp": 1.07,
+          "separated": true,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        }
+      ]
+    },
+    {
+      "arm": "chat-test",
+      "split": "test",
+      "model": "deepseek-chat",
+      "artifact": "/workspace/tmp/testarm/nvbench2-arm.json",
+      "questions": 751,
+      "failed": 349,
+      "baseF1At3": 33.02,
+      "buckets": {
+        "mark": 63,
+        "channel": 80,
+        "field": 158,
+        "aggregate": 11,
+        "encoding-option": 7,
+        "filter": 29,
+        "other": 0,
+        "unparseable": 1
+      },
+      "candidates": [
+        {
+          "candidate": "arc-sort",
+          "mechanism": "Add the sort direction the question names to an arc colour channel.",
+          "changed": 18,
+          "wins": 0,
+          "losses": 0,
+          "deltaPp": 0,
+          "lowPp": 0,
+          "highPp": 0,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "rect-count-color",
+          "mechanism": "Add a count colour channel to a rect heat map that has x and y fields but no colour.",
+          "changed": 0,
+          "wins": 0,
+          "losses": 0,
+          "deltaPp": 0,
+          "lowPp": 0,
+          "highPp": 0,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "bin-ranges",
+          "mechanism": "Bin an unaggregated quantitative x axis when the question asks for ranges or bins.",
+          "changed": 8,
+          "wins": 0,
+          "losses": 1,
+          "deltaPp": -0.05,
+          "lowPp": -0.16,
+          "highPp": 0,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "residual-combined",
+          "mechanism": "Apply arc-sort, rect-count-color and bin-ranges in that order.",
+          "changed": 26,
+          "wins": 0,
+          "losses": 1,
+          "deltaPp": -0.05,
+          "lowPp": -0.16,
+          "highPp": 0,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        }
+      ]
+    },
+    {
+      "arm": "reasoner-test",
+      "split": "test",
+      "model": "deepseek-reasoner",
+      "artifact": "/workspace/tmp/arms_new/nvstrong/deepseek-reasoner-test-3-count_corpus_corpus2/nvbench2-arm.json",
+      "questions": 751,
+      "failed": 365,
+      "baseF1At3": 32.72,
+      "buckets": {
+        "mark": 52,
+        "channel": 72,
+        "field": 101,
+        "aggregate": 10,
+        "encoding-option": 12,
+        "filter": 21,
+        "other": 0,
+        "unparseable": 97
+      },
+      "candidates": [
+        {
+          "candidate": "arc-sort",
+          "mechanism": "Add the sort direction the question names to an arc colour channel.",
+          "changed": 7,
+          "wins": 4,
+          "losses": 0,
+          "deltaPp": 0.32,
+          "lowPp": 0.05,
+          "highPp": 0.67,
+          "separated": true,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "rect-count-color",
+          "mechanism": "Add a count colour channel to a rect heat map that has x and y fields but no colour.",
+          "changed": 5,
+          "wins": 1,
+          "losses": 0,
+          "deltaPp": 0.11,
+          "lowPp": 0,
+          "highPp": 0.32,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "bin-ranges",
+          "mechanism": "Bin an unaggregated quantitative x axis when the question asks for ranges or bins.",
+          "changed": 2,
+          "wins": 0,
+          "losses": 1,
+          "deltaPp": -0.09,
+          "lowPp": -0.27,
+          "highPp": 0,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "residual-combined",
+          "mechanism": "Apply arc-sort, rect-count-color and bin-ranges in that order.",
+          "changed": 14,
+          "wins": 5,
+          "losses": 1,
+          "deltaPp": 0.34,
+          "lowPp": -0.07,
+          "highPp": 0.78,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        }
+      ]
+    }
+  ],
+  "verdict": {
+    "action": "no-new-arm",
+    "candidate": null,
+    "reason": "No candidate clears the dev +2.0pp separated bar without a test regression and a shape change; no arm is pre-registered."
+  },
+  "calls": 0,
+  "budgetYuan": 0,
+  "note": "Gold-free closed-form chart candidates priced over the four frozen nvBench 2.0 artifacts after the shipped count-group-color constraint; no candidate reaches the dev +2.0pp separated bar without a test-arm regression."
+}

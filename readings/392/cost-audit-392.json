@@ -1,0 +1,37 @@
+{
+  "round": 392,
+  "kind": "zero-call",
+  "calls": 0,
+  "paidYuan": 0,
+  "projectedYuan": 0,
+  "budgetApproved": false,
+  "dispatches": [],
+  "shippedReadings": {
+    "text2sql": {
+      "arm": "macsql-prompt",
+      "correct": 1010,
+      "total": 1532,
+      "pct": 65.93,
+      "run": 44991167518
+    },
+    "text2cypher": {
+      "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+      "correct": 2017,
+      "total": 2348,
+      "pct": 85.9,
+      "run": 49479122908
+    },
+    "text2viz": {
+      "arm": "shipped constraints on four frozen arms",
+      "f1At3": {
+        "chat-dev": 31.96,
+        "reasoner-dev": 34.92,
+        "chat-test": 33.02,
+        "reasoner-test": 32.72
+      },
+      "candidate": "count-group-color"
+    }
+  },
+  "closedLevers": 24,
+  "note": "Zero model calls and zero paid dispatches: four-artifact Text2Viz residual census and candidate pricing, seven-shard CypherBench clause headroom census, frozen Text2SQL residual recheck, and the local test/build gates. Budget 0 CNY spent."
+}

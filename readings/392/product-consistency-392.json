@@ -1,0 +1,84 @@
+{
+  "round": 392,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "parent": "llm-link-exemplar-mask-resolve-retry-arrow",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "psjs": 0.9031882088753495,
+    "executable": 0.9948892674616695,
+    "run": 49479122908,
+    "clauseNormaliser": true
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "shippedF1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 32.72
+    },
+    "barsRead": 4,
+    "shapeNoRegression": true,
+    "budgetYuan": 0
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:nvbench2:residual",
+      "file": "eval/nvbench2/residual.ts",
+      "reading": "text2viz-residual-392.json",
+      "calls": 0,
+      "verdict": "no-new-arm",
+      "candidate": null,
+      "arms": 4,
+      "candidates": 4,
+      "budgetYuan": 0
+    },
+    {
+      "command": "bench:graph:clause-headroom",
+      "file": "eval/graph/clause-headroom.ts",
+      "reading": "text2cypher-clause-headroom-392.json",
+      "calls": 0,
+      "verdict": "no-preregistration",
+      "candidate": null,
+      "structureStatements": 252,
+      "barNetWins": 24,
+      "budgetYuan": 0
+    },
+    {
+      "command": "bench:bird:mechanism",
+      "file": "eval/bird/mechanism-ceiling.ts",
+      "reading": "text2sql-residual-392.json",
+      "calls": 0,
+      "verdict": "no-new-arm",
+      "candidate": null,
+      "failures": 535,
+      "barNetWins": 16,
+      "budgetYuan": 0
+    }
+  ],
+  "productImplementation": [],
+  "totalClosedLevers": 24,
+  "closedByDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "apiExports": {
+    "symbols": 1007,
+    "packages": 9
+  },
+  "evalLedgerFiles": 260,
+  "headline": "Text2Viz post-shipment residual buckets (field/channel/mark/filter) and four new gold-free candidates all below the dev +2.0pp bar (best combined +0.57pp dev, test -0.05pp) -> no-new-arm; CypherBench headroom classes: largest closed-form 5 vs bar 24, only non-closed classes above bar -> no-preregistration; Text2SQL recheck keeps no-new-arm; shipped scores unchanged (SQL 65.93%, Cypher 85.90%)",
+  "consistent": true
+}

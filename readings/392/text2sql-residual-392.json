@@ -1,0 +1,122 @@
+{
+  "round": 392,
+  "domain": "text2sql",
+  "tool": "bench:bird:mechanism",
+  "file": "eval/bird/mechanism-ceiling.ts",
+  "split": "dev",
+  "arm": "macsql-prompt",
+  "scored": 1532,
+  "passed": 997,
+  "failures": 535,
+  "buckets": {
+    "empty": 0,
+    "same-statement": 3,
+    "table-set": 162,
+    "predicate": 288,
+    "aggregate": 30,
+    "grain": 5,
+    "projection": 39,
+    "window": 5,
+    "other": 3
+  },
+  "mechanisms": [
+    {
+      "id": "memo-structured-decomposition",
+      "source": "Memo-SQL (arXiv:2601.10011)",
+      "year": 2026,
+      "status": "inadmissible",
+      "reach": 535,
+      "bar": 16,
+      "decision": "no-new-arm",
+      "reason": "Selection over a widened pool is closed (92-95% of ceiling, three selectors); a multi-call ensemble also breaks the one-call budget bar."
+    },
+    {
+      "id": "memo-error-fix-memory",
+      "source": "Memo-SQL (arXiv:2601.10011)",
+      "year": 2026,
+      "status": "inadmissible",
+      "reach": 535,
+      "bar": 16,
+      "decision": "no-new-arm",
+      "reason": "Retrieved training demonstrations scored -0.46pp (p = 0.636) and the error-fix corpus is the same train split; dev gold as examples would leak the board."
+    },
+    {
+      "id": "apex-hypothesis-verify-linking",
+      "source": "APEX-SQL (arXiv:2602.16720)",
+      "year": 2026,
+      "status": "inadmissible",
+      "reach": 450,
+      "bar": 16,
+      "decision": "no-new-arm",
+      "reason": "The EXPLORE loop needs several database probes and model calls per question; the product ships it as an optional module, not the one-call BIRD arm."
+    },
+    {
+      "id": "dpc-dual-paradigm-consistency",
+      "source": "DPC (arXiv:2604.15163)",
+      "year": 2026,
+      "status": "inadmissible",
+      "reach": 367,
+      "bar": 16,
+      "decision": "no-new-arm",
+      "reason": "A candidate selector over a multi-candidate pool; the selector axis is closed and the module is already in the product."
+    },
+    {
+      "id": "attnlink-attention-linking",
+      "source": "AttnLink (arXiv:2608.00693)",
+      "year": 2026,
+      "status": "inadmissible",
+      "reach": 162,
+      "bar": 16,
+      "decision": "not-applicable",
+      "reason": "The provider-agnostic chat contract exposes no token-level attention weights."
+    },
+    {
+      "id": "pascal-interactive-clarification",
+      "source": "PASCAL (EMNLP 2026)",
+      "year": 2026,
+      "status": "inadmissible",
+      "reach": 535,
+      "bar": 16,
+      "decision": "not-applicable",
+      "reason": "The static BIRD dev board answers a question in one shot with no user in the loop."
+    },
+    {
+      "id": "sql-zero-self-play",
+      "source": "SQL-Zero (arXiv:2609.04697)",
+      "year": 2026,
+      "status": "inadmissible",
+      "reach": 535,
+      "bar": 16,
+      "decision": "blocked",
+      "reason": "Training a model is outside the training-free constraint."
+    },
+    {
+      "id": "luthorsql-system1",
+      "source": "LuthorSQL (arXiv:2611.17780)",
+      "year": 2026,
+      "status": "inadmissible",
+      "reach": 535,
+      "bar": 16,
+      "decision": "blocked",
+      "reason": "A trained model and validator, outside the training-free constraint."
+    },
+    {
+      "id": "alpha-sql-mcts",
+      "source": "Alpha-SQL (ICML 2025, HKUSTDial/Alpha-SQL)",
+      "year": 2025,
+      "status": "inadmissible",
+      "reach": 535,
+      "bar": 16,
+      "decision": "no-new-arm",
+      "reason": "Replicated in an earlier round: 46.00% vs 46.60% (-0.60pp, p = 0.791) at +15% cost on the same 500 questions."
+    }
+  ],
+  "verdict": {
+    "action": "no-new-arm",
+    "candidate": null,
+    "reason": "No admissible mechanism clears the 16-net-win bar on the frozen 535-failure census; no arm is pre-registered and no dispatch is requested."
+  },
+  "calls": 0,
+  "budgetYuan": 0,
+  "note": "Re-read of the frozen dev artifact reproduces the nine buckets and all nine inadmissible mechanisms; no arm is pre-registered."
+}

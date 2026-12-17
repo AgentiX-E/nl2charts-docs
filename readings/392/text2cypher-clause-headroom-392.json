@@ -1,0 +1,81 @@
+{
+  "round": 392,
+  "domain": "text2cypher",
+  "tool": "bench:graph:clause-headroom",
+  "file": "eval/graph/clause-headroom.ts",
+  "parent": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+  "structureStatements": 252,
+  "graphs": {
+    "movie": 30,
+    "politics": 46,
+    "fictional_character": 84,
+    "geography": 34,
+    "company": 42,
+    "nba": 9,
+    "flight_accident": 7
+  },
+  "classes": [
+    {
+      "id": "order-limit-trim",
+      "mechanism": "Strip an ORDER BY or LIMIT clause that the question never requested.",
+      "closedForm": true,
+      "ceiling": 5,
+      "bar": 24,
+      "clearsBar": false,
+      "note": "The edit is a closed-form suffix removal; the count is an upper bound over the post-normaliser structure statements."
+    },
+    {
+      "id": "aggregate-rewrite",
+      "mechanism": "Recompute the aggregate function from the aggregate word the question uses.",
+      "closedForm": true,
+      "ceiling": 2,
+      "bar": 24,
+      "clearsBar": false,
+      "note": "Only questions whose gold and statement both call aggregates with different function names are counted."
+    },
+    {
+      "id": "union-call-rewrite",
+      "mechanism": "Rewrite a missing CALL/UNION composition into the branch shape the human query uses.",
+      "closedForm": false,
+      "ceiling": 5,
+      "bar": 24,
+      "clearsBar": false,
+      "note": "Reconstructing the branches and grouping needs the gold query; not a gold-free closed-form edit."
+    },
+    {
+      "id": "variable-length-guard",
+      "mechanism": "Replace a variable-length traversal with a fixed one-hop pattern when the question names no depth.",
+      "closedForm": true,
+      "ceiling": 3,
+      "bar": 24,
+      "clearsBar": false,
+      "note": "The bound is checked against the question words; the edit is a local pattern replacement."
+    },
+    {
+      "id": "with-grouping",
+      "mechanism": "Insert the WITH grouping the human query stages before its final projection.",
+      "closedForm": false,
+      "ceiling": 39,
+      "bar": 24,
+      "clearsBar": false,
+      "note": "The grouping keys cannot be reconstructed from the statement and question alone; recorded, not eligible."
+    },
+    {
+      "id": "direction-normalise",
+      "mechanism": "Flip reversed arrows to the direction the schema declares.",
+      "closedForm": false,
+      "ceiling": 41,
+      "bar": 24,
+      "clearsBar": false,
+      "note": "Already a shipped rewrite inside the clause normaliser (schema-direction-flip); recorded only."
+    }
+  ],
+  "verdict": {
+    "action": "no-preregistration",
+    "candidate": null,
+    "reason": "Only non-closed-form classes reach the 24-net-win bar (with-grouping, direction-normalise); no gold-free closed-form candidate is pre-registered."
+  },
+  "calls": 0,
+  "budgetYuan": 0,
+  "note": "The 252 statement population is a conservative superset of the 217 post-clause structure failures from round 391 (the 44 gained questions are not stored per question); no closed-form class reaches the 24-net-win bar."
+}
