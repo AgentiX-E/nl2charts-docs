@@ -1,0 +1,106 @@
+{
+  "round": 390,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "parent": "llm-link-exemplar-mask-resolve-retry-arrow",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "psjs": 0.9031882088753495,
+    "executable": 0.9948892674616695,
+    "run": 49479122908,
+    "clauseNormaliser": true
+  },
+  "promotion": {
+    "candidate": "cypher-clause-normaliser",
+    "replays": 2,
+    "identical": true,
+    "netWins": 39,
+    "lost": 5,
+    "gained": 44,
+    "pValue": 7.597158457883761e-09,
+    "verdict": "pass",
+    "promoted": true,
+    "defaultArm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "recipeClauseNormaliser": true,
+    "metricsReading": "eval/graph/real-metrics.json#readings.pooled-clauses-390",
+    "benchmarksRow": "cypherbench",
+    "budgetYuan": 0
+  },
+  "productImplementation": [
+    {
+      "file": "packages/ai/src/graph-clause.ts",
+      "role": "seven closed-form clause rewrites + schema vocabulary + applyClauseRewrites"
+    },
+    {
+      "file": "packages/ai/src/graph-llm.ts",
+      "role": "clauseNormaliser option applied after reply normalisation, before execution"
+    },
+    {
+      "file": "packages/ai/src/graph-repair.ts",
+      "role": "BUG fix: SEGMENT accepts an optional relationship variable and preserves it when flipping arrows"
+    },
+    {
+      "file": "packages/ai/src/graph-recipe.ts",
+      "role": "recipe carries clauseNormaliser: true for the promoted arm"
+    },
+    {
+      "file": "packages/spec/src/graph.ts",
+      "role": "SchemaProperty.date presence encodes a date column for date-year extraction"
+    },
+    {
+      "file": "eval/graph/schema.ts",
+      "role": "bench schema derives date facts by intersection across labels"
+    }
+  ],
+  "zeroCallTools": [
+    {
+      "command": "bench:graph:clause-replay",
+      "file": "eval/graph/clause-replay.ts",
+      "reading": "text2cypher-clause-replay-390.json",
+      "calls": 0,
+      "verdict": "pass",
+      "candidate": "cypher-clause-normaliser",
+      "netWins": 39,
+      "barNetWins": 24
+    },
+    {
+      "command": "bench:nvbench2:constraints",
+      "file": "eval/nvbench2/constraints.ts",
+      "reading": "text2viz-constraints-390.json",
+      "calls": 0,
+      "verdict": "propose-single-candidate",
+      "proposed": "count-group-color"
+    },
+    {
+      "command": "bench:graph:clause",
+      "file": "eval/graph/clause-ceiling.ts",
+      "reading": "../389/text2cypher-clause-ceiling-389.json",
+      "calls": 0,
+      "verdict": "preregister",
+      "ceiling": 29,
+      "barNetWins": 24
+    }
+  ],
+  "totalClosedLevers": 24,
+  "closedByDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "apiExports": {
+    "symbols": 994,
+    "packages": 9
+  },
+  "headline": "85.90% (2,017/2,348) shipped; clause normaliser confirmed (+39 net wins, p = 7.6e-9) and promoted with zero tokens; Text2Viz count-group-color proposed at +2.2..+3.8pp zero-call",
+  "consistent": true
+}

@@ -1,0 +1,38 @@
+{
+  "round": 390,
+  "domain": "text2cypher",
+  "candidate": "cypher-clause-normaliser",
+  "preRegistration": "../389/text2cypher-clause-normaliser-preregistration-389.json",
+  "primaryReplay": "text2cypher-clause-replay-390.json",
+  "replays": 2,
+  "identical": true,
+  "confirmed": {
+    "questions": 2348,
+    "changed": 234,
+    "before": {
+      "passed": 1978,
+      "total": 2348
+    },
+    "after": {
+      "passed": 2017,
+      "total": 2348
+    },
+    "gained": 44,
+    "lost": 5,
+    "net": 39,
+    "pValue": 7.597158457883761e-09,
+    "verdict": "pass"
+  },
+  "baselineRecheck": {
+    "checked": 234,
+    "agreed": 234,
+    "disagreed": [],
+    "note": "Both replays agree on every outcome, per-graph count and per-rule tally. The first pass reported one baseline recheck disagreement on company question e9588566-08f0-4473-81e6-67e507817fcf (before=false, after=false in both passes); the confirming pass re-executed the same 50 changed company statements and agreed 50/50, so the outcome was not affected. The frozen reading and both passes share one denominator of 2,348."
+  },
+  "verdict": "pass",
+  "budget": {
+    "spentYuan": 0,
+    "calls": 0
+  },
+  "decision": "confirmed-for-promotion"
+}

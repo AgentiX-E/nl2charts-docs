@@ -1,0 +1,166 @@
+{
+  "round": 390,
+  "domain": "text2cypher",
+  "split": "test",
+  "questions": 2348,
+  "graphs": [
+    "company",
+    "fictional_character",
+    "flight_accident",
+    "geography",
+    "movie",
+    "nba",
+    "politics"
+  ],
+  "arm": "cypher-clause-normaliser",
+  "parent": "shipped cypher prompt (llm-link-exemplar-mask-resolve-retry-arrow), run 49479122908",
+  "preRegistration": "../389/text2cypher-clause-normaliser-preregistration-389.json",
+  "mechanism": "Deterministic post-processing over the generated Cypher statement: apply every closed-form clause rewrite whose schema/question trigger matches.",
+  "zeroCall": true,
+  "replay": {
+    "tool": "bench:graph:clause-replay",
+    "file": "eval/graph/clause-replay.ts",
+    "engine": "local Neo4j 5.26 over the seven filtered benchmark graphs",
+    "changed": 234,
+    "before": {
+      "passed": 1978,
+      "total": 2348
+    },
+    "after": {
+      "passed": 2017,
+      "total": 2348
+    },
+    "gained": 44,
+    "lost": 5,
+    "net": 39,
+    "pValue": 7.597158457883761e-09,
+    "barNetWins": 24,
+    "verdict": "pass",
+    "pass": true,
+    "perGraph": {
+      "company": {
+        "questions": 347,
+        "changed": 50,
+        "before": 295,
+        "after": 301,
+        "gained": 6,
+        "lost": 0,
+        "net": 6,
+        "pValue": 0.031250000000000014,
+        "verdict": "below-bar"
+      },
+      "fictional_character": {
+        "questions": 385,
+        "changed": 44,
+        "before": 269,
+        "after": 276,
+        "gained": 9,
+        "lost": 2,
+        "net": 7,
+        "pValue": 0.0654296875,
+        "verdict": "below-bar"
+      },
+      "flight_accident": {
+        "questions": 189,
+        "changed": 4,
+        "before": 178,
+        "after": 178,
+        "gained": 0,
+        "lost": 0,
+        "net": 0,
+        "pValue": 1,
+        "verdict": "below-bar"
+      },
+      "geography": {
+        "questions": 366,
+        "changed": 33,
+        "before": 304,
+        "after": 314,
+        "gained": 11,
+        "lost": 1,
+        "net": 10,
+        "pValue": 0.006347656250000002,
+        "verdict": "below-bar"
+      },
+      "movie": {
+        "questions": 401,
+        "changed": 40,
+        "before": 347,
+        "after": 355,
+        "gained": 10,
+        "lost": 2,
+        "net": 8,
+        "pValue": 0.038574218750000014,
+        "verdict": "below-bar"
+      },
+      "nba": {
+        "questions": 270,
+        "changed": 13,
+        "before": 259,
+        "after": 260,
+        "gained": 1,
+        "lost": 0,
+        "net": 1,
+        "pValue": 1,
+        "verdict": "below-bar"
+      },
+      "politics": {
+        "questions": 390,
+        "changed": 50,
+        "before": 326,
+        "after": 333,
+        "gained": 7,
+        "lost": 0,
+        "net": 7,
+        "pValue": 0.015625000000000003,
+        "verdict": "below-bar"
+      }
+    },
+    "perRule": {
+      "list-membership-in": {
+        "rewrote": 15,
+        "gained": 6,
+        "lost": 0
+      },
+      "distinct-grain-lift": {
+        "rewrote": 170,
+        "gained": 11,
+        "lost": 2
+      },
+      "schema-direction-flip": {
+        "rewrote": 9,
+        "gained": 2,
+        "lost": 0
+      },
+      "list-projection-unwind": {
+        "rewrote": 19,
+        "gained": 15,
+        "lost": 0
+      },
+      "optional-match-guard": {
+        "rewrote": 13,
+        "gained": 1,
+        "lost": 3
+      },
+      "top-k-case-compare": {
+        "rewrote": 11,
+        "gained": 11,
+        "lost": 0
+      },
+      "date-year-extract": {
+        "rewrote": 4,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "note": "Every changed statement is executed before and after on the store; unchanged statements keep their recorded verdict. The normaliser moves 1,978 to 2,017 (EX 84.24% -> 85.90%, +1.66pp; net +39 against a 24-net-win bar), with exact McNemar p = 7.597e-9."
+  },
+  "budget": {
+    "projectedYuan": 0,
+    "spentYuan": 0,
+    "promptTokens": 0,
+    "completionTokens": 0
+  },
+  "verdict": "pass",
+  "nextStep": "Promoted to the product as deterministic clause normaliser in packages/ai/src/graph-clause.ts and new arm llm-link-exemplar-mask-resolve-retry-arrow-clauses; confirmed by an independent second replay."
+}

@@ -1,0 +1,67 @@
+{
+  "round": 390,
+  "main": {
+    "files": 453,
+    "tests": "12190 passed | 35 skipped",
+    "statements": {
+      "pct": 99.49,
+      "covered": 16481,
+      "total": 16565
+    },
+    "lines": {
+      "pct": 99.49,
+      "covered": 16481,
+      "total": 16565
+    },
+    "branches": {
+      "pct": 97.75,
+      "covered": 8849,
+      "total": 9052
+    },
+    "functions": {
+      "pct": 99.61,
+      "covered": 1031,
+      "total": 1035
+    },
+    "localResidualLines": 84,
+    "localResidualBreakdown": {
+      "liveServer": 84,
+      "defensive": 0,
+      "defensiveFiles": []
+    },
+    "ciCoveragePercent": 100
+  },
+  "eval": {
+    "files": 257,
+    "lines": 99.68,
+    "statements": 99.68,
+    "functions": 100,
+    "branches": 98.69,
+    "newTests": {
+      "nvbench2Constraints": 18,
+      "graphClauseReplay": 14,
+      "graphClauseRewrite": 23,
+      "graphClausePackage": 6
+    },
+    "newEvalFiles": {
+      "eval/graph/clause-replay.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/graph/clause-rewrite.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/nvbench2/constraints.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "round": 390,
+  "domain": "text2cypher",
+  "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+  "parent": "llm-link-exemplar-mask-resolve-retry-arrow",
+  "run": 49479122908,
+  "commit": "c32218cc14d46658b59845866f74637e1f233423",
+  "ledgerReading": "eval/graph/real-metrics.json#readings.pooled-clauses-390",
+  "ex": {
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "deltaPp": 1.66
+  },
+  "psjs": {
+    "rate": 0.9031882088753495,
+    "scored": 2336,
+    "exceptions": 10,
+    "absent": 2,
+    "identical": 0,
+    "perGraph": {
+      "company": {
+        "psjs": 0.9011592972322098,
+        "scored": 346,
+        "exceptions": 1,
+        "absent": 0,
+        "total": 347,
+        "identical": 0
+      },
+      "fictional_character": {
+        "psjs": 0.8287213288105386,
+        "scored": 381,
+        "exceptions": 3,
+        "absent": 1,
+        "total": 385,
+        "identical": 0
+      },
+      "flight_accident": {
+        "psjs": 0.9484317896689031,
+        "scored": 186,
+        "exceptions": 3,
+        "absent": 0,
+        "total": 189,
+        "identical": 0
+      },
+      "geography": {
+        "psjs": 0.8804560555185531,
+        "scored": 366,
+        "exceptions": 0,
+        "absent": 0,
+        "total": 366,
+        "identical": 0
+      },
+      "movie": {
+        "psjs": 0.9126497065156498,
+        "scored": 401,
+        "exceptions": 0,
+        "absent": 0,
+        "total": 401,
+        "identical": 0
+      },
+      "nba": {
+        "psjs": 0.9709604420571372,
+        "scored": 268,
+        "exceptions": 1,
+        "absent": 1,
+        "total": 270,
+        "identical": 0
+      },
+      "politics": {
+        "psjs": 0.9212655140314636,
+        "scored": 388,
+        "exceptions": 2,
+        "absent": 0,
+        "total": 390,
+        "identical": 0
+      }
+    }
+  },
+  "executable": {
+    "rate": 0.9948892674616695,
+    "ran": 2336,
+    "failed": 10,
+    "absent": 2,
+    "perGraph": {
+      "company": {
+        "executable": 1,
+        "ran": 347,
+        "failed": 0,
+        "absent": 0,
+        "total": 347
+      },
+      "fictional_character": {
+        "executable": 0.9844155844155844,
+        "ran": 379,
+        "failed": 5,
+        "absent": 1,
+        "total": 385
+      },
+      "flight_accident": {
+        "executable": 1,
+        "ran": 189,
+        "failed": 0,
+        "absent": 0,
+        "total": 189
+      },
+      "geography": {
+        "executable": 0.994535519125683,
+        "ran": 364,
+        "failed": 2,
+        "absent": 0,
+        "total": 366
+      },
+      "movie": {
+        "executable": 1,
+        "ran": 401,
+        "failed": 0,
+        "absent": 0,
+        "total": 401
+      },
+      "nba": {
+        "executable": 0.9925925925925926,
+        "ran": 268,
+        "failed": 1,
+        "absent": 1,
+        "total": 270
+      },
+      "politics": {
+        "executable": 0.9948717948717949,
+        "ran": 388,
+        "failed": 2,
+        "absent": 0,
+        "total": 390
+      }
+    }
+  },
+  "spend": {
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "cachedPromptTokens": 0,
+    "yuan": 0
+  },
+  "paired": {
+    "against": "pooled-arrow-364",
+    "won": 44,
+    "lost": 5
+  },
+  "note": "All three columns were recomputed without model calls: statements from the seven frozen shards were rewritten by the promoted normaliser (234 changed), executed on the local Neo4j engine for PSJS/executable, and compared with gold rows for EX. PSJS 0.9032 stays inside the guard band of 0.9001 and executable 99.49% inside 99.57%."
+}

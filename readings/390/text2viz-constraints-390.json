@@ -1,0 +1,237 @@
+{
+  "round": 390,
+  "domain": "text2viz",
+  "tool": "bench:nvbench2:constraints",
+  "file": "eval/nvbench2/constraints.ts",
+  "splitGate": "dev delta >= +2.0pp with paired bootstrap CI excluding zero; test arms checked for confirmation only",
+  "k": 3,
+  "resamples": 10000,
+  "seed": 20261124,
+  "candidates": [
+    {
+      "id": "count-group-color",
+      "mechanism": "Add the color grouping channel to a bar count chart from the question-named schema column when the prediction has bar + y count + x field and no color encoding.",
+      "verdict": "proposed"
+    },
+    {
+      "id": "filter-literal-coercion",
+      "mechanism": "Coerce a numeric-string filter literal to a number when the schema column is numeric.",
+      "verdict": "below-bar"
+    },
+    {
+      "id": "mark-from-encoding",
+      "mechanism": "Repair the mark from the encoding grammar (theta -> arc, colour-count -> rect, temporal x -> line, two quantitative axes -> point).",
+      "verdict": "below-bar (and negative on three of four arms)"
+    }
+  ],
+  "arms": [
+    {
+      "artifact": "/workspace/tmp/arms2/15031777124/nvbench2-arm.json",
+      "split": "dev",
+      "model": "deepseek-reasoner",
+      "proposed": "count-group-color",
+      "candidates": [
+        {
+          "candidate": "count-group-color",
+          "questions": 750,
+          "changed": 222,
+          "wins": 42,
+          "losses": 7,
+          "baseF1At3": 0.32229523809523847,
+          "armF1At3": 0.3492476190476193,
+          "deltaPp": 2.695238095238084,
+          "lowPp": 1.7130158730158829,
+          "highPp": 3.767301587301591,
+          "separated": true,
+          "clearsBar": true
+        },
+        {
+          "candidate": "filter-literal-coercion",
+          "questions": 750,
+          "changed": 29,
+          "wins": 4,
+          "losses": 1,
+          "baseF1At3": 0.32229523809523847,
+          "armF1At3": 0.3237238095238099,
+          "deltaPp": 0.14285714285714457,
+          "lowPp": -0.2571428571428558,
+          "highPp": 0.5047619047618968,
+          "separated": false,
+          "clearsBar": false
+        },
+        {
+          "candidate": "mark-from-encoding",
+          "questions": 750,
+          "changed": 33,
+          "wins": 0,
+          "losses": 1,
+          "baseF1At3": 0.32229523809523847,
+          "armF1At3": 0.32176190476190514,
+          "deltaPp": -0.05333333333333301,
+          "lowPp": -0.16000000000000458,
+          "highPp": 0,
+          "separated": false,
+          "clearsBar": false
+        }
+      ]
+    },
+    {
+      "artifact": "/workspace/tmp/arms2/15033365825/nvbench2-arm.json",
+      "split": "dev",
+      "model": "deepseek-chat",
+      "proposed": "count-group-color",
+      "candidates": [
+        {
+          "candidate": "count-group-color",
+          "questions": 750,
+          "changed": 420,
+          "wins": 63,
+          "losses": 7,
+          "baseF1At3": 0.2819555555555562,
+          "armF1At3": 0.3195968253968263,
+          "deltaPp": 3.764126984127014,
+          "lowPp": 2.7161904761904996,
+          "highPp": 4.891428571428613,
+          "separated": true,
+          "clearsBar": true
+        },
+        {
+          "candidate": "filter-literal-coercion",
+          "questions": 750,
+          "changed": 90,
+          "wins": 10,
+          "losses": 1,
+          "baseF1At3": 0.2819555555555562,
+          "armF1At3": 0.28476825396825467,
+          "deltaPp": 0.2812698412698489,
+          "lowPp": -0.10857142857142454,
+          "highPp": 0.6371428571428639,
+          "separated": false,
+          "clearsBar": false
+        },
+        {
+          "candidate": "mark-from-encoding",
+          "questions": 750,
+          "changed": 41,
+          "wins": 0,
+          "losses": 1,
+          "baseF1At3": 0.2819555555555562,
+          "armF1At3": 0.2814222222222229,
+          "deltaPp": -0.05333333333332746,
+          "lowPp": -0.16000000000000458,
+          "highPp": 0,
+          "separated": false,
+          "clearsBar": false
+        }
+      ]
+    },
+    {
+      "artifact": "/workspace/tmp/testarm/nvbench2-arm.json",
+      "split": "test",
+      "model": "deepseek-chat",
+      "proposed": "count-group-color",
+      "candidates": [
+        {
+          "candidate": "count-group-color",
+          "questions": 751,
+          "changed": 325,
+          "wins": 39,
+          "losses": 2,
+          "baseF1At3": 0.3050472386024992,
+          "armF1At3": 0.3301692980787532,
+          "deltaPp": 2.512205947625401,
+          "lowPp": 1.6831526219009685,
+          "highPp": 3.417348297508105,
+          "separated": true,
+          "clearsBar": true
+        },
+        {
+          "candidate": "filter-literal-coercion",
+          "questions": 751,
+          "changed": 43,
+          "wins": 5,
+          "losses": 0,
+          "baseF1At3": 0.3050472386024992,
+          "armF1At3": 0.3079576437765529,
+          "deltaPp": 0.2910405174053665,
+          "lowPp": 0.06657789613848109,
+          "highPp": 0.5972988396423795,
+          "separated": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "mark-from-encoding",
+          "questions": 751,
+          "changed": 31,
+          "wins": 0,
+          "losses": 0,
+          "baseF1At3": 0.3050472386024992,
+          "armF1At3": 0.3050472386024992,
+          "deltaPp": 0,
+          "lowPp": 0,
+          "highPp": 0,
+          "separated": false,
+          "clearsBar": false
+        }
+      ]
+    },
+    {
+      "artifact": "/workspace/tmp/arms_new/nvstrong/deepseek-reasoner-test-3-count_corpus_corpus2/nvbench2-arm.json",
+      "split": "test",
+      "model": "deepseek-reasoner",
+      "proposed": "count-group-color",
+      "candidates": [
+        {
+          "candidate": "count-group-color",
+          "questions": 751,
+          "changed": 199,
+          "wins": 32,
+          "losses": 2,
+          "baseF1At3": 0.30511698687464417,
+          "armF1At3": 0.3271732927525213,
+          "deltaPp": 2.2056305877877156,
+          "lowPp": 1.4041595333206591,
+          "highPp": 3.0882632680236,
+          "separated": true,
+          "clearsBar": true
+        },
+        {
+          "candidate": "filter-literal-coercion",
+          "questions": 751,
+          "changed": 16,
+          "wins": 2,
+          "losses": 0,
+          "baseF1At3": 0.30511698687464417,
+          "armF1At3": 0.30609346268467524,
+          "deltaPp": 0.09764758100310744,
+          "lowPp": 0,
+          "highPp": 0.2485574789170053,
+          "separated": false,
+          "clearsBar": false
+        },
+        {
+          "candidate": "mark-from-encoding",
+          "questions": 751,
+          "changed": 20,
+          "wins": 0,
+          "losses": 0,
+          "baseF1At3": 0.30511698687464417,
+          "armF1At3": 0.30511698687464417,
+          "deltaPp": 0,
+          "lowPp": 0,
+          "highPp": 0,
+          "separated": false,
+          "clearsBar": false
+        }
+      ]
+    }
+  ],
+  "proposed": "count-group-color",
+  "decision": "propose-single-candidate",
+  "reason": "count-group-color clears the dev bar on both models and reproduces on both test arms with separated paired CIs: dev chat +3.76pp [2.72, 4.89], dev reasoner +2.70pp [1.71, 3.77], test chat +2.51pp [1.68, 3.42], test reasoner +2.21pp [1.40, 3.09]. The other two closed-form candidates do not clear +2.0pp (max +0.29pp). No paid arm is dispatched in round 390; the candidate is the unique mechanism for a future pre-registered arm.",
+  "note": "Zero model calls: the tool replays closed-form constraints over frozen samples with readingOf/perQuestionOf. For the test-reasoner artifact, 67 failed questions are absent from the artifact perQuestion vector (684) while all 751 samples are present; the survey scores the full 751-sample set and reports those bases, not the artifact rate.",
+  "budget": {
+    "spentYuan": 0,
+    "calls": 0
+  }
+}
