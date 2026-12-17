@@ -1,0 +1,145 @@
+{
+  "questions": 2348,
+  "failures": 370,
+  "structure": 250,
+  "candidates": [
+    {
+      "id": "distinct-grain-lift",
+      "mechanism": "Lift RETURN DISTINCT alias.prop to WITH DISTINCT alias RETURN alias.prop.",
+      "ceiling": 4,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "triggered": 37,
+        "sameTraversal": 11,
+        "flips": 4
+      },
+      "note": "Only a failure whose remaining clauses already agree with the human query can flip."
+    },
+    {
+      "id": "list-projection-unwind",
+      "mechanism": "Unwind a projected schema list property into one row per element.",
+      "ceiling": 9,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "triggered": 20,
+        "sameTraversal": 12,
+        "flips": 9
+      },
+      "note": "The trigger is schema-typed, so a scalar property can never be unwound by mistake."
+    },
+    {
+      "id": "list-membership-in",
+      "mechanism": "Rewrite a list-column comparison to IN / NOT 'value' IN column.",
+      "ceiling": 1,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "triggered": 8,
+        "sameTraversal": 3,
+        "flips": 1
+      },
+      "note": "Requires a schema list property and the same constants on both sides."
+    },
+    {
+      "id": "top-k-case-compare",
+      "mechanism": "Rewrite a two-element IN list ordered LIMIT 1 into a CASE WHEN pair comparison.",
+      "ceiling": 11,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "triggered": 11,
+        "sameTraversal": 11,
+        "flips": 11
+      },
+      "note": "The two constants and the ordered column must already agree with the human query."
+    },
+    {
+      "id": "optional-match-guard",
+      "mechanism": "Turn a second MATCH over a bound alias into OPTIONAL MATCH so zero-match rows stay.",
+      "ceiling": 2,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "triggered": 5,
+        "sameTraversal": 2,
+        "flips": 2
+      },
+      "note": "Agreement ignores projection because the count alias differs between the two texts."
+    },
+    {
+      "id": "date-year-extract",
+      "mechanism": "Append .year when a date column is aggregated and the question asks for a year.",
+      "ceiling": 1,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "triggered": 3,
+        "sameTraversal": 1,
+        "flips": 1
+      },
+      "note": "The question token gates the rewrite; the schema type confirms the column."
+    },
+    {
+      "id": "count-star-var",
+      "mechanism": "Rewrite count(*) to count(bound alias), or the reverse.",
+      "ceiling": 0,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "triggered": 0,
+        "sameTraversal": 0,
+        "flips": 0
+      },
+      "note": "Requires a single bound alias; the bucket is empty on the frozen reading."
+    },
+    {
+      "id": "count-distinct-flag",
+      "mechanism": "Add or drop DISTINCT inside a count aggregate.",
+      "ceiling": 0,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "triggered": 3,
+        "sameTraversal": 0,
+        "flips": 0
+      },
+      "note": "Only a failure whose other clauses agree can flip from the flag alone."
+    },
+    {
+      "id": "schema-direction-flip",
+      "mechanism": "Reverse an edge whose arrow runs against its declared schema direction.",
+      "ceiling": 1,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "triggered": 14,
+        "sameTraversal": 8,
+        "flips": 1
+      },
+      "note": "Symmetric relations (same label on both ends) carry no schema direction and are skipped."
+    },
+    {
+      "id": "clause-normaliser",
+      "mechanism": "Apply every deterministic clause rewrite whose trigger matches the predicted statement.",
+      "ceiling": 29,
+      "bar": 24,
+      "clearsBar": true,
+      "detail": {
+        "triggered": 94,
+        "sameTraversal": 46,
+        "flips": 29,
+        "rules": 9,
+        "overlap": 0
+      },
+      "note": "The pipeline fires independent triggers; overlap counts failures two rules would both rewrite."
+    }
+  ],
+  "unionCeiling": 29,
+  "verdict": {
+    "action": "preregister",
+    "candidate": "clause-normaliser",
+    "reason": "Only clause-normaliser has a zero-call ceiling of 29 against the 24-net-win bar."
+  }
+}

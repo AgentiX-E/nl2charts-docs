@@ -1,0 +1,51 @@
+{
+  "round": 389,
+  "main": {
+    "files": 449,
+    "tests": "12124 passed | 35 skipped",
+    "statements": {
+      "pct": 99.48,
+      "covered": 16259,
+      "total": 16343
+    },
+    "lines": {
+      "pct": 99.48,
+      "covered": 16259,
+      "total": 16343
+    },
+    "branches": {
+      "pct": 97.72,
+      "covered": 8711,
+      "total": 8914
+    },
+    "functions": {
+      "pct": 99.6,
+      "covered": 1016,
+      "total": 1020
+    },
+    "localResidualLines": 84,
+    "localResidualBreakdown": {
+      "liveServer": 84,
+      "defensive": 0,
+      "defensiveFiles": []
+    }
+  },
+  "eval": {
+    "files": 254,
+    "lines": 99.68,
+    "statements": 99.68,
+    "functions": 100,
+    "branches": 98.68,
+    "newTests": {
+      "graphClauseCeiling": 23
+    },
+    "newEvalFiles": {
+      "eval/graph/clause-ceiling.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "round": 389,
+  "domain": "text2sql",
+  "split": "BIRD dev",
+  "window": "2026-11-01..2026-12-17 (2026 H2 monthly scan)",
+  "previousVerdict": "no-new-arm (round 388: nine mechanisms inadmissible, 535 failures across nine buckets)",
+  "sources": [
+    {
+      "id": "sla-logit-adjustment",
+      "title": "Semantic-aware Decoding for Diverse Text-to-SQL under Schema Ambiguity",
+      "arxiv": "2611.30873",
+      "submitted": "2026-11-23",
+      "mechanism": "Training-free decoding-time logit adjustment using schema-element semantic similarity to raise top-k interpretation coverage under schema ambiguity.",
+      "mappedBuckets": [
+        "table-set",
+        "predicate"
+      ],
+      "reach": 450,
+      "blockers": [
+        "requires token-level logits inside the decoder, unavailable through provider-agnostic chat APIs",
+        "optimises top-k interpretation coverage and downstream user disambiguation, not single-best-SQL accuracy on unambiguous BIRD dev",
+        "no disambiguation UI/loop wired into the shipped sql arm"
+      ],
+      "decision": "inadmissible"
+    }
+  ],
+  "unchangedMechanisms": 9,
+  "newAdmissibleCandidates": 0,
+  "decision": "no-new-arm",
+  "reason": "The only new 2026-H2 training-free system found in the window (SLA) targets decoding-time interpretation diversity and needs white-box logits; it cannot be priced on the frozen single-statement BIRD artifacts and does not map to a closed-form single-query mechanism. The nine surveyed mechanisms from round 388 stay inadmissible; no new arm is pre-registered."
+}

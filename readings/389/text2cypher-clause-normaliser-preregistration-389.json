@@ -1,0 +1,170 @@
+{
+  "round": 389,
+  "domain": "text2cypher",
+  "split": "test",
+  "questions": 2348,
+  "graphs": 7,
+  "arm": "cypher-clause-normaliser",
+  "parent": "shipped cypher prompt (llm-link-exemplar-mask-resolve-retry-arrow), run 49479122908",
+  "mechanism": "Deterministic post-processing over the generated Cypher statement: apply every closed-form clause rewrite whose schema/question trigger matches (distinct-grain lift, list-projection unwind, list-membership IN, two-item top-k CASE WHEN, optional-match guard, date-year extraction, count-star/count-distinct, schema-direction flip).",
+  "barGroundedIn": {
+    "closedLevers": 24,
+    "contractWithoutReading": "eval/graph/clause-ceiling.ts; test/graph-clause-ceiling.test.ts (23 tests, four dimensions 100%)",
+    "literature": "Zero-call clause normalisation; no competitor rerun this round"
+  },
+  "zeroCall": {
+    "structureFailures": 250,
+    "namedCandidates": [
+      {
+        "id": "distinct-grain-lift",
+        "mechanism": "Lift RETURN DISTINCT alias.prop to WITH DISTINCT alias RETURN alias.prop.",
+        "ceiling": 4,
+        "bar": 24,
+        "clearsBar": false,
+        "detail": {
+          "triggered": 37,
+          "sameTraversal": 11,
+          "flips": 4
+        },
+        "note": "Only a failure whose remaining clauses already agree with the human query can flip."
+      },
+      {
+        "id": "list-projection-unwind",
+        "mechanism": "Unwind a projected schema list property into one row per element.",
+        "ceiling": 9,
+        "bar": 24,
+        "clearsBar": false,
+        "detail": {
+          "triggered": 20,
+          "sameTraversal": 12,
+          "flips": 9
+        },
+        "note": "The trigger is schema-typed, so a scalar property can never be unwound by mistake."
+      },
+      {
+        "id": "list-membership-in",
+        "mechanism": "Rewrite a list-column comparison to IN / NOT 'value' IN column.",
+        "ceiling": 1,
+        "bar": 24,
+        "clearsBar": false,
+        "detail": {
+          "triggered": 8,
+          "sameTraversal": 3,
+          "flips": 1
+        },
+        "note": "Requires a schema list property and the same constants on both sides."
+      },
+      {
+        "id": "top-k-case-compare",
+        "mechanism": "Rewrite a two-element IN list ordered LIMIT 1 into a CASE WHEN pair comparison.",
+        "ceiling": 11,
+        "bar": 24,
+        "clearsBar": false,
+        "detail": {
+          "triggered": 11,
+          "sameTraversal": 11,
+          "flips": 11
+        },
+        "note": "The two constants and the ordered column must already agree with the human query."
+      },
+      {
+        "id": "optional-match-guard",
+        "mechanism": "Turn a second MATCH over a bound alias into OPTIONAL MATCH so zero-match rows stay.",
+        "ceiling": 2,
+        "bar": 24,
+        "clearsBar": false,
+        "detail": {
+          "triggered": 5,
+          "sameTraversal": 2,
+          "flips": 2
+        },
+        "note": "Agreement ignores projection because the count alias differs between the two texts."
+      },
+      {
+        "id": "date-year-extract",
+        "mechanism": "Append .year when a date column is aggregated and the question asks for a year.",
+        "ceiling": 1,
+        "bar": 24,
+        "clearsBar": false,
+        "detail": {
+          "triggered": 3,
+          "sameTraversal": 1,
+          "flips": 1
+        },
+        "note": "The question token gates the rewrite; the schema type confirms the column."
+      },
+      {
+        "id": "count-star-var",
+        "mechanism": "Rewrite count(*) to count(bound alias), or the reverse.",
+        "ceiling": 0,
+        "bar": 24,
+        "clearsBar": false,
+        "detail": {
+          "triggered": 0,
+          "sameTraversal": 0,
+          "flips": 0
+        },
+        "note": "Requires a single bound alias; the bucket is empty on the frozen reading."
+      },
+      {
+        "id": "count-distinct-flag",
+        "mechanism": "Add or drop DISTINCT inside a count aggregate.",
+        "ceiling": 0,
+        "bar": 24,
+        "clearsBar": false,
+        "detail": {
+          "triggered": 3,
+          "sameTraversal": 0,
+          "flips": 0
+        },
+        "note": "Only a failure whose other clauses agree can flip from the flag alone."
+      },
+      {
+        "id": "schema-direction-flip",
+        "mechanism": "Reverse an edge whose arrow runs against its declared schema direction.",
+        "ceiling": 1,
+        "bar": 24,
+        "clearsBar": false,
+        "detail": {
+          "triggered": 14,
+          "sameTraversal": 8,
+          "flips": 1
+        },
+        "note": "Symmetric relations (same label on both ends) carry no schema direction and are skipped."
+      }
+    ],
+    "normaliser": {
+      "id": "clause-normaliser",
+      "mechanism": "Apply every deterministic clause rewrite whose trigger matches the predicted statement.",
+      "ceiling": 29,
+      "bar": 24,
+      "clearsBar": true,
+      "detail": {
+        "triggered": 94,
+        "sameTraversal": 46,
+        "flips": 29,
+        "rules": 9,
+        "overlap": 0
+      },
+      "note": "The pipeline fires independent triggers; overlap counts failures two rules would both rewrite."
+    },
+    "unionCeiling": 29,
+    "barNetWins": 24,
+    "gapWins": 5,
+    "overlap": 0
+  },
+  "bars": {
+    "accuracy": ">= +1.0pp (>=24 net wins of 2348) on a paired replay against run 49479122908 and exact McNemar p < 0.05",
+    "cost": "zero model calls and zero additional tokens: the normaliser rewrites text already produced by the shipped arm",
+    "shapes": "no structure/value/row-count regression beyond the net-win bar",
+    "procedure": "failure retires the mechanism into closed-levers with no second replay; passing requires a confirming second replay before promotion"
+  },
+  "budget": {
+    "projectedYuan": 0,
+    "hardCapYuan": 0,
+    "basis": "Deterministic text rewrite over frozen predictions; next round replays all 2348 rewritten statements on the benchmark engine with zero provider calls."
+  },
+  "dispatched": false,
+  "decision": "pre-registered-ready-to-build",
+  "reason": "The combined clause normaliser has a zero-call ceiling of 29 (29 wins on 250 structure failures, 0 overlap between rules) against the 24-net-win bar, and each rewrite trigger is closed-form from the predicted text, schema and question. Individual candidates are all below bar (max 11); only the combined pipeline clears it."
+}
