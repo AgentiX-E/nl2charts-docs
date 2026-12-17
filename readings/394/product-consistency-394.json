@@ -1,0 +1,85 @@
+{
+  "round": 394,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "parent": "llm-link-exemplar-mask-resolve-retry-arrow",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "psjs": 0.9031882088753495,
+    "executable": 0.9948892674616695,
+    "run": 49479122908,
+    "clauseNormaliser": true
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "shippedF1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 32.72
+    },
+    "barsRead": 4,
+    "shapeNoRegression": true,
+    "budgetYuan": 0
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:nvbench2:mark-filter",
+      "file": "eval/nvbench2/mark-filter.ts",
+      "reading": "text2viz-mark-filter-394.json",
+      "calls": 0,
+      "verdict": "no-new-arm",
+      "candidate": null,
+      "arms": 4,
+      "candidates": 5,
+      "budgetYuan": 0
+    },
+    {
+      "command": "bench:sparql:structure",
+      "file": "eval/text2sparql/structure.ts",
+      "reading": "text2sparql-structure-394.json",
+      "calls": 0,
+      "verdict": "no-preregistration",
+      "candidate": null,
+      "failures": 347,
+      "barNetWins": 11,
+      "budgetYuan": 0
+    }
+  ],
+  "text2sqlMonthlyScan": {
+    "reading": "text2sql-monthly-394.json",
+    "calls": 0,
+    "verdict": "no-new-arm",
+    "candidate": null,
+    "budgetYuan": 0,
+    "newEntries": [
+      "rubiksql-hb",
+      "qwenpaw-data-2",
+      "atscale-canary"
+    ]
+  },
+  "productImplementation": [],
+  "totalClosedLevers": 24,
+  "closedByDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "apiExports": {
+    "symbols": 1007,
+    "packages": 9
+  },
+  "evalLedgerFiles": 264,
+  "headline": "Text2Viz mark/filter decidability census: mark failures 65/65/63/52 with markOnly 7/7/2/2 and explicit gold mark only 0/0/2/1; filter failures 31/29/29/21 led by missing 11/12/9/9; five candidates all below dev +2.0pp bar (best numeric-filter-values +0.39/+0.14/+0.36/+0.10) -> no-new-arm; Spider4SPARQL structural census maps all 347 failures onto 5 closed levers (unmapped 0), three syntax-loss candidates below net-win bar 11 -> no-preregistration; Text2SQL December second pass adds no admissible arm -> no-new-arm; shipped scores unchanged (SQL 65.93%, Cypher 85.90%, Sparql 66.63%, Viz four arms 31.96/34.92/33.02/32.72)",
+  "consistent": true
+}

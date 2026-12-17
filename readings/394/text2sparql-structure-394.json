@@ -1,0 +1,176 @@
+{
+  "questions": 1034,
+  "equal": 687,
+  "failing": 347,
+  "features": {
+    "class-assertion": {
+      "failing": 340,
+      "equal": 666
+    },
+    "aggregate": {
+      "failing": 184,
+      "equal": 334
+    },
+    "group-by": {
+      "failing": 140,
+      "equal": 133
+    },
+    "order-by": {
+      "failing": 117,
+      "equal": 150
+    },
+    "limit": {
+      "failing": 99,
+      "equal": 109
+    },
+    "distinct": {
+      "failing": 65,
+      "equal": 124
+    },
+    "count-distinct": {
+      "failing": 25,
+      "equal": 58
+    },
+    "filter": {
+      "failing": 95,
+      "equal": 185
+    },
+    "subquery": {
+      "failing": 28,
+      "equal": 17
+    },
+    "union": {
+      "failing": 7,
+      "equal": 9
+    },
+    "optional": {
+      "failing": 3,
+      "equal": 0
+    },
+    "prefix": {
+      "failing": 330,
+      "equal": 619
+    },
+    "language-tag": {
+      "failing": 0,
+      "equal": 0
+    },
+    "label": {
+      "failing": 0,
+      "equal": 0
+    },
+    "year-function": {
+      "failing": 0,
+      "equal": 0
+    }
+  },
+  "axes": {
+    "missing-class-assertion": {
+      "failing": 7,
+      "equal": 21
+    },
+    "aggregate": {
+      "failing": 184,
+      "equal": 334
+    },
+    "order-limit": {
+      "failing": 117,
+      "equal": 150
+    },
+    "distinct": {
+      "failing": 65,
+      "equal": 124
+    },
+    "label": {
+      "failing": 0,
+      "equal": 0
+    },
+    "prefix-language": {
+      "failing": 330,
+      "equal": 619
+    },
+    "date-filter": {
+      "failing": 0,
+      "equal": 0
+    },
+    "subquery": {
+      "failing": 28,
+      "equal": 17
+    },
+    "union": {
+      "failing": 7,
+      "equal": 9
+    },
+    "optional": {
+      "failing": 3,
+      "equal": 0
+    }
+  },
+  "buckets": {
+    "values-differ": 66,
+    "row-count-differs": 85,
+    "answer-returned-nothing": 49,
+    "duplicates-differ": 8,
+    "columns-reordered": 41,
+    "columns-projection:gold-more": 19,
+    "answer-would-not-run:other": 11,
+    "columns-projection:model-more": 33,
+    "columns-differ": 29,
+    "gold-would-not-run": 6
+  },
+  "closedLevers": [
+    "duplicates-rewrite",
+    "empty-rewrite",
+    "projection-rewrite",
+    "residual-rewrite"
+  ],
+  "mappedFailures": 347,
+  "unmappedFailures": 0,
+  "candidates": [
+    {
+      "candidate": "limit-from-superlative",
+      "mechanism": "Add LIMIT 1 to a superlative question whose statement has no limit, grouping or aggregate.",
+      "touchedFailures": 1,
+      "lossRisk": 3,
+      "netCeiling": -2,
+      "bar": 11,
+      "clearsBar": false
+    },
+    {
+      "candidate": "drop-count-distinct",
+      "mechanism": "Drop DISTINCT inside COUNT(DISTINCT ...).",
+      "touchedFailures": 25,
+      "lossRisk": 58,
+      "netCeiling": -33,
+      "bar": 11,
+      "clearsBar": false
+    },
+    {
+      "candidate": "year-boundary-filter",
+      "mechanism": "Rewrite FILTER(YEAR(?v) = YYYY) as a date-boundary comparison.",
+      "touchedFailures": 0,
+      "lossRisk": 0,
+      "netCeiling": 0,
+      "bar": 11,
+      "clearsBar": false
+    }
+  ],
+  "verdict": {
+    "action": "no-preregistration",
+    "candidate": null,
+    "reason": "No gold-free closed-form rewrite reaches the 11-net-win bar on the frozen statements; no candidate is pre-registered."
+  },
+  "round": 394,
+  "domain": "text2sparql",
+  "tool": "bench:sparql:structure",
+  "file": "eval/text2sparql/structure.ts",
+  "frozenAnswersDigest": {
+    "algorithm": "sha256",
+    "hex": "95c2fa6b87661429e9ec0b0bae1aec114938d3c2d465caffe47c1c73bfab5942",
+    "bytes": 512287
+  },
+  "replayReproduced": true,
+  "calls": 0,
+  "budgetYuan": 0,
+  "note": "Zero-model-call, engine-free structural census of the 347 frozen Spider4SPARQL failures (687 equal of 1,034); every failure maps to a closed replay lever (0 unmapped). The label, language-tag and date-function axes are empty (0/0); a regex bug that counted a ?year variable as a YEAR() call was found and fixed. Three gold-free rewrites priced by syntax loss risk (failing touched minus equal touched) stay below the 11-net-win bar, so no candidate is pre-registered."
+}

@@ -1,0 +1,59 @@
+{
+  "round": 394,
+  "domain": "text2sql",
+  "kind": "monthly-scan-second-pass",
+  "split": "dev",
+  "arm": "macsql-prompt",
+  "scored": 1532,
+  "passed": 1010,
+  "pct": 65.93,
+  "run": 44991167518,
+  "newEntries": [
+    {
+      "id": "rubiksql-hb",
+      "source": "arXiv 2611.32772 (Nov 2026)",
+      "metric": "75.2% EX on 500-question BIRD Mini-Dev (first-candidate 71.2, majority 70.4)",
+      "status": "inadmissible",
+      "reason": "Agentic multi-call pipeline (knowledge loop, candidate regeneration, evidence-aware adjudication with tools); evaluated on Mini-Dev 500 rather than the 1,532-question dev split; beyond the single-call contract."
+    },
+    {
+      "id": "qwenpaw-data-2",
+      "source": "Alibaba QwenPaw-Data 2.0 release (Dec 11 2026)",
+      "metric": "BIRD-INTERACT Lite first place, Full 42.08 reward",
+      "status": "not-applicable",
+      "reason": "Evaluated on BIRD-Interact, an interactive clarification benchmark, not BIRD text-to-SQL execution accuracy."
+    },
+    {
+      "id": "atscale-canary",
+      "source": "AtScale BIRD-Interact leaderboard (Dec 2026)",
+      "metric": "BIRD-Interact Query 55.61%",
+      "status": "not-applicable",
+      "reason": "BIRD-Interact benchmark, different task and denominator."
+    }
+  ],
+  "ongoing": [
+    {
+      "id": "sage-sql",
+      "status": "inadmissible",
+      "reason": "Surveyed round 393: training-free multi-stage workflow with path-closure schema linking and execution-state routing; multiple model calls and live execution probes."
+    },
+    {
+      "id": "terno-agent",
+      "status": "inadmissible",
+      "reason": "Surveyed round 393: closed-source API, Oracle Knowledge yes."
+    },
+    {
+      "id": "repo-sql-preview",
+      "status": "inadmissible",
+      "reason": "Surveyed round 393: Qwen3.5-9B SFT+RL checkpoint."
+    }
+  ],
+  "verdict": {
+    "action": "no-new-arm",
+    "candidate": null,
+    "reason": "No admissible training-free single-call mechanism enters the December 2026 second pass; frozen dev stays 1,010/1,532."
+  },
+  "calls": 0,
+  "budgetYuan": 0,
+  "note": "Second December 2026 pass over the BIRD leaderboard and new releases; frozen dev artifact unchanged at 65.93%; no arm is pre-registered."
+}
