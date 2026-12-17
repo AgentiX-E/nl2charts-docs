@@ -1,0 +1,69 @@
+{
+  "round": 393,
+  "domain": "text2sql",
+  "kind": "monthly-scan",
+  "split": "dev",
+  "arm": "macsql-prompt",
+  "scored": 1532,
+  "passed": 997,
+  "pct": 65.93,
+  "run": 44991167518,
+  "failures": 535,
+  "buckets": {
+    "empty": 0,
+    "same-statement": 3,
+    "table-set": 162,
+    "predicate": 288,
+    "aggregate": 30,
+    "grain": 5,
+    "projection": 39,
+    "window": 5,
+    "other": 3
+  },
+  "barNetWins": 16,
+  "newEntries": [
+    {
+      "id": "terno-agent",
+      "source": "BIRD Overall leaderboard (submission #272, 2026-12-07)",
+      "metric": "76.36% test EX, R-VES 67.79; 78.75% full dev",
+      "status": "inadmissible",
+      "reason": "Closed-source API model of undisclosed size and declares Oracle Knowledge 'Yes'; not reproducible and not training-free."
+    },
+    {
+      "id": "repo-sql-preview",
+      "source": "BIRD Overall leaderboard (submission #271, 2026-12-07)",
+      "metric": "72.33% test EX, R-VES 65.53; 68.58% Dev24 (not held out)",
+      "status": "inadmissible",
+      "reason": "Qwen3.5-9B SFT+RL checkpoint using supplied question evidence and up to two exploration directions per question; requires training and gold-side knowledge."
+    },
+    {
+      "id": "sage-sql",
+      "source": "SAGE-SQL (Algorithms 19(12):1126, MDPI 2026)",
+      "metric": "up to 70.62% BIRD EX across three open-weight backbones",
+      "status": "inadmissible",
+      "reason": "Training-free but multi-stage workflow with path-closure schema linking and execution-state routing (repair/probe/retain) that needs multiple model calls and live database execution probes per question, beyond the single-call single-statement contract."
+    },
+    {
+      "id": "gex-metric",
+      "source": "GEX (2026)",
+      "metric": "evaluation metric, no system gain",
+      "status": "not-applicable",
+      "reason": "An evaluation metric that scores execution matches; it does not change the answering pipeline."
+    }
+  ],
+  "ongoing": [
+    {
+      "id": "luthorsql-system1",
+      "status": "inadmissible",
+      "reason": "Surveyed round 389; trained model and validator, 68.03% hidden test, outside the training-free constraint."
+    }
+  ],
+  "verdict": {
+    "action": "no-new-arm",
+    "candidate": null,
+    "reason": "No admissible mechanism clears the 16-net-win bar on the frozen 535-failure census; the December 2026 scan adds no training-free single-call candidate."
+  },
+  "calls": 0,
+  "budgetYuan": 0,
+  "note": "December 2026 monthly scan of the BIRD Overall leaderboard and new releases; frozen dev artifact unchanged at 997/1,532 (65.93%, run 44991167518); no arm is pre-registered."
+}

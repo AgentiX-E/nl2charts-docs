@@ -1,0 +1,969 @@
+{
+  "round": 393,
+  "domain": "text2cypher",
+  "tool": "bench:graph:constant-headroom",
+  "file": "eval/graph/constant-headroom.ts",
+  "parent": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+  "failures": 81,
+  "graphs": {
+    "movie": 20,
+    "politics": 11,
+    "fictional_character": 17,
+    "geography": 24,
+    "company": 6,
+    "nba": 0,
+    "flight_accident": 3
+  },
+  "types": {
+    "string": 76,
+    "year": 3,
+    "number": 1,
+    "date": 1,
+    "boolean": 0
+  },
+  "locations": {
+    "where": 49,
+    "pattern": 20,
+    "projection": 0,
+    "case": 0,
+    "other": 12
+  },
+  "families": {
+    "river-strip": 18,
+    "lake-strip": 1,
+    "ocean-suffix": 2,
+    "genre-film-suffix": 15,
+    "universe-suffix": 5,
+    "industry-suffix": 2,
+    "country-suffix": 1,
+    "date-year-extract": 3,
+    "other": 34
+  },
+  "candidates": [
+    {
+      "id": "river-strip",
+      "mechanism": "Strip the trailing \" River\" from a literal naming a river.",
+      "closedForm": true,
+      "gains": 18,
+      "lossRisk": 43,
+      "netCeiling": -25,
+      "bar": 24,
+      "clearsBar": false
+    },
+    {
+      "id": "lake-strip",
+      "mechanism": "Strip the leading \"Lake \" from a literal naming a lake.",
+      "closedForm": true,
+      "gains": 3,
+      "lossRisk": 16,
+      "netCeiling": -13,
+      "bar": 24,
+      "clearsBar": false
+    },
+    {
+      "id": "ocean-suffix",
+      "mechanism": "Append \" Ocean\" to an ocean literal when the question names an ocean.",
+      "closedForm": true,
+      "gains": 2,
+      "lossRisk": 0,
+      "netCeiling": 2,
+      "bar": 24,
+      "clearsBar": false
+    },
+    {
+      "id": "genre-film-suffix",
+      "mechanism": "Append \" film\" to a genre literal when the question says the genre films.",
+      "closedForm": true,
+      "gains": 15,
+      "lossRisk": 2,
+      "netCeiling": 13,
+      "bar": 24,
+      "clearsBar": false
+    },
+    {
+      "id": "universe-suffix",
+      "mechanism": "Append \" universe\" to a universe literal when the question says the universe.",
+      "closedForm": true,
+      "gains": 5,
+      "lossRisk": 8,
+      "netCeiling": -3,
+      "bar": 24,
+      "clearsBar": false
+    },
+    {
+      "id": "industry-suffix",
+      "mechanism": "Append \" industry\" to an industry literal when the question says the industry.",
+      "closedForm": true,
+      "gains": 2,
+      "lossRisk": 13,
+      "netCeiling": -11,
+      "bar": 24,
+      "clearsBar": false
+    },
+    {
+      "id": "country-suffix",
+      "mechanism": "Expand \"United States\" to \"United States of America\".",
+      "closedForm": true,
+      "gains": 1,
+      "lossRisk": 0,
+      "netCeiling": 1,
+      "bar": 24,
+      "clearsBar": false
+    },
+    {
+      "id": "date-year-extract",
+      "mechanism": "Rewrite a date-property comparison against a quoted year to the .year integer form.",
+      "closedForm": true,
+      "gains": 3,
+      "lossRisk": 0,
+      "netCeiling": 3,
+      "bar": 24,
+      "clearsBar": false
+    },
+    {
+      "id": "schema-name-normaliser",
+      "mechanism": "Apply all eight literal families; a loss on any passing question is counted once.",
+      "closedForm": true,
+      "gains": 47,
+      "lossRisk": 79,
+      "netCeiling": -32,
+      "bar": 24,
+      "clearsBar": false
+    }
+  ],
+  "verdict": {
+    "action": "no-preregistration",
+    "candidate": null,
+    "reason": "No closed-form class reaches the 24-net-win bar on this constant residual; no candidate is pre-registered."
+  },
+  "cases": [
+    {
+      "graph": "movie",
+      "qid": "8163f80b-8323-4300-9697-1910ded21b18",
+      "type": "string",
+      "location": "where",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'action', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "d423efdb-2fa2-4a56-a87f-1848951f35fc",
+      "type": "string",
+      "location": "where",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'pirate', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "095156aa-3624-45d4-a196-645017c5110f",
+      "type": "string",
+      "location": "where",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'boxing', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "7378325c-219d-4980-8aab-f8c84274ab60",
+      "type": "string",
+      "location": "pattern",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'science fiction', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "71c744a2-45a5-4683-9578-7c393dfa970d",
+      "type": "string",
+      "location": "pattern",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'fantasy', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "110312ee-1a71-43d0-bb26-2c5ddf5ffd81",
+      "type": "string",
+      "location": "pattern",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'superhero', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "7de97cdc-09af-411e-aa9c-ed092a8ba940",
+      "type": "string",
+      "location": "where",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'science fiction', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "df99b819-2b6f-4f05-b4ea-44f34b040d35",
+      "type": "string",
+      "location": "other",
+      "family": "other",
+      "families": [],
+      "evidence": "the human query binds 'Roger Spottiswoode', which the statement does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "87c89366-dbaa-4ca8-8073-a9e7e193ffec",
+      "type": "string",
+      "location": "where",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'adventure', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "e149c8ad-bcfe-43de-88c7-8f405095fba1",
+      "type": "string",
+      "location": "where",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'romance', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "683e11b9-19e9-46b1-8b39-fa9ee6a7e008",
+      "type": "string",
+      "location": "pattern",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'fantasy', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "1d26a2d1-520e-445f-8a46-874a1f58f206",
+      "type": "string",
+      "location": "where",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'adventure', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "5f5e0e69-ec30-4b50-85ed-b4442ad092fb",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Animation', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "ae485025-1cca-4052-b1e4-51e0120c6ff5",
+      "type": "string",
+      "location": "where",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'submarine', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "aa645272-0f65-4eb1-bb15-e3d62fb67f2a",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Gaud\u00ed Award for Best Supporting Actress', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "34646f11-80a5-4347-9aa4-6367041c3afa",
+      "type": "string",
+      "location": "where",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'epic', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "0421178a-370a-48b5-8f42-c45a7fc57b45",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'novel', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "90b2cef8-8928-4f08-8bdd-62b294c957ee",
+      "type": "string",
+      "location": "where",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'vampire', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "4f58c7d2-088d-4cf9-87fe-a1a863948515",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Gaud', which the human query does not"
+    },
+    {
+      "graph": "movie",
+      "qid": "f5dfc6da-9892-4782-8a40-787e1c1dfb8b",
+      "type": "string",
+      "location": "where",
+      "family": "genre-film-suffix",
+      "families": [
+        "genre-film-suffix"
+      ],
+      "evidence": "the statement binds 'war', which the human query does not"
+    },
+    {
+      "graph": "politics",
+      "qid": "5a46adc7-4531-4102-982e-823cbaa9939c",
+      "type": "string",
+      "location": "pattern",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Minister of Education and Religions of Greece', which the human query does not"
+    },
+    {
+      "graph": "politics",
+      "qid": "cde8ba74-63f4-4b54-8aea-3d982f5dd335",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Supreme Soviet', which the human query does not"
+    },
+    {
+      "graph": "politics",
+      "qid": "89be43c3-a402-4279-9b90-b9041a225246",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'president of a departmental council', which the human query does not"
+    },
+    {
+      "graph": "politics",
+      "qid": "d09359ee-4716-4daf-97e0-1e5b30f92deb",
+      "type": "year",
+      "location": "where",
+      "family": "date-year-extract",
+      "families": [
+        "date-year-extract"
+      ],
+      "evidence": "the statement binds '1973', which the human query does not"
+    },
+    {
+      "graph": "politics",
+      "qid": "70886817-c5bc-4449-b9ed-e07cbdbe49f3",
+      "type": "number",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds '1800', which the human query does not"
+    },
+    {
+      "graph": "politics",
+      "qid": "f161fe9f-5c9f-455b-9776-919fc57d2b9b",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Minister of Italian Africa', which the human query does not"
+    },
+    {
+      "graph": "politics",
+      "qid": "c8f54175-dd84-4ca7-9dae-b7993bb652c4",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Chamber of Deputies', which the human query does not"
+    },
+    {
+      "graph": "politics",
+      "qid": "e2442682-e364-4959-8beb-a2283c79bb7f",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Chairman of the Council of People', which the human query does not"
+    },
+    {
+      "graph": "politics",
+      "qid": "80d039fd-6af3-429a-9c09-1138565b510d",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Alacant', which the human query does not"
+    },
+    {
+      "graph": "politics",
+      "qid": "b5fe8c80-d2af-4962-a8de-d5b0ab9a29ba",
+      "type": "date",
+      "location": "other",
+      "family": "other",
+      "families": [],
+      "evidence": "the human query binds '2017-09-29', which the statement does not"
+    },
+    {
+      "graph": "politics",
+      "qid": "83b670dd-02ef-4f8b-a12c-12eb01c49981",
+      "type": "string",
+      "location": "other",
+      "family": "other",
+      "families": [],
+      "evidence": "the human query binds 'Ministry of Economy, Development and Tourism', which the statement does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "cac64b27-c60f-40fa-a445-6ee4c0439748",
+      "type": "string",
+      "location": "where",
+      "family": "universe-suffix",
+      "families": [
+        "universe-suffix"
+      ],
+      "evidence": "the statement binds 'Future Diary', which the human query does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "2b28c382-7c5c-4a1f-add2-b6bec408ae3e",
+      "type": "string",
+      "location": "other",
+      "family": "other",
+      "families": [],
+      "evidence": "the human query binds 'Nocturne', which the statement does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "ac96c3e3-fabb-4aae-ae2e-f69263bf226d",
+      "type": "string",
+      "location": "where",
+      "family": "universe-suffix",
+      "families": [
+        "universe-suffix"
+      ],
+      "evidence": "the statement binds 'Journey to the West', which the human query does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "f195dc56-28b5-4c3d-859f-7b9b2bcedb84",
+      "type": "string",
+      "location": "other",
+      "family": "other",
+      "families": [],
+      "evidence": "the human query binds 'Corlys Velaryon', which the statement does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "7c84e66f-3534-4c94-b20c-fd2b13743938",
+      "type": "string",
+      "location": "where",
+      "family": "universe-suffix",
+      "families": [
+        "universe-suffix"
+      ],
+      "evidence": "the statement binds 'Bambi', which the human query does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "9d6b52f2-d152-4e78-b4dd-73d8a70b3075",
+      "type": "string",
+      "location": "other",
+      "family": "other",
+      "families": [],
+      "evidence": "the human query binds 'thief', which the statement does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "d43468fd-1d27-40f3-88bc-8d007df90ea6",
+      "type": "string",
+      "location": "where",
+      "family": "universe-suffix",
+      "families": [
+        "universe-suffix"
+      ],
+      "evidence": "the statement binds 'Bluey', which the human query does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "599f3166-6c9e-4e23-8bdc-3077405fd757",
+      "type": "string",
+      "location": "where",
+      "family": "universe-suffix",
+      "families": [
+        "universe-suffix"
+      ],
+      "evidence": "the statement binds 'Journey to the West', which the human query does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "10ae08c7-a70d-4e61-81ae-85692cec09f8",
+      "type": "string",
+      "location": "other",
+      "family": "other",
+      "families": [],
+      "evidence": "the human query binds 'warrior', which the statement does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "e3f2bf68-1e45-4cdf-851f-8bf9a8a1c8a7",
+      "type": "string",
+      "location": "other",
+      "family": "other",
+      "families": [],
+      "evidence": "the human query binds 'Symkaria', which the statement does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "8672e6ed-73e8-4ff6-bd7c-262f194a623d",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Troublemaker Street children', which the human query does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "39583118-e09c-4862-8712-fa44983386e5",
+      "type": "string",
+      "location": "where",
+      "family": "country-suffix",
+      "families": [
+        "country-suffix"
+      ],
+      "evidence": "the statement binds 'United States', which the human query does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "e40876f0-0191-4d81-9de4-878564c7983e",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds ' } OR EXISTS { MATCH (c)-[:`hasStudent`]->(s:`Character`) WHERE s.`name` = ', which the human query does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "dcf6f2ac-7916-47e2-bd1d-ad530dcafc86",
+      "type": "string",
+      "location": "other",
+      "family": "other",
+      "families": [],
+      "evidence": "the human query binds 'aircraft pilot', which the statement does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "c41220e8-71cb-4361-8671-e2974494364f",
+      "type": "string",
+      "location": "other",
+      "family": "other",
+      "families": [],
+      "evidence": "the human query binds 'serial killer', which the statement does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "e17375b6-af03-4866-8d42-6e824098acbd",
+      "type": "string",
+      "location": "other",
+      "family": "other",
+      "families": [],
+      "evidence": "the human query binds 'murderer', which the statement does not"
+    },
+    {
+      "graph": "fictional_character",
+      "qid": "71da344b-a0e3-4866-8274-b47009ca35fc",
+      "type": "string",
+      "location": "pattern",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds '}), (n)-[:`hasStudent`]->(:`Character` {`name`: ', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "5ccda891-9f3c-4787-993c-0c72e07de25c",
+      "type": "string",
+      "location": "where",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Natara River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "077c9102-73f4-4cca-b7d6-bb22af5a6274",
+      "type": "string",
+      "location": "pattern",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Bobrovka River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "745aa6a4-781e-45cc-8d47-978f92d5481d",
+      "type": "string",
+      "location": "pattern",
+      "family": "lake-strip",
+      "families": [
+        "lake-strip"
+      ],
+      "evidence": "the statement binds 'Lake Teletskoe', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "ec1874cf-318d-44d9-90d0-0cfa93357d7d",
+      "type": "string",
+      "location": "where",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Anabar River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "0c482d3f-02c8-4be3-9204-c20b12a48c4e",
+      "type": "string",
+      "location": "where",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Anerava River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "3dd6480e-1d5e-43fb-98f4-11e8dc731116",
+      "type": "string",
+      "location": "where",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Malaya Pikhtovaya River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "ebf05021-cfaa-41f7-8752-0cc2a82765b2",
+      "type": "string",
+      "location": "pattern",
+      "family": "river-strip",
+      "families": [
+        "river-strip",
+        "lake-strip"
+      ],
+      "evidence": "the statement binds 'Lake Keret', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "3008f4e0-c6ab-4562-b101-56824082f3d4",
+      "type": "string",
+      "location": "pattern",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Kyuelenke River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "cbda4a6c-eed4-4325-9edd-0a64dcfc3b5a",
+      "type": "string",
+      "location": "pattern",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Tayma River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "64515040-e01f-42e0-a8aa-454cd6123935",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Orinoco', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "c7e6e5d6-7a33-4b62-b1df-5f45ad5e05bb",
+      "type": "string",
+      "location": "where",
+      "family": "river-strip",
+      "families": [
+        "river-strip",
+        "lake-strip"
+      ],
+      "evidence": "the statement binds 'Taygusa River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "595377ea-253d-4df4-a51b-69861a30a849",
+      "type": "string",
+      "location": "where",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Niyap River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "b6db5500-1b1d-4971-abab-a1a19cc0cf1e",
+      "type": "string",
+      "location": "where",
+      "family": "ocean-suffix",
+      "families": [
+        "ocean-suffix"
+      ],
+      "evidence": "the statement binds 'Pacific', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "844f577d-7db8-43ee-8462-7511171a6ef9",
+      "type": "string",
+      "location": "pattern",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Atyus River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "d9e2ed74-a64d-40b5-b84f-985fa7a6a412",
+      "type": "string",
+      "location": "pattern",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Keyzes River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "99bcabcb-7a34-4971-83e1-02bcbf68727f",
+      "type": "string",
+      "location": "pattern",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Balda River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "b46c6433-b591-4188-b6e1-b33b5cf340b3",
+      "type": "string",
+      "location": "other",
+      "family": "other",
+      "families": [],
+      "evidence": "the human query binds 'Karakoram', which the statement does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "637611cb-17c7-41ff-b625-c9ef3a52ea80",
+      "type": "string",
+      "location": "where",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Niyap River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "d455f43d-9ed9-494d-be9a-80c6e854e1f4",
+      "type": "string",
+      "location": "where",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Malyye Tugry River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "3011103b-8b88-4cf4-ae55-04bd1c782248",
+      "type": "string",
+      "location": "where",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Bandeya River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "774005ce-a252-4262-ba7e-50715502d8a9",
+      "type": "string",
+      "location": "pattern",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Belaya-Berel' River', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "52834d3b-accb-430f-9533-214c56229396",
+      "type": "string",
+      "location": "pattern",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Lena', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "8c848e89-3f3f-4198-9953-dccbe326fa4a",
+      "type": "string",
+      "location": "where",
+      "family": "ocean-suffix",
+      "families": [
+        "ocean-suffix"
+      ],
+      "evidence": "the statement binds 'Atlantic', which the human query does not"
+    },
+    {
+      "graph": "geography",
+      "qid": "d7e8b366-5d4f-4148-b538-ad309fe4493f",
+      "type": "string",
+      "location": "where",
+      "family": "river-strip",
+      "families": [
+        "river-strip"
+      ],
+      "evidence": "the statement binds 'Kyrtau River', which the human query does not"
+    },
+    {
+      "graph": "company",
+      "qid": "0bcecd63-440e-413f-a2fa-dde2a4df1d5a",
+      "type": "string",
+      "location": "pattern",
+      "family": "industry-suffix",
+      "families": [
+        "industry-suffix"
+      ],
+      "evidence": "the statement binds 'jewelry', which the human query does not"
+    },
+    {
+      "graph": "company",
+      "qid": "248750ab-0b65-4bc3-95fc-237e11f3756c",
+      "type": "year",
+      "location": "where",
+      "family": "date-year-extract",
+      "families": [
+        "date-year-extract"
+      ],
+      "evidence": "the statement binds '1982', which the human query does not"
+    },
+    {
+      "graph": "company",
+      "qid": "2d542a3f-2321-4a1d-b7c9-913f528979b2",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'mobile', which the human query does not"
+    },
+    {
+      "graph": "company",
+      "qid": "a6dc38a4-24b2-42f0-8447-6f389b493b2b",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'leisure industry', which the human query does not"
+    },
+    {
+      "graph": "company",
+      "qid": "3b8ca48a-6257-4e6b-9dbe-3f78bb4c5ccf",
+      "type": "string",
+      "location": "pattern",
+      "family": "industry-suffix",
+      "families": [
+        "industry-suffix"
+      ],
+      "evidence": "the statement binds 'electronics', which the human query does not"
+    },
+    {
+      "graph": "company",
+      "qid": "96b9f7b0-8274-46c7-bd44-5cff496b4e4d",
+      "type": "string",
+      "location": "where",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Teva Pharmaceutical Industries Ltd.', which the human query does not"
+    },
+    {
+      "graph": "flight_accident",
+      "qid": "9d21a2b8-fcb1-4f0c-8631-a7470d481c85",
+      "type": "year",
+      "location": "where",
+      "family": "date-year-extract",
+      "families": [
+        "date-year-extract"
+      ],
+      "evidence": "the statement binds '1978', which the human query does not"
+    },
+    {
+      "graph": "flight_accident",
+      "qid": "9e25aa42-b560-449a-91e4-9b6a8e8620bc",
+      "type": "string",
+      "location": "pattern",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'Ryanair Flight 4978 incident', which the human query does not"
+    },
+    {
+      "graph": "flight_accident",
+      "qid": "063f4b61-0848-4ec8-afa4-60f353894e05",
+      "type": "string",
+      "location": "pattern",
+      "family": "other",
+      "families": [],
+      "evidence": "the statement binds 'West Caribbean Airways', which the human query does not"
+    }
+  ],
+  "calls": 0,
+  "budgetYuan": 0,
+  "note": "Zero-model-call census of the 81 post-normaliser CypherBench constant failures over seven graph shards; eight closed-form literal families priced by gains minus the loss risk on passing questions; best single family genre-film-suffix nets +13 and the union nets -32 against the 24-net-win bar, so no candidate is pre-registered."
+}

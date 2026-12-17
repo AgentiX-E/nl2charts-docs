@@ -1,0 +1,324 @@
+{
+  "round": 393,
+  "domain": "text2viz",
+  "tool": "bench:nvbench2:field-channel",
+  "file": "eval/nvbench2/field-channel.ts",
+  "shippedConstraints": [
+    "count-group-color"
+  ],
+  "arms": [
+    {
+      "arm": "chat-dev",
+      "split": "dev",
+      "model": "deepseek-chat",
+      "questions": 750,
+      "failed": 314,
+      "baseF1At3": 31.96,
+      "field": 129,
+      "channel": 69,
+      "fieldDiagnostics": {
+        "total": 129,
+        "goldInSchema": 124,
+        "predInSchema": 107,
+        "goldNamedOnly": 10,
+        "predNamedOnly": 11,
+        "bothNamed": 2,
+        "neitherNamed": 106,
+        "unusedNamed": 10,
+        "lexicalCeiling": 8
+      },
+      "channelDiagnostics": {
+        "total": 69,
+        "missing": {
+          "size": 21,
+          "color": 44
+        },
+        "extra": {
+          "color": 8
+        },
+        "rectNoColor": 6,
+        "arcDuplicateThetaColor": 0,
+        "barCountNoColor": 10,
+        "pointNoSize": 30
+      },
+      "candidates": [
+        {
+          "candidate": "rect-count-color-any",
+          "mechanism": "Add a count colour to a rect chart that has x or y but no colour.",
+          "changed": 36,
+          "wins": 1,
+          "losses": 0,
+          "deltaPp": 0.04,
+          "lowPp": 0,
+          "highPp": 0.11,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "arc-drop-duplicate-theta",
+          "mechanism": "Drop a theta field duplicated on colour and count the rows.",
+          "changed": 7,
+          "wins": 1,
+          "losses": 0,
+          "deltaPp": 0.11,
+          "lowPp": 0,
+          "highPp": 0.34,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "named-column-preference",
+          "mechanism": "Replace the unique unmentioned field with the unique unused column the question names.",
+          "changed": 141,
+          "wins": 5,
+          "losses": 15,
+          "deltaPp": -0.65,
+          "lowPp": -1.31,
+          "highPp": -0.01,
+          "separated": true,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        }
+      ]
+    },
+    {
+      "arm": "reasoner-dev",
+      "split": "dev",
+      "model": "deepseek-reasoner",
+      "questions": 750,
+      "failed": 322,
+      "baseF1At3": 34.92,
+      "field": 126,
+      "channel": 70,
+      "fieldDiagnostics": {
+        "total": 126,
+        "goldInSchema": 122,
+        "predInSchema": 113,
+        "goldNamedOnly": 10,
+        "predNamedOnly": 14,
+        "bothNamed": 3,
+        "neitherNamed": 99,
+        "unusedNamed": 8,
+        "lexicalCeiling": 6
+      },
+      "channelDiagnostics": {
+        "total": 70,
+        "missing": {
+          "size": 23,
+          "color": 43
+        },
+        "extra": {
+          "color": 8
+        },
+        "rectNoColor": 6,
+        "arcDuplicateThetaColor": 0,
+        "barCountNoColor": 9,
+        "pointNoSize": 30
+      },
+      "candidates": [
+        {
+          "candidate": "rect-count-color-any",
+          "mechanism": "Add a count colour to a rect chart that has x or y but no colour.",
+          "changed": 18,
+          "wins": 3,
+          "losses": 0,
+          "deltaPp": 0.32,
+          "lowPp": 0,
+          "highPp": 0.74,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "arc-drop-duplicate-theta",
+          "mechanism": "Drop a theta field duplicated on colour and count the rows.",
+          "changed": 0,
+          "wins": 0,
+          "losses": 0,
+          "deltaPp": 0,
+          "lowPp": 0,
+          "highPp": 0,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "named-column-preference",
+          "mechanism": "Replace the unique unmentioned field with the unique unused column the question names.",
+          "changed": 27,
+          "wins": 4,
+          "losses": 2,
+          "deltaPp": 0.1,
+          "lowPp": -0.24,
+          "highPp": 0.44,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        }
+      ]
+    },
+    {
+      "arm": "chat-test",
+      "split": "test",
+      "model": "deepseek-chat",
+      "questions": 751,
+      "failed": 349,
+      "baseF1At3": 33.02,
+      "field": 158,
+      "channel": 80,
+      "fieldDiagnostics": {
+        "total": 158,
+        "goldInSchema": 150,
+        "predInSchema": 112,
+        "goldNamedOnly": 17,
+        "predNamedOnly": 19,
+        "bothNamed": 1,
+        "neitherNamed": 121,
+        "unusedNamed": 13,
+        "lexicalCeiling": 10
+      },
+      "channelDiagnostics": {
+        "total": 80,
+        "missing": {
+          "size": 31,
+          "color": 52
+        },
+        "extra": {
+          "color": 4,
+          "x": 3
+        },
+        "rectNoColor": 0,
+        "arcDuplicateThetaColor": 0,
+        "barCountNoColor": 11,
+        "pointNoSize": 40
+      },
+      "candidates": [
+        {
+          "candidate": "rect-count-color-any",
+          "mechanism": "Add a count colour to a rect chart that has x or y but no colour.",
+          "changed": 0,
+          "wins": 0,
+          "losses": 0,
+          "deltaPp": 0,
+          "lowPp": 0,
+          "highPp": 0,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "arc-drop-duplicate-theta",
+          "mechanism": "Drop a theta field duplicated on colour and count the rows.",
+          "changed": 21,
+          "wins": 3,
+          "losses": 0,
+          "deltaPp": 0.18,
+          "lowPp": 0,
+          "highPp": 0.43,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "named-column-preference",
+          "mechanism": "Replace the unique unmentioned field with the unique unused column the question names.",
+          "changed": 110,
+          "wins": 2,
+          "losses": 9,
+          "deltaPp": -0.52,
+          "lowPp": -1.11,
+          "highPp": 0.03,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        }
+      ]
+    },
+    {
+      "arm": "reasoner-test",
+      "split": "test",
+      "model": "deepseek-reasoner",
+      "questions": 751,
+      "failed": 365,
+      "baseF1At3": 32.72,
+      "field": 101,
+      "channel": 72,
+      "fieldDiagnostics": {
+        "total": 101,
+        "goldInSchema": 100,
+        "predInSchema": 76,
+        "goldNamedOnly": 9,
+        "predNamedOnly": 13,
+        "bothNamed": 2,
+        "neitherNamed": 77,
+        "unusedNamed": 5,
+        "lexicalCeiling": 1
+      },
+      "channelDiagnostics": {
+        "total": 72,
+        "missing": {
+          "size": 23,
+          "color": 51
+        },
+        "extra": {
+          "color": 3
+        },
+        "rectNoColor": 8,
+        "arcDuplicateThetaColor": 0,
+        "barCountNoColor": 7,
+        "pointNoSize": 32
+      },
+      "candidates": [
+        {
+          "candidate": "rect-count-color-any",
+          "mechanism": "Add a count colour to a rect chart that has x or y but no colour.",
+          "changed": 23,
+          "wins": 1,
+          "losses": 0,
+          "deltaPp": 0.11,
+          "lowPp": 0,
+          "highPp": 0.32,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "arc-drop-duplicate-theta",
+          "mechanism": "Drop a theta field duplicated on colour and count the rows.",
+          "changed": 0,
+          "wins": 0,
+          "losses": 0,
+          "deltaPp": 0,
+          "lowPp": 0,
+          "highPp": 0,
+          "separated": false,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        },
+        {
+          "candidate": "named-column-preference",
+          "mechanism": "Replace the unique unmentioned field with the unique unused column the question names.",
+          "changed": 47,
+          "wins": 1,
+          "losses": 8,
+          "deltaPp": -0.53,
+          "lowPp": -1.1,
+          "highPp": -0.04,
+          "separated": true,
+          "shapeNoRegression": true,
+          "clearsBar": false
+        }
+      ]
+    }
+  ],
+  "verdict": {
+    "action": "no-new-arm",
+    "candidate": null,
+    "reason": "No candidate clears the dev +2.0pp separated bar without a test regression and a shape change; no arm is pre-registered."
+  },
+  "calls": 0,
+  "budgetYuan": 0,
+  "note": "Zero-model-call field/channel decidability census over the four frozen nvBench 2.0 arm artifacts after the shipped count-group-color constraint; three gold-free closed-form candidates priced with a 10,000-resample paired bootstrap and a chart-shape check; none reaches the dev +2.0pp separated bar and named-column-preference regresses, so no arm is pre-registered."
+}
