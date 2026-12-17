@@ -1,0 +1,13 @@
+{
+  "round": 397,
+  "total": 24,
+  "byDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "opened": 0,
+  "closed": 0,
+  "note": "No new closed lever in round 397; the round repaired evaluation tooling (scoped nvBench re-ask + merge, clause-replay --kg, corpus mirror fallback) and restores the reasoner-test denominator without promoting a new arm."
+}

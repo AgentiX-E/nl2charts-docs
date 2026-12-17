@@ -1,0 +1,89 @@
+{
+  "round": 397,
+  "domain": "text2cypher",
+  "kind": "zero-call-offline",
+  "tool": "bench:graph:clause-replay",
+  "file": "eval/graph/clause-replay.ts",
+  "bug": "parseArgs rejected --kg with 'clause-replay: bad argument --kg' even though openStore reads --kg from the same argv, so the in-process engine path could not be reached from the CLI.",
+  "fix": "Accept --kg in the parseArgs whitelist and reject it when its value is missing, with regression tests for the flag and its missing-value case.",
+  "engine": "In-process ladybug (lbug) through @agentix-e/nl2charts-node/graph, 512 MB buffer manager on a temporary database removed on close.",
+  "reproduced": [
+    {
+      "graph": "flight_accident",
+      "questions": 189,
+      "changed": 4,
+      "before": 178,
+      "after": 178,
+      "gained": 0,
+      "lost": 0,
+      "net": 0,
+      "pValue": 1,
+      "round390": {
+        "before": 178,
+        "after": 178,
+        "changed": 4
+      },
+      "matchesRound390": true,
+      "wallSeconds": 1.6
+    },
+    {
+      "graph": "nba",
+      "questions": 270,
+      "changed": 13,
+      "before": 259,
+      "after": 260,
+      "gained": 1,
+      "lost": 0,
+      "net": 1,
+      "pValue": 1,
+      "round390": {
+        "before": 259,
+        "after": 260,
+        "changed": 13
+      },
+      "matchesRound390": true,
+      "wallSeconds": 2.13,
+      "maxRssKb": 312156
+    },
+    {
+      "graph": "fictional_character",
+      "questions": 385,
+      "changed": 44,
+      "before": 269,
+      "after": 276,
+      "gained": 9,
+      "lost": 2,
+      "net": 7,
+      "pValue": 0.0654296875,
+      "round390": {
+        "before": 269,
+        "after": 276,
+        "changed": 44
+      },
+      "matchesRound390": true,
+      "wallSeconds": 4.35,
+      "maxRssKb": 357068
+    }
+  ],
+  "boundary": {
+    "movie": {
+      "status": "not-finished-offline",
+      "questions": 401,
+      "kgBytes": 530693276,
+      "observed": "The in-process loader ran for 16m40s at 1.98 GB RSS and had not materialized the store when stopped; the 695 MB politics archive is larger still."
+    },
+    "remaining": [
+      "company",
+      "geography",
+      "movie",
+      "politics"
+    ]
+  },
+  "resource": {
+    "replayTool": "eval/graph/clause-replay.ts",
+    "bugFixTestFile": "test/graph-clause-replay.test.ts",
+    "note": "Three of seven graphs reproduce the round 390 perGraph readings exactly on the offline engine; the four large archives exceed a practical offline load budget and keep the CI Neo4j 5.26 path for the full seven-graph replay and post-clause residual census."
+  },
+  "calls": 0,
+  "budgetYuan": 0
+}

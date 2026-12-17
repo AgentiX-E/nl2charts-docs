@@ -1,0 +1,75 @@
+{
+  "round": 397,
+  "kind": "contract-and-cost-audit",
+  "calls": 0,
+  "budgetYuan": 0,
+  "providerContract": {
+    "interfaces": [
+      "LlmProvider",
+      "EmbeddingProvider"
+    ],
+    "customProviderCaptureTests": 32,
+    "capabilityTests": "packages/ai/test/model-capabilities.test.ts (chat vs reasoning families, declared budget and ceiling, request adaptation)",
+    "keyAsFlag": false,
+    "keyEnvOrder": [
+      "NL2CHARTS_API_KEY",
+      "DEEPSEEK_API_KEY",
+      "ZHIPU_API_KEY"
+    ],
+    "parameterPassthroughTests": {
+      "recallOptions": {
+        "file": "test/pipeline-recall.test.ts",
+        "purpose": "pins threshold and topK from createPipeline through the same vectorLinkedColumns the experiment arm uses",
+        "cases": 1
+      }
+    }
+  },
+  "strongWeakEvidence": {
+    "nvbench2Dev": {
+      "chatAfterConstraint": 31.96,
+      "reasonerAfterConstraint": 34.92
+    },
+    "nvbench2Test": {
+      "chatAfterConstraint": 33.02,
+      "reasonerAfterConstraint": 36.54,
+      "reasonerStatus": "measurement (repaired 751/751, 0 failed, 1 truncated)"
+    },
+    "tests": [
+      "test/bird-reasoning.test.ts",
+      "packages/ai/test/provider.test.ts",
+      "packages/ai/test/model-families.test.ts",
+      "test/model-capabilities.test.ts",
+      "test/pipeline-recall.test.ts"
+    ]
+  },
+  "shippedReadings": {
+    "text2sql": {
+      "correct": 1010,
+      "total": 1532,
+      "pct": 65.93,
+      "tokensPerCase": 317,
+      "run": 44991167518
+    },
+    "text2cypher": {
+      "correct": 2017,
+      "total": 2348,
+      "pct": 85.9,
+      "run": 49479122908
+    },
+    "text2viz": {
+      "f1At3": {
+        "chat-dev": 31.96,
+        "reasoner-dev": 34.92,
+        "chat-test": 33.02,
+        "reasoner-test": 36.54
+      }
+    },
+    "text2sparql": {
+      "correct": 689,
+      "total": 1034,
+      "pct": 66.63,
+      "run": 48946348339
+    }
+  },
+  "note": "Zero-call contract and cost review. The recall seam now has a test that recallOptions (threshold, topK) reach the same recaller the experiment arm uses; the other parameter and capability paths stay covered by the prior 32 capture tests. Paid repair cost is recorded in cost-audit-397.json."
+}

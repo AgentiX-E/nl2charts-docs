@@ -1,0 +1,108 @@
+{
+  "round": 397,
+  "domain": "text2viz",
+  "kind": "scoped-repair",
+  "base": {
+    "artifact": "/workspace/tmp/arms/reasoner-test/nvbench2-arm.json",
+    "split": "test",
+    "model": "deepseek-reasoner",
+    "asked": 751,
+    "failed": 67,
+    "truncated": 30,
+    "scoredQuestions": 684,
+    "emptyPredictions": 97,
+    "constrainedF1At3OverAsked": 0.327173,
+    "reportedF1At3OverScored": 0.3350041771094412
+  },
+  "dispatch": {
+    "workflow": "nvbench2-arm.yml",
+    "run": 50184922017,
+    "artifact": "deepseek-reasoner-test-3-count_corpus_corpus2",
+    "firstRun": {
+      "run": 50184560969,
+      "status": "failure",
+      "reason": "Fetch the corpus: database_csv.zip 403 from the jsDelivr mirror; no model call made, \u00a50"
+    },
+    "inputs": {
+      "model": "deepseek-reasoner",
+      "provider": "deepseek",
+      "split": "test",
+      "k": 3,
+      "ask": 0,
+      "only": 97,
+      "budget": 12,
+      "samples": 97,
+      "rules": "count,corpus,corpus2",
+      "mirrors": "none",
+      "constraints": "none",
+      "max_tokens": 2600,
+      "timeout_ms": 60000,
+      "retries": 3,
+      "concurrency": 8
+    }
+  },
+  "patch": {
+    "asked": 97,
+    "failed": 0,
+    "truncated": 1,
+    "unparsed": 0,
+    "produced": 207,
+    "unconstrained": {
+      "f1At1": 0.19037800687285225,
+      "f1At3": 0.2876043200785469,
+      "f1At5": 0.2876043200785469,
+      "hitAt3": 0.422680412371134
+    },
+    "cost": {
+      "calls": 97,
+      "promptTokens": 101906,
+      "completionTokens": 268307,
+      "yuan": 2.350268
+    }
+  },
+  "repaired": {
+    "artifact": "/workspace/tmp/arms/reasoner-test-repaired/nvbench2-arm.json",
+    "tool": "bench:nvbench2:repair",
+    "file": "eval/nvbench2/repair.ts",
+    "asked": 751,
+    "questions": 751,
+    "failed": 0,
+    "truncated": 1,
+    "unparsed": 0,
+    "produced": 1663,
+    "constraints": [
+      "count-group-color"
+    ],
+    "f1At1": 0.25960940967598733,
+    "f1At3": 0.3653858347600034,
+    "f1At5": 0.3653858347600034,
+    "hitAt3": 0.5699067909454061,
+    "perQuestionQuestions": 751,
+    "deltaVsConstrainedFloorPp": 3.82,
+    "deltaVsChatTestConstrainedPp": 3.52,
+    "cost": {
+      "calls": 97,
+      "promptTokens": 101906,
+      "completionTokens": 268307,
+      "yuan": 2.350268
+    }
+  },
+  "reliability": {
+    "tool": "bench:nvbench2:reliability",
+    "scored": 751,
+    "missingRows": 0,
+    "status": "measurement",
+    "rangeOverAsked": [
+      0.3653858347600034,
+      0.3653858347600034
+    ]
+  },
+  "fourArmConstrained": {
+    "chat-dev": 31.96,
+    "reasoner-dev": 34.92,
+    "chat-test": 33.02,
+    "reasoner-test": 36.54
+  },
+  "calls": 97,
+  "budgetYuan": 2.350268
+}

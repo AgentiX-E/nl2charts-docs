@@ -1,0 +1,122 @@
+{
+  "round": 397,
+  "main": {
+    "files": 465,
+    "tests": "12384 passed | 38 skipped",
+    "statements": {
+      "pct": 99.49,
+      "covered": 16626,
+      "total": 16710
+    },
+    "lines": {
+      "pct": 99.49,
+      "covered": 16626,
+      "total": 16710
+    },
+    "branches": {
+      "pct": 97.78,
+      "covered": 8972,
+      "total": 9175
+    },
+    "functions": {
+      "pct": 99.71,
+      "covered": 1044,
+      "total": 1047
+    },
+    "ciCoveragePercent": 100
+  },
+  "eval": {
+    "files": 268,
+    "lines": 99.7,
+    "statements": 99.7,
+    "functions": 100,
+    "branches": 98.76,
+    "newTests": {
+      "nvbench2Repair": 11,
+      "armScope": 4,
+      "fetchFallback": 6,
+      "pipelineRecallOptions": 1
+    },
+    "newEvalFiles": {
+      "eval/nvbench2/repair.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      }
+    }
+  },
+  "packages": {
+    "ai": {
+      "statements": 100,
+      "branches": 97.19,
+      "functions": 100,
+      "lines": 100
+    },
+    "chart": {
+      "statements": 100,
+      "branches": 99.92,
+      "functions": 100,
+      "lines": 100
+    },
+    "cli": {
+      "statements": 100,
+      "branches": 99.15,
+      "functions": 100,
+      "lines": 100
+    },
+    "core": {
+      "statements": 100,
+      "branches": 98.06,
+      "functions": 100,
+      "lines": 100
+    },
+    "devkit": {
+      "statements": 100,
+      "branches": 99.36,
+      "functions": 100,
+      "lines": 100
+    },
+    "mcp": {
+      "statements": 100,
+      "branches": 97.77,
+      "functions": 100,
+      "lines": 100
+    },
+    "node": {
+      "statements": 95.34,
+      "branches": 96.28,
+      "functions": 97.79,
+      "lines": 95.34
+    },
+    "openui": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100
+    },
+    "spec": {
+      "statements": 100,
+      "branches": 98.32,
+      "functions": 100,
+      "lines": 100
+    },
+    "studio": {
+      "statements": 100,
+      "branches": 95.68,
+      "functions": 100,
+      "lines": 100
+    }
+  },
+  "budget": {
+    "chartGzipBytes": 54295,
+    "chartBudgetBytes": 55000,
+    "apiSymbols": 1007,
+    "apiPackages": 9,
+    "commands": {
+      "references": 316,
+      "documents": 96
+    },
+    "secretGuardFiles": 1203
+  }
+}

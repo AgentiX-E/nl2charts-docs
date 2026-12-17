@@ -1,0 +1,113 @@
+{
+  "round": 397,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "psjs": 0.9031882088753495,
+    "executable": 0.9948892674616695,
+    "run": 49479122908,
+    "clauseNormaliser": true
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "shippedF1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 36.54
+    },
+    "reasonerTestStatus": "measurement",
+    "reasonerTestRepaired": {
+      "asked": 751,
+      "scored": 751,
+      "failed": 0,
+      "truncated": 1,
+      "f1At3": 36.54,
+      "hitAt3": 56.99,
+      "previousFloor": {
+        "scored": 684,
+        "asked": 751,
+        "f1At3Reported": 33.5,
+        "overAskedFloor": 30.51,
+        "overAskedCeiling": 39.43
+      }
+    }
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:nvbench2:reliability",
+      "file": "eval/nvbench2/reliability.ts",
+      "reading": "text2viz-repair-397.json",
+      "calls": 0,
+      "verdict": "measurement",
+      "arms": 4,
+      "budgetYuan": 0
+    },
+    {
+      "command": "bench:nvbench2:repair",
+      "file": "eval/nvbench2/repair.ts",
+      "reading": "text2viz-repair-397.json",
+      "calls": 0,
+      "purpose": "merge a scoped patch into a frozen artifact, apply the shipped constraints once and rescore every row",
+      "budgetYuan": 0
+    },
+    {
+      "command": "bench:graph:clause-replay",
+      "file": "eval/graph/clause-replay.ts",
+      "reading": "text2cypher-offline-replay-397.json",
+      "calls": 0,
+      "reproducedGraphs": [
+        "flight_accident",
+        "nba",
+        "fictional_character"
+      ],
+      "budgetYuan": 0
+    }
+  ],
+  "platformFix": {
+    "reading": "text2viz-repair-397.json",
+    "bugs": [
+      {
+        "area": "clause-replay",
+        "bug": "parseArgs rejected --kg although openStore reads it from the same argv",
+        "fix": "accept --kg and reject a missing value; regression tests"
+      },
+      {
+        "area": "nvbench2-fetch",
+        "bug": "database_csv.zip returned 403 from the jsDelivr mirror on the runner, failing the dispatch before any model call",
+        "fix": "download from both the CDN mirror and raw.githubusercontent.com, verifying bytes and digest per host; offline fallback tests"
+      }
+    ]
+  },
+  "deferred": [
+    {
+      "domain": "text2cypher",
+      "reading": "text2cypher-offline-replay-397.json",
+      "reason": "offline lbug reproduces three of seven graphs exactly; the four large KG archives (movie 530 MB, politics 695 MB) exceed a practical offline load budget and keep the CI Neo4j 5.26 path for the full replay"
+    }
+  ],
+  "totalClosedLevers": 24,
+  "closedByDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "apiExports": {
+    "symbols": 1007,
+    "packages": 9
+  },
+  "evalLedgerFiles": 268,
+  "headline": "Re-asked the 97 empty reasoner-test rows with a scoped --only dispatch (97 calls, ¥2.350268, 0 failed, 1 truncated), merged them into the frozen 751-row artifact with bench:nvbench2:repair and rescored: F1@3 36.54% over 751/751 is now a measurement (was a 33.50% reading over 684 scored with a [30.51%, 39.43%] floor/ceiling), so the strong model leads chat-test 33.02% on test as it does on dev; fixed clause-replay --kg and added a raw-host corpus fallback after a 403; added a recallOptions passthrough test; 0 shipped scores changed except the repaired reasoner-test measurement.",
+  "consistent": true
+}

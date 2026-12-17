@@ -1,0 +1,61 @@
+{
+  "round": 397,
+  "kind": "cost-audit",
+  "calls": 97,
+  "paidYuan": 2.350268,
+  "projectedYuan": 2.5505,
+  "budgetApproved": true,
+  "dispatches": [
+    {
+      "workflow": "nvbench2-arm.yml",
+      "run": 50184922017,
+      "status": "success",
+      "purpose": "re-ask the 97 empty reasoner-test rows (67 failed + 30 truncated) with --only and constraints none",
+      "calls": 97,
+      "promptTokens": 101906,
+      "completionTokens": 268307,
+      "yuan": 2.350268,
+      "budgetYuan": 12
+    },
+    {
+      "workflow": "nvbench2-arm.yml",
+      "run": 50184560969,
+      "status": "failure",
+      "purpose": "first dispatch of the same repair; failed at Fetch the corpus with a 403 from the jsDelivr mirror before any model call",
+      "calls": 0,
+      "yuan": 0,
+      "budgetYuan": 12
+    }
+  ],
+  "shippedReadings": {
+    "text2sql": {
+      "correct": 1010,
+      "total": 1532,
+      "pct": 65.93,
+      "tokensPerCase": 317,
+      "run": 44991167518
+    },
+    "text2cypher": {
+      "correct": 2017,
+      "total": 2348,
+      "pct": 85.9,
+      "run": 49479122908
+    },
+    "text2viz": {
+      "f1At3": {
+        "chat-dev": 31.96,
+        "reasoner-dev": 34.92,
+        "chat-test": 33.02,
+        "reasoner-test": 36.54
+      }
+    },
+    "text2sparql": {
+      "correct": 689,
+      "total": 1034,
+      "pct": 66.63,
+      "run": 48946348339
+    }
+  },
+  "closedLevers": 24,
+  "note": "The only paid dispatch of the round re-asked 97 rows for ¥2.350268 (quote ¥2.5505, budget ¥12); the earlier failed dispatch made no model call (¥0). Other work (repair merge, reliability audit, clause-replay --kg, fetch mirror fallback) made zero calls."
+}
