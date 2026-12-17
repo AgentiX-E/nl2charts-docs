@@ -1,0 +1,192 @@
+{
+  "round": 391,
+  "domain": "text2cypher",
+  "tool": "bench:graph:clause-residual",
+  "file": "eval/graph/clause-residual.ts",
+  "parent": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+  "replay": "readings/390/text2cypher-clause-replay-390.json (confirmed by readings/390/text2cypher-clause-confirming-390.json)",
+  "questions": 2348,
+  "before": 1978,
+  "after": 2017,
+  "failures": 331,
+  "graphs": {
+    "movie": {
+      "questions": 401,
+      "failures": 46,
+      "kinds": {
+        "no-statement": 0,
+        "constant": 20,
+        "case": 0,
+        "edge-property": 0,
+        "distinct": 3,
+        "structure": 23
+      }
+    },
+    "politics": {
+      "questions": 390,
+      "failures": 57,
+      "kinds": {
+        "no-statement": 0,
+        "constant": 11,
+        "case": 1,
+        "edge-property": 1,
+        "distinct": 3,
+        "structure": 41
+      }
+    },
+    "fictional_character": {
+      "questions": 385,
+      "failures": 109,
+      "kinds": {
+        "no-statement": 1,
+        "constant": 17,
+        "case": 1,
+        "edge-property": 0,
+        "distinct": 12,
+        "structure": 78
+      }
+    },
+    "geography": {
+      "questions": 366,
+      "failures": 52,
+      "kinds": {
+        "no-statement": 0,
+        "constant": 24,
+        "case": 0,
+        "edge-property": 0,
+        "distinct": 4,
+        "structure": 24
+      }
+    },
+    "company": {
+      "questions": 347,
+      "failures": 46,
+      "kinds": {
+        "no-statement": 0,
+        "constant": 6,
+        "case": 0,
+        "edge-property": 0,
+        "distinct": 4,
+        "structure": 36
+      }
+    },
+    "nba": {
+      "questions": 270,
+      "failures": 10,
+      "kinds": {
+        "no-statement": 1,
+        "constant": 0,
+        "case": 0,
+        "edge-property": 0,
+        "distinct": 1,
+        "structure": 8
+      }
+    },
+    "flight_accident": {
+      "questions": 189,
+      "failures": 11,
+      "kinds": {
+        "no-statement": 0,
+        "constant": 3,
+        "case": 0,
+        "edge-property": 0,
+        "distinct": 1,
+        "structure": 7
+      }
+    }
+  },
+  "kinds": {
+    "no-statement": 2,
+    "constant": 81,
+    "case": 2,
+    "edge-property": 1,
+    "distinct": 28,
+    "structure": 217
+  },
+  "subShapes": {
+    "structureTotal": 217,
+    "structureSameEdges": 48,
+    "structureSameEdgesSameProjection": 47,
+    "structureWider": 5,
+    "distinctTotal": 28,
+    "distinctSameEdges": 8,
+    "distinctSameEdgesSameProjection": 7
+  },
+  "pathTrigger": {
+    "triggeredQuestions": 188,
+    "triggeredFailures": 40,
+    "walkedFailures": 4,
+    "graphsWithPaths": 6
+  },
+  "candidates": [
+    {
+      "id": "case-recasing",
+      "mechanism": "Rewrite a constant to the stored casing when the only difference is case.",
+      "ceiling": 2,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "failures": 2
+      },
+      "note": "A deterministic edit to the rule table; the bucket is the whole ceiling."
+    },
+    {
+      "id": "distinct-add",
+      "mechanism": "Add DISTINCT where the human query deduplicates and the traversal and width already match.",
+      "ceiling": 7,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "kindDistinct": 28,
+        "sameEdges": 8,
+        "sameEdgesSameProjection": 7
+      },
+      "note": "Rows in this bucket can flip without changing anything but multiplicity; rows outside it cannot."
+    },
+    {
+      "id": "edge-property-constraint",
+      "mechanism": "Add a missing predicate on a relationship column the human query constrains.",
+      "ceiling": 1,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "failures": 1
+      },
+      "note": "A deterministic edit keyed on the relationship column; the bucket is the ceiling."
+    },
+    {
+      "id": "statement-recovery",
+      "mechanism": "Recover a statement for a question the pipeline refused before writing one.",
+      "ceiling": 2,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "failures": 2
+      },
+      "note": "The refused questions are the whole ceiling; the taxonomy already counts what an engine-error rewrite can reach.",
+      "closedLever": "error-rewrite"
+    },
+    {
+      "id": "question-conditioned-path-block",
+      "mechanism": "Append only the capped paths whose labels the question names.",
+      "ceiling": 4,
+      "bar": 24,
+      "clearsBar": false,
+      "detail": {
+        "triggeredQuestions": 188,
+        "triggeredFailures": 40,
+        "walkedFailures": 4
+      },
+      "note": "Triggered questions receive a block; only failures whose gold query walks a rendered path can be taught by it.",
+      "closedLever": "two-hop-path-block"
+    }
+  ],
+  "verdict": {
+    "action": "no-preregistration",
+    "candidate": null,
+    "reason": "No open candidate clears the 24-net-win bar on this post-clause census; no arm is pre-registered and no dispatch is requested."
+  },
+  "zeroCall": true,
+  "budgetYuan": 0,
+  "note": "Recounted the 331-question post-normaliser residual from the seven frozen shards and the seven replay readings with the promoted rewrite applied; every open candidate ceiling is at most 7 against the 24-net-win bar, and the two clearing-style closed levers stay labelled and are not re-dispatched."
+}

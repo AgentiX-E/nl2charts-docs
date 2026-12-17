@@ -1,0 +1,174 @@
+{
+  "round": 391,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "parent": "llm-link-exemplar-mask-resolve-retry-arrow",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "psjs": 0.9031882088753495,
+    "executable": 0.9948892674616695,
+    "run": 49479122908,
+    "clauseNormaliser": true
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "baseToArmF1At3": {
+      "chat-dev": {
+        "base": 28.2,
+        "arm": 31.96,
+        "deltaPp": 3.76,
+        "ci": [
+          2.72,
+          4.89
+        ],
+        "gained": 63,
+        "lost": 7
+      },
+      "reasoner-dev": {
+        "base": 32.23,
+        "arm": 34.92,
+        "deltaPp": 2.7,
+        "ci": [
+          1.71,
+          3.77
+        ],
+        "gained": 42,
+        "lost": 7
+      },
+      "chat-test": {
+        "base": 30.51,
+        "arm": 33.02,
+        "deltaPp": 2.51,
+        "ci": [
+          1.68,
+          3.42
+        ],
+        "gained": 39,
+        "lost": 2
+      },
+      "reasoner-test": {
+        "base": 30.51,
+        "arm": 32.72,
+        "deltaPp": 2.21,
+        "ci": [
+          1.4,
+          3.09
+        ],
+        "gained": 32,
+        "lost": 2
+      }
+    },
+    "barsRead": 4,
+    "shapeNoRegression": true,
+    "budgetYuan": 0
+  },
+  "promotion": {
+    "candidate": "count-group-color",
+    "replays": "four frozen nvBench 2.0 artifacts (chat/reasoner x dev/test)",
+    "verdict": "pass",
+    "promoted": true,
+    "shippedConstraints": [
+      "count-group-color"
+    ],
+    "productModule": "packages/chart/src/constraints.ts",
+    "constraintIds": [
+      "count-group-color",
+      "filter-literal-coercion",
+      "mark-from-encoding"
+    ],
+    "budgetYuan": 0
+  },
+  "cypherPostClause": {
+    "baseline": {
+      "passed": 2017,
+      "total": 2348,
+      "failures": 331
+    },
+    "kinds": {
+      "structure": 217,
+      "constant": 81,
+      "distinct": 28,
+      "no-statement": 2,
+      "case": 2,
+      "edge-property": 1
+    },
+    "candidateCeilings": {
+      "distinct-add": 7,
+      "question-conditioned-path-block": 4,
+      "case-recasing": 2,
+      "statement-recovery": 2,
+      "edge-property-constraint": 1
+    },
+    "barNetWins": 24,
+    "verdict": "no-preregistration",
+    "candidate": null,
+    "calls": 0
+  },
+  "productImplementation": [
+    {
+      "file": "packages/chart/src/constraints.ts",
+      "role": "three closed-form chart constraints, registry, applyChartConstraints, SHIPPED_CHART_CONSTRAINTS"
+    },
+    {
+      "file": "packages/chart/src/index.ts",
+      "role": "public exports for the constraint registry and types"
+    },
+    {
+      "file": "eval/nvbench2/constraints.ts",
+      "role": "imports the product registry; adds shape/renderability bars to the survey"
+    },
+    {
+      "file": "eval/nvbench2/arm.ts",
+      "role": "applies shipped constraints after withMirrors on fresh and cached paths; --constraints flag; artifact field"
+    },
+    {
+      "file": ".github/workflows/nvbench2-arm.yml",
+      "role": "constraints input default count-group-color, concurrency group and command flag"
+    }
+  ],
+  "zeroCallTools": [
+    {
+      "command": "bench:nvbench2:constraints",
+      "file": "eval/nvbench2/constraints.ts",
+      "reading": "text2viz-count-group-color-confirming-391.json",
+      "calls": 0,
+      "verdict": "pass",
+      "candidate": "count-group-color",
+      "barsRead": 4,
+      "budgetYuan": 0
+    },
+    {
+      "command": "bench:graph:clause-residual",
+      "file": "eval/graph/clause-residual.ts",
+      "reading": "text2cypher-post-clause-census-391.json",
+      "calls": 0,
+      "verdict": "no-preregistration",
+      "candidate": null,
+      "failures": 331,
+      "barNetWins": 24
+    }
+  ],
+  "totalClosedLevers": 24,
+  "closedByDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "apiExports": {
+    "symbols": 1007,
+    "packages": 9
+  },
+  "evalLedgerFiles": 258,
+  "headline": "Text2Viz count-group-color confirmed on four frozen arms (+2.21..+3.76pp, CIs separated, shape unchanged) and shipped zero-call in the chart package; CypherBench post-clause residual 331 with every open ceiling <=7, no pre-registration; Text2SQL 65.93% and Text2Cypher 85.90% unchanged",
+  "consistent": true
+}

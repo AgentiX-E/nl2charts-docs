@@ -1,0 +1,150 @@
+{
+  "round": 391,
+  "domain": "text2viz",
+  "candidate": "count-group-color",
+  "preRegistration": "text2viz-count-group-color-preregistration-391.json",
+  "tool": "bench:nvbench2:constraints",
+  "implementation": "packages/chart/src/constraints.ts",
+  "resamples": 10000,
+  "seed": 20261124,
+  "k": 3,
+  "arms": [
+    {
+      "arm": "reasoner-dev",
+      "split": "dev",
+      "model": "deepseek-reasoner",
+      "artifact": "/workspace/tmp/arms2/15031777124/nvbench2-arm.json",
+      "questions": 750,
+      "changed": 222,
+      "wins": 42,
+      "losses": 7,
+      "baseF1At3": 0.32229523809523847,
+      "armF1At3": 0.3492476190476193,
+      "deltaPp": 2.695238095238084,
+      "lowPp": 1.7130158730158829,
+      "highPp": 3.767301587301591,
+      "separated": true,
+      "clearsBar": true,
+      "shape": {
+        "base": {
+          "charts": 1518,
+          "malformed": 0,
+          "duplicateFields": 0
+        },
+        "arm": {
+          "charts": 1518,
+          "malformed": 0,
+          "duplicateFields": 0
+        },
+        "noRegression": true
+      }
+    },
+    {
+      "arm": "chat-dev",
+      "split": "dev",
+      "model": "deepseek-chat",
+      "artifact": "/workspace/tmp/arms2/15033365825/nvbench2-arm.json",
+      "questions": 750,
+      "changed": 420,
+      "wins": 63,
+      "losses": 7,
+      "baseF1At3": 0.2819555555555562,
+      "armF1At3": 0.3195968253968263,
+      "deltaPp": 3.764126984127014,
+      "lowPp": 2.7161904761904996,
+      "highPp": 4.891428571428613,
+      "separated": true,
+      "clearsBar": true,
+      "shape": {
+        "base": {
+          "charts": 2613,
+          "malformed": 0,
+          "duplicateFields": 47
+        },
+        "arm": {
+          "charts": 2613,
+          "malformed": 0,
+          "duplicateFields": 47
+        },
+        "noRegression": true
+      }
+    },
+    {
+      "arm": "chat-test",
+      "split": "test",
+      "model": "deepseek-chat",
+      "artifact": "/workspace/tmp/testarm/nvbench2-arm.json",
+      "questions": 751,
+      "changed": 325,
+      "wins": 39,
+      "losses": 2,
+      "baseF1At3": 0.3050472386024992,
+      "armF1At3": 0.3301692980787532,
+      "deltaPp": 2.512205947625401,
+      "lowPp": 1.6831526219009685,
+      "highPp": 3.417348297508105,
+      "separated": true,
+      "clearsBar": true,
+      "shape": {
+        "base": {
+          "charts": 2124,
+          "malformed": 0,
+          "duplicateFields": 76
+        },
+        "arm": {
+          "charts": 2124,
+          "malformed": 0,
+          "duplicateFields": 76
+        },
+        "noRegression": true
+      }
+    },
+    {
+      "arm": "reasoner-test",
+      "split": "test",
+      "model": "deepseek-reasoner",
+      "artifact": "/workspace/tmp/arms_new/nvstrong/deepseek-reasoner-test-3-count_corpus_corpus2/nvbench2-arm.json",
+      "questions": 751,
+      "changed": 199,
+      "wins": 32,
+      "losses": 2,
+      "baseF1At3": 0.30511698687464417,
+      "armF1At3": 0.3271732927525213,
+      "deltaPp": 2.2056305877877156,
+      "lowPp": 1.4041595333206591,
+      "highPp": 3.0882632680236,
+      "separated": true,
+      "clearsBar": true,
+      "shape": {
+        "base": {
+          "charts": 1456,
+          "malformed": 0,
+          "duplicateFields": 2
+        },
+        "arm": {
+          "charts": 1456,
+          "malformed": 0,
+          "duplicateFields": 2
+        },
+        "noRegression": true
+      }
+    }
+  ],
+  "verdict": "confirmed-for-promotion",
+  "barsRead": {
+    "dev": "PASS: dev chat +3.76pp [2.72, 4.89], dev reasoner +2.70pp [1.71, 3.77], both intervals above zero",
+    "test": "PASS: test chat +2.51pp [1.68, 3.42], test reasoner +2.21pp [1.40, 3.09], both intervals above zero",
+    "cost": "PASS: zero model calls, zero additional tokens, 0 CNY; no prompt byte changed",
+    "shape": "PASS: chart counts unchanged (1,518 / 2,613 / 2,124 / 1,456), malformed 0 -> 0, duplicate fields unchanged (0 / 47 / 76 / 2)"
+  },
+  "promotion": {
+    "productModule": "packages/chart/src/constraints.ts",
+    "shippedList": [
+      "count-group-color"
+    ],
+    "evalWiring": "eval/nvbench2/constraints.ts imports CHART_CONSTRAINTS from the product package; eval/nvbench2/arm.ts applies SHIPPED_CHART_CONSTRAINTS by default after parsing and records constraints in the artifact",
+    "workflowDefault": "count-group-color",
+    "budgetYuan": 0
+  },
+  "note": "The test-reasoner artifact carries 67 failed questions absent from its own perQuestion vector (684); the survey scores all 751 samples present in the artifact and reports that base explicitly, consistent with round 390."
+}

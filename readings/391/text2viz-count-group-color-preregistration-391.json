@@ -1,0 +1,28 @@
+{
+  "round": 391,
+  "domain": "text2viz",
+  "candidate": "count-group-color",
+  "stage": "pre-registered-before-promotion",
+  "groundedIn": "../390/text2viz-constraints-390.json",
+  "mechanism": "Apply a deterministic post-reply constraint to a bar count chart (mark=bar, x field, y aggregate=count, no color encoding): add color from the unused schema column the question names. Reads chart, question and field types only; no model call; no prompt byte changed.",
+  "code": {
+    "product": "packages/chart/src/constraints.ts (CHART_CONSTRAINTS, SHIPPED_CHART_CONSTRAINTS, applyChartConstraints)",
+    "eval": "eval/nvbench2/constraints.ts (bench:nvbench2:constraints; re-exports the product rules)",
+    "arm": "eval/nvbench2/arm.ts (constraints applied after parse/mirrors, recorded in the artifact; prompt identity unchanged)"
+  },
+  "bars": {
+    "dev": "dev F1@3 >= +2.0pp over the same frozen arm with a paired 95% bootstrap interval excluding zero (deepseek-chat and deepseek-reasoner)",
+    "test": "on test 751 both models confirm: delta > 0 with the paired interval lower bound above zero",
+    "cost": "zero model calls and zero additional prompt tokens; the constraint runs after the reply",
+    "shape": "no structural regression: chart count unchanged, malformed drafts not increased, duplicate channel fields not increased"
+  },
+  "procedure": "Confirming zero-call replay over the four frozen artifacts (dev/test x chat/reasoner) with the product implementation; failure retires the candidate; promotion changes no prompt byte and costs 0 CNY.",
+  "budget": {
+    "projectedYuan": 0,
+    "hardCapYuan": 0,
+    "calls": 0
+  },
+  "dispatched": false,
+  "decision": "pre-registered-ready-for-confirming-replay",
+  "reason": "Round 390 zero-call survey read +2.21..+3.76pp across the four frozen arms with separated intervals; only count-group-color cleared the dev bar, while filter-literal-coercion peaked at +0.29pp and mark-from-encoding at 0.00pp."
+}

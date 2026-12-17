@@ -1,0 +1,75 @@
+{
+  "round": 391,
+  "main": {
+    "files": 455,
+    "tests": "12215 passed | 35 skipped",
+    "statements": {
+      "pct": 99.49,
+      "covered": 16617,
+      "total": 16701
+    },
+    "lines": {
+      "pct": 99.49,
+      "covered": 16617,
+      "total": 16701
+    },
+    "branches": {
+      "pct": 97.78,
+      "covered": 8959,
+      "total": 9162
+    },
+    "functions": {
+      "pct": 99.61,
+      "covered": 1043,
+      "total": 1047
+    },
+    "localResidualLines": 84,
+    "localResidualBreakdown": {
+      "liveServer": 84,
+      "defensive": 0,
+      "defensiveFiles": []
+    },
+    "ciCoveragePercent": 100
+  },
+  "eval": {
+    "files": 258,
+    "lines": 99.68,
+    "statements": 99.68,
+    "functions": 100,
+    "branches": 98.69,
+    "newTests": {
+      "chartConstraints": 12,
+      "nvbench2Constraints": 20,
+      "graphClauseResidual": 8,
+      "nvbench2Arm": 92
+    },
+    "newEvalFiles": {
+      "eval/graph/clause-residual.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/nvbench2/constraints.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      }
+    }
+  },
+  "packages": {
+    "chart": {
+      "statements": 100,
+      "branches": 99.92,
+      "functions": 100,
+      "lines": 100
+    }
+  },
+  "budget": {
+    "chartGzipBytes": 54295,
+    "chartBudgetBytes": 55000,
+    "apiSymbols": 1007,
+    "apiPackages": 9
+  }
+}
