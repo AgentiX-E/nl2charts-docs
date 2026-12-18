@@ -1,0 +1,86 @@
+{
+  "round": 403,
+  "kind": "ceiling-review",
+  "calls": 0,
+  "costYuan": 0,
+  "items": [
+    {
+      "arm": "card-lines-160",
+      "status": "pending-approval",
+      "preregistration": "readings/401/bird-card-160-preregistration-401.json",
+      "mechanism": "Render the macsql-bird schema card at 160 column lines instead of 400; zero-call sweep found 160 the smallest width hiding no gold table or column, trimming 31.66 tokens a question (prompt 0.86%, bill-bearing 9.99%).",
+      "quote": {
+        "model": "deepseek-chat",
+        "limit": 1532,
+        "projectedYuan": 5.36,
+        "budgetYuan": 10,
+        "formula": "0.0023 CNY/case x 1532 x 1.5 safety from ledger run 49772626932 (macsql-prompt)",
+        "spendGuardResult": "ok"
+      },
+      "ceilingApproved": false,
+      "dispatched": false,
+      "note": "Unchanged from round 401: the arm is built and pre-registered but no paid dispatch occurs without explicit ceiling approval."
+    },
+    {
+      "arm": "macsql-prompt+repair",
+      "status": "reviewed-no-dispatch",
+      "preregistration": "docs/benchmarks.md section 'The arm that spends one turn on the engine's sentence'; eval/bird/run.ts ON_DEMAND_ARMS",
+      "mechanism": "Shipped prompt plus one execution-feedback repair turn; DeepEye-SQL's only open ablation is its tool-chain testing and revision module (-2.1pp paper-scale).",
+      "historicalReading": {
+        "run": 45866761911,
+        "model": "deepseek-chat",
+        "questions": 1532,
+        "parentCorrect": 999,
+        "repairCorrect": 1019,
+        "pooledDeltaPp": 1.31,
+        "pooledDiscordant": "46 won / 26 lost, exact McNemar p = 0.0245",
+        "identicalPromptCases": 1509,
+        "identicalPromptDeltaPp": 0.93,
+        "changedPromptCases": 23,
+        "changedPromptParent": 2,
+        "changedPromptRepair": 8,
+        "changedPromptDeltaPp": 26.09,
+        "changedPromptExactMcNemar": "7 won / 1 lost, p = 0.0703",
+        "turnOwnSharePp": 0.39,
+        "turnOwnShareStatements": 6,
+        "funnel": {
+          "total": 1532,
+          "firstPass": 1011,
+          "repaired": 23,
+          "fixedByRepair": 8,
+          "stillFailing": 15,
+          "byClass": {
+            "binding": "7 of 20 fixed",
+            "unknown": "1 of 2 fixed",
+            "timeout": "0 of 1 fixed"
+          }
+        },
+        "reading": "70% of the pooled +20 net came from 1,509 questions whose prompt was byte-identical (endpoint re-sampling drift, 39:25, p=0.1034); the turn's own share is +6 statements = +0.39pp on 23 changed prompts (p=0.0703), below the registered +1.0pp / 16-net-win bar."
+      },
+      "quote": {
+        "model": "deepseek-chat",
+        "limit1532": {
+          "projectedYuan": 5.36,
+          "spendGuardResult": "ok",
+          "meaning": "one call a case; the arm can spend a second call on refused cases only (23 of 1,532 in the paired reading)"
+        },
+        "worstCase3068": {
+          "projectedYuan": 10.72,
+          "withoutArms": "over-budget-no-probe (basis ledger row is measured on macsql-prompt, not an arm the dispatch runs)",
+          "withArms": "accept-cost-missing (above ¥10 needs --accept-cost 11)",
+          "meaning": "upper bound if a repair turn fired on every case; not the expected cost"
+        }
+      },
+      "decision": "no new dispatch and not added to the pending-approval list: the mechanism has already been paired and read at its own scale (run 45866761911); its realisable share is +0.39pp, below the +1.0pp bar, and 70% of the pooled delta was drift on identical prompts. The DeepEye paper's -2.1pp ablation is a multi-stage, multi-sampling setting that does not transfer to one repair turn on this prompt. Re-dispatching would repeat a measured mechanism (cost-control rule) and cannot clear the bar on the existing evidence.",
+      "deepEyeAlignment": "DeepEye's tool-chain revision uses syntax/logic/quality checkers plus conditional LLM revision with sampling budget 5 and cannot fit a one-call shipped budget; the local one-repair approximation is measured at +0.39pp."
+    }
+  ],
+  "pendingApproval": [
+    {
+      "arm": "card-lines-160",
+      "projectedYuan": 5.36,
+      "ceilingApproved": false
+    }
+  ],
+  "note": "Zero model calls. Quotes come from pnpm bench:spend (deepseek-chat list price read 2026-11-18). No arm was dispatched and no shipped default changed."
+}

@@ -1,0 +1,26 @@
+{
+  "judgeVersion": "refusal-v2-candidate",
+  "scope": "refusal-only",
+  "readings": 6,
+  "questions": 63,
+  "refusalQuestions": 6,
+  "nonRefusalQuestions": 57,
+  "beforeCorrect": 5,
+  "afterCorrect": 6,
+  "totalCorrectBefore": 60,
+  "totalCorrectAfter": 61,
+  "accuracyBeforePercent": 95.24,
+  "accuracyAfterPercent": 96.83,
+  "unchanged": 62,
+  "agreementPercent": 98.41,
+  "regressions": 0,
+  "changed": [
+    {
+      "source": "ux-live-tickets-50216416672.json",
+      "id": "t09-average-priority",
+      "from": "incorrect",
+      "to": "correct",
+      "answer": "There's no numeric priority to average — tickets.priority is a TEXT label. The distribution is: high 4, low 3, medium 1 (8 tickets total)."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "round": 403,
+  "kind": "cost-audit",
+  "calls": 0,
+  "providerCalls": 0,
+  "paidYuan": 0,
+  "budgetApproved": true,
+  "ceilingYuan": 0,
+  "dispatches": [],
+  "totalTokens": {
+    "prompt": 0,
+    "cached": 0,
+    "completion": 0
+  },
+  "zeroCallItems": [
+    "UX refusal-judge v2 pre-registration and replay over six frozen ux-live readings (local only)",
+    "Text2SQL grounding ceiling pricing from the frozen DeepEye overlap artifact",
+    "ceiling review for card-lines-160 and macsql-prompt+repair via bench:spend dry-run text",
+    "Text2Viz tail residual census over the four frozen nvbench2 arms",
+    "coverage / closed-levers / security / product-consistency readings"
+  ],
+  "pendingApproval": [
+    {
+      "arm": "card-lines-160",
+      "projectedYuan": 5.36,
+      "ceilingApproved": false,
+      "dispatched": false
+    }
+  ],
+  "rejectedOrClosed": [
+    {
+      "arm": "macsql-prompt+repair",
+      "decision": "reviewed-no-dispatch",
+      "reason": "existing paired reading (run 45866761911) shows +0.39pp own share on 23 changed prompts, below the +1.0pp bar; 70% of pooled delta was drift on identical prompts; worst-case quote 10.72 CNY needs --accept-cost 11",
+      "calls": 0
+    },
+    {
+      "arm": "grounding mechanisms (6 candidates)",
+      "decision": "no-new-arm",
+      "reason": "all six single-call grounding candidates cite closed levers or a multi-call blocker",
+      "calls": 0
+    },
+    {
+      "arm": "Text2Viz tail candidates (4)",
+      "decision": "no-new-arm",
+      "reason": "no candidate clears the dev +2.0pp bar; best dev delta +0.11pp",
+      "calls": 0
+    }
+  ],
+  "note": "Round 403 made zero model and zero database calls (0 CNY). No benchmark arm was dispatched; no competitor test was re-run; npm unpublished."
+}

@@ -1,0 +1,130 @@
+{
+  "arm": "macsql-prompt",
+  "deepEyeOnly": 197,
+  "groundingTotal": 160,
+  "groundingSharePct": 81.22,
+  "buckets": [
+    "predicate",
+    "table-set"
+  ],
+  "uncoveredBuckets": [],
+  "rows": [
+    {
+      "id": "semantic-value-retrieval",
+      "source": "DeepEye-SQL (arXiv:2510.17586v3) Semantic Value Retrieval",
+      "targetBuckets": [
+        "predicate"
+      ],
+      "closedLevers": [
+        "values-rewrite",
+        "corpus-compound"
+      ],
+      "blockers": [],
+      "reason": "Value block measured +2.02pp (p = 0.0035) for +74.9% prompt; residual value rewrites closed below bar.",
+      "reach": 108,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    },
+    {
+      "id": "robust-schema-linking",
+      "source": "DeepEye-SQL Robust Schema Linking (direct + reversed + value-based + closure)",
+      "targetBuckets": [
+        "table-set",
+        "predicate"
+      ],
+      "closedLevers": [
+        "join-path-hint",
+        "macsql-mschema"
+      ],
+      "blockers": [],
+      "reason": "Join-path hint dispatched and below bar; M-Schema card paired; both axes in closed-levers.",
+      "reach": 160,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    },
+    {
+      "id": "join-path-closure",
+      "source": "SchemaGraphSQL / DeepEye relationship closure",
+      "targetBuckets": [
+        "table-set"
+      ],
+      "closedLevers": [
+        "join-path-hint"
+      ],
+      "blockers": [],
+      "reason": "The relationship-closure axis is owned by the dispatched join-path-hint lever.",
+      "reach": 52,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    },
+    {
+      "id": "schema-card-mschema",
+      "source": "M-Schema structured schema card",
+      "targetBuckets": [
+        "table-set"
+      ],
+      "closedLevers": [
+        "macsql-mschema"
+      ],
+      "blockers": [],
+      "reason": "The schema-card representation lever was paired and closed.",
+      "reach": 52,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    },
+    {
+      "id": "demonstration-retrieval",
+      "source": "DeepEye-SQL ICL masked-retrieval",
+      "targetBuckets": [
+        "predicate"
+      ],
+      "closedLevers": [
+        "askdata-demonstrations"
+      ],
+      "blockers": [],
+      "reason": "Retrieved demonstrations scored -0.46pp at 3.2x bill; the axis is closed.",
+      "reach": 108,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    },
+    {
+      "id": "multi-call-grounding-ensemble",
+      "source": "DeepEye-SQL sampling budgets over value retrieval and schema linking",
+      "targetBuckets": [
+        "predicate",
+        "table-set"
+      ],
+      "closedLevers": [
+        "candidate-pool-width",
+        "selector-redesign"
+      ],
+      "blockers": [
+        "multi-call"
+      ],
+      "reason": "The released config samples several candidates a question and cannot fit a one-call shipped budget.",
+      "reach": 160,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    }
+  ],
+  "closedLeversCited": [
+    "askdata-demonstrations",
+    "candidate-pool-width",
+    "corpus-compound",
+    "join-path-hint",
+    "macsql-mschema",
+    "selector-redesign",
+    "values-rewrite"
+  ],
+  "decision": {
+    "action": "no-new-arm",
+    "candidate": null,
+    "reason": "every single-call grounding mechanism cites a closed lever or a blocker; no admissible candidate clears the bar"
+  }
+}

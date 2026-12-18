@@ -1,0 +1,140 @@
+{
+  "round": 403,
+  "main": {
+    "files": 470,
+    "tests": "12457 passed | 38 skipped",
+    "statements": {
+      "pct": 99.7,
+      "covered": 63906,
+      "total": 64092
+    },
+    "lines": {
+      "pct": 99.7,
+      "covered": 63906,
+      "total": 64092
+    },
+    "branches": {
+      "pct": 98.77,
+      "covered": 30102,
+      "total": 30475
+    },
+    "functions": {
+      "pct": 100,
+      "covered": 3786,
+      "total": 3786
+    },
+    "ciCoveragePercent": 100
+  },
+  "eval": {
+    "files": 273,
+    "lines": 99.7,
+    "statements": 99.7,
+    "functions": 100,
+    "branches": 98.77,
+    "newFiles": {
+      "eval/ux/refusal-replay.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/bird/grounding-ceiling.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      }
+    },
+    "newTests": {
+      "uxRefusalReplay": 7,
+      "birdGroundingCeiling": 7,
+      "note": "new test/ux-refusal-replay.test.ts (7 tests) and test/bird-grounding-ceiling.test.ts (7 tests); 271 -> 273 eval files"
+    },
+    "fileCount": 273
+  },
+  "packages": {
+    "ai": {
+      "statements": 100,
+      "branches": 97.22,
+      "functions": 100,
+      "lines": 100
+    },
+    "chart": {
+      "statements": 100,
+      "branches": 99.92,
+      "functions": 100,
+      "lines": 100
+    },
+    "cli": {
+      "statements": 100,
+      "branches": 99.15,
+      "functions": 100,
+      "lines": 100
+    },
+    "core": {
+      "statements": 100,
+      "branches": 98.06,
+      "functions": 100,
+      "lines": 100
+    },
+    "devkit": {
+      "statements": 100,
+      "branches": 99.36,
+      "functions": 100,
+      "lines": 100
+    },
+    "mcp": {
+      "statements": 100,
+      "branches": 97.77,
+      "functions": 100,
+      "lines": 100
+    },
+    "node": {
+      "statements": 95.34,
+      "branches": 96.28,
+      "functions": 97.79,
+      "lines": 95.34
+    },
+    "openui": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100
+    },
+    "spec": {
+      "statements": 100,
+      "branches": 98.32,
+      "functions": 100,
+      "lines": 100
+    },
+    "studio": {
+      "statements": 100,
+      "branches": 95.68,
+      "functions": 100,
+      "lines": 100
+    }
+  },
+  "budget": {
+    "chartGzipBytes": 54295,
+    "chartBudgetBytes": 55000,
+    "nodeGzipBytes": 51528,
+    "nodeBudgetBytes": 52000,
+    "apiSymbols": 1007,
+    "apiPackages": 9,
+    "commands": {
+      "references": 329,
+      "documents": 96
+    },
+    "secretGuardFiles": 1209
+  },
+  "gate": {
+    "allExit": 0,
+    "packagesOver95": 10,
+    "evalFilesMeeting95": "273 of 273",
+    "closedLevers": "24/24",
+    "shipment": "shipped-sql",
+    "knowledge": "4/22/15/15",
+    "budget": "10 packages within budget",
+    "workerMembers": "77 modules / 0 skipped / 112 members"
+  }
+}

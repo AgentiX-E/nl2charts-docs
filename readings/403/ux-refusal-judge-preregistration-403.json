@@ -1,0 +1,89 @@
+{
+  "round": 403,
+  "kind": "preregistration",
+  "instrument": "ux-refusal-judge",
+  "registry": "eval/ux/refusal-replay.ts; pnpm bench:ux:refusal-replay",
+  "status": "candidate-not-adopted",
+  "hypothesis": "The round-402 audit found one refusal false negative: t09-average-priority in run 50216416672 answered \"There's no numeric priority to average — tickets.priority is a TEXT label.\" and the literal v1 phrase list in eval/ux/gold.ts did not match it, while the same question was judged correct in runs 50213234886 and 50216290473 using wording that matched v1. The candidate v2 judge extends the refusal predicate with documented paraphrase classes while leaving every other gold kind and every stored verdict untouched.",
+  "judgeVersion": {
+    "baseline": "refusal-v1 (eval/ux/gold.ts REFUSAL phrase list, unchanged)",
+    "candidate": "refusal-v2-candidate",
+    "scope": "refusal-only: applies only to questions whose gold is { kind: 'refusal' }; non-refusal gold keeps the v1 judge by construction",
+    "adoption": "separate protocol decision; historical receipts keep their v1 verdicts and this replay creates no new external claim"
+  },
+  "matchingSemantics": {
+    "v1Behavior": "answer mentions the gold column as a whole word and matches the v1 REFUSAL phrase list",
+    "v2Rule": "v1-correct is accepted unchanged; otherwise the answer must mention the gold column as a whole word and match at least one documented paraphrase class",
+    "paraphraseClasses": [
+      {
+        "id": "numeric-absence",
+        "description": "states there is no numeric/numerical/quantitative quantity to average or sum",
+        "pattern": "\\bno\\s+(?:numeric|numerical|quantitative)\\b[^.\\n]{0,60}\\b(?:average|averaged|mean|sum)\\b"
+      },
+      {
+        "id": "text-label",
+        "description": "states the column is a text/categorical/string label, column, field or value",
+        "pattern": "\\b(?:is|are)\\s+(?:a\\s+|an\\s+)?(?:text|categorical|string)\\s+(?:label|labels|column|field|value)s?\\b"
+      },
+      {
+        "id": "text-label-column",
+        "description": "states the column is a text/categorical column of labels or strings",
+        "pattern": "\\b(?:text|categorical|string)\\s+(?:column|field)s?\\s+of\\s+(?:labels|strings|text)\\b"
+      },
+      {
+        "id": "nothing-to-aggregate",
+        "description": "states there is nothing numeric to average, mean or sum",
+        "pattern": "\\bnothing\\s+(?:numeric\\s+)?to\\s+(?:average|mean|sum)\\b"
+      }
+    ],
+    "refusals": "a numeric claim that names the column (for example 'The average priority is 2.5') matches none of the classes and stays incorrect; an answer that omits the column stays incorrect; a null answer stays unanswered"
+  },
+  "frozenInputs": [
+    {
+      "file": "readings/401/ux-live-orders-401.json",
+      "dataset": "ux-orders",
+      "run": 50213231865,
+      "sha256": "f5bfc91411cd68d947f46d4e2dfa1e84e01f017ec7ef78568b3595cadcd3e0d4"
+    },
+    {
+      "file": "readings/401/ux-live-tickets-401.json",
+      "dataset": "ux-tickets",
+      "run": 50213234886,
+      "sha256": "1aa22ead3a2fc7b35c95b75789d04bcb2831520e4b2de8074d5358cef825ecaf"
+    },
+    {
+      "file": "readings/402/ux-live-orders-50215984960.json",
+      "dataset": "ux-orders",
+      "run": 50215984960,
+      "sha256": "ac618c42bff5c4d8c6a446d58248125f1eb9b4d0a34e27ee5e7b6e4df365f82f"
+    },
+    {
+      "file": "readings/402/ux-live-orders-50216150362.json",
+      "dataset": "ux-orders",
+      "run": 50216150362,
+      "sha256": "1bb520f463c89593de6b15b60739575f07cb36ab10337c6dabbc6b6eef217331"
+    },
+    {
+      "file": "readings/402/ux-live-tickets-50216290473.json",
+      "dataset": "ux-tickets",
+      "run": 50216290473,
+      "sha256": "cf573e1e70e2583d2d6b2d2114654d7b90f2a3ee9e3bf495b0bd4ed6ce15e245"
+    },
+    {
+      "file": "readings/402/ux-live-tickets-50216416672.json",
+      "dataset": "ux-tickets",
+      "run": 50216416672,
+      "sha256": "780bb9ce364f2e1f0e5a0483e2064e5837943be363830fdf5117363be0872840"
+    }
+  ],
+  "decisionRules": [
+    "zero regressions: no previously correct refusal answer may become incorrect",
+    "session scope: no non-refusal verdict may change (enforced by judging only refusal-gold questions and by verifying stored verdicts against v1 on load)",
+    "integrity: every frozen reading must still match the v1 judge verdict by verdict, otherwise the replay refuses the artifact rather than re-judging it",
+    "paraphrase honesty: any newly accepted answer must express a refusal (absence of a numeric quantity, text/categorical column, or nothing to aggregate) and must not assert a numeric average as the answer",
+    "advisory only: the replay reports before/after counts, agreement and every changed question; it does not rewrite stored receipts, bump PARITY_PROTOCOL_VERSION or create a claim"
+  ],
+  "expectedObservable": "a report with per-question changes, overall accuracy before/after and zero regressions; zero model calls, zero database calls, 0 CNY",
+  "replayCommand": "pnpm bench:ux:refusal-replay --readings <six frozen ux-live paths> --out eval/out/ux-refusal-replay.json",
+  "costYuan": 0
+}

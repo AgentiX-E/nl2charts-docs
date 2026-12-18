@@ -1,0 +1,105 @@
+{
+  "round": 403,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "run": 49479122908,
+    "clauseNormaliser": true
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "f1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 36.54
+    }
+  },
+  "shippedSparql": {
+    "correct": 689,
+    "total": 1034,
+    "pct": 66.63,
+    "run": 48946348339
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:ux:refusal-replay",
+      "file": "eval/ux/refusal-replay.ts",
+      "reading": "ux-refusal-replay-403.json",
+      "calls": 0,
+      "note": "pre-registered refusal-v2-candidate; six frozen readings: refusal correct 5 -> 6, overall 60/63 (95.24%) -> 61/63 (96.83%), one change, 0 regressions, 98.41% agreement; v1 judge and stored verdicts unchanged"
+    },
+    {
+      "command": "bench:bird:grounding-ceiling",
+      "file": "eval/bird/grounding-ceiling.ts",
+      "reading": "bird-grounding-ceiling-403.json",
+      "calls": 0,
+      "note": "160 of 197 DeepEye-only wins (81.22%) in predicate/table-set; six grounding candidates all inadmissible via closed levers or multi-call blocker; decision no-new-arm"
+    },
+    {
+      "command": "bench:nvbench2:tail-residual",
+      "file": "eval/nvbench2/tail-residual.ts",
+      "reading": "text2viz-tail-residual-403.json",
+      "calls": 0,
+      "note": "four frozen arms re-censused; best dev delta +0.11pp, all candidates clears false; verdict no-new-arm"
+    },
+    {
+      "command": "bench:spend",
+      "file": "eval/bird/spend.ts",
+      "reading": "ceiling-review-403.json",
+      "calls": 0,
+      "note": "card-lines-160 quote 5.36 CNY pending; macsql-prompt+repair reviewed-no-dispatch on existing paired reading (own share +0.39pp, below bar)"
+    }
+  ],
+  "productChanges": {
+    "refusalReplay": "new evaluation instrument eval/ux/refusal-replay.ts; advisory replay only, no product package or default change",
+    "groundingCeiling": "new evaluation instrument eval/bird/grounding-ceiling.ts; benchmark-only",
+    "package": "bench:ux:refusal-replay and bench:bird:grounding-ceiling scripts added",
+    "shippedDefaults": "unchanged (DEFAULT_RULES, REASONING_RULES, SHIPPED_CHART_CONSTRAINTS, card width 40/400, no arm dispatch)"
+  },
+  "uxStatus": {
+    "claimsExceedGrafana": false,
+    "protocol": "eval/ux/parity.ts multi-run ledger, claim gate none",
+    "referenceArmCollected": false,
+    "comparison": "not-comparable (reference-arm-absent)",
+    "runsPerArm": 3,
+    "accuracyCurrent": {
+      "ux-orders": "94.45% +/- 3.93 (3 runs)",
+      "ux-tickets": "96.30% +/- 5.24 (3 runs)"
+    },
+    "replayAdvisory": "under refusal-v2-candidate the six frozen runs read 61/63 = 96.83% overall (refusal 6/6), but stored receipts stay under v1 at 60/63 = 95.24% until the protocol change is separately adopted",
+    "pendingProtocol": "refusal-v2-candidate pre-registered in readings/403/ux-refusal-judge-preregistration-403.json; not adopted, no protocol bump"
+  },
+  "verdicts": {
+    "text2sql": "DeepEye-only grounding residual (160/197) priced at zero calls: all six single-call grounding mechanisms cite closed levers or a multi-call blocker, no admissible candidate clears the 16-net-win bar, decision no-new-arm; card-lines-160 remains the only pending-approval arm (5.36 CNY); macsql-prompt+repair reviewed-no-dispatch (measured own share +0.39pp)",
+    "text2sparql": "unchanged; SchemaForge residual remains not-comparable and no single-call mechanism",
+    "text2cypher": "unchanged; CypherGuard 88.50 no public code, open ceiling <= 7 vs 24-net-win bar",
+    "text2viz": "tail residual re-census over four frozen arms: aggregate/encoding-option/unparseable remain and all four closed-form candidates clear false (best dev +0.11pp); verdict no-new-arm"
+  },
+  "totalClosedLevers": 24,
+  "closedByDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "evalLedgerFiles": 273,
+  "headline": "Zero-call round: refusal-judge v2 candidate pre-registered and replayed (one change, 0 regressions, 5 -> 6 refusal correct); DeepEye grounding residual priced to no-new-arm through closed-lever citations; repair reviewed-no-dispatch on existing paired evidence; Text2Viz tail census no-new-arm; 12,457 tests pass, 273 eval files all >=95% (new files 100%).",
+  "consistent": true,
+  "charts": {
+    "text2sql": "charts/r401_text2sql_accuracy_cost.png",
+    "text2viz": "charts/r398_text2viz_accuracy_cost.png",
+    "text2cypher": "charts/r398_text2cypher_accuracy_cost.png",
+    "text2sparql": "charts/r398_text2sparql_accuracy_cost.png"
+  }
+}
