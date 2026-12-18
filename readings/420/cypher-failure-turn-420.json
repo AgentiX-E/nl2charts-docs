@@ -1,0 +1,52 @@
+{
+  "round": 420,
+  "kind": "cypher-failure-turn-ceiling",
+  "frozenArtifact": "eval/.cache/cypherbench/real-*.json + /workspace/tmp/r398/replay-*.json (shipped arm llm-link-exemplar-mask-resolve-retry-arrow-clauses, 2,348 questions)",
+  "scored": 2348,
+  "shippedCorrect": 2017,
+  "shippedAccuracyPercent": 85.9,
+  "shippedFailures": 331,
+  "failureBreakdownAfterClauses": {
+    "answerWrongButExecuted": 226,
+    "NL2C_E_EMPTY_RESULT": 88,
+    "NL2C_E_INVALID_INPUT": 5,
+    "NL2C_E_ENGINE_FAILED": 7,
+    "lostRegressions": 5
+  },
+  "clauseReplay": {
+    "gained": 44,
+    "lost": 5,
+    "passedBefore": 1978,
+    "passedAfter": 2017
+  },
+  "engineFailureByGraph": {
+    "company": 1,
+    "fictional_character": 3,
+    "geography": 2,
+    "movie": 1
+  },
+  "productChange": {
+    "files": [
+      "packages/ai/src/graph-ask.ts",
+      "packages/ai/test/graph-failure-retry.test.ts"
+    ],
+    "option": "failureRetry?: off | diagnosed (default off)",
+    "mechanism": "On an engine failure after a model-written statement, send failedTurnMessages(failure, previous, dialect) as one follow-up turn; adopt an OK answer, keep the later refusal only when it is EMPTY_RESULT or ENGINE_FAILED, otherwise keep the first refusal; mark retry fired/recovered; sum both turns usage."
+  },
+  "zeroCallCeiling": {
+    "kind": "net-wins",
+    "value": 7,
+    "reason": "Only engine-failure refusals can enter the new turn; the 88 EMPTY results already spent their one empty turn inside the shipped retry arm and the 5 INVALID_INPUT replies are malformed model JSON, not an engine sentence. Perfect recovery of every engine failure with no regressions gives at most 7 net wins = +0.30pp.",
+    "requiredNetWins": 24,
+    "meetsBar": false
+  },
+  "budget": {
+    "ownerApprovedCeilingYuan": 28.73,
+    "note": "Owner approved the yuan ceiling; the register gate still refuses ready-for-approval while ceilingMeetsBar is false, and approval flags must remain false in blocked state."
+  },
+  "sliceCost": {
+    "engineFailureOnlyProjectedYuan": 0.05,
+    "engineFailureOnlyCeilingYuan": 0.08
+  },
+  "dispatch": false
+}

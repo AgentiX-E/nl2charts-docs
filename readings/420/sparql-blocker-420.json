@@ -1,0 +1,36 @@
+{
+  "round": 420,
+  "kind": "sparql-blocker-audit",
+  "shippedArm": {
+    "scored": 1034,
+    "correct": 689,
+    "accuracyPercent": 66.63,
+    "failed": 345,
+    "calls": 1369,
+    "semanticCensusFailures": 347,
+    "note": "spider4sparql-arm.json scores 689/1,034; the round-394 semantics census audits 347 frozen failing statements and maps all of them onto the five closed levers."
+  },
+  "closedLevers": [
+    "join-retention",
+    "projection-rewrite",
+    "empty-rewrite",
+    "residual-rewrite",
+    "duplicates-rewrite"
+  ],
+  "requirements": {
+    "denominator": 1034,
+    "minDeltaPp": 1.0,
+    "requiredNetWins": 11,
+    "alpha": 0.05
+  },
+  "blockers": [
+    "No zero-call ceiling over the frozen failure population clears the 11-net-win bar: every deterministic rewrite is net-negative or below bar (lowercase-literals 31 wins / 146 losses), and the gold-reading oracle ceiling of 25 net wins is not admissible because it reads the answer key at inference.",
+    "SchemaForge 64.18 is measured on a 994-question routable subset across 20 heterogeneous graphs with a five-agent pipeline at 4.18 calls per question (2.15x vanilla tokens); at a fixed single graph the paper states the task reduces to standard schema-grounded text-to-SPARQL, so the reported number is not comparable to Spider4SPARQL dev and no code is released.",
+    "The counterfactual verifier alone requires at least three perturbed answer-set checks per candidate; the single-graph product contract has no graph allocator to score, and the remaining semantic failures (171/347 share the gold structural feature vector) are content choices invisible to a gold-free statement check."
+  ],
+  "budget": {
+    "ownerApprovedCeilingYuan": 8.15,
+    "note": "Budget approval is not the blocker; ready-for-approval still requires a zero-call ceiling that clears 11 net wins plus a comparable task. The register keeps this candidate blocked with all approval flags false."
+  },
+  "dispatch": false
+}

@@ -1,0 +1,60 @@
+{
+  "round": 420,
+  "kind": "cost-minimisation-audit",
+  "spentYuan": 0,
+  "modelCalls": 0,
+  "conclusion": "The 532.45 and 374.88 ceilings are worst-case projections from published token/call averages at deepseek-chat list prices times the shared 1.5 safety multiple, not approved spend. Both mechanisms are measured-closed: the DeepEye tool-chain revision axis was measured twice as macsql-prompt+repair (run 45866761911 +1.31pp p=0.0245 with turn-only +0.39pp p=0.0703; run 49337262241 +0.98pp p=0.0627) and reviewed-no-dispatch; Agentar pool width and selector redesign closed at 92-95% of their ceilings over three selectors, and the remaining reasoning generator needs GRPO RL training. Small-slice probes are cheap (DeepEye 150 cases ceiling 52.14, Agentar 36.71) but a 150-case slice has a +1.0pp bar of only 2 net wins and cannot re-open a mechanism already measured and closed; no new dispatch is made.",
+  "candidates": {
+    "deepeye-tool-chain-revision": {
+      "id": "deepeye-tool-chain-revision",
+      "status": "measured-closed",
+      "perCaseYuan": 0.2317,
+      "denominator": 1532,
+      "projectedYuan": 354.9644,
+      "ceilingYuan": 532.45,
+      "probe150": {
+        "projectedYuan": 34.755,
+        "ceilingYuan": 52.14
+      },
+      "cacheSensitivity": {
+        "note": "deepseek-chat input 2 CNY/M, cached 0.04 CNY/M, output 8 CNY/M; completion tokens are 80.0% of the per-case cost before cache credit, so caching alone cannot remove the ceiling",
+        "fullCacheHitProjectedYuan": 285.2713,
+        "fullCacheHitCeilingYuan": 427.91,
+        "ninetyPercentCacheHitProjectedYuan": 292.2406,
+        "ninetyPercentCacheHitCeilingYuan": 438.37
+      }
+    },
+    "agentar-scaled-candidate-selection": {
+      "id": "agentar-scaled-candidate-selection",
+      "status": "measured-closed",
+      "perCaseYuan": 0.163131,
+      "denominator": 1532,
+      "projectedYuan": 249.9164,
+      "ceilingYuan": 374.88,
+      "probe150": {
+        "projectedYuan": 24.4696,
+        "ceilingYuan": 36.71
+      }
+    },
+    "cypherguard-db-grounded-repair": {
+      "id": "cypherguard-db-grounded-repair",
+      "status": "blocked",
+      "projectedYuan": 19.1514,
+      "ceilingYuan": 28.73,
+      "blocker": "Multi-call database-grounded correction: the 331-failure post-normaliser residual has no zero-call ceiling (the largest deterministic class is 7 net wins against the 24-net-win bar), so it cannot be pre-registered until a zero-call ceiling clears the bar."
+    },
+    "schemaforge-counterfactual-verifier": {
+      "id": "schemaforge-counterfactual-verifier",
+      "status": "blocked",
+      "projectedYuan": 5.4303,
+      "ceilingYuan": 8.15,
+      "blocker": "Counterfactual verification needs at least three perturbed answer-set checks per candidate (4.18 calls per question reported); no zero-call ceiling over the 347 frozen failures clears the 11-net-win bar and the reported task split is not comparable to Spider4SPARQL dev."
+    }
+  },
+  "smallSliceValidity": {
+    "probeLimitCases": 150,
+    "deepeyeRequiredNetWinsAtProbe": 2,
+    "agentarRequiredNetWinsAtProbe": 2,
+    "verdict": "A probe at 150 cases is cheap but underpowered at a +1.0pp bar (2 net wins), and the register refuses dispatch of measured-closed candidates; reproducing their mechanisms would repeat tests already on the ledger."
+  }
+}
