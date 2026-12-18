@@ -1,0 +1,74 @@
+{
+  "verdict": "close",
+  "action": "close-lever",
+  "left": "macsql-prompt",
+  "right": "tail-closing-first",
+  "lever": "closingFirst",
+  "examined": 1532,
+  "wins": 58,
+  "losses": 81,
+  "both": 929,
+  "neither": 464,
+  "deltaPp": -1.5,
+  "lowerBoundPp": -3.01,
+  "upperBoundPp": 0.01,
+  "p": 0.061649342510843835,
+  "budget": {
+    "leftPrompt": 3694,
+    "rightPrompt": 3694,
+    "leftBillBearing": 317,
+    "rightBillBearing": 411,
+    "promptRatio": 1,
+    "billBearingRatio": 1.2965,
+    "cachedShareDropPp": 1
+  },
+  "bars": [
+    {
+      "bar": "accuracy",
+      "passed": false,
+      "detail": "lower bound -3.01pp (limit >= -1.0pp); delta -1.50pp (58 won, 81 lost), CI [-3.01, 0.01], exact McNemar p = 0.0616"
+    },
+    {
+      "bar": "cost",
+      "passed": false,
+      "detail": "calls 1.00 -> 1.00 (limit 1); prompt 1.00x (limit <= 1.00x + 1 token); bill-bearing 317 -> 411 (1.30x, limit < 1.00x); cached share 95.0% -> 94.0% (drop 1.00pp, limit <= 0.5pp)"
+    },
+    {
+      "bar": "shapes",
+      "passed": false,
+      "detail": "limit +1.0pp each; values +1.83pp, row-count +0.00pp, column-count +0.07pp, empty +0.00pp; regressed: values"
+    }
+  ],
+  "shapes": [
+    {
+      "shape": "values",
+      "leftCases": 418,
+      "rightCases": 446,
+      "deltaPp": 1.8276762402088773,
+      "regressed": true
+    },
+    {
+      "shape": "row-count",
+      "leftCases": 0,
+      "rightCases": 0,
+      "deltaPp": 0,
+      "regressed": false
+    },
+    {
+      "shape": "column-count",
+      "leftCases": 76,
+      "rightCases": 77,
+      "deltaPp": 0.06527415143603134,
+      "regressed": false
+    },
+    {
+      "shape": "empty",
+      "leftCases": 0,
+      "rightCases": 0,
+      "deltaPp": 0,
+      "regressed": false
+    }
+  ],
+  "problems": [],
+  "promptSlackTokens": 1
+}

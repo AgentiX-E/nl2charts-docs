@@ -1,0 +1,131 @@
+{
+  "round": 415,
+  "kind": "cost-audit",
+  "calls": 3064,
+  "providerCalls": 3064,
+  "paidYuan": 7.1489248,
+  "budgetApproved": true,
+  "ceilingYuan": 10.72,
+  "approval": "Owner explicitly approved both tail ceilings (5.36 CNY each) in round 414/415; dispatched under those ceilings through GitHub workflow bird-dev.",
+  "work": [
+    {
+      "item": "tail-user-lead dispatched on BIRD dev 1,532 (run 50316961319): 991 correct (64.69%), prompt/cached/completion 3,676/3,486/255, bill 445, list price 3.92106208 CNY; verdict close (canonical and same-window)",
+      "calls": 1532,
+      "paidYuan": 3.92106208,
+      "files": [
+        "eval/bird/run.ts"
+      ],
+      "reading": "bird-tail-user-lead-415.json"
+    },
+    {
+      "item": "tail-closing-first dispatched on BIRD dev 1,532 (run 50316993225): 987 correct (64.43%), prompt/cached/completion 3,694/3,474/191, bill 411, list price 3.22786272 CNY; verdict close (canonical and same-window)",
+      "calls": 1532,
+      "paidYuan": 3.22786272,
+      "files": [
+        "eval/bird/run.ts"
+      ],
+      "reading": "bird-tail-closing-first-415.json"
+    },
+    {
+      "item": "retire both tail levers into closed-levers 25 -> 27 (text2sql 18), re-pin designs evidence hashes, update prearms count expectations and add closed-levers refusal test",
+      "calls": 0,
+      "paidYuan": 0,
+      "files": [
+        "eval/baseline/closed-levers.json",
+        "test/closed-levers.test.ts",
+        "test/prearms.test.ts",
+        "eval/prearms/designs.json"
+      ],
+      "reading": "closed-levers-415.json"
+    },
+    {
+      "item": "full gate:all (479 files, 12610 passed | 38 skipped; main 99.49/99.49/97.81/99.71; eval 280/280 >=95%; 27/27 closed levers; prearm 6/0 no-dispatch)",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "coverage-415.json"
+    },
+    {
+      "item": "external docs Round 415 + two glossary terms; internal docs; UX archive re-run; prearm register regenerated; coverage receipt --check verified",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "coverage-415.json"
+    }
+  ],
+  "dispatches": [
+    {
+      "arm": "tail-user-lead",
+      "workflow": "bird-dev",
+      "run": "50316961319",
+      "cases": 1532,
+      "callsPerCase": 1,
+      "correct": 991,
+      "accuracyPercent": 64.69,
+      "tokensPerCase": {
+        "prompt": 3676,
+        "cached": 3486,
+        "completion": 255
+      },
+      "tokensTotal": {
+        "prompt": 5631632,
+        "cached": 5340552,
+        "completion": 390660
+      },
+      "listPriceYuan": 3.92106208,
+      "ceilingYuan": 5.36,
+      "verdict": "close; retired into closed-levers with no second arm"
+    },
+    {
+      "arm": "tail-closing-first",
+      "workflow": "bird-dev",
+      "run": "50316993225",
+      "cases": 1532,
+      "callsPerCase": 1,
+      "correct": 987,
+      "accuracyPercent": 64.43,
+      "tokensPerCase": {
+        "prompt": 3694,
+        "cached": 3474,
+        "completion": 191
+      },
+      "tokensTotal": {
+        "prompt": 5659208,
+        "cached": 5322168,
+        "completion": 292612
+      },
+      "listPriceYuan": 3.22786272,
+      "ceilingYuan": 5.36,
+      "verdict": "close; retired into closed-levers with no second arm"
+    }
+  ],
+  "totalTokens": {
+    "prompt": 11290840,
+    "cached": 10662720,
+    "completion": 683272
+  },
+  "zeroCallItems": [
+    "closed-levers retirement, evidence digest re-pin, tests and all gates (no model call, no database call)",
+    "coverage receipt, prearm register report, product consistency, security posture and UX archive audit (zero call)",
+    "endpoint completion-drift audit over frozen December artifacts and same-window tail verdict replay (zero model calls; local arithmetic only)"
+  ],
+  "reducibleCeiling": {
+    "note": "Both approved tail ceilings were spent below their limits: 3.92106208 and 3.22786272 CNY against 5.36 each (7.1489248 of 10.72). Both levers failed and are closed, so no further spend on them. The conditional two-lever combination is not opened; the remaining 10.56-token user-lead ceiling stays protocol-necessary."
+  },
+  "pendingApproval": [],
+  "rejectedOrClosed": [
+    {
+      "arm": "tail-user-lead",
+      "decision": "closed",
+      "reason": "paired verdict close: accuracy -1.24pp lower bound -2.82pp < -1.0pp; cost bill 317->445 1.40x; shape values +1.37pp; same-window replay also close (-0.39pp, bill 1.08x)",
+      "calls": 1532,
+      "paidYuan": 3.92106208
+    },
+    {
+      "arm": "tail-closing-first",
+      "decision": "closed",
+      "reason": "paired verdict close: accuracy -1.50pp lower bound -3.01pp < -1.0pp; cost bill 317->411 1.30x and cached share drop 1.00pp; shape values +1.83pp; same-window replay also close (-0.65pp)",
+      "calls": 1532,
+      "paidYuan": 3.22786272
+    }
+  ],
+  "note": "Round 415 spent 7.1489248 CNY (3,064 arm calls; two owner-approved ceilings of 5.36 each). Both pre-registered tail verdicts returned close and both levers were retired to closed-levers (27 total). Endpoint completion drift (canonical 134 vs 229/228 in December) was audited and both verdicts were replayed against the nearest same-window baseline with the same close decision. No other model or database call; no shipped default changed; npm remains unpublished."
+}

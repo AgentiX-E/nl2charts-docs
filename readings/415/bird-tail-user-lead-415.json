@@ -1,0 +1,96 @@
+{
+  "round": 415,
+  "kind": "bird-tail-dispatch",
+  "domain": "text2sql",
+  "split": "dev",
+  "dataset": "BIRD dev",
+  "arm": "tail-user-lead",
+  "run": "50316961319",
+  "commit": "a28b87b2",
+  "workflow": "bird-dev",
+  "questions": 1532,
+  "callsPerCase": 1,
+  "correct": 991,
+  "accuracyPercent": 64.69,
+  "tokensPerCase": {
+    "prompt": 3676,
+    "cached": 3486,
+    "completion": 255
+  },
+  "billBearingPerCase": 445,
+  "tokensTotal": {
+    "prompt": 5631632,
+    "cached": 5340552,
+    "completion": 390660
+  },
+  "listPriceYuan": 3.92106208,
+  "canonicalBaseline": {
+    "arm": "macsql-prompt",
+    "run": 44991167518,
+    "correct": 1010,
+    "accuracyPercent": 65.93,
+    "tokensPerCase": {
+      "prompt": 3694,
+      "cached": 3511,
+      "completion": 134
+    },
+    "billBearingPerCase": 317,
+    "listPriceYuan": 2.41817008
+  },
+  "pairedCanonical": {
+    "examined": 1532,
+    "wins": 67,
+    "losses": 86,
+    "both": 924,
+    "neither": 455,
+    "deltaPp": -1.24,
+    "ci95Pp": [
+      -2.82,
+      0.34
+    ],
+    "exactMcNemarP": 0.1454,
+    "bars": {
+      "accuracy": "FAIL (lower bound -2.82pp < -1.0pp)",
+      "cost": "FAIL (prompt 0.995x, cached share drop 0.21pp, bill 317 -> 445 = 1.40x)",
+      "shapes": "FAIL (values +1.37pp, column-count +0.20pp)"
+    }
+  },
+  "pairedFreshWindow": {
+    "examined": 1532,
+    "wins": 42,
+    "losses": 48,
+    "both": 949,
+    "neither": 493,
+    "deltaPp": -0.39,
+    "ci95Pp": [
+      -1.61,
+      0.82
+    ],
+    "exactMcNemarP": 0.5984,
+    "bars": {
+      "accuracy": "FAIL (lower bound -1.61pp < -1.0pp)",
+      "cost": "FAIL (bill 412 -> 445 = 1.08x)",
+      "shapes": "PASS (values +0.13pp)"
+    }
+  },
+  "freshBaseline": {
+    "arm": "macsql-prompt",
+    "run": 49462063252,
+    "correct": 997,
+    "accuracyPercent": 65.08,
+    "tokensPerCase": {
+      "prompt": 3694,
+      "cached": 3511,
+      "completion": 229
+    },
+    "billBearingPerCase": 412,
+    "listPriceYuan": 3.58249008
+  },
+  "verdict": {
+    "canonical": "close",
+    "freshWindow": "close",
+    "reading": "readings/415/tail-user-lead-verdict-415.json",
+    "freshReading": "readings/415/tail-user-lead-verdict-fresh-415.json"
+  },
+  "note": "Owner-approved ceiling 5.36 CNY; list price spent is below the ceiling. Both the pre-registered canonical baseline and the nearest same-window baseline return close; the canonical cost ratio includes documented endpoint completion drift (134 -> 229/228 on unchanged macsql-prompt in December)."
+}

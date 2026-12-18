@@ -1,0 +1,19 @@
+{
+  "round": 415,
+  "total": 27,
+  "byDomain": {
+    "text2sql": 18,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "added": [
+    "tail-user-lead",
+    "tail-closing-first"
+  ],
+  "removed": [],
+  "duplicateIds": [],
+  "duplicateAliases": [],
+  "aliasIdCollisions": [],
+  "note": "Round 415 retired two dispatched tail levers into closed-levers after both pre-registered verdicts returned close: tail-user-lead (run 50316961319; 991/1,532 = 64.69%, -1.24pp vs canonical; -0.39pp vs same-window baseline) and tail-closing-first (run 50316993225; 987/1,532 = 64.43%, -1.50pp vs canonical; -0.65pp vs same-window baseline). 27 unique ids, 0 duplicates, 0 alias/id collisions; tools/check-closed-levers.mjs reports 27/27 registered with evidence and a reason; the conditional two-lever combination remains unregistered and its preconditions are not met."
+}
