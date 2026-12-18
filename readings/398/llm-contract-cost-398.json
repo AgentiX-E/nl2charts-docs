@@ -1,0 +1,115 @@
+{
+ "round": 398,
+ "kind": "contract-and-cost-audit",
+ "calls": 0,
+ "budgetYuan": 0,
+ "costAccountFix": {
+  "file": "eval/nvbench2/repair.ts",
+  "bug": "the merged artifact recorded cost as patch.cost (97 calls, ¥2.350268) instead of the spend of both dispatches that produced its 751 rows",
+  "fix": "totalCost sums base and patch calls/tokens/yuan; repair.base.cost and repair.patch.cost kept for audit; yuan omitted when neither side priced its run",
+  "tests": "test/nvbench2-repair.test.ts 11 -> 13 tests, repair.ts 100/100/100/100"
+ },
+ "mergedArtifact": {
+  "tool": "bench:nvbench2:repair",
+  "reading": "F1@3 36.54% over 751/751",
+  "failed": 0,
+  "truncated": 1,
+  "cost": {
+   "calls": 848,
+   "promptTokens": 1038586,
+   "completionTokens": 1513454,
+   "yuan": 14.184804
+  },
+  "baseCost": {
+   "calls": 751,
+   "promptTokens": 936680,
+   "completionTokens": 1245147,
+   "yuan": 11.834536
+  },
+  "patchCost": {
+   "calls": 97,
+   "promptTokens": 101906,
+   "completionTokens": 268307,
+   "yuan": 2.350268
+  },
+  "tokensPerQuestion": 3398.19
+ },
+ "scopedRepairComparison": {
+  "scopedPatch": {
+   "calls": 97,
+   "tokens": 370213,
+   "yuan": 2.350268,
+   "yuanPerRepairedRow": 0.02423,
+   "tokensPerCall": 3816.6
+  },
+  "fullReaskAtBaseRate": {
+   "rows": 751,
+   "yuan": 11.834536,
+   "note": "base spend for 751 rows including 67 failed and 30 truncated calls"
+  },
+  "savedYuan": 9.484268,
+  "savedShareOfReaskPct": 80.14,
+  "quoteYuan": 2.5505,
+  "actualVsQuoteSavingYuan": 0.200232
+ },
+ "providerContract": {
+  "interfaces": [
+   "LlmProvider",
+   "EmbeddingProvider"
+  ],
+  "customProviderCaptureTests": 32,
+  "capabilityTests": "test/model-capabilities.test.ts (chat vs reasoning families, declared budget and ceiling, request adaptation)",
+  "parameterPassthroughTests": {
+   "recallOptions": {
+    "file": "test/pipeline-recall.test.ts",
+    "cases": 1
+   }
+  },
+  "networkFreeAssertions": [
+   "adaptRequest drops temperature and sets 8192 answer budget for reasoning vs 4096 for chat",
+   "createHttpProvider omits temperature on wire for reasoning and sends 4096/8192 caps",
+   "selection prompt differs chat (number only) vs reasoning (final line)"
+  ]
+ },
+ "strongWeakEvidence": {
+  "nvbench2Dev": {
+   "chat": 31.96,
+   "reasoner": 34.92,
+   "deltaPp": 2.96
+  },
+  "nvbench2Test": {
+   "chat": 33.02,
+   "reasoner": 36.54,
+   "reasonerStatus": "measurement (751/751)",
+   "deltaPp": 3.52
+  },
+  "direction": "strong model leads on both splits"
+ },
+ "shippedReadings": {
+  "text2sql": {
+   "correct": 1010,
+   "total": 1532,
+   "pct": 65.93,
+   "tokensPerCase": 317,
+   "run": 44991167518
+  },
+  "text2cypher": {
+   "correct": 2017,
+   "total": 2348,
+   "pct": 85.9,
+   "run": 49479122908
+  },
+  "text2viz": {
+   "chat-dev": 31.96,
+   "reasoner-dev": 34.92,
+   "chat-test": 33.02,
+   "reasoner-test": 36.54
+  },
+  "text2sparql": {
+   "correct": 689,
+   "total": 1034,
+   "pct": 66.63,
+   "run": 48946348339
+  }
+ }
+}

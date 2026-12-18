@@ -1,0 +1,17 @@
+{
+ "round": 398,
+ "kind": "cost-audit",
+ "calls": 0,
+ "paidYuan": 0,
+ "budgetApproved": true,
+ "dispatches": [],
+ "historicalReference": {
+  "round397ScopedRepairYuan": 2.350268,
+  "round397BaseReasonerTestYuan": 11.834536,
+  "mergedReasonerTestArtifactYuan": 14.184804,
+  "chatTestYuan": 2.853508,
+  "chatDevYuan": 2.826358,
+  "reasonerDevYuan": 19.718296
+ },
+ "note": "Round 398 is entirely zero-call: local Neo4j 5.26 replay uses no model API, and all five Text2Viz surveys plus the Cypher post-clause census read frozen artifacts. No paid arm was dispatched; npm is still unpublished."
+}

@@ -1,0 +1,13 @@
+{
+ "round": 398,
+ "total": 24,
+ "byDomain": {
+  "text2sql": 15,
+  "text2sparql": 5,
+  "text2cypher": 2,
+  "text2viz": 2
+ },
+ "opened": 0,
+ "closed": 0,
+ "note": "No new closed lever in round 398. Every zero-call survey returned no-new-arm/no-preregistration, so no candidate was pre-registered or retired."
+}

@@ -1,0 +1,416 @@
+{
+ "round": 398,
+ "domain": "text2cypher",
+ "kind": "seven-graph-zero-call-replay-and-post-clause-census",
+ "engine": "neo4j:5.26-community container, eval/graph/load.ts loader, HTTP transport via openStore",
+ "graphs": [
+  {
+   "graph": "nba",
+   "questions": 270,
+   "changed": 13,
+   "before": 259,
+   "after": 260,
+   "net": 1,
+   "pValue": 1,
+   "verdict": "below-bar",
+   "baselineRecheck": {
+    "checked": 13,
+    "agreed": 13,
+    "disagreed": []
+   },
+   "rules": {
+    "distinct-grain-lift": {
+     "rewrote": 9,
+     "gained": 0,
+     "lost": 0
+    },
+    "list-membership-in": {
+     "rewrote": 1,
+     "gained": 0,
+     "lost": 0
+    },
+    "date-year-extract": {
+     "rewrote": 1,
+     "gained": 0,
+     "lost": 0
+    },
+    "optional-match-guard": {
+     "rewrote": 1,
+     "gained": 0,
+     "lost": 0
+    },
+    "top-k-case-compare": {
+     "rewrote": 1,
+     "gained": 1,
+     "lost": 0
+    }
+   }
+  },
+  {
+   "graph": "flight_accident",
+   "questions": 189,
+   "changed": 4,
+   "before": 178,
+   "after": 178,
+   "net": 0,
+   "pValue": 1,
+   "verdict": "below-bar",
+   "baselineRecheck": {
+    "checked": 4,
+    "agreed": 4,
+    "disagreed": []
+   },
+   "rules": {
+    "distinct-grain-lift": {
+     "rewrote": 4,
+     "gained": 0,
+     "lost": 0
+    }
+   }
+  },
+  {
+   "graph": "fictional_character",
+   "questions": 385,
+   "changed": 44,
+   "before": 269,
+   "after": 276,
+   "net": 7,
+   "pValue": 0.0654296875,
+   "verdict": "below-bar",
+   "baselineRecheck": {
+    "checked": 44,
+    "agreed": 42,
+    "disagreed": [
+     "c3b0d6f8-f7a4-4edc-a027-1716ee9bd647",
+     "74957e3f-5311-4798-bd29-4748cebcec8a"
+    ]
+   },
+   "rules": {
+    "list-membership-in": {
+     "rewrote": 7,
+     "gained": 1,
+     "lost": 0
+    },
+    "distinct-grain-lift": {
+     "rewrote": 33,
+     "gained": 3,
+     "lost": 2
+    },
+    "list-projection-unwind": {
+     "rewrote": 7,
+     "gained": 5,
+     "lost": 0
+    },
+    "optional-match-guard": {
+     "rewrote": 1,
+     "gained": 0,
+     "lost": 0
+    }
+   }
+  },
+  {
+   "graph": "geography",
+   "questions": 366,
+   "changed": 33,
+   "before": 304,
+   "after": 314,
+   "net": 10,
+   "pValue": 0.006347656250000002,
+   "verdict": "below-bar",
+   "baselineRecheck": {
+    "checked": 33,
+    "agreed": 32,
+    "disagreed": [
+     "d0f18ee6-250a-4e20-a2ac-b91581db6b92"
+    ]
+   },
+   "rules": {
+    "distinct-grain-lift": {
+     "rewrote": 21,
+     "gained": 1,
+     "lost": 0
+    },
+    "optional-match-guard": {
+     "rewrote": 2,
+     "gained": 0,
+     "lost": 1
+    },
+    "top-k-case-compare": {
+     "rewrote": 10,
+     "gained": 10,
+     "lost": 0
+    }
+   }
+  },
+  {
+   "graph": "company",
+   "questions": 347,
+   "changed": 50,
+   "before": 295,
+   "after": 301,
+   "net": 6,
+   "pValue": 0.031250000000000014,
+   "verdict": "below-bar",
+   "baselineRecheck": {
+    "checked": 50,
+    "agreed": 50,
+    "disagreed": []
+   },
+   "rules": {
+    "list-membership-in": {
+     "rewrote": 1,
+     "gained": 1,
+     "lost": 0
+    },
+    "distinct-grain-lift": {
+     "rewrote": 40,
+     "gained": 1,
+     "lost": 0
+    },
+    "schema-direction-flip": {
+     "rewrote": 4,
+     "gained": 1,
+     "lost": 0
+    },
+    "list-projection-unwind": {
+     "rewrote": 4,
+     "gained": 3,
+     "lost": 0
+    },
+    "optional-match-guard": {
+     "rewrote": 1,
+     "gained": 0,
+     "lost": 0
+    }
+   }
+  },
+  {
+   "graph": "movie",
+   "questions": 401,
+   "changed": 40,
+   "before": 347,
+   "after": 355,
+   "net": 8,
+   "pValue": 0.038574218750000014,
+   "verdict": "below-bar",
+   "baselineRecheck": {
+    "checked": 40,
+    "agreed": 39,
+    "disagreed": [
+     "4c266daa-7d9c-478b-a47e-f426456da221"
+    ]
+   },
+   "rules": {
+    "distinct-grain-lift": {
+     "rewrote": 27,
+     "gained": 4,
+     "lost": 0
+    },
+    "list-projection-unwind": {
+     "rewrote": 5,
+     "gained": 5,
+     "lost": 0
+    },
+    "optional-match-guard": {
+     "rewrote": 4,
+     "gained": 0,
+     "lost": 2
+    },
+    "list-membership-in": {
+     "rewrote": 4,
+     "gained": 2,
+     "lost": 0
+    },
+    "date-year-extract": {
+     "rewrote": 1,
+     "gained": 0,
+     "lost": 0
+    }
+   }
+  },
+  {
+   "graph": "politics",
+   "questions": 390,
+   "changed": 50,
+   "before": 326,
+   "after": 333,
+   "net": 7,
+   "pValue": 0.015625000000000003,
+   "verdict": "below-bar",
+   "baselineRecheck": {
+    "checked": 50,
+    "agreed": 48,
+    "disagreed": [
+     "02b43331-3a6f-4c24-a401-8599f935ca51",
+     "b8066b66-6313-40ff-9769-928aa4daeea9"
+    ]
+   },
+   "rules": {
+    "schema-direction-flip": {
+     "rewrote": 5,
+     "gained": 1,
+     "lost": 0
+    },
+    "distinct-grain-lift": {
+     "rewrote": 36,
+     "gained": 2,
+     "lost": 0
+    },
+    "list-projection-unwind": {
+     "rewrote": 3,
+     "gained": 2,
+     "lost": 0
+    },
+    "optional-match-guard": {
+     "rewrote": 4,
+     "gained": 1,
+     "lost": 0
+    },
+    "list-membership-in": {
+     "rewrote": 2,
+     "gained": 2,
+     "lost": 0
+    },
+    "date-year-extract": {
+     "rewrote": 2,
+     "gained": 0,
+     "lost": 0
+    }
+   }
+  }
+ ],
+ "merged": {
+  "graphs": [
+   "company",
+   "fictional_character",
+   "flight_accident",
+   "geography",
+   "movie",
+   "nba",
+   "politics"
+  ],
+  "questions": 2348,
+  "changed": 234,
+  "before": {
+   "passed": 1978,
+   "total": 2348
+  },
+  "after": {
+   "passed": 2017,
+   "total": 2348
+  },
+  "gained": 44,
+  "lost": 5,
+  "net": 39,
+  "pValue": 7.597158457883761e-09,
+  "barNetWins": 24,
+  "pass": true,
+  "verdict": "pass",
+  "matchesRound390PerGraph": true
+ },
+ "baselineRecheckTotal": {
+  "checked": 234,
+  "agreed": 228,
+  "disagreed": 6,
+  "note": "re-execution of original statements only; before/after counts use recorded verdicts and match round 390 on every graph"
+ },
+ "postClauseResidual": {
+  "questions": 2348,
+  "before": 1978,
+  "after": 2017,
+  "failures": 331,
+  "kinds": {
+   "no-statement": 2,
+   "constant": 81,
+   "case": 2,
+   "edge-property": 1,
+   "distinct": 28,
+   "structure": 217
+  },
+  "subShapes": {
+   "structureTotal": 217,
+   "structureSameEdges": 48,
+   "structureSameEdgesSameProjection": 47,
+   "structureWider": 5,
+   "distinctTotal": 28,
+   "distinctSameEdges": 8,
+   "distinctSameEdgesSameProjection": 7
+  },
+  "pathTrigger": {
+   "triggeredQuestions": 188,
+   "triggeredFailures": 40,
+   "walkedFailures": 4,
+   "graphsWithPaths": 6
+  },
+  "candidates": [
+   {
+    "id": "case-recasing",
+    "mechanism": "Rewrite a constant to the stored casing when the only difference is case.",
+    "ceiling": 2,
+    "bar": 24,
+    "clearsBar": false,
+    "detail": {
+     "failures": 2
+    },
+    "note": "A deterministic edit to the rule table; the bucket is the whole ceiling."
+   },
+   {
+    "id": "distinct-add",
+    "mechanism": "Add DISTINCT where the human query deduplicates and the traversal and width already match.",
+    "ceiling": 7,
+    "bar": 24,
+    "clearsBar": false,
+    "detail": {
+     "kindDistinct": 28,
+     "sameEdges": 8,
+     "sameEdgesSameProjection": 7
+    },
+    "note": "Rows in this bucket can flip without changing anything but multiplicity; rows outside it cannot."
+   },
+   {
+    "id": "edge-property-constraint",
+    "mechanism": "Add a missing predicate on a relationship column the human query constrains.",
+    "ceiling": 1,
+    "bar": 24,
+    "clearsBar": false,
+    "detail": {
+     "failures": 1
+    },
+    "note": "A deterministic edit keyed on the relationship column; the bucket is the ceiling."
+   },
+   {
+    "id": "statement-recovery",
+    "mechanism": "Recover a statement for a question the pipeline refused before writing one.",
+    "ceiling": 2,
+    "bar": 24,
+    "clearsBar": false,
+    "detail": {
+     "failures": 2
+    },
+    "note": "The refused questions are the whole ceiling; the taxonomy already counts what an engine-error rewrite can reach.",
+    "closedLever": "error-rewrite"
+   },
+   {
+    "id": "question-conditioned-path-block",
+    "mechanism": "Append only the capped paths whose labels the question names.",
+    "ceiling": 4,
+    "bar": 24,
+    "clearsBar": false,
+    "detail": {
+     "triggeredQuestions": 188,
+     "triggeredFailures": 40,
+     "walkedFailures": 4
+    },
+    "note": "Triggered questions receive a block; only failures whose gold query walks a rendered path can be taught by it.",
+    "closedLever": "two-hop-path-block"
+   }
+  ],
+  "verdict": {
+   "action": "no-preregistration",
+   "candidate": null,
+   "reason": "No open candidate clears the 24-net-win bar on this post-clause census; no arm is pre-registered and no dispatch is requested."
+  }
+ },
+ "calls": 0,
+ "budgetYuan": 0
+}

@@ -1,0 +1,118 @@
+{
+ "round": 398,
+ "shippedSql": {
+  "arm": "macsql-prompt",
+  "correct": 1010,
+  "total": 1532,
+  "pct": 65.93,
+  "tokensPerCase": 317,
+  "run": 44991167518
+ },
+ "shippedCypher": {
+  "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+  "correct": 2017,
+  "total": 2348,
+  "pct": 85.9,
+  "psjs": 0.9031882088753495,
+  "executable": 0.9948892674616695,
+  "run": 49479122908,
+  "clauseNormaliser": true,
+  "replayVerifiedAllGraphs": true
+ },
+ "shippedViz": {
+  "constraint": "count-group-color",
+  "shippedF1At3": {
+   "chat-dev": 31.96,
+   "reasoner-dev": 34.92,
+   "chat-test": 33.02,
+   "reasoner-test": 36.54
+  },
+  "reasonerTestStatus": "measurement",
+  "postRepairVerdict": "no-new-arm across constraints/residual/field-channel/mark-filter/tail-residual"
+ },
+ "postRepairCensus": {
+  "reading": "text2viz-post-repair-census-398.json",
+  "verdict": "no-new-arm",
+  "calls": 0,
+  "budgetYuan": 0
+ },
+ "cypherReplay": {
+  "reading": "text2cypher-seven-graph-replay-398.json",
+  "graphs": 7,
+  "merged": "2,017/2,348 = 85.90%",
+  "matchesRound390": true,
+  "postClauseResidual": "331 failures; open ceilings <=7 vs bar 24; no-preregistration",
+  "calls": 0,
+  "budgetYuan": 0
+ },
+ "zeroCallTools": [
+  {
+   "command": "bench:nvbench2:constraints",
+   "file": "eval/nvbench2/constraints.ts",
+   "reading": "text2viz-post-repair-census-398.json",
+   "calls": 0
+  },
+  {
+   "command": "bench:nvbench2:residual",
+   "file": "eval/nvbench2/residual.ts",
+   "reading": "text2viz-post-repair-census-398.json",
+   "calls": 0
+  },
+  {
+   "command": "bench:nvbench2:field-channel",
+   "file": "eval/nvbench2/field-channel.ts",
+   "reading": "text2viz-post-repair-census-398.json",
+   "calls": 0
+  },
+  {
+   "command": "bench:nvbench2:mark-filter",
+   "file": "eval/nvbench2/mark-filter.ts",
+   "reading": "text2viz-post-repair-census-398.json",
+   "calls": 0
+  },
+  {
+   "command": "bench:nvbench2:tail-residual",
+   "file": "eval/nvbench2/tail-residual.ts",
+   "reading": "text2viz-post-repair-census-398.json",
+   "calls": 0
+  },
+  {
+   "command": "bench:graph:clause-replay",
+   "file": "eval/graph/clause-replay.ts",
+   "reading": "text2cypher-seven-graph-replay-398.json",
+   "calls": 0
+  },
+  {
+   "command": "bench:graph:clause-residual",
+   "file": "eval/graph/clause-residual.ts",
+   "reading": "text2cypher-seven-graph-replay-398.json",
+   "calls": 0
+  },
+  {
+   "command": "bench:nvbench2:repair",
+   "file": "eval/nvbench2/repair.ts",
+   "reading": "llm-contract-cost-398.json",
+   "calls": 0
+  }
+ ],
+ "platformFix": {
+  "area": "nvbench2-repair-cost",
+  "bug": "merged artifact cost recorded only the scoped patch (¥2.350268) and omitted the frozen base spend (¥11.834536) although the artifact carries all 751 rows",
+  "fix": "totalCost sums both dispatches, preserves repair.base.cost/repair.patch.cost; 13 tests keep repair.ts at 100/100/100/100"
+ },
+ "deferred": [],
+ "totalClosedLevers": 24,
+ "closedByDomain": {
+  "text2sql": 15,
+  "text2sparql": 5,
+  "text2cypher": 2,
+  "text2viz": 2
+ },
+ "apiExports": {
+  "symbols": 1007,
+  "packages": 9
+ },
+ "evalLedgerFiles": 268,
+ "headline": "Re-ran every zero-call Text2Viz survey on the repaired 751/751 arm and kept no-new-arm; completed the seven-graph Cypher clause replay on a real Neo4j 5.26 store (1,978 -> 2,017, net +39, p = 7.597e-9, identical to round 390 on every graph) and the post-clause sub-census (331 failures, open ceilings <= 7 vs 24, no-preregistration); fixed the repair merge cost to sum base + patch (¥14.184804 = ¥11.834536 + ¥2.350268); no model call made, ¥0.",
+ "consistent": true
+}

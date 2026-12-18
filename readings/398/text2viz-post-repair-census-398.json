@@ -1,0 +1,198 @@
+{
+ "round": 398,
+ "domain": "text2viz",
+ "kind": "post-repair-zero-call-census",
+ "base": "frozen four arms with reasoner-test replaced by the repaired 751/751 artifact",
+ "arms": [
+  {
+   "label": "chat-dev",
+   "split": "dev",
+   "model": "deepseek-chat",
+   "questions": 750,
+   "failed": 314,
+   "f1At3": 31.96,
+   "buckets": {
+    "mark": 65,
+    "channel": 69,
+    "field": 129,
+    "aggregate": 6,
+    "encoding-option": 12,
+    "filter": 31,
+    "other": 0,
+    "unparseable": 2
+   }
+  },
+  {
+   "label": "reasoner-dev",
+   "split": "dev",
+   "model": "deepseek-reasoner",
+   "questions": 750,
+   "failed": 322,
+   "f1At3": 34.92,
+   "buckets": {
+    "mark": 65,
+    "channel": 70,
+    "field": 126,
+    "aggregate": 7,
+    "encoding-option": 13,
+    "filter": 29,
+    "other": 0,
+    "unparseable": 12
+   }
+  },
+  {
+   "label": "chat-test",
+   "split": "test",
+   "model": "deepseek-chat",
+   "questions": 751,
+   "failed": 349,
+   "f1At3": 33.02,
+   "buckets": {
+    "mark": 63,
+    "channel": 80,
+    "field": 158,
+    "aggregate": 11,
+    "encoding-option": 7,
+    "filter": 29,
+    "other": 0,
+    "unparseable": 1
+   }
+  },
+  {
+   "label": "reasoner-test",
+   "split": "test",
+   "model": "deepseek-reasoner",
+   "questions": 751,
+   "failed": 323,
+   "f1At3": 36.54,
+   "buckets": {
+    "mark": 62,
+    "channel": 86,
+    "field": 120,
+    "aggregate": 14,
+    "encoding-option": 13,
+    "filter": 27,
+    "other": 0,
+    "unparseable": 1
+   }
+  }
+ ],
+ "surveys": {
+  "constraints": {
+   "artifact": "reasoner-test-repaired",
+   "candidates": [
+    {
+     "id": "count-group-color",
+     "changed": 0,
+     "wins": 0,
+     "losses": 0,
+     "deltaPp": 0,
+     "lowPp": 0,
+     "highPp": 0,
+     "clears": false
+    },
+    {
+     "id": "filter-literal-coercion",
+     "changed": 19,
+     "wins": 2,
+     "losses": 0,
+     "deltaPp": 0.09764758100310744,
+     "lowPp": 0,
+     "highPp": 0.25,
+     "clears": false
+    },
+    {
+     "id": "mark-from-encoding",
+     "changed": 23,
+     "wins": 0,
+     "losses": 0,
+     "deltaPp": 0,
+     "lowPp": 0,
+     "highPp": 0,
+     "clears": false
+    }
+   ],
+   "proposed": null
+  },
+  "residual": {
+   "verdict": {
+    "action": "no-new-arm",
+    "candidate": null,
+    "reason": "No candidate clears the dev +2.0pp separated bar without a test regression and a shape change; no arm is pre-registered."
+   },
+   "maxOnRepairedTest": {
+    "id": "residual-combined",
+    "deltaPp": 0.4641430473654118,
+    "lowPp": 0.04,
+    "highPp": 0.95,
+    "wins": 7,
+    "losses": 1,
+    "clears": false
+   }
+  },
+  "fieldChannel": {
+   "verdict": {
+    "action": "no-new-arm",
+    "candidate": null,
+    "reason": "No candidate clears the dev +2.0pp separated bar without a test regression and a shape change; no arm is pre-registered."
+   },
+   "repairedTest": {
+    "field": 120,
+    "channel": 86
+   },
+   "maxOnRepairedTest": {
+    "id": "rect-count-color-any",
+    "deltaPp": 0.14456914590070258,
+    "clears": false
+   }
+  },
+  "markFilter": {
+   "verdict": {
+    "action": "no-new-arm",
+    "candidate": null,
+    "reason": "No candidate clears the dev +2.0pp separated bar without a test regression and a shape change; no arm is pre-registered."
+   },
+   "repairedTest": {
+    "mark": 62,
+    "filter": 27
+   },
+   "maxOnRepairedTest": {
+    "id": "filter-literal-normaliser",
+    "deltaPp": 0.23080337328006406,
+    "clears": false
+   }
+  },
+  "tailResidual": {
+   "verdict": {
+    "action": "no-new-arm",
+    "candidate": null,
+    "reason": "No candidate clears the dev +2.0pp separated bar without a test regression and a shape change; every tail bucket ceiling is below the bar on dev, so no arm is pre-registered."
+   },
+   "repairedTestBuckets": {
+    "aggregate": 14,
+    "encoding-option": 13,
+    "unparseable": 1
+   },
+   "maxOnRepairedTest": {
+    "id": "drop-unaasked-sum",
+    "deltaPp": 0.2666286221545744,
+    "clears": false
+   },
+   "devCeilingsPp": {
+    "chat-dev": 0.8,
+    "reasoner-dev": 0.93,
+    "chat-test": 1.46,
+    "reasoner-test": 1.86
+   }
+  }
+ },
+ "verdict": "no-new-arm across all five zero-call surveys; no arm pre-registered; paid dispatch not requested",
+ "deltaVsRound395": {
+  "oldReasonerTestFailed": 365,
+  "oldReasonerTestUnparseable": 97,
+  "newReasonerTestFailed": 323,
+  "newReasonerTestUnparseable": 1
+ },
+ "calls": 0,
+ "budgetYuan": 0
+}
