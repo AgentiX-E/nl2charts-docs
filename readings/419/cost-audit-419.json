@@ -1,0 +1,82 @@
+{
+  "round": 419,
+  "kind": "cost-audit",
+  "calls": 0,
+  "providerCalls": 0,
+  "paidYuan": 0,
+  "budgetApproved": false,
+  "ceilingYuan": 0,
+  "approval": "No new ceiling requested or approved in round 419; both round-415 tail ceilings (5.36 CNY each, 7.1489248 CNY spent) remain closed with their levers retired.",
+  "work": [
+    {
+      "item": "spend dispatch ledger validates every stored row before pricing (ledger-row-unreadable instead of a NaN projection passing the budget gate); recordRow refuses non-string generatedAt and malformed arms/cases without throwing",
+      "calls": 0,
+      "paidYuan": 0,
+      "files": [
+        "eval/bird/spend.ts",
+        "test/spend.test.ts"
+      ]
+    },
+    {
+      "item": "shipment ledger validates decision records before folding (missing run/side/paired counts named instead of TypeError); self-test adds a no-run probe",
+      "calls": 0,
+      "paidYuan": 0,
+      "files": [
+        "eval/bird/ship.ts",
+        "test/bird-ship.test.ts"
+      ]
+    },
+    {
+      "item": "paired-verdict freshness gate requires a named ledger arm (missing/non-string/empty refused as freshness-ledger-unreadable)",
+      "calls": 0,
+      "paidYuan": 0,
+      "files": [
+        "eval/bird/paired-verdict.ts",
+        "test/bird-tail-verdict.test.ts"
+      ]
+    },
+    {
+      "item": "zero-call readings: ledger gate probe, freshness ledger audit, closed-levers audit, pre-arm register (byte-equal), mechanism screening no-new-arm, UX archive consistency, coverage receipt --check, product consistency",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "ledger-gate-probe-419.json"
+    },
+    {
+      "item": "full gate:all (479 files, 12640 passed | 38 skipped; main 99.49/99.49/97.80/99.71; eval 280/280 >=95%; 27/27 closed levers; shipment 4/4; prearm 6/0 no-dispatch)",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "coverage-419.json"
+    }
+  ],
+  "dispatches": [],
+  "totalTokens": {
+    "prompt": 0,
+    "cached": 0,
+    "completion": 0
+  },
+  "zeroCallItems": [
+    "spend ledger row validation, shipment decision record validation and freshness arm binding with 8 new tests (red then green), zero model or database calls",
+    "frozen-ledger probe, freshness ledger audit, closed-levers audit, mechanism screening, pre-arm register report, UX archive audit, coverage receipt and product consistency"
+  ],
+  "reducibleCeiling": {
+    "note": "No ceiling open this round. Round-415 tail ceilings are spent and closed (7.1489248 of 10.72 CNY). The remaining tail combination is unregistered and cannot be dispatched."
+  },
+  "pendingApproval": [],
+  "rejectedOrClosed": [
+    {
+      "arm": "tail-user-lead",
+      "decision": "closed",
+      "reason": "round-415 verdict close against canonical and same-window baselines; retired",
+      "calls": 1532,
+      "paidYuan": 3.92106208
+    },
+    {
+      "arm": "tail-closing-first",
+      "decision": "closed",
+      "reason": "round-415 verdict close against canonical and same-window baselines; retired",
+      "calls": 1532,
+      "paidYuan": 3.22786272
+    }
+  ],
+  "note": "Round 419 spent 0 CNY and made 0 model calls and 0 database calls. The spend dispatch ledger now refuses malformed rows before pricing, the shipment ledger refuses malformed decision records by name, and the freshness gate requires the ledger to name the arm it tracks; no lever was dispatched and no shipped default changed. npm remains unpublished."
+}

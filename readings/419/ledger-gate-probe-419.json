@@ -1,0 +1,153 @@
+{
+  "round": 419,
+  "kind": "ledger-gate-probe",
+  "note": "Zero-call probe of the round-419 ledger identity and attribution rules (spend dispatch ledger, shipment decision ledger, freshness arm binding) against the real ledgers shipped in the repository. The real spend row prices a 3,068-call dispatch; malformed rows, an unattributed artifact date, malformed shipment decisions and a freshness ledger naming no arm are now refused by name instead of projecting NaN, throwing, or skipping the arm check.",
+  "spend": {
+    "realRow": {
+      "code": "ok",
+      "ok": true,
+      "message": "¥0.0023 a case × 3068 ×1.5 safety = ¥10.72, against a budget of ¥10.00.",
+      "total": 10.72468488,
+      "basis": "49772626932"
+    },
+    "missingPrompt": {
+      "code": "ledger-row-unreadable",
+      "ok": false,
+      "message": "the ledger row for deepseek-chat cannot price a dispatch: prompt must be a non-negative finite number, not undefined. Re-record it with `--record` from the artifact that measured it.",
+      "total": null,
+      "basis": null
+    },
+    "negativeCached": {
+      "code": "ledger-row-unreadable",
+      "ok": false,
+      "message": "the ledger row for deepseek-chat cannot price a dispatch: cached must be a non-negative finite number, not -1. Re-record it with `--record` from the artifact that measured it.",
+      "total": null,
+      "basis": null
+    },
+    "cachedOverPrompt": {
+      "code": "ledger-row-unreadable",
+      "ok": false,
+      "message": "the ledger row for deepseek-chat cannot price a dispatch: cached 9999 exceeds prompt 3694. Re-record it with `--record` from the artifact that measured it.",
+      "total": null,
+      "basis": null
+    },
+    "fractionalCases": {
+      "code": "ledger-row-unreadable",
+      "ok": false,
+      "message": "the ledger row for deepseek-chat cannot price a dispatch: cases must be a positive integer, not 1532.5. Re-record it with `--record` from the artifact that measured it.",
+      "total": null,
+      "basis": null
+    },
+    "noRun": {
+      "code": "ledger-row-unreadable",
+      "ok": false,
+      "message": "the ledger row for deepseek-chat cannot price a dispatch: run must be a non-empty string. Re-record it with `--record` from the artifact that measured it.",
+      "total": null,
+      "basis": null
+    },
+    "malformedServed": {
+      "code": "ledger-row-unreadable",
+      "ok": false,
+      "message": "the ledger row for deepseek-chat cannot price a dispatch: served must be a list of model names. Re-record it with `--record` from the artifact that measured it.",
+      "total": null,
+      "basis": null
+    },
+    "nonObjectRow": {
+      "code": "ledger-row-unreadable",
+      "ok": false,
+      "message": "the ledger row for deepseek-chat cannot price a dispatch: the row is not an object. Re-record it with `--record` from the artifact that measured it.",
+      "total": null,
+      "basis": null
+    },
+    "numericGeneratedAt": {
+      "code": "artifact-unattributed",
+      "message": "the artifact names no run or no date (run 49772626932, generatedAt 20261216); a basis nobody can check is not a basis"
+    }
+  },
+  "ship": {
+    "realLedger": {
+      "recipe": "shipped-sql",
+      "problems": [],
+      "decisions": 1
+    },
+    "missingPaired": [
+      "44991167518: the ledger decision carries no paired counts"
+    ],
+    "missingRun": [
+      "decision 0 names no run, so the ledger cannot attribute it to a dispatch",
+      "the ledger ends on 'assembled' and the product ships 'shipped-sql'; either the decision was never applied or the recipe was changed without one"
+    ],
+    "nullRecord": [
+      "decision 0 is not an object",
+      "the ledger ends on 'assembled' and the product ships 'shipped-sql'; either the decision was never applied or the recipe was changed without one"
+    ],
+    "namelessArm": [
+      "44991167518: the ledger decision's challenger arm is not a string",
+      "the ledger ends on 'assembled' and the product ships 'shipped-sql'; either the decision was never applied or the recipe was changed without one"
+    ]
+  },
+  "freshness": {
+    "clean": {
+      "verdict": "close",
+      "problems": [],
+      "freshness": {
+        "windowDays": 14,
+        "baselineAgeDays": 0,
+        "completionDriftTokens": 1
+      },
+      "bars": [
+        [
+          "accuracy",
+          true,
+          "lower bound 0.00pp (limit >= -1.0pp); delta +0.00pp (0 won, 0 lost), CI [0.00, 0.00], exact McNemar p = 1.0000"
+        ],
+        [
+          "cost",
+          false,
+          "calls 1.00 -> 1.00 (limit 1); prompt 1.00x (limit <= 1.00x); bill-bearing 412 -> 412 (1.00x, limit < 1.00x); cached share 95.0% -> 95.0% (drop 0.00pp, limit <= 0.5pp)"
+        ],
+        [
+          "shapes",
+          true,
+          "limit +1.0pp each; values +0.00pp, row-count +0.00pp, column-count +0.00pp, empty +0.00pp"
+        ]
+      ]
+    },
+    "missingArm": {
+      "verdict": "unreadable",
+      "problems": [
+        "freshness-ledger-unreadable: ledger must name the arm it tracks"
+      ],
+      "freshness": {
+        "windowDays": 14,
+        "baselineAgeDays": 0,
+        "completionDriftTokens": 1
+      },
+      "bars": []
+    },
+    "numericArm": {
+      "verdict": "unreadable",
+      "problems": [
+        "freshness-ledger-unreadable: ledger must name the arm it tracks"
+      ],
+      "freshness": {
+        "windowDays": 14,
+        "baselineAgeDays": 0,
+        "completionDriftTokens": 1
+      },
+      "bars": []
+    },
+    "emptyArm": {
+      "verdict": "unreadable",
+      "problems": [
+        "freshness-ledger-unreadable: ledger must name the arm it tracks"
+      ],
+      "freshness": {
+        "windowDays": 14,
+        "baselineAgeDays": 0,
+        "completionDriftTokens": 1
+      },
+      "bars": []
+    }
+  }
+}

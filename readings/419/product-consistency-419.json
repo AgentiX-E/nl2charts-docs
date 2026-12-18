@@ -1,0 +1,718 @@
+{
+  "round": 419,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518,
+    "schemaLines": 400
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "run": 49479122908
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "rules": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "reasoningRules": [
+      "count",
+      "corpus",
+      "corpus2"
+    ],
+    "f1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 36.54
+    }
+  },
+  "shippedSparql": {
+    "correct": 689,
+    "total": 1034,
+    "pct": 66.63,
+    "run": 48946348339
+  },
+  "zeroCallTools": [
+    {
+      "command": "tsx eval/prearms/register.ts --check",
+      "file": "eval/prearms/register.ts",
+      "reads": [
+        "eval/prearms/designs.json",
+        "eval/bird/shipment.json",
+        "eval/graph/default-arm.json",
+        "eval/baseline/spider4sparql-arm.json",
+        "eval/baseline/closed-levers.json",
+        "eval/shipment-manifest.json"
+      ],
+      "calls": 0,
+      "note": "cross-domain pre-arm register: 6 candidates across 4 domains, 0 ready, 0 dispatchable, decision no-dispatch; derived net-win bars 16/24/11/15; shipment anchors rebuilt from eval/shipment-manifest.json (accuracy 65.93=1010/1532, 85.90=2017/2348, 66.63=689/1034, 45.99=676/1470; normalized scores 207.98/89.26/40066.15/null); evidenceSha256 pinned for 14 files; 39 tests, 53 register + 41 manifest mutation refusals; new module 100/100/100/100; round 419: report byte-equal to rounds 416-418, 6/0/no-dispatch unchanged"
+    },
+    {
+      "command": "tsx tools/shipment-manifest.ts --check",
+      "file": "tools/shipment-manifest.ts",
+      "reads": [
+        "eval/shipment-manifest.json",
+        "packages/ai/src/recipe.ts",
+        "packages/ai/src/graph-recipe.ts",
+        "packages/ai/src/graph-ask.ts",
+        "packages/chart/src/constraints.ts"
+      ],
+      "calls": 0,
+      "note": "single shipment manifest binds the four domains to product declaration literals and evidence ledgers; 4/4 agree, 0 refused; cost-normalized scores text2sql macsql-prompt 207.98 (assembled 86.92), text2cypher clauses 89.26 (arrow 87.53), text2sparql sparql-arm@3 40066.15 points/CNY, text2viz rule-recommender zero-cost null; 24 new tests including 7 tampered-tree refusals and a real CLI process; self-test 9 checks, 3 tampered manifests refused"
+    },
+    {
+      "command": "bench:bird:tail",
+      "file": "eval/bird/tail.ts",
+      "readings": [
+        "bird-tail-user-lead-407.json",
+        "bird-tail-closing-first-407.json"
+      ],
+      "calls": 0,
+      "note": "candidate mode unchanged: prices tail-user-lead (ceiling 35.74 bill tokens/case, 11.27%) and tail-closing-first (51.31, 16.19%) with 1532/1532 transform verification; both candidates retired after round 415 close; neither re-dispatched"
+    },
+    {
+      "command": "eval/bird/tail.ts exported contract",
+      "file": "eval/bird/tail.ts",
+      "reads": [
+        "TAIL_COMBINATION",
+        "tailCombinationGate",
+        "estimateTailCombination",
+        "verifyCombinedTransform"
+      ],
+      "calls": 0,
+      "note": "conditional combination contract unchanged from round 409: registered=false, dispatchable=false, not in ARMS/ON_DEMAND_ARMS/PAIRS; ceiling 87.05 (27.46%), band [229.95, 281.26]; gate requires both single-lever candidates confirm twice"
+    },
+    {
+      "command": "user-lead ceiling audit",
+      "file": "readings/409/user-lead-ceiling-409.json",
+      "reads": [
+        "readings/407/bird-tail-user-lead-407.json"
+      ],
+      "calls": 0,
+      "note": "10.56 bill tokens/case (3.33% of 317) are the fixed user-turn lead; audited protocol-necessary under the multi-provider chat contract; no arm and no default change"
+    },
+    {
+      "command": "bench:bird:tail-verdict",
+      "file": "eval/bird/tail-verdict.ts",
+      "reads": [
+        "eval/bird/paired-verdict.ts",
+        "eval/baseline/bird-freshness.json"
+      ],
+      "calls": 0,
+      "note": "round 416 added the baseline freshness gate; round 417 refused a baseline naming no provenance run (freshness-baseline-run-unknown); round 418 added ledger identity rules (model/served match both artifacts; duplicate run refused); round 419 requires the freshness ledger to name the arm it tracks (missing, non-string or empty arm is freshness-ledger-unreadable before any cost bar is read); 14-day window, same-arm completion ledger tolerance 10 tokens/case; CLI --freshness defaults to eval/baseline/bird-freshness.json; frozen verdict JSONs unchanged; 22 tests, modules 100/100/100/100"
+    },
+    {
+      "command": "node tools/coverage-reading.mjs --round 419 --tests \"12640 passed | 38 skipped\" --out readings/419/coverage-419.json",
+      "file": "tools/coverage-reading.mjs",
+      "reads": [
+        "coverage/coverage-summary.json",
+        "coverage-eval/coverage-summary.json"
+      ],
+      "calls": 0,
+      "note": "round-419 coverage receipt written and --check verified against both summaries; main 147 files 99.49/99.49/97.80/99.71 (16669/16753, 9021/9223, 1045/1048); eval 280 files 99.72/99.72/100/98.81 (66289/66475, 31146/31518, 3871/3871); no threshold drift"
+    },
+    {
+      "command": "pnpm bench:bird:mechanism --artifact <macsql-prompt.json> --out readings/419/mechanism-screening-419.json",
+      "file": "eval/bird/mechanism-ceiling.ts",
+      "reads": [
+        "/workspace/tmp/bird997/bird-eval.json"
+      ],
+      "calls": 0,
+      "note": "zero-call re-screen over the frozen 997/1,532 reading (535 failures; table-set 162, predicate 288, aggregate 30, grain 5, projection 39, window 5, same-statement 3, other 3): all nine surveyed mechanisms inadmissible, decision no-new-arm, no candidate pre-registered"
+    },
+    {
+      "command": "pnpm gate:freshness (tsx eval/bird/freshness.ts --self-test && tsx eval/bird/freshness.ts)",
+      "file": "eval/bird/freshness.ts",
+      "reads": [
+        "eval/baseline/bird-freshness.json",
+        "eval/baseline/bird.json",
+        "eval/bird/shipment.json",
+        "eval/spend/per-case.json"
+      ],
+      "calls": 0,
+      "note": "gate in gate:all and CI: self-test 3 assertions and the full ledger audit (freshness: ok; 3 readings, latest 49772626932, spend basis 49772626932, tolerance 1.58pp); now also refuses a ledger naming one run twice and a spend row priced from another arm or served set; unchanged in round 419 (freshness: ok, 3 readings, tolerance 1.58pp)"
+    },
+    {
+      "command": "npx tsx eval/bird/freshness.ts --json > readings/419/freshness-ledger-audit-419.json",
+      "file": "eval/bird/freshness.ts",
+      "reads": [
+        "eval/baseline/bird-freshness.json",
+        "eval/baseline/bird.json",
+        "eval/bird/shipment.json",
+        "eval/spend/per-case.json"
+      ],
+      "calls": 0,
+      "note": "machine-readable audit of the same-arm ledger: rows 44991167518 (65.93%, 317 tokens/case), 49462063252 (65.08%, 412), 49772626932 (64.82%, 411), problems []"
+    },
+    {
+      "command": "npx tsx eval/bird/mechanism-ceiling.ts --artifact <frozen 997/1532> --out readings/419/mechanism-screening-419.json",
+      "file": "eval/bird/mechanism-ceiling.ts",
+      "reads": [
+        "/workspace/tmp/bird997/bird-eval.json"
+      ],
+      "calls": 0,
+      "note": "zero-call re-screen identical to rounds 416-418: 535 failures, 9 mechanisms surveyed, 0 admissible, decision no-new-arm"
+    },
+    {
+      "command": "pnpm bench:spend --ledger eval/spend/per-case.json --model deepseek-chat --limit 3068 --arms macsql-prompt --accept-cost 11",
+      "note": "round 419 validates every stored ledger row before pricing: a non-object row, missing/non-finite/negative tokens, cached above prompt, non-integer or zero cases, empty arm/run, undated asOf or malformed served list is refused as ledger-row-unreadable instead of projecting NaN through the budget check; recordRow refuses a non-string generatedAt with artifact-unattributed and non-array arms/cases no longer throw; the real row prices a 3,068-call dispatch at ¥10.72 from run 49772626932; self-test 15 assertions, 60 tests"
+    },
+    {
+      "command": "pnpm bench:bird:ship --check",
+      "note": "round 419 validates shipment decision records before folding: a non-object record, a missing run, a missing or non-string incumbent/challenger arm and missing paired counts are named problems instead of TypeErrors or a silently accepted unattributed row; the shipped ledger (1 decision) still folds to shipped-sql; self-test 1 accepted / 5 refused; 21 tests"
+    }
+  ],
+  "productChanges": {
+    "tools": "eval/bird/spend.ts validates every ledger row before pricing (named ledger-row-unreadable instead of a NaN projection that passed the budget gate), recordRow refuses non-string generatedAt (artifact-unattributed) and handles non-array arms/cases; eval/bird/ship.ts validates decision records before folding (missing run/arm/paired counts named instead of TypeError); eval/bird/paired-verdict.ts requires the freshness ledger to name the arm it tracks (freshness-ledger-unreadable); gate:freshness in gate:all and CI unchanged; frozen verdict JSONs, eval/prearms/designs.json, eval/shipment-manifest.json and all shipped defaults unchanged",
+    "tests": "test/spend.test.ts 55 -> 60 tests (+5), test/bird-ship.test.ts 19 -> 21 (+2), test/bird-tail-verdict.test.ts 21 -> 22 (+1) red then green; total 12,640 passed | 38 skipped (+8); 479 files; paired-verdict/tail-verdict/card-verdict 100/100/100/100; spend.ts 584/586 statements, 187/188 branches, 16/16 functions (99.65/99.46/100/99.65); ship.ts 264/266, 95/96, 9/9 (99.24/98.95/100/99.24); eval ledger 280/280 files >=95%",
+    "prearmRegister": {
+      "path": "eval/prearms/designs.json",
+      "sha256": "fa59d93551a9da11d3be88b9b8b380174328e18f55b19ec760cf6fae397f811e",
+      "tool": {
+        "path": "eval/prearms/register.ts",
+        "sha256": "2384e58c55140cb763fda831d80774dd8fd5448d3be4ac3e73caf9527b2c222f"
+      },
+      "report": {
+        "path": "readings/419/prearm-register-419.json",
+        "sha256": "5a837b6cacdfba5c3873f9c6a6fa674bdd299d0cadd957946af3530543b1cf96"
+      },
+      "summary": {
+        "candidates": 6,
+        "domains": 4,
+        "ready": 0,
+        "dispatchable": 0,
+        "decision": "no-dispatch",
+        "closedLevers": {
+          "total": 27,
+          "text2sql": 18,
+          "text2sparql": 5,
+          "text2cypher": 2,
+          "text2viz": 2
+        },
+        "costCeilingsYuan": {
+          "deepeye-tool-chain-revision": 532.45,
+          "agentar-scaled-candidate-selection": 374.88,
+          "cypherguard-db-grounded-repair": 28.73,
+          "schemaforge-counterfactual-verifier": 8.15,
+          "text2viz-execution-repair": 0,
+          "stepnvis-step-dpo": 0
+        }
+      },
+      "shipmentGrounding": {
+        "anchorsSha256": "b79b2bbdd4d7f99e5482ff75be2937193066df03c9a0f12099158ffb6c3c8786",
+        "accuracy": {
+          "text2sql": "65.93=1010/1532",
+          "text2cypher": "85.90=2017/2348",
+          "text2sparql": "66.63=689/1034",
+          "text2viz": "45.99=676/1470"
+        },
+        "normalizedScore": {
+          "text2sql": 207.98,
+          "text2cypher": 89.26,
+          "text2sparql": 40066.15,
+          "text2viz": null
+        },
+        "alignedBenchmarks": [
+          "bird-dev=1532",
+          "cypherbench-test=2348",
+          "spider4sparql-dev=1034"
+        ],
+        "text2vizBarDistinct": "nvbench2 dev 750 / test 751 bar; manifest anchors the 1470-row Text2Vis baseline; verified internally, never equated",
+        "evidenceDigestsPinned": 14,
+        "mutationRefusals": {
+          "register": 53,
+          "shipmentManifest": 41,
+          "total": 94
+        }
+      },
+      "closedLeversNote": "27 closed levers (18 text2sql); 0 register collisions under the registry normalizer; 6 candidates remain 0 ready / 0 dispatchable / no-dispatch"
+    },
+    "manifest": {
+      "path": "eval/shipment-manifest.json",
+      "sha256": "b79b2bbdd4d7f99e5482ff75be2937193066df03c9a0f12099158ffb6c3c8786",
+      "summary": {
+        "domains": 4,
+        "agreed": 4,
+        "refused": 0,
+        "allAgree": true,
+        "normalizedScoreDomains": [
+          "text2sql",
+          "text2cypher",
+          "text2sparql"
+        ],
+        "zeroCostDomains": [
+          "text2viz"
+        ]
+      },
+      "selections": [
+        {
+          "domain": "text2sql",
+          "winner": "macsql-prompt",
+          "score": 207.98,
+          "gatePassed": true,
+          "agrees": true
+        },
+        {
+          "domain": "text2cypher",
+          "winner": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+          "score": 89.26,
+          "gatePassed": true,
+          "agrees": true
+        },
+        {
+          "domain": "text2sparql",
+          "winner": "sparql-arm@3",
+          "score": 40066.15,
+          "gatePassed": true,
+          "agrees": true
+        },
+        {
+          "domain": "text2viz",
+          "winner": "rule-recommender",
+          "score": null,
+          "gatePassed": true,
+          "agrees": true
+        }
+      ]
+    },
+    "budget": "budgets.json unchanged; ai 185159 B within 186000 B; all 10 packages within budget",
+    "docs": "docs/benchmarks.md Round 419 and docs/glossary.md (Ledger row validation, Decision record validation, Arm-bound freshness ledger); internal docs round 419",
+    "tailContract": "both single-lever tail candidates retired after round-415 close; no re-dispatch; the freshness gate now also requires the ledger to name the arm it tracks before pricing any lever; combination never opened",
+    "combination": "tail-user-lead-closing-first remains registered=false, dispatchable=false, preconditionsMet=false",
+    "userLeadAudit": "baseline freshness gate implemented: canonical 2026-11-22 baseline refused against December re-read (22.9 days > 14; completion 134 vs newest 228, drift 94 > 10); same-window pair readable (drift 1); closing reorder cached 3,511 -> 3,474 (-37, share drop 1.00pp) while same-window completion fell 229 -> 191 (-38, bill 412 -> 411 = -1 token); accuracy failed -0.65pp same-window",
+    "uxArchive": "re-run in round 419 with no drift: readings/419/ux-archive-consistency-419.json summary equals rounds 408-418",
+    "designsDigest": "fa59d93551a9da11d3be88b9b8b380174328e18f55b19ec760cf6fae397f811e",
+    "registerDigest": "2384e58c55140cb763fda831d80774dd8fd5448d3be4ac3e73caf9527b2c222f",
+    "manifestDigest": "b79b2bbdd4d7f99e5482ff75be2937193066df03c9a0f12099158ffb6c3c8786",
+    "freshnessGate": {
+      "policy": {
+        "maxBaselineAgeDays": 14,
+        "maxCompletionDriftTokens": 10,
+        "ledger": "eval/baseline/bird-freshness.json"
+      },
+      "refusals": [
+        "stale-baseline",
+        "baseline artifact has no valid generatedAt timestamp",
+        "challenger artifact has no valid generatedAt timestamp",
+        "model-mismatch",
+        "served-model-drift",
+        "stale-completion-baseline",
+        "completion-ledger-mismatch",
+        "freshness-ledger-arm-mismatch",
+        "freshness-ledger-unreadable",
+        "freshness-baseline-run-unknown",
+        "freshness-ledger-duplicate-run",
+        "freshness-ledger-model-mismatch",
+        "freshness-ledger-model-unverified",
+        "freshness-ledger-served-mismatch",
+        "freshness-ledger-served-unverified"
+      ],
+      "probe": "readings/419/ledger-gate-probe-419.json",
+      "probeResult": {
+        "canonicalPair": "unreadable (stale-baseline 22.9 days; stale-completion-baseline 134 vs 228 drift 94)",
+        "freshPair": "readable (drift 1 token; bars evaluated)",
+        "noRunBaseline": "unreadable (freshness-baseline-run-unknown)",
+        "ledgerIdentity": "unreadable (model mismatch on both sides; served mismatch on both sides; duplicate run refused; spend-ledger arm/served refusals)",
+        "ledgerArm": "unreadable (freshness-ledger-unreadable: ledger must name the arm it tracks for missing, numeric or empty arm); clean pair readable with drift 1 token"
+      },
+      "ledgerAudit": "readings/419/freshness-ledger-audit-419.json (freshness: ok; 3 readings, latest 49772626932 by date, spend basis 49772626932, tolerance 1.58pp)",
+      "gate": "gate:freshness runs --self-test and the ledger audit in gate:all and the CI quality job",
+      "ledgerGates": "spend ledger row validation (ledger-row-unreadable; real row priced ¥10.72 from run 49772626932); shipment decision record validation (real ledger 1 decision ships; malformed rows refused by name)"
+    },
+    "candidateScreening": {
+      "mechanismReading": "readings/419/mechanism-screening-419.json",
+      "scored": 1532,
+      "passed": 997,
+      "failures": 535,
+      "buckets": {
+        "table-set": 162,
+        "predicate": 288,
+        "aggregate": 30,
+        "grain": 5,
+        "projection": 39,
+        "window": 5,
+        "same-statement": 3,
+        "other": 3,
+        "empty": 0
+      },
+      "surveyed": 9,
+      "admissible": 0,
+      "decision": "no-new-arm",
+      "prearmRegister": {
+        "candidates": 6,
+        "ready": 0,
+        "dispatchable": 0,
+        "decision": "no-dispatch"
+      }
+    },
+    "freshnessLedgerAudit": {
+      "reading": "readings/419/freshness-ledger-audit-419.json",
+      "sha256": "2a100797b8a565377c70bbd68689620d5e74ca0f2181bf67710098b97d72e241",
+      "orderingRule": "latest by parsed date, undated older than dated, file order breaks ties (same as verdict gate)",
+      "latestRun": "49772626932",
+      "spendBasisRun": "49772626932",
+      "drift": "134 -> 229 -> 228",
+      "promptTokensStable": true,
+      "bugFixed": "round-416 freshness.ts picked the last array row as latest; an out-of-order ledger made spend-basis checking name the wrong run while the verdict gate named the dated newest"
+    },
+    "closedLeversAudit": {
+      "reading": "readings/419/closed-levers-419.json",
+      "sha256": "99b88ce251af997e72ea725f68519ab4729adcff71b6eb69160b1273506a4b49",
+      "total": 27,
+      "byDomain": {
+        "text2sql": 18,
+        "text2sparql": 5,
+        "text2cypher": 2,
+        "text2viz": 2
+      },
+      "duplicateIds": 0,
+      "duplicateAliases": 0,
+      "aliasIdCollisions": 0,
+      "note": "round 419 re-audited the registry with tools/check-closed-levers.mjs normalizeName: 27 unique ids (text2sql 18, text2sparql 5, text2cypher 2, text2viz 2), 0 duplicate ids, 0 duplicate aliases, 0 alias/id collisions; unchanged from round 418"
+    }
+  },
+  "defaultsUnchanged": {
+    "BIRD_SCHEMA_LINES": 400,
+    "cardLines": 400,
+    "SHIPPED_CHART_CONSTRAINTS": [
+      "count-group-color"
+    ],
+    "DEFAULT_RULES": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "REASONING_RULES": [
+      "count",
+      "corpus",
+      "corpus2"
+    ]
+  },
+  "uxStatus": {
+    "claimsExceedGrafana": false,
+    "protocol": "eval/ux/parity.ts protocol version 2, multi-run ledger, claim gate none",
+    "referenceArmCollected": false,
+    "comparison": "not-comparable (reference-arm-absent)",
+    "accuracyCurrent": {
+      "ux-orders": "94.45% +/- 3.93 (3 runs)",
+      "ux-tickets": "100% +/- 0 (3 runs)"
+    },
+    "combined": "61/63 = 96.83%",
+    "archiveAudit": "re-run in round 419 with no drift: 16 receipts (12 arm, 4 multi; 8 v1 + 8 v2) and 6 live readings (63 questions) pass under their own protocol version; v1 refused by current v2; v2 accepted; 63/63 v1 live verdicts match judgeAnswerV1; one v2 difference (t09-average-priority); recomputed summary matches rounds 408-418"
+  },
+  "verdicts": {
+    "text2sql": "shipped dev 65.93% (1,010/1,532) unchanged and not SOTA; AskData 83.40 test / 78.49 dev leads; both round-415 tail candidates returned close and stay retired (closed-levers 27, 18 text2sql); the verdict gate refuses a stale baseline, a drifted completion ledger, a baseline naming no run, a ledger tracking another model/served set or naming a run twice or naming no arm; the spend ledger refuses malformed rows instead of projecting NaN, the shipment ledger refuses malformed decision records by name; zero-call mechanism screening returns no-new-arm; shipped default stays macsql-prompt",
+    "text2sparql": "unchanged; SchemaForge not comparable; no new arm",
+    "text2cypher": "unchanged; CypherGuard 0.933 PSJS closed, no new arm",
+    "text2viz": "unchanged; Step-NL2VIS 81.50 training-dependent; training-free gap 2.88pp to Qwen3-235B-Step 78.62"
+  },
+  "totalClosedLevers": 27,
+  "closedByDomain": {
+    "text2sql": 18,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "pendingApproval": [],
+  "tailVerdict": {
+    "commands": "pnpm bench:bird:tail-verdict --artifact <candidate.json> --baseline <macsql.json> --right tail-user-lead|tail-closing-first --freshness eval/baseline/bird-freshness.json --out <verdict.json>",
+    "left": "macsql-prompt",
+    "bars": {
+      "minLowerBoundPp": -1,
+      "maxCallsMean": 1,
+      "maxPromptRatio": 1,
+      "maxBillBearingRatio": 1,
+      "maxCachedShareDropPp": 0.5,
+      "maxShapeRegressionPp": 1
+    },
+    "promptSlackTokens": {
+      "tail-user-lead": 0,
+      "tail-closing-first": 1
+    },
+    "verdicts": {
+      "confirm": "second-confirming-dispatch",
+      "close": "close-lever",
+      "unreadable": "fix-artifact"
+    },
+    "sharedWithCard": "eval/bird/paired-verdict.ts; frozen card-lines-160 verdict reproduced unchanged",
+    "dispatches": [
+      {
+        "arm": "tail-user-lead",
+        "run": "50316961319",
+        "verdict": "close",
+        "reading": "readings/415/tail-user-lead-verdict-415.json",
+        "freshReading": "readings/415/tail-user-lead-verdict-fresh-415.json"
+      },
+      {
+        "arm": "tail-closing-first",
+        "run": "50316993225",
+        "verdict": "close",
+        "reading": "readings/415/tail-closing-first-verdict-415.json",
+        "freshReading": "readings/415/tail-closing-first-verdict-fresh-415.json"
+      }
+    ],
+    "combination": {
+      "arm": "tail-user-lead-closing-first",
+      "registered": false,
+      "dispatchable": false,
+      "preconditionsMet": false,
+      "reason": "both single-lever candidates returned close and were retired; the conditional gate never opened"
+    },
+    "freshness": {
+      "maxBaselineAgeDays": 14,
+      "maxCompletionDriftTokens": 10,
+      "ledger": "eval/baseline/bird-freshness.json",
+      "probe": "readings/418/freshness-gate-probe-418.json",
+      "frozenVerdictsUnchanged": true
+    }
+  },
+  "headline": "Zero-call governance round 419: spend dispatch ledger validates every row before pricing (ledger-row-unreadable instead of a NaN projection that passed the budget gate; real row prices ¥10.72), shipment ledger refuses malformed decision records by name, freshness gate requires the ledger to name the arm it tracks; 12,640 tests pass (+8), 280/280 eval files >=95%, defaults unchanged, npm unpublished.",
+  "consistent": true,
+  "charts": {
+    "text2sql": "charts/r401_text2sql_accuracy_cost.png",
+    "text2viz": "charts/r398_text2viz_accuracy_cost.png",
+    "text2cypher": "charts/r398_text2cypher_accuracy_cost.png",
+    "text2sparql": "charts/r398_text2sparql_accuracy_cost.png"
+  },
+  "shipmentManifest": {
+    "path": "eval/shipment-manifest.json",
+    "sha256": "b79b2bbdd4d7f99e5482ff75be2937193066df03c9a0f12099158ffb6c3c8786",
+    "summary": {
+      "domains": 4,
+      "agreed": 4,
+      "refused": 0,
+      "allAgree": true,
+      "normalizedScoreDomains": [
+        "text2sql",
+        "text2cypher",
+        "text2sparql"
+      ],
+      "zeroCostDomains": [
+        "text2viz"
+      ]
+    }
+  },
+  "prearmRegister": {
+    "path": "eval/prearms/designs.json",
+    "sha256": "fa59d93551a9da11d3be88b9b8b380174328e18f55b19ec760cf6fae397f811e",
+    "tool": {
+      "path": "eval/prearms/register.ts",
+      "sha256": "2384e58c55140cb763fda831d80774dd8fd5448d3be4ac3e73caf9527b2c222f"
+    },
+    "report": {
+      "path": "readings/419/prearm-register-419.json",
+      "sha256": "5a837b6cacdfba5c3873f9c6a6fa674bdd299d0cadd957946af3530543b1cf96"
+    },
+    "summary": {
+      "candidates": 6,
+      "domains": 4,
+      "ready": 0,
+      "dispatchable": 0,
+      "decision": "no-dispatch",
+      "closedLevers": {
+        "total": 27,
+        "text2sql": 18,
+        "text2sparql": 5,
+        "text2cypher": 2,
+        "text2viz": 2
+      },
+      "costCeilingsYuan": {
+        "deepeye-tool-chain-revision": 532.45,
+        "agentar-scaled-candidate-selection": 374.88,
+        "cypherguard-db-grounded-repair": 28.73,
+        "schemaforge-counterfactual-verifier": 8.15,
+        "text2viz-execution-repair": 0,
+        "stepnvis-step-dpo": 0
+      }
+    },
+    "shipmentGrounding": {
+      "anchorsSha256": "b79b2bbdd4d7f99e5482ff75be2937193066df03c9a0f12099158ffb6c3c8786",
+      "accuracy": {
+        "text2sql": "65.93=1010/1532",
+        "text2cypher": "85.90=2017/2348",
+        "text2sparql": "66.63=689/1034",
+        "text2viz": "45.99=676/1470"
+      },
+      "normalizedScore": {
+        "text2sql": 207.98,
+        "text2cypher": 89.26,
+        "text2sparql": 40066.15,
+        "text2viz": null
+      },
+      "alignedBenchmarks": [
+        "bird-dev=1532",
+        "cypherbench-test=2348",
+        "spider4sparql-dev=1034"
+      ],
+      "text2vizBarDistinct": "nvbench2 dev 750 / test 751 bar; manifest anchors the 1470-row Text2Vis baseline; verified internally, never equated",
+      "evidenceDigestsPinned": 14,
+      "mutationRefusals": {
+        "register": 53,
+        "shipmentManifest": 41,
+        "total": 94
+      }
+    }
+  },
+  "retiredTailLevers": [
+    {
+      "arm": "tail-user-lead",
+      "lever": "userLeadOnly",
+      "run": "50316961319",
+      "correct": 991,
+      "total": 1532,
+      "pct": 64.69,
+      "verdict": "close",
+      "reason": "accuracy lower bound -2.82pp < -1.0pp; bill 317 -> 445 = 1.40x; values +1.37pp; same-window replay also close (-0.39pp, bill 1.08x)",
+      "ceilingYuan": 5.36,
+      "listPriceYuan": 3.92106208
+    },
+    {
+      "arm": "tail-closing-first",
+      "lever": "closingFirst",
+      "run": "50316993225",
+      "correct": 987,
+      "total": 1532,
+      "pct": 64.43,
+      "verdict": "close",
+      "reason": "accuracy lower bound -3.01pp < -1.0pp; bill 317 -> 411 = 1.30x; cached share drop 1.00pp; values +1.83pp; same-window replay also close (-0.65pp)",
+      "ceilingYuan": 5.36,
+      "listPriceYuan": 3.22786272
+    }
+  ],
+  "freshnessGate": {
+    "policy": {
+      "maxBaselineAgeDays": 14,
+      "maxCompletionDriftTokens": 10,
+      "ledger": "eval/baseline/bird-freshness.json"
+    },
+    "refusals": [
+      "stale-baseline",
+      "baseline artifact has no valid generatedAt timestamp",
+      "challenger artifact has no valid generatedAt timestamp",
+      "model-mismatch",
+      "served-model-drift",
+      "stale-completion-baseline",
+      "completion-ledger-mismatch",
+      "freshness-ledger-arm-mismatch",
+      "freshness-ledger-unreadable",
+      "freshness-baseline-run-unknown",
+      "freshness-ledger-duplicate-run",
+      "freshness-ledger-model-mismatch",
+      "freshness-ledger-model-unverified",
+      "freshness-ledger-served-mismatch",
+      "freshness-ledger-served-unverified"
+    ],
+    "probe": "readings/419/ledger-gate-probe-419.json",
+    "probeResult": {
+      "canonicalPair": "unreadable (stale-baseline 22.9 days; stale-completion-baseline 134 vs 228 drift 94)",
+      "freshPair": "readable (drift 1 token; bars evaluated)",
+      "noRunBaseline": "unreadable (freshness-baseline-run-unknown)",
+      "ledgerIdentity": "unreadable (model mismatch on both sides; served mismatch on both sides; duplicate run refused; spend-ledger arm/served refusals)",
+      "ledgerArm": "unreadable (freshness-ledger-unreadable: ledger must name the arm it tracks for missing, numeric or empty arm); clean pair readable with drift 1 token"
+    },
+    "ledgerAudit": "readings/419/freshness-ledger-audit-419.json (freshness: ok; 3 readings, latest 49772626932 by date, spend basis 49772626932, tolerance 1.58pp)",
+    "gate": "gate:freshness runs --self-test and the ledger audit in gate:all and the CI quality job",
+    "ledgerGates": "spend ledger row validation (ledger-row-unreadable; real row priced ¥10.72 from run 49772626932); shipment decision record validation (real ledger 1 decision ships; malformed rows refused by name)"
+  },
+  "freshnessLedgerAudit": {
+    "reading": "readings/419/freshness-ledger-audit-419.json",
+    "sha256": "2a100797b8a565377c70bbd68689620d5e74ca0f2181bf67710098b97d72e241",
+    "orderingRule": "latest by parsed date, undated older than dated, file order breaks ties (same as verdict gate)",
+    "latestRun": "49772626932",
+    "spendBasisRun": "49772626932",
+    "drift": "134 -> 229 -> 228",
+    "promptTokensStable": true,
+    "bugFixed": "round-416 freshness.ts picked the last array row as latest; an out-of-order ledger made spend-basis checking name the wrong run while the verdict gate named the dated newest"
+  },
+  "closedLeversAudit": {
+    "reading": "readings/419/closed-levers-419.json",
+    "sha256": "99b88ce251af997e72ea725f68519ab4729adcff71b6eb69160b1273506a4b49",
+    "total": 27,
+    "byDomain": {
+      "text2sql": 18,
+      "text2sparql": 5,
+      "text2cypher": 2,
+      "text2viz": 2
+    },
+    "duplicateIds": 0,
+    "duplicateAliases": 0,
+    "aliasIdCollisions": 0,
+    "note": "round 419 re-audited the registry with tools/check-closed-levers.mjs normalizeName: 27 unique ids (text2sql 18, text2sparql 5, text2cypher 2, text2viz 2), 0 duplicate ids, 0 duplicate aliases, 0 alias/id collisions; unchanged from round 418"
+  },
+  "candidateScreening": {
+    "mechanismReading": "readings/419/mechanism-screening-419.json",
+    "scored": 1532,
+    "passed": 997,
+    "failures": 535,
+    "buckets": {
+      "table-set": 162,
+      "predicate": 288,
+      "aggregate": 30,
+      "grain": 5,
+      "projection": 39,
+      "window": 5,
+      "same-statement": 3,
+      "other": 3,
+      "empty": 0
+    },
+    "surveyed": 9,
+    "admissible": 0,
+    "decision": "no-new-arm",
+    "prearmRegister": {
+      "candidates": 6,
+      "ready": 0,
+      "dispatchable": 0,
+      "decision": "no-dispatch"
+    }
+  },
+  "ledgerGates": {
+    "probe": "readings/419/ledger-gate-probe-419.json",
+    "spend": {
+      "refusal": "ledger-row-unreadable",
+      "realRow": "ok, ¥0.0023 a case × 3068 ×1.5 = ¥10.72 from run 49772626932",
+      "malformed": [
+        "missing prompt",
+        "string completion",
+        "negative cached",
+        "cached above prompt",
+        "fractional cases",
+        "zero cases",
+        "empty arm",
+        "empty run",
+        "bad asOf",
+        "malformed served",
+        "non-object row"
+      ],
+      "recordedDate": "non-string generatedAt -> artifact-unattributed"
+    },
+    "ship": {
+      "realLedger": "1 decision, shipped-sql, no problems",
+      "refusals": [
+        "decision 0 is not an object",
+        "decision 0 names no run",
+        "names no incumbent/challenger arm",
+        "challenger arm is not a string",
+        "carries no paired counts"
+      ]
+    },
+    "freshness": {
+      "clean": "readable, drift 1 token",
+      "armMissing": "freshness-ledger-unreadable",
+      "armNumeric": "freshness-ledger-unreadable",
+      "armEmpty": "freshness-ledger-unreadable"
+    }
+  }
+}

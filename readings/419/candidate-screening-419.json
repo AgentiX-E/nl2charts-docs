@@ -1,0 +1,33 @@
+{
+  "round": 419,
+  "kind": "candidate-screening",
+  "inputs": [
+    "readings/419/mechanism-screening-419.json",
+    "readings/419/prearm-register-419.json",
+    "readings/419/closed-levers-419.json"
+  ],
+  "mechanism": {
+    "scored": 1532,
+    "passed": 997,
+    "failures": 535,
+    "surveyed": 9,
+    "admissible": 0,
+    "decision": "no-new-arm"
+  },
+  "prearm": {
+    "candidates": 6,
+    "ready": 0,
+    "dispatchable": 0,
+    "decision": "no-dispatch",
+    "statuses": {
+      "measured-closed": 2,
+      "blocked": 2,
+      "below-bar": 1,
+      "training-dependent": 1
+    }
+  },
+  "newCandidates": [],
+  "newRegistrations": [],
+  "ceilingRequests": [],
+  "note": "Round 419 re-screened training-free candidates with zero calls: the mechanism census over the frozen 997/1,532 reading is unchanged (535 failures, 9 mechanisms, 0 admissible, no-new-arm); the pre-arm register stays 6 candidates / 0 ready / 0 dispatchable. No new arm is pre-registered, no ceiling is requested and nothing is dispatched; the ledger gates of round 419 refuse malformed spend rows, malformed shipment decisions and an unbound freshness-ledger arm by name."
+}
