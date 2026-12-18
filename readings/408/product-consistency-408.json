@@ -1,0 +1,142 @@
+{
+  "round": 408,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518,
+    "schemaLines": 400
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "run": 49479122908
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "rules": ["count", "ranks", "corpus", "corpus2", "steps"],
+    "reasoningRules": ["count", "corpus", "corpus2"],
+    "f1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 36.54
+    }
+  },
+  "shippedSparql": {
+    "correct": 689,
+    "total": 1034,
+    "pct": 66.63,
+    "run": 48946348339
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:bird:tail",
+      "file": "eval/bird/tail.ts",
+      "readings": ["bird-tail-user-lead-407.json", "bird-tail-closing-first-407.json"],
+      "calls": 0,
+      "note": "candidate mode unchanged from round 407: prices tail-user-lead (ceiling 35.74 bill tokens/case, 11.27%) and tail-closing-first (51.31, 16.19%) with 1532/1532 transform verification"
+    },
+    {
+      "command": "bench:bird:tail-verdict",
+      "file": "eval/bird/tail-verdict.ts",
+      "reads": ["eval/bird/paired-verdict.ts"],
+      "calls": 0,
+      "note": "new zero-call verdict arithmetic for both candidates: paired 95% lower bound >= -1.0pp with exact McNemar, calls <= 1, prompt <= 1.00x (+1 token slack only for tail-closing-first), bill-bearing strictly < 1.00x, cached share drop <= 0.5pp, four failure shapes <= 1.0pp; returns confirm/close/unreadable; tested by test/bird-tail-verdict.test.ts (6 tests); no candidate dispatched"
+    }
+  ],
+  "productChanges": {
+    "packages": "none: no package source or prompt default changed in round 408",
+    "sharedEngine": "eval/bird/paired-verdict.ts extracted from card-verdict.ts; eval/bird/card-verdict.ts now a thin policy wrapper with identical frozen verdict (8 card-verdict tests including frozen equality pass)",
+    "tailVerdict": "eval/bird/tail-verdict.ts: TAIL_VERDICT_LEFT, TAIL_VERDICT_BARS, TAIL_PROMPT_SLACK_TOKENS, promptSlackTokens, judgeTail, describeTailVerdict, parseTailVerdictArgs, main; package.json bench:bird:tail-verdict",
+    "combination": "readings/408/tail-combination-408.json: disjoint sections add to 87.05 bill tokens/case (27.46% of 317), estimated bill 229.95 if the moved closing is cached (281.26 if not), remaining reducible user-lead 10.56; combined arm not registered (two levers would break the one-lever PAIRS invariant)",
+    "docs": "docs/benchmarks.md Round 408, docs/glossary.md (Paired verdict engine, Tail candidate verdict)",
+    "tests": "new test/bird-tail-verdict.test.ts (6 tests); test/bird-tail.test.ts gains the disjoint-ceiling additivity test (15 -> 16); card-verdict frozen reading unchanged; 476 files 12516 passed | 38 skipped"
+  },
+  "defaultsUnchanged": {
+    "BIRD_SCHEMA_LINES": 400,
+    "cardLines": 400,
+    "SHIPPED_CHART_CONSTRAINTS": ["count-group-color"],
+    "DEFAULT_RULES": ["count", "ranks", "corpus", "corpus2", "steps"],
+    "REASONING_RULES": ["count", "corpus", "corpus2"]
+  },
+  "uxStatus": {
+    "claimsExceedGrafana": false,
+    "protocol": "eval/ux/parity.ts protocol version 2, multi-run ledger, claim gate none",
+    "referenceArmCollected": false,
+    "comparison": "not-comparable (reference-arm-absent)",
+    "accuracyCurrent": {
+      "ux-orders": "94.45% +/- 3.93 (3 runs)",
+      "ux-tickets": "100% +/- 0 (3 runs)"
+    },
+    "combined": "61/63 = 96.83%",
+    "archiveAudit": "re-run in round 408 with no drift: 16 receipts (12 arm, 4 multi; 8 v1 + 8 v2) and 6 live readings (63 questions) pass under their own protocol version; v1 refused by current v2; v2 accepted; 63/63 v1 live verdicts match judgeAnswerV1; one v2 difference (t09-average-priority)"
+  },
+  "verdicts": {
+    "text2sql": "unchanged; shipped dev 65.93% (1,010/1,532) is not SOTA; AskData 83.40 test / 78.49 dev leads; two pending tail candidates stay undispatched and the verdict tool is ready for a one-command read after dispatch",
+    "text2sparql": "unchanged; SchemaForge not comparable; no new arm",
+    "text2cypher": "unchanged; CypherGuard 0.933 PSJS closed, no new arm",
+    "text2viz": "unchanged; Step-NL2VIS 81.50 training-dependent; training-free gap 2.88pp to Qwen3-235B-Step 78.62"
+  },
+  "totalClosedLevers": 25,
+  "closedByDomain": {
+    "text2sql": 16,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "pendingApproval": [
+    {
+      "arm": "tail-user-lead",
+      "lever": "userLeadOnly",
+      "ceilingBillTokensMean": 35.74,
+      "ceilingShareOfBillBearingPercent": 11.27,
+      "projectedYuan": 5.36,
+      "preregistration": "readings/407/bird-tail-user-lead-preregistration-407.json",
+      "dispatched": false
+    },
+    {
+      "arm": "tail-closing-first",
+      "lever": "closingFirst",
+      "ceilingBillTokensMean": 51.31,
+      "ceilingShareOfBillBearingPercent": 16.19,
+      "projectedYuan": 5.36,
+      "preregistration": "readings/407/bird-tail-closing-first-preregistration-407.json",
+      "dispatched": false
+    }
+  ],
+  "tailVerdict": {
+    "commands": "pnpm bench:bird:tail-verdict --artifact <candidate.json> --baseline <macsql.json> --right tail-user-lead|tail-closing-first --out <verdict.json>",
+    "left": "macsql-prompt",
+    "bars": {
+      "minLowerBoundPp": -1.0,
+      "maxCallsMean": 1,
+      "maxPromptRatio": 1.0,
+      "maxBillBearingRatio": 1.0,
+      "maxCachedShareDropPp": 0.5,
+      "maxShapeRegressionPp": 1.0
+    },
+    "promptSlackTokens": {
+      "tail-user-lead": 0,
+      "tail-closing-first": 1
+    },
+    "verdicts": {
+      "confirm": "second-confirming-dispatch",
+      "close": "close-lever",
+      "unreadable": "fix-artifact"
+    },
+    "sharedWithCard": "eval/bird/paired-verdict.ts; frozen card-lines-160 verdict reproduced unchanged"
+  },
+  "headline": "Zero-call round: shared paired-verdict engine extracted; tail-verdict tool judges either registered tail candidate in one command (confirm/close/unreadable) with per-candidate prompt slack; combination ceiling of the two disjoint sections is 87.05 bill tokens/case (27.46% of 317), estimated bill 229.95 if the moved closing is cached and 281.26 if not; combined arm left unregistered; UX archive audit re-run with no drift; 25 closed levers unique; defaults unchanged; npm unpublished.",
+  "consistent": true,
+  "charts": {
+    "text2sql": "charts/r401_text2sql_accuracy_cost.png",
+    "text2viz": "charts/r398_text2viz_accuracy_cost.png",
+    "text2cypher": "charts/r398_text2cypher_accuracy_cost.png",
+    "text2sparql": "charts/r398_text2sparql_accuracy_cost.png"
+  }
+}

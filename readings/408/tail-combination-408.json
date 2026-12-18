@@ -1,0 +1,137 @@
+{
+  "round": 408,
+  "kind": "tail-combination-ceiling",
+  "calls": 0,
+  "paidYuan": 0,
+  "source": {
+    "artifact": "readings/407/bird-tail-user-lead-407.json; readings/407/bird-tail-closing-first-407.json; readings/406/bird-tail-406.json",
+    "run": 44991167518,
+    "split": "dev",
+    "questions": 1532,
+    "note": "Recomputed zero-call from the shipped dev artifact with pnpm bench:bird:tail --arm macsql-prompt|tail-user-lead|tail-closing-first; the two candidate reports price disjoint sections of the same metered parent ledger."
+  },
+  "parent": {
+    "ledger": {
+      "promptMean": 3694,
+      "cachedMean": 3511,
+      "completionMean": 134,
+      "missMean": 183,
+      "billBearingMean": 317
+    },
+    "billBearingMean": 317,
+    "sections": {
+      "prefix": {
+        "tokensMean": 2013.31,
+        "billTokensMean": 0,
+        "shareOfBillBearingPercent": 0
+      },
+      "question": {
+        "tokensMean": 27.02,
+        "billTokensMean": 40.77,
+        "shareOfBillBearingPercent": 12.86
+      },
+      "evidence": {
+        "tokensMean": 29.56,
+        "billTokensMean": 44.62,
+        "shareOfBillBearingPercent": 14.08
+      },
+      "closing": {
+        "tokensMean": 34,
+        "billTokensMean": 51.31,
+        "shareOfBillBearingPercent": 16.19
+      },
+      "user-lead": {
+        "tokensMean": 7,
+        "billTokensMean": 10.56,
+        "shareOfBillBearingPercent": 3.33
+      },
+      "user-question": {
+        "tokensMean": 23.68,
+        "billTokensMean": 35.74,
+        "shareOfBillBearingPercent": 11.27
+      }
+    },
+    "estimates": {
+      "totalTokensMean": 2134.57,
+      "prefixTokensMean": 2013.31,
+      "tailTokensMean": 121.26,
+      "billableFixedTokensMean": 41,
+      "duplicateTokensMean": 23.68,
+      "reducibleTokensMean": 64.68,
+      "reducibleShareOfTailPercent": 53.34,
+      "reducibleCeilingBillTokensMean": 97.61,
+      "reducibleCeilingShareOfBillBearingPercent": 30.79
+    }
+  },
+  "candidates": {
+    "tail-user-lead": {
+      "lever": "userLeadOnly",
+      "section": "user-question",
+      "action": "removed",
+      "sectionTokensMean": 23.68,
+      "ceilingBillTokensMean": 35.74,
+      "ceilingShareOfBillBearingPercent": 11.27,
+      "estimatedBillBearingMean": 281.26,
+      "transformVerifiedQuestions": 1532,
+      "transformMismatches": 0
+    },
+    "tail-closing-first": {
+      "lever": "closingFirst",
+      "section": "closing",
+      "action": "moved-to-prefix",
+      "sectionTokensMean": 34,
+      "ceilingBillTokensMean": 51.31,
+      "ceilingShareOfBillBearingPercent": 16.19,
+      "estimatedBillBearingMean": 265.69,
+      "transformVerifiedQuestions": 1532,
+      "transformMismatches": 0
+    }
+  },
+  "combination": {
+    "sectionsDisjoint": true,
+    "ceilingBillTokensMean": 87.05,
+    "ceilingShareOfBillBearingPercent": 27.46,
+    "estimatedBillBearingMean": 229.95,
+    "estimatedShareOfParentBillPercent": 72.54,
+    "estimatedSavedShareOfParentBillPercent": 27.46,
+    "remainingReducibleCeilingBillTokensMean": 10.56,
+    "remainingReducibleSections": [
+      "user-lead"
+    ],
+    "remainingTailBill": {
+      "question": 40.77,
+      "evidence": 44.62,
+      "user-lead": 10.56
+    },
+    "estimatedTokens": {
+      "parentTotal": 2134.57,
+      "combinedTotal": 2110.89,
+      "parentPrefix": 2013.31,
+      "combinedPrefix": 2047.31,
+      "movedClosingIntoPrefix": 34,
+      "removedDuplicateQuestion": 23.68,
+      "parentTail": 121.26,
+      "combinedTail": 63.58,
+      "parentPrefixSharePercent": 94.32,
+      "combinedPrefixSharePercent": 96.99
+    },
+    "cacheBoundary": {
+      "assumption": "The ceiling assumes the moved closing text is served from the endpoint's prefix cache exactly as the parent prefix is; the artifact's metered cached tokens (3511 of 3694, 95.05%) were measured on the parent prompt.",
+      "ifClosingCached": "both levers realize their sections: estimated bill 229.95 (ceiling 87.05 tokens, 27.46% of the parent bill)",
+      "ifClosingNotCached": "only the duplicate question is removed: estimated bill 281.26 (ceiling 35.74 tokens, 11.27%)",
+      "combinedEstimateBand": {
+        "low": 229.95,
+        "high": 281.26
+      },
+      "cachedShareEffect": "userLeadOnly shrinks prompt with cached tokens held constant (cached share rises); closingFirst keeps prompt length and adds cacheable prefix text, so cached share can only rise or stay flat; the registered <=0.5pp drop bar is mechanically satisfied unless the endpoint serves less cache than on the parent.",
+      "note": "No provider call was made; the band is an estimator range, not a measurement."
+    },
+    "registration": {
+      "combinedArmRegistered": false,
+      "reason": "A combined arm would be two levers from macsql-prompt (userLeadOnly + closingFirst) and would break the one-lever PAIRS invariant in eval/bird/run.ts. It stays unregistered until each single-lever candidate has its own paired evidence; any combined arm requires its own pre-registration, bars and ceiling approval.",
+      "dispatched": false,
+      "defaultChanged": false
+    }
+  },
+  "conclusion": "The two candidates are disjoint sections of the same parent ledger, so their ceilings add: 35.74 + 51.31 = 87.05 bill-bearing tokens a case (27.46% of the 317-token bill), leaving an estimated bill of 229.95 if the moved closing is cached (281.26 if it is not) and only the 10.56-token fixed user lead among the reducible tail plus the per-question dynamic tail (question 40.77 + evidence 44.62). Nothing was dispatched or registered as a combined arm; both single-lever ceilings remain 5.36 yuan each and unapproved."
+}

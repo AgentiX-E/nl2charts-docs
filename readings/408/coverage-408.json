@@ -1,0 +1,164 @@
+{
+  "round": 408,
+  "main": {
+    "files": 476,
+    "tests": "12516 passed | 38 skipped",
+    "statements": {
+      "pct": 99.71,
+      "covered": 65054,
+      "total": 65240
+    },
+    "lines": {
+      "pct": 99.71,
+      "covered": 65054,
+      "total": 65240
+    },
+    "branches": {
+      "pct": 98.79,
+      "covered": 30524,
+      "total": 30896
+    },
+    "functions": {
+      "pct": 100,
+      "covered": 3837,
+      "total": 3837
+    }
+  },
+  "eval": {
+    "files": 279,
+    "lines": 99.71,
+    "statements": 99.71,
+    "functions": 100,
+    "branches": 98.79,
+    "modifiedFiles": {
+      "eval/bird/paired-verdict.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/bird/tail-verdict.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/bird/card-verdict.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/bird/tail.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/bird/run.ts": {
+        "lines": 99.63,
+        "statements": 99.63,
+        "functions": 100,
+        "branches": 96.22
+      }
+    },
+    "newTests": {
+      "tailVerdict": 6,
+      "tail": 16,
+      "note": "test/bird-tail-verdict.test.ts added (6 tests), test/bird-tail.test.ts grew 15 -> 16 with the disjoint-ceiling additivity test, 8 card-verdict tests including frozen equality unchanged; 475 -> 476 files, 12509 -> 12516 tests; eval ledger 277 -> 279 files with the two new files at 100/100/100/100"
+    }
+  },
+  "packages": {
+    "ai": {
+      "statements": 100,
+      "branches": 97.23,
+      "functions": 100,
+      "lines": 100
+    },
+    "chart": {
+      "statements": 100,
+      "branches": 99.92,
+      "functions": 100,
+      "lines": 100
+    },
+    "cli": {
+      "statements": 100,
+      "branches": 99.15,
+      "functions": 100,
+      "lines": 100
+    },
+    "core": {
+      "statements": 100,
+      "branches": 98.06,
+      "functions": 100,
+      "lines": 100
+    },
+    "devkit": {
+      "statements": 100,
+      "branches": 99.36,
+      "functions": 100,
+      "lines": 100
+    },
+    "mcp": {
+      "statements": 100,
+      "branches": 97.77,
+      "functions": 100,
+      "lines": 100
+    },
+    "node": {
+      "statements": 95.34,
+      "branches": 96.28,
+      "functions": 97.79,
+      "lines": 95.34
+    },
+    "openui": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100
+    },
+    "spec": {
+      "statements": 100,
+      "branches": 98.32,
+      "functions": 100,
+      "lines": 100
+    },
+    "studio": {
+      "statements": 100,
+      "branches": 95.68,
+      "functions": 100,
+      "lines": 100
+    }
+  },
+  "budget": {
+    "chartGzipBytes": 54295,
+    "chartBudgetBytes": 55000,
+    "aiGzipBytes": 184849,
+    "aiBudgetBytes": 185000,
+    "nodeGzipBytes": 51528,
+    "nodeBudgetBytes": 52000,
+    "coreGzipBytes": 42824,
+    "coreBudgetBytes": 43000,
+    "apiSymbols": 1007,
+    "apiPackages": 9,
+    "commands": {
+      "references": 341,
+      "documents": 96
+    },
+    "secretGuardFiles": 1223
+  },
+  "gate": {
+    "allExit": 0,
+    "packagesOver95": 10,
+    "evalFilesMeeting95": "279 of 279",
+    "closedLevers": "25/25",
+    "shipment": "shipped-sql",
+    "knowledge": "4/22/15/15",
+    "budget": "10 packages within budget",
+    "workerMembers": "77 modules / 0 skipped / 112 members",
+    "tailVerdictTests": 6,
+    "cardVerdictFrozen": "unchanged",
+    "uxArchiveAudit": "no drift, 16 receipts / 6 live readings / 63 questions",
+    "combinationCeiling": "87.05 bill tokens/case (27.46% of 317), estimated bill 229.95 if moved closing cached, 281.26 if not"
+  }
+}

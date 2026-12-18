@@ -1,0 +1,66 @@
+{
+  "round": 408,
+  "kind": "cost-audit",
+  "calls": 0,
+  "providerCalls": 0,
+  "paidYuan": 0,
+  "budgetApproved": false,
+  "ceilingYuan": 0,
+  "work": [
+    {
+      "item": "tail candidate verdict tool (eval/bird/tail-verdict.ts on shared eval/bird/paired-verdict.ts): three-bar arithmetic with per-candidate prompt slack, confirm/close/unreadable, CLI; TDD tests test/bird-tail-verdict.test.ts",
+      "calls": 0,
+      "paidYuan": 0,
+      "files": ["eval/bird/tail-verdict.ts", "eval/bird/paired-verdict.ts", "eval/bird/card-verdict.ts"]
+    },
+    {
+      "item": "combination ceiling zero-call review: disjoint sections add to 87.05 bill tokens/case (27.46%), estimated bill 229.95 if moved closing is cached (281.26 if not); no combined arm registered, no dispatch",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "tail-combination-408.json"
+    },
+    {
+      "item": "UX archive consistency re-run (16 receipts, 6 live readings, 63 questions) with no drift",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "ux-archive-consistency-408.json"
+    },
+    {
+      "item": "closed-levers de-duplication and product-consistency review",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "closed-levers-408.json"
+    },
+    {
+      "item": "coverage ledger update and full gate:all",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "coverage-408.json"
+    }
+  ],
+  "reducibleCeiling": {
+    "note": "The two candidates remain separate single-lever quotes of 35.74 and 51.31 bill tokens a case (11.27% and 16.19% of the 317-token bill); their disjoint sections add to an 87.05-token (27.46%) combined ceiling that is not a registered arm. No paid arm was dispatched in round 408."
+  },
+  "pendingApproval": [
+    {
+      "arm": "tail-user-lead",
+      "projectedYuan": 5.36,
+      "ceilingYuan": 5.36,
+      "dryRunCommand": "pnpm bench:spend --model deepseek-chat --limit 1532",
+      "preregistration": "readings/407/bird-tail-user-lead-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-closing-first",
+      "projectedYuan": 5.36,
+      "ceilingYuan": 5.36,
+      "dryRunCommand": "pnpm bench:spend --model deepseek-chat --limit 1532",
+      "preregistration": "readings/407/bird-tail-closing-first-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    }
+  ],
+  "rejectedOrClosed": [],
+  "note": "Round 408 spent nothing: every instrument, verdict test and review is zero-call, no paid branch was dispatched, and npm remains unpublished. The two pending ceilings total at most 10.72 yuan if both are approved and dispatched separately; neither is approved."
+}
