@@ -1,0 +1,151 @@
+{
+  "round": 406,
+  "main": {
+    "files": 475,
+    "tests": "12495 passed | 38 skipped",
+    "statements": {
+      "pct": 99.71,
+      "covered": 64766,
+      "total": 64952
+    },
+    "lines": {
+      "pct": 99.71,
+      "covered": 64766,
+      "total": 64952
+    },
+    "branches": {
+      "pct": 98.79,
+      "covered": 30407,
+      "total": 30779
+    },
+    "functions": {
+      "pct": 100,
+      "covered": 3824,
+      "total": 3824
+    }
+  },
+  "eval": {
+    "files": 277,
+    "lines": 99.71,
+    "statements": 99.71,
+    "functions": 100,
+    "branches": 98.79,
+    "modifiedFiles": {
+      "eval/bird/card-sweep.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 99.13
+      },
+      "eval/bird/tail.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/bird/cache.ts": {
+        "lines": 99.22,
+        "statements": 99.22,
+        "functions": 100,
+        "branches": 99.33
+      },
+      "eval/ux/parity.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 99.48
+      }
+    },
+    "newTests": {
+      "birdCardSweep": 15,
+      "birdTail": 9,
+      "uxParity": 30,
+      "note": "test/bird-card-sweep.test.ts grew to 15 tests, new test/bird-tail.test.ts adds 9 tests, test/ux-parity.test.ts grows 29 -> 30; 474 -> 475 files, 12482 -> 12495 tests; eval ledger 276 -> 277 files"
+    }
+  },
+  "packages": {
+    "ai": {
+      "statements": 100,
+      "branches": 97.22,
+      "functions": 100,
+      "lines": 100
+    },
+    "chart": {
+      "statements": 100,
+      "branches": 99.92,
+      "functions": 100,
+      "lines": 100
+    },
+    "cli": {
+      "statements": 100,
+      "branches": 99.15,
+      "functions": 100,
+      "lines": 100
+    },
+    "core": {
+      "statements": 100,
+      "branches": 98.06,
+      "functions": 100,
+      "lines": 100
+    },
+    "devkit": {
+      "statements": 100,
+      "branches": 99.36,
+      "functions": 100,
+      "lines": 100
+    },
+    "mcp": {
+      "statements": 100,
+      "branches": 97.77,
+      "functions": 100,
+      "lines": 100
+    },
+    "node": {
+      "statements": 95.34,
+      "branches": 96.28,
+      "functions": 97.79,
+      "lines": 95.34
+    },
+    "openui": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100
+    },
+    "spec": {
+      "statements": 100,
+      "branches": 98.32,
+      "functions": 100,
+      "lines": 100
+    },
+    "studio": {
+      "statements": 100,
+      "branches": 95.68,
+      "functions": 100,
+      "lines": 100
+    }
+  },
+  "budget": {
+    "chartGzipBytes": 54295,
+    "chartBudgetBytes": 55000,
+    "nodeGzipBytes": 51528,
+    "nodeBudgetBytes": 52000,
+    "apiSymbols": 1007,
+    "apiPackages": 9,
+    "commands": {
+      "references": 338,
+      "documents": 96
+    },
+    "secretGuardFiles": 1221
+  },
+  "gate": {
+    "allExit": 0,
+    "packagesOver95": 10,
+    "evalFilesMeeting95": "277 of 277",
+    "closedLevers": "25/25",
+    "shipment": "shipped-sql",
+    "knowledge": "4/22/15/15",
+    "budget": "10 packages within budget",
+    "workerMembers": "77 modules / 0 skipped / 112 members"
+  }
+}

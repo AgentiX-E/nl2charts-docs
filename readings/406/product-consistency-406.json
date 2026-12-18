@@ -1,0 +1,123 @@
+{
+  "round": 406,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518,
+    "schemaLines": 400
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "run": 49479122908
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "rules": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "reasoningRules": [
+      "count",
+      "corpus",
+      "corpus2"
+    ],
+    "f1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 36.54
+    }
+  },
+  "shippedSparql": {
+    "correct": 689,
+    "total": 1034,
+    "pct": 66.63,
+    "run": 48946348339
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:bird:card-sweep",
+      "file": "eval/bird/card-sweep.ts",
+      "reading": "bird-card-sweep-406.json",
+      "calls": 0,
+      "note": "now reports bill-bearing floor 0% and ceiling 9.99% with cached share 95.05% and cachedPrefixPresent; verdict states the card precedes the question so the floor applies"
+    },
+    {
+      "command": "bench:bird:tail",
+      "file": "eval/bird/tail.ts",
+      "reading": "bird-tail-406.json",
+      "calls": 0,
+      "note": "new zero-call instrument; 1,532 shipped cases: prefix 94.32% of estimated prompt tokens; fixed/duplicate tail 53.34% worth at most 97.61 bill-bearing tokens/case (30.79%)"
+    }
+  ],
+  "productChanges": {
+    "cardSweep": "eval/bird/card-sweep.ts corrects the bill model: shareOfBillBearingPercent replaced by floor/ceiling plus cachedSharePercent and cachedPrefixPresent; evaluation-only",
+    "tailAudit": "new evaluation instrument eval/bird/tail.ts; benchmark-only",
+    "cache": "eval/bird/cache.ts exposes cacheIdMessages (id-keyed renderer) shared by the tail audit; no prompt text changed",
+    "uxParity": "eval/ux/parity.ts validateArmReading/validateMultiRunReading accept an explicit protocolVersion for archive re-validation; default current version; comparisons unchanged",
+    "docs": "docs/benchmarks.md Round 406, docs/glossary.md updates (card width sweep, bill-bearing floor and ceiling, tail audit, protocol-version validation option), eval/bird/run.ts cardLines comment corrected",
+    "package": "bench:bird:tail script added"
+  },
+  "defaultsUnchanged": {
+    "BIRD_SCHEMA_LINES": 400,
+    "cardLines": 400,
+    "SHIPPED_CHART_CONSTRAINTS": [
+      "count-group-color"
+    ],
+    "DEFAULT_RULES": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "REASONING_RULES": [
+      "count",
+      "corpus",
+      "corpus2"
+    ]
+  },
+  "uxStatus": {
+    "claimsExceedGrafana": false,
+    "protocol": "eval/ux/parity.ts protocol version 2, multi-run ledger, claim gate none",
+    "referenceArmCollected": false,
+    "comparison": "not-comparable (reference-arm-absent)",
+    "accuracyCurrent": {
+      "ux-orders": "94.45% +/- 3.93 (3 runs)",
+      "ux-tickets": "100% +/- 0 (3 runs)"
+    },
+    "combined": "61/63 = 96.83%",
+    "archiveAudit": "16 receipts and 6 live readings (63 questions) pass under their own protocol version; v1 refused by current; 63/63 v1 live verdicts match judgeAnswerV1; one v2 difference (t09-average-priority)"
+  },
+  "verdicts": {
+    "text2sql": "unchanged; card-lines-160 retired; shipped dev 65.93% (1,010/1,532) is not SOTA; AskData 83.40 test / 78.49 dev leads",
+    "text2sparql": "unchanged; SchemaForge not comparable; no new arm",
+    "text2cypher": "unchanged; CypherGuard 0.933 PSJS closed, no new arm",
+    "text2viz": "unchanged; Step-NL2VIS 81.50 training-dependent; training-free gap 2.88pp to Qwen3-235B-Step 78.62"
+  },
+  "totalClosedLevers": 25,
+  "closedByDomain": {
+    "text2sql": 16,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "pendingApproval": [],
+  "headline": "Zero-call round: corrected the card-sweep bill model to floor 0% / ceiling 9.99% and froze the round-405 counterexample; added the tail audit showing 53.34% of the billable tail is fixed or duplicated text worth at most 97.61 bill-bearing tokens/case; made archived UX receipts re-validatable under their own protocol version; 25 closed levers unique, defaults unchanged, npm unpublished.",
+  "consistent": true,
+  "charts": {
+    "text2sql": "charts/r401_text2sql_accuracy_cost.png",
+    "text2viz": "charts/r398_text2viz_accuracy_cost.png",
+    "text2cypher": "charts/r398_text2cypher_accuracy_cost.png",
+    "text2sparql": "charts/r398_text2sparql_accuracy_cost.png"
+  }
+}

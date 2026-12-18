@@ -1,0 +1,16 @@
+{
+  "round": 406,
+  "total": 25,
+  "byDomain": {
+    "text2sql": 16,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "added": [],
+  "removed": [],
+  "duplicateIds": [],
+  "duplicateAliases": [],
+  "aliasIdCollisions": [],
+  "note": "Zero-call de-duplication review after card-lines-160 was retired in round 405: 25 unique ids, 0 duplicate ids, 0 duplicate aliases, 0 alias/id collisions; tools/check-closed-levers.mjs reports 25/25 registered with evidence and reason. No closed lever was re-dispatched."
+}

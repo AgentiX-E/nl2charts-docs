@@ -1,0 +1,50 @@
+{
+  "round": 406,
+  "kind": "cost-audit",
+  "calls": 0,
+  "providerCalls": 0,
+  "paidYuan": 0,
+  "budgetApproved": false,
+  "ceilingYuan": 0,
+  "work": [
+    {
+      "item": "card-sweep billing correction (floor 0% / ceiling 9.99%, frozen counterexample)",
+      "calls": 0,
+      "paidYuan": 0,
+      "file": "eval/bird/card-sweep.ts",
+      "reading": "bird-card-sweep-406.json"
+    },
+    {
+      "item": "tail audit instrument and shipped-prompt run (1,532 cases, zero model calls)",
+      "calls": 0,
+      "paidYuan": 0,
+      "file": "eval/bird/tail.ts",
+      "reading": "bird-tail-406.json"
+    },
+    {
+      "item": "UX archive re-validation under own protocol version (16 receipts, 6 live readings, 63 questions)",
+      "calls": 0,
+      "paidYuan": 0,
+      "file": "eval/ux/parity.ts",
+      "reading": "ux-archive-consistency-406.json"
+    },
+    {
+      "item": "closed-levers de-duplication and product-consistency review",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "closed-levers-406.json"
+    },
+    {
+      "item": "coverage ledger update and full gate:all",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "coverage-406.json"
+    }
+  ],
+  "reducibleCeiling": {
+    "note": "Tail audit prices a ceiling, not a spend: 53.34% of the estimated uncached tail is fixed or duplicated text after the question, worth at most 97.61 bill-bearing tokens a case (30.79% of 317); no arm was registered or dispatched in round 406."
+  },
+  "pendingApproval": [],
+  "rejectedOrClosed": [],
+  "note": "Round 406 spent nothing: every instrument is zero-call and no paid branch was dispatched; npm remains unpublished."
+}
