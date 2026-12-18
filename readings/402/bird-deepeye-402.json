@@ -1,0 +1,161 @@
+{
+  "round": 402,
+  "domain": "text2sql",
+  "split": "dev",
+  "questions": 1532,
+  "calls": 0,
+  "provenance": {
+    "predictions": "https://raw.githubusercontent.com/HKUSTDial/DeepEye-SQL/master/results/bird-dev/qwen3.6-27b.json",
+    "predictionsSha256": "0d073da4960180807abbfc15c93f7173dc42b805411a13843edbe5797457b27c",
+    "predictionsReadAt": "2026-12-18",
+    "frozenArtifact": "frozen bird-eval.json for run 49462063252 (arm macsql-prompt, 997/1,532)",
+    "oracle": "eval/bird/oracle.py SQLite result-set equality against eval/.cache/bird/dev/dev_20240627/dev_databases",
+    "tool": "pnpm bench:bird:deepeye (eval/bird/deepeye.ts)",
+    "note": "Zero model calls: released competitor predictions executed locally and joined against the frozen one-call artifact."
+  },
+  "claim": {
+    "source": "HKUSTDial/DeepEye-SQL README results table (updated 2026-07-10); arXiv:2510.17586v3",
+    "backbone": "Qwen3.6-27B",
+    "devEx": 74.5,
+    "testEx": 78.4,
+    "paperV3": {
+      "backbone": "Qwen3-Coder-30B-A3B-Instruct",
+      "devEx": 73.5,
+      "testEx": 75.07
+    },
+    "avgInputTokens": 23210,
+    "avgOutputTokens": 23160,
+    "avgLatencySec": 17.8,
+    "ablations": [
+      {
+        "module": "Semantic Value Retrieval",
+        "deltaPp": -2.1
+      },
+      {
+        "module": "Robust Schema Linking (direct + reversed + value-based + closure)",
+        "deltaPp": -1.7
+      },
+      {
+        "module": "Skeleton-based SQL Generation",
+        "deltaPp": -1.3
+      },
+      {
+        "module": "ICL-based SQL Generation",
+        "deltaPp": -2.5
+      },
+      {
+        "module": "Divide-and-Conquer-based SQL Generation",
+        "deltaPp": -1.2
+      },
+      {
+        "module": "Tool-Chain Testing & Revision (Syntax-Logic-Quality checkers)",
+        "deltaPp": -2.1
+      },
+      {
+        "module": "Confidence-aware Selection (execution-guided adjudication)",
+        "deltaPp": -0.8
+      }
+    ],
+    "frameworks": "4-stage SDLC pipeline: (1) intent scoping + semantic grounding (value retrieval via Qwen3-Embedding-0.6B/Chroma, direct + reversed + value-based schema linking with relation closure), (2) N-version generation (skeleton, ICL masked-retrieval, divide-and-conquer; config sampling budgets 4 each), (3) tool-chain checkers (syntax/join/order-by/time/select/max-min/null/result) with conditional LLM revision (sampling budget 5), (4) confidence-aware execution-clustered selection with conditional pairwise adjudication (top-2, 3 samples, score conf x win-rate). Released config shows per-subtask sampling budgets and an embedding endpoint; no cache discount or call count is reported."
+  },
+  "measured": {
+    "arm": "macsql-prompt",
+    "scored": 1532,
+    "oursCorrect": 997,
+    "deepEyeCorrect": 1141,
+    "bothCorrect": 944,
+    "deepEyeOnly": 197,
+    "oursOnly": 53,
+    "bothWrong": 338,
+    "predictionsMissing": 0,
+    "deepEyeOnlyBuckets": {
+      "empty": 0,
+      "same-statement": 3,
+      "table-set": 52,
+      "predicate": 108,
+      "aggregate": 20,
+      "grain": 0,
+      "projection": 12,
+      "window": 1,
+      "other": 1
+    },
+    "oursAccuracyPercent": 65.08,
+    "deepEyeAccuracyPercent": 74.48,
+    "claimedDevEx": 74.5,
+    "measuredVsClaimedPp": -0.02,
+    "cost": {
+      "deepEyeInputTokensPerCase": 23210,
+      "deepEyeOutputTokensPerCase": 23160,
+      "deepEyeLatencySec": 17.8,
+      "ourPromptTokensPerCase": 3694,
+      "ourBillBearingTokensPerCase": 317,
+      "promptMultiple": 6.28,
+      "billMultiple": 146.28,
+      "note": "DeepEye figures are the paper Table 11 per-query averages on BIRD dev (multi-stage, call count and cache not reported); ours are the canonical one-call reading (run 44991167518, 3,694 prompt / 3,511 cached / 134 completion)."
+    }
+  },
+  "derived": {
+    "overlapTotal": 1532,
+    "deepEyeOnlySharePct": 12.86,
+    "groundingShareOfDeepEyeOnlyPct": 81.22,
+    "deepEyeMinusOursPpFrozen": 9.4,
+    "deepEyeMinusOursCanonicalPp": 8.55,
+    "note": "ours 997/1,532 = 65.08% is the frozen artifact (run 49462063252) the overlap is computed on; the canonical freshness reading is 1,010/1,532 = 65.93% (run 44991167518). DeepEye measured 1,141/1,532 = 74.48%, matching the 74.5 claimed (rounding). Of DeepEye-only wins (ours wrong, DeepEye right) 160 of 197 (81.2%) are our predicate (108) or table-set (52) failures: the grounding axis, which the local value-block and schema-linking levers already own and price."
+  },
+  "modules": [
+    {
+      "id": "semantic-value-retrieval",
+      "paperName": "Semantic Value Retrieval",
+      "ablationPp": -2.1,
+      "status": "measured-closed",
+      "evidence": "value block samples-wide +2.02pp (p=0.0035) for +74.9% prompt; corpus-compound closed with no headroom beyond macsql-bird-os 1,020/1,532"
+    },
+    {
+      "id": "robust-schema-linking",
+      "paperName": "Robust Schema Linking (direct + reversed + value-based + closure)",
+      "ablationPp": -1.7,
+      "status": "measured-closed",
+      "evidence": "join-path-hint (SchemaGraphSQL) pre-registered and dispatched; join-path and table-set axes in closed-levers"
+    },
+    {
+      "id": "skeleton-generation",
+      "paperName": "Skeleton-based SQL Generation",
+      "ablationPp": -1.3,
+      "status": "measured-closed",
+      "evidence": "candidate-pool-width and selector-redesign closed (92-95% of ceiling over three selectors)"
+    },
+    {
+      "id": "icl-generation",
+      "paperName": "ICL-based SQL Generation",
+      "ablationPp": -2.5,
+      "status": "measured-closed",
+      "evidence": "askdata-demonstrations -0.46pp at 3.2x bill; synthetic-examples shipped in macsql-bird-os (1,020/1,532)"
+    },
+    {
+      "id": "divide-and-conquer-generation",
+      "paperName": "Divide-and-Conquer-based SQL Generation",
+      "ablationPp": -1.2,
+      "status": "measured-closed",
+      "evidence": "selector-redesign closed across three selectors; multi-candidate conversion stays at 92-95% of ceiling"
+    },
+    {
+      "id": "tool-chain-revision",
+      "paperName": "Tool-Chain Testing & Revision (Syntax-Logic-Quality checkers)",
+      "ablationPp": -2.1,
+      "status": "pre-registered",
+      "evidence": "macsql-prompt+repair is the registered one-repair-turn arm (1.63pp refusal market, bar >= +1.0pp, p < 0.05), not dispatched"
+    },
+    {
+      "id": "confidence-aware-selection",
+      "paperName": "Confidence-aware Selection (execution-guided adjudication)",
+      "ablationPp": -0.8,
+      "status": "measured-closed",
+      "evidence": "selector-redesign closed; execution-based selection needs multi-candidate pools whose width axis is closed"
+    }
+  ],
+  "verdict": {
+    "worthStudying": true,
+    "newArmPreRegistered": false,
+    "reasoning": "DeepEye-SQL is training-free and open-source; executing its released predictions reproduces 74.48% EX locally (+9.40pp over our frozen 65.08%). Its win is concentrated where its two largest grounding ablations point (predicate + table-set = 81.2% of DeepEye-only wins), and all six measured axes are already owned by local levers (value block +2.02pp closed by corpus ceiling; schema linking/join path closed; candidate pool/selection closed; ICL demonstrations closed; multi-candidate generation closed). The only open component, the checker/revision tool-chain (-2.1pp), is already pre-registered as one-repair-turn arm macsql-prompt+repair and has not been dispatched. The full pipeline costs 6.28x prompt tokens and 146.28x bill-bearing tokens per query with config sampling budgets far above one call a case, so it cannot be dispatched under the one-call shipped budget; no new arm is pre-registered and no paid call is requested."
+  }
+}

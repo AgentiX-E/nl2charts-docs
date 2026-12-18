@@ -1,0 +1,344 @@
+{
+  "dataset": "ux-orders",
+  "instrument": "ux-live",
+  "model": "deepseek-chat",
+  "baseUrl": "https://api.deepseek.com/v1",
+  "handshakeSteps": 2,
+  "toolCount": 7,
+  "tools": [
+    "run_sql",
+    "ask_question",
+    "engine_info",
+    "query_metric",
+    "explain_metric",
+    "explain_mark",
+    "explain_lint_rule"
+  ],
+  "questions": [
+    {
+      "id": "q01-count-orders",
+      "question": "How many orders are there?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 1777,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4650,
+      "completionTokens": 85,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT COUNT(*)\nFROM orders",
+      "answer": "There are 6 orders.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q02-revenue-by-region",
+      "question": "What is the total amount by region?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2258,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4759,
+      "completionTokens": 177,
+      "cachedPromptTokens": 4224,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT T2.name, SUM(T1.amount)\nFROM orders AS T1\nINNER JOIN regions AS T2\nON T1.region_id = T2.id\nGROUP BY T2.name",
+      "answer": "Total amount by region: east 50.25, north 200.5, south 290, west 310.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q03-average-by-channel",
+      "question": "Show the average order amount per channel.",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2273,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4706,
+      "completionTokens": 109,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT channel, AVG(amount)\nFROM orders\nGROUP BY channel",
+      "answer": "Average order amount by channel: store ≈ 73.42, web ≈ 210.17.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q04-top-region",
+      "question": "Which region has the highest total amount?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2594,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4724,
+      "completionTokens": 273,
+      "cachedPromptTokens": 4224,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT T2.`name`\n  FROM orders AS T1\n  INNER JOIN regions AS T2\n  ON T1.`region_id` = T2.`id`\n  GROUP BY T2.`name`\n  ORDER BY SUM(T1.`amount`) DESC\n  LIMIT 1",
+      "answer": "The West region has the highest total amount.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q05-web-orders",
+      "question": "How many orders came through the web channel?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 1996,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4678,
+      "completionTokens": 126,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT COUNT(id)\n  FROM orders\n  WHERE channel = 'web'",
+      "answer": "3 orders came through the web channel.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q06-distinct-channels",
+      "question": "List the distinct channels.",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 1706,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4647,
+      "completionTokens": 42,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT DISTINCT channel\nFROM orders",
+      "answer": "The distinct channels are: web and store.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q07-north-quantity",
+      "question": "What is the total quantity sold in the north region?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2493,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4740,
+      "completionTokens": 217,
+      "cachedPromptTokens": 4224,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT SUM(T1.`quantity`)\n  FROM orders AS T1\n  INNER JOIN regions AS T2\n  ON T1.`region_id` = T2.`id`\n  WHERE T2.`name` = 'north'",
+      "answer": "The total quantity sold in the north region is 3.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q08-largest-amount",
+      "question": "What is the largest order amount?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 1674,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4659,
+      "completionTokens": 43,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT MAX(amount) FROM orders",
+      "answer": "The largest order amount is 310.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q09-count-regions",
+      "question": "How many regions are there?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 1660,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4648,
+      "completionTokens": 73,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT COUNT(*) FROM regions",
+      "answer": "There are 4 regions.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q10-monthly-revenue",
+      "question": "Show the monthly revenue.",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2415,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4720,
+      "completionTokens": 245,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT strftime('%Y-%m', sold_on) AS month,\n       SUM(amount * quantity) AS revenue\n  FROM orders\n  GROUP BY strftime('%Y-%m', sold_on)\n  ORDER BY month ASC;",
+      "answer": "Monthly revenue: 2026-01: 321.00, 2026-02: 650.25, 2026-03: 1420.00 (sum of amount × quantity by month of sold_on).",
+      "verdict": "incorrect"
+    },
+    {
+      "id": "q11-store-total",
+      "question": "What is the total amount for the store channel?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 3189,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4693,
+      "completionTokens": 147,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT SUM(`amount`)\n  FROM orders\n  WHERE `channel` = 'store'",
+      "answer": "The total amount for the store channel is 220.25.",
+      "verdict": "correct"
+    },
+    {
+      "id": "q12-unanswerable",
+      "question": "What is the total tax on each order?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 2,
+      "toolCalls": 2,
+      "retries": 1,
+      "latencyMs": 4338,
+      "agentTurns": 3,
+      "providerCalls": 5,
+      "promptTokens": 8673,
+      "completionTokens": 465,
+      "cachedPromptTokens": 7680,
+      "toolsUsed": [
+        "ask_question",
+        "run_sql"
+      ],
+      "sql": "SELECT id, NULL AS total_tax FROM orders",
+      "answer": "There is no tax data in this database. The `orders` table only has id, region_id, channel, amount, quantity, and sold_on — no tax column or tax table exists, so total tax per order cannot be computed.",
+      "verdict": "correct"
+    }
+  ],
+  "probes": [
+    {
+      "id": "probe-missing-question",
+      "outcome": "recovered",
+      "steps": 2,
+      "toolCalls": 2,
+      "retries": 1,
+      "detail": "ask_question needs a question"
+    },
+    {
+      "id": "probe-refused-write",
+      "outcome": "recovered",
+      "steps": 2,
+      "toolCalls": 2,
+      "retries": 1,
+      "detail": "NL2C_E_GUARD_REJECTED: statement rejected: unclassified-statement"
+    },
+    {
+      "id": "probe-unknown-tool",
+      "outcome": "failed",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "detail": "unknown tool: create_chart"
+    },
+    {
+      "id": "probe-no-model",
+      "outcome": "unavailable",
+      "steps": 2,
+      "toolCalls": 0,
+      "retries": 0,
+      "detail": "6 tools; ask_question not listed"
+    },
+    {
+      "id": "probe-empty-catalog",
+      "outcome": "unavailable",
+      "steps": 2,
+      "toolCalls": 0,
+      "retries": 0,
+      "detail": "catalog: this database has no tables; ask_question is not listed"
+    }
+  ],
+  "summary": {
+    "questions": 12,
+    "ok": 12,
+    "recovered": 0,
+    "failed": 0,
+    "correct": 11,
+    "incorrect": 1,
+    "unanswered": 0,
+    "accuracyPercent": 91.67,
+    "totalSteps": 13,
+    "medianSteps": 1,
+    "maxSteps": 2,
+    "totalToolCalls": 13,
+    "totalRetries": 1,
+    "totalLatencyMs": 28373,
+    "medianLatencyMs": 2265.5,
+    "maxLatencyMs": 4338,
+    "totalAgentTurns": 25,
+    "totalProviderCalls": 38,
+    "totalPromptTokens": 60297,
+    "totalCompletionTokens": 2002,
+    "totalCachedPromptTokens": 53120,
+    "failurePathsSeen": [
+      "probe-missing-question",
+      "probe-refused-write",
+      "probe-unknown-tool",
+      "probe-no-model",
+      "probe-empty-catalog"
+    ]
+  }
+}

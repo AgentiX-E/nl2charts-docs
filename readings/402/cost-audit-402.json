@@ -1,0 +1,29 @@
+{
+  "round": 402,
+  "kind": "cost-audit",
+  "calls": 136,
+  "providerCalls": 136,
+  "paidYuan": 0.11426748,
+  "budgetApproved": true,
+  "ceilingYuan": 0.3,
+  "dispatches": [
+    {"workflow": "ux-live.yml", "run": 50215984960, "dataset": "ux-orders", "questions": 12, "model": "deepseek-chat", "promptTokens": 59610, "cachedPromptTokens": 52479, "completionTokens": 1723, "providerCalls": 38, "costYuan": 0.03014516, "result": "12/12 correct, 14 steps, 2 retries, median 1986.5ms, p95 3553ms"},
+    {"workflow": "ux-live.yml", "run": 50216150362, "dataset": "ux-orders", "questions": 12, "model": "deepseek-chat", "promptTokens": 60297, "cachedPromptTokens": 53120, "completionTokens": 2002, "providerCalls": 38, "costYuan": 0.0324948, "result": "11/12 correct, 13 steps, 1 retry, median 2265.5ms, p95 4338ms"},
+    {"workflow": "ux-live.yml", "run": 50216290473, "dataset": "ux-tickets", "questions": 9, "model": "deepseek-chat", "promptTokens": 45726, "cachedPromptTokens": 39808, "completionTokens": 1442, "providerCalls": 29, "costYuan": 0.02496432, "result": "9/9 correct, 10 steps, 1 retry, median 2526ms, p95 4187ms"},
+    {"workflow": "ux-live.yml", "run": 50216416672, "dataset": "ux-tickets", "questions": 9, "model": "deepseek-chat", "promptTokens": 49046, "cachedPromptTokens": 42880, "completionTokens": 1577, "providerCalls": 31, "costYuan": 0.0266632, "result": "8/9 correct (t09 refusal paraphrase judged incorrect under literal judge), 11 steps, 2 retries, median 2027ms, p95 6113ms"}
+  ],
+  "totalTokens": {"prompt": 214679, "cached": 188287, "completion": 6744},
+  "costFormula": "miss * 2 CNY/M + cached * 0.04 CNY/M + completion * 8 CNY/M (deepseek-chat list price read 2026-11-18)",
+  "combinedWithRound401": {"providerCalls": 201, "paidYuan": 0.1738898, "ceilingYuan": 0.3},
+  "spendGuardRefusals": [
+    {"model": "deepseek-reasoner", "code": "thinking-undocumented", "message": "thinking mode is 6.76x a case at the token tariff and requires --accept-thinking >= 28.8pp; the UX fixture's maximum possible accuracy gain is 8.33pp on orders and 0pp on tickets (9/9), so no declaration is truthful and no dispatch was made", "calls": 0},
+    {"model": "deepseek-v4-pro", "code": "retired", "message": "retired by evidence (-2.09pp at 45.5x price, run 45090651019); not reinstated", "calls": 0}
+  ],
+  "zeroCallItems": [
+    "DeepEye-SQL overlap study on frozen dev 1,532 predictions (executed locally, no model calls)",
+    "Text2Sparql / Text2Cypher mechanism prestudy (cited frozen ceilings, no calls)",
+    "card-lines-160 remains pre-registered with ceiling not approved (5.36 CNY quote, 0 calls)",
+    "coverage / closed-levers / security / product-consistency readings"
+  ],
+  "note": "Round 402 spent only on four ux-live repeats (136 provider calls, 214,679 prompt / 188,287 cached / 6,744 completion tokens = 0.11426748 CNY), within the 0.30 CNY ceiling. No benchmark arm was dispatched; no competitor test was re-run; npm unpublished."
+}

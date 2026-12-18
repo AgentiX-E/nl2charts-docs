@@ -1,0 +1,121 @@
+{
+  "round": 402,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "run": 49479122908,
+    "clauseNormaliser": true
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "f1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 36.54
+    }
+  },
+  "shippedSparql": {
+    "correct": 689,
+    "total": 1034,
+    "pct": 66.63,
+    "run": 48946348339
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:bird:deepeye",
+      "file": "eval/bird/deepeye.ts",
+      "reading": "bird-deepeye-402.json",
+      "calls": 0,
+      "note": "scores released DeepEye-SQL dev predictions (1,141/1,532 = 74.48% locally judged) against the frozen one-call artifact: both 944, DeepEye-only 197 (160 grounding), ours-only 53, both wrong 338; cost 23,210+23,160 tokens/query vs our 3,694/317"
+    },
+    {
+      "command": "bench:ux:parity --from-arms",
+      "file": "eval/ux/parity.ts",
+      "reading": "ux-parity-multi-orders-402.json / ux-parity-multi-tickets-402.json",
+      "calls": "0 offline for aggregation / 136 live provider calls via four ux-live dispatches",
+      "note": "aggregateArms folds single-run receipts into multi-run readings (mean/min/max/stdDev); both arms filed at 3 runs, validated, claim none"
+    },
+    {
+      "command": "bench:spend",
+      "file": "eval/bird/spend.ts",
+      "reading": "cost-audit-402.json",
+      "calls": 0,
+      "note": "deepseek-reasoner refused (thinking-undocumented, needs >=28.8pp, fixture ceiling 8.33pp); deepseek-v4-pro retired; card-lines-160 quote 5.36 CNY still unapproved"
+    }
+  ],
+  "productChanges": {
+    "uxParityMultiRun": "aggregateArms, validateMultiRunReading, compareMultiRun, describeMultiRun and CLI --from-arms; multi-run readings inherit the same claim gate (none, runs>=3 and reference arm required); no shipped default change",
+    "birdDeepEye": "zero-call overlap scorer for released DeepEye predictions with four-cell overlap, SQL-shape buckets, cost multiples and a seven-module ledger; benchmark-only tool",
+    "package": "bench:bird:deepeye script added",
+    "shippedDefaults": "unchanged (DEFAULT_RULES, REASONING_RULES, SHIPPED_CHART_CONSTRAINTS, card width 40/400, no arm dispatch)"
+  },
+  "uxStatus": {
+    "claimsExceedGrafana": false,
+    "protocol": "eval/ux/parity.ts six-metric ledger with multi-run aggregation, fingerprint digests, validated receipts, claim gate none",
+    "referenceArmCollected": false,
+    "comparison": "not-comparable (reference-arm-absent)",
+    "runsPerArm": 3,
+    "multiRunArms": {
+      "ux-orders": {
+        "runs": 3,
+        "sourceRuns": [50213231865, 50215984960, 50216150362],
+        "accuracyMean": 94.45,
+        "accuracyStdDev": 3.93,
+        "accuracyRange": [91.67, 100],
+        "stepsMean": 13,
+        "retriesMean": 1,
+        "medianLatencyMean": 2170.67,
+        "p95LatencyMean": 3879,
+        "comparison": "not-comparable (reference-arm-absent)"
+      },
+      "ux-tickets": {
+        "runs": 3,
+        "sourceRuns": [50213234886, 50216290473, 50216416672],
+        "accuracyMean": 96.3,
+        "accuracyStdDev": 5.24,
+        "accuracyRange": [88.89, 100],
+        "stepsMean": 10.33,
+        "retriesMean": 1.33,
+        "medianLatencyMean": 2389,
+        "p95LatencyMean": 4835.67,
+        "comparison": "not-comparable (reference-arm-absent)"
+      }
+    },
+    "judgeFinding": "t09-average-priority valid refusal 'There's no numeric priority to average - tickets.priority is a TEXT label' judged incorrect by literal phrasing matcher; recorded as a protocol limitation, not rewritten; judge extension would need separate pre-registration",
+    "newSpendYuan": 0.11426748,
+    "combinedSixRunsYuan": 0.1738898
+  },
+  "verdicts": {
+    "text2sql": "DeepEye-SQL overlap measured at zero calls: our one-call arm 65.08% (frozen run 49462063252 997/1,532) vs DeepEye 74.48% (1,141/1,532, -0.02pp vs 74.5 claim); 81.22% of DeepEye-only wins are grounding failures; cost 6.28x prompt / 146.28x bill-bearing; 6 of 7 modules shipped or closed, the only open one (tool-chain revision, -2.1pp) is already pre-registered as macsql-prompt+repair; no new arm, no spend",
+    "text2sparql": "SchemaForge prestudy at zero calls: counterfactual verifier needs >=3 perturbed checks per candidate, unreachable in a two-call budget; residual failures share gold structural vector; deterministic rewrite ceilings below 11-net-win bar; no preregistration",
+    "text2cypher": "CypherGuard prestudy at zero calls: all open candidate ceilings <=7 net wins (best distinct-add 7) vs 24-net-win bar; no public code release; multi-call correction loop needs its own pre-registered ceiling; no preregistration",
+    "text2viz": "nvBench2 standings unchanged: Step-NL2VIS 81.50 F1@3 top; ours best arm 36.54; strong/weak contrast already measured; no new arm"
+  },
+  "totalClosedLevers": 24,
+  "closedByDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "evalLedgerFiles": 271,
+  "headline": "UX end-to-end arm reaches 3-run minimum on both datasets (orders 94.45% +/- 3.93, tickets 96.30% +/- 5.24; claim none, reference arm absent; 0.1143 CNY this round); DeepEye-SQL scored at zero calls (74.48%, overlap 197 vs 53, 81% of its wins are grounding failures, 146x bill cost); two domain prestudies close with no arm; 12,443 tests pass, 271 eval files all >=95%.",
+  "consistent": true,
+  "charts": {
+    "text2sql": "charts/r401_text2sql_accuracy_cost.png",
+    "text2viz": "charts/r398_text2viz_accuracy_cost.png",
+    "text2cypher": "charts/r398_text2cypher_accuracy_cost.png",
+    "text2sparql": "charts/r398_text2sparql_accuracy_cost.png"
+  }
+}

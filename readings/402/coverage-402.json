@@ -1,0 +1,140 @@
+{
+  "round": 402,
+  "main": {
+    "files": 468,
+    "tests": "12443 passed | 38 skipped",
+    "statements": {
+      "pct": 99.7,
+      "covered": 63519,
+      "total": 63705
+    },
+    "lines": {
+      "pct": 99.7,
+      "covered": 63519,
+      "total": 63705
+    },
+    "branches": {
+      "pct": 98.76,
+      "covered": 29930,
+      "total": 30303
+    },
+    "functions": {
+      "pct": 100,
+      "covered": 3766,
+      "total": 3766
+    },
+    "ciCoveragePercent": 100
+  },
+  "eval": {
+    "files": 271,
+    "lines": 99.7,
+    "statements": 99.7,
+    "functions": 100,
+    "branches": 98.76,
+    "newFiles": {
+      "eval/bird/deepeye.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 97.93
+      },
+      "eval/ux/parity.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 99.46
+      }
+    },
+    "newTests": {
+      "uxParity": 28,
+      "birdDeepEye": 8,
+      "note": "ux-parity +7 tests (aggregateArms, validateMultiRunReading, compareMultiRun, --from-arms CLI round trip, flag parsing, describeParity comparable lines; 21 -> 28); new test/bird-deepeye.test.ts with 8 tests"
+    },
+    "fileCount": 271
+  },
+  "packages": {
+    "ai": {
+      "statements": 100,
+      "branches": 97.22,
+      "functions": 100,
+      "lines": 100
+    },
+    "chart": {
+      "statements": 100,
+      "branches": 99.92,
+      "functions": 100,
+      "lines": 100
+    },
+    "cli": {
+      "statements": 100,
+      "branches": 99.15,
+      "functions": 100,
+      "lines": 100
+    },
+    "core": {
+      "statements": 100,
+      "branches": 98.06,
+      "functions": 100,
+      "lines": 100
+    },
+    "devkit": {
+      "statements": 100,
+      "branches": 99.36,
+      "functions": 100,
+      "lines": 100
+    },
+    "mcp": {
+      "statements": 100,
+      "branches": 97.77,
+      "functions": 100,
+      "lines": 100
+    },
+    "node": {
+      "statements": 95.34,
+      "branches": 96.28,
+      "functions": 97.79,
+      "lines": 95.34
+    },
+    "openui": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100
+    },
+    "spec": {
+      "statements": 100,
+      "branches": 98.32,
+      "functions": 100,
+      "lines": 100
+    },
+    "studio": {
+      "statements": 100,
+      "branches": 95.68,
+      "functions": 100,
+      "lines": 100
+    }
+  },
+  "budget": {
+    "chartGzipBytes": 54295,
+    "chartBudgetBytes": 55000,
+    "nodeGzipBytes": 51528,
+    "nodeBudgetBytes": 52000,
+    "apiSymbols": 1007,
+    "apiPackages": 9,
+    "commands": {
+      "references": 325,
+      "documents": 96
+    },
+    "secretGuardFiles": 1207
+  },
+  "gate": {
+    "allExit": 0,
+    "packagesOver95": 10,
+    "evalFilesMeeting95": "271 of 271",
+    "closedLevers": "24/24",
+    "shipment": "shipped-sql",
+    "knowledge": "4/22/15/15",
+    "budget": "10 packages within budget",
+    "workerMembers": "77 modules / 0 skipped / 112 members"
+  }
+}

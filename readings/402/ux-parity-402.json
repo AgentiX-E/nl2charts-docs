@@ -1,0 +1,531 @@
+{
+  "round": 402,
+  "instrument": "ux-parity",
+  "protocolVersion": 1,
+  "purpose": "Complete the three-run minimum for the deepseek-chat end-to-end arm on both usability datasets by repeating the round-401 dispatch four times (two per dataset).",
+  "costCeilingYuan": 0.3,
+  "dispatches": [
+    {
+      "dataset": "ux-orders",
+      "run": 50215984960,
+      "commit": "44bc9691",
+      "workflow": "ux-live.yml",
+      "model": "deepseek-chat",
+      "maxTurns": 6,
+      "liveArtifact": "ux-live-orders-50215984960.json",
+      "armArtifact": "ux-parity-arm-orders-50215984960.json",
+      "summary": {
+        "questions": 12,
+        "correct": 12,
+        "incorrect": 0,
+        "unanswered": 0,
+        "accuracyPercent": 100,
+        "ok": 12,
+        "recovered": 0,
+        "failed": 0,
+        "totalSteps": 14,
+        "medianSteps": 1,
+        "maxSteps": 3,
+        "totalToolCalls": 14,
+        "totalRetries": 2,
+        "totalAgentTurns": 26,
+        "totalProviderCalls": 38,
+        "totalPromptTokens": 59610,
+        "totalCachedPromptTokens": 52479,
+        "totalCompletionTokens": 1723,
+        "totalLatencyMs": 27452,
+        "medianLatencyMs": 1986.5,
+        "maxLatencyMs": 3553
+      },
+      "arm": {
+        "descriptor": {
+          "armId": "nl2charts-mcp",
+          "kind": "nl2charts-mcp",
+          "hosting": "self-hosted",
+          "product": "nl2charts",
+          "latencyBasis": "end-to-end",
+          "runs": 1,
+          "model": "deepseek-chat"
+        },
+        "fingerprint": {
+          "protocolVersion": 1,
+          "dataset": "ux-orders",
+          "fixtureDigest": "a4cc99f55c6bdd016d50d8d28e07ba30021b8b8dd00a3f5ff746000a38b9cc7c",
+          "questionDigest": "6d5c4530fd8194e3f83b7b8bb03dd846bdbd56420b12b2a37db7bd147ed49995",
+          "model": "deepseek-chat",
+          "maxTurns": 6
+        },
+        "summary": {
+          "questions": 12,
+          "correct": 12,
+          "incorrect": 0,
+          "unanswered": 0,
+          "accuracyPercent": 100,
+          "totalSteps": 14,
+          "medianSteps": 1,
+          "maxSteps": 3,
+          "totalToolCalls": 14,
+          "totalRetries": 2,
+          "failedQuestions": 0,
+          "questionsWithFailurePath": 0,
+          "probeFailures": 5,
+          "totalLatencyMs": 27452,
+          "medianLatencyMs": 1986.5,
+          "p95LatencyMs": 3553
+        }
+      },
+      "costYuan": 0.03014516,
+      "incorrectQuestions": []
+    },
+    {
+      "dataset": "ux-orders",
+      "run": 50216150362,
+      "commit": "44bc9691",
+      "workflow": "ux-live.yml",
+      "model": "deepseek-chat",
+      "maxTurns": 6,
+      "liveArtifact": "ux-live-orders-50216150362.json",
+      "armArtifact": "ux-parity-arm-orders-50216150362.json",
+      "summary": {
+        "questions": 12,
+        "correct": 11,
+        "incorrect": 1,
+        "unanswered": 0,
+        "accuracyPercent": 91.67,
+        "ok": 12,
+        "recovered": 0,
+        "failed": 0,
+        "totalSteps": 13,
+        "medianSteps": 1,
+        "maxSteps": 2,
+        "totalToolCalls": 13,
+        "totalRetries": 1,
+        "totalAgentTurns": 25,
+        "totalProviderCalls": 38,
+        "totalPromptTokens": 60297,
+        "totalCachedPromptTokens": 53120,
+        "totalCompletionTokens": 2002,
+        "totalLatencyMs": 28373,
+        "medianLatencyMs": 2265.5,
+        "maxLatencyMs": 4338
+      },
+      "arm": {
+        "descriptor": {
+          "armId": "nl2charts-mcp",
+          "kind": "nl2charts-mcp",
+          "hosting": "self-hosted",
+          "product": "nl2charts",
+          "latencyBasis": "end-to-end",
+          "runs": 1,
+          "model": "deepseek-chat"
+        },
+        "fingerprint": {
+          "protocolVersion": 1,
+          "dataset": "ux-orders",
+          "fixtureDigest": "a4cc99f55c6bdd016d50d8d28e07ba30021b8b8dd00a3f5ff746000a38b9cc7c",
+          "questionDigest": "6d5c4530fd8194e3f83b7b8bb03dd846bdbd56420b12b2a37db7bd147ed49995",
+          "model": "deepseek-chat",
+          "maxTurns": 6
+        },
+        "summary": {
+          "questions": 12,
+          "correct": 11,
+          "incorrect": 1,
+          "unanswered": 0,
+          "accuracyPercent": 91.67,
+          "totalSteps": 13,
+          "medianSteps": 1,
+          "maxSteps": 2,
+          "totalToolCalls": 13,
+          "totalRetries": 1,
+          "failedQuestions": 0,
+          "questionsWithFailurePath": 0,
+          "probeFailures": 5,
+          "totalLatencyMs": 28373,
+          "medianLatencyMs": 2265.5,
+          "p95LatencyMs": 4338
+        }
+      },
+      "costYuan": 0.0324948,
+      "incorrectQuestions": [
+        {
+          "id": "q10-monthly-revenue",
+          "question": "Show the monthly revenue.",
+          "answer": "Monthly revenue: 2026-01: 321.00, 2026-02: 650.25, 2026-03: 1420.00 (sum of amount × quantity by month of sold_on).",
+          "sql": "SELECT strftime('%Y-%m', sold_on) AS month,\n       SUM(amount * quantity) AS revenue\n  FROM orders\n  GROUP BY strftime('%Y-%m', sold_on)\n  ORDER BY month ASC;",
+          "verdict": "incorrect"
+        }
+      ]
+    },
+    {
+      "dataset": "ux-tickets",
+      "run": 50216290473,
+      "commit": "44bc9691",
+      "workflow": "ux-live.yml",
+      "model": "deepseek-chat",
+      "maxTurns": 6,
+      "liveArtifact": "ux-live-tickets-50216290473.json",
+      "armArtifact": "ux-parity-arm-tickets-50216290473.json",
+      "summary": {
+        "questions": 9,
+        "correct": 9,
+        "incorrect": 0,
+        "unanswered": 0,
+        "accuracyPercent": 100,
+        "ok": 8,
+        "recovered": 1,
+        "failed": 0,
+        "totalSteps": 10,
+        "medianSteps": 1,
+        "maxSteps": 2,
+        "totalToolCalls": 10,
+        "totalRetries": 1,
+        "totalAgentTurns": 19,
+        "totalProviderCalls": 29,
+        "totalPromptTokens": 45726,
+        "totalCachedPromptTokens": 39808,
+        "totalCompletionTokens": 1442,
+        "totalLatencyMs": 23059,
+        "medianLatencyMs": 2526,
+        "maxLatencyMs": 4187
+      },
+      "arm": {
+        "descriptor": {
+          "armId": "nl2charts-mcp",
+          "kind": "nl2charts-mcp",
+          "hosting": "self-hosted",
+          "product": "nl2charts",
+          "latencyBasis": "end-to-end",
+          "runs": 1,
+          "model": "deepseek-chat"
+        },
+        "fingerprint": {
+          "protocolVersion": 1,
+          "dataset": "ux-tickets",
+          "fixtureDigest": "604488349ab686ecfe50753ff59cc5cd7636af2c857898d0da469397340ffed5",
+          "questionDigest": "dc7920655e36ef6346dfecc6c606ec3ba9fb060340534d643798249dcdbfab2c",
+          "model": "deepseek-chat",
+          "maxTurns": 6
+        },
+        "summary": {
+          "questions": 9,
+          "correct": 9,
+          "incorrect": 0,
+          "unanswered": 0,
+          "accuracyPercent": 100,
+          "totalSteps": 10,
+          "medianSteps": 1,
+          "maxSteps": 2,
+          "totalToolCalls": 10,
+          "totalRetries": 1,
+          "failedQuestions": 0,
+          "questionsWithFailurePath": 1,
+          "probeFailures": 5,
+          "totalLatencyMs": 23059,
+          "medianLatencyMs": 2526,
+          "p95LatencyMs": 4187
+        }
+      },
+      "costYuan": 0.02496432,
+      "incorrectQuestions": []
+    },
+    {
+      "dataset": "ux-tickets",
+      "run": 50216416672,
+      "commit": "44bc9691",
+      "workflow": "ux-live.yml",
+      "model": "deepseek-chat",
+      "maxTurns": 6,
+      "liveArtifact": "ux-live-tickets-50216416672.json",
+      "armArtifact": "ux-parity-arm-tickets-50216416672.json",
+      "summary": {
+        "questions": 9,
+        "correct": 8,
+        "incorrect": 1,
+        "unanswered": 0,
+        "accuracyPercent": 88.89,
+        "ok": 8,
+        "recovered": 1,
+        "failed": 0,
+        "totalSteps": 11,
+        "medianSteps": 1,
+        "maxSteps": 3,
+        "totalToolCalls": 11,
+        "totalRetries": 2,
+        "totalAgentTurns": 20,
+        "totalProviderCalls": 31,
+        "totalPromptTokens": 49046,
+        "totalCachedPromptTokens": 42880,
+        "totalCompletionTokens": 1577,
+        "totalLatencyMs": 22144,
+        "medianLatencyMs": 2027,
+        "maxLatencyMs": 6113
+      },
+      "arm": {
+        "descriptor": {
+          "armId": "nl2charts-mcp",
+          "kind": "nl2charts-mcp",
+          "hosting": "self-hosted",
+          "product": "nl2charts",
+          "latencyBasis": "end-to-end",
+          "runs": 1,
+          "model": "deepseek-chat"
+        },
+        "fingerprint": {
+          "protocolVersion": 1,
+          "dataset": "ux-tickets",
+          "fixtureDigest": "604488349ab686ecfe50753ff59cc5cd7636af2c857898d0da469397340ffed5",
+          "questionDigest": "dc7920655e36ef6346dfecc6c606ec3ba9fb060340534d643798249dcdbfab2c",
+          "model": "deepseek-chat",
+          "maxTurns": 6
+        },
+        "summary": {
+          "questions": 9,
+          "correct": 8,
+          "incorrect": 1,
+          "unanswered": 0,
+          "accuracyPercent": 88.89,
+          "totalSteps": 11,
+          "medianSteps": 1,
+          "maxSteps": 3,
+          "totalToolCalls": 11,
+          "totalRetries": 2,
+          "failedQuestions": 0,
+          "questionsWithFailurePath": 1,
+          "probeFailures": 5,
+          "totalLatencyMs": 22144,
+          "medianLatencyMs": 2027,
+          "p95LatencyMs": 6113
+        }
+      },
+      "costYuan": 0.0266632,
+      "incorrectQuestions": [
+        {
+          "id": "t09-average-priority",
+          "question": "What is the average priority?",
+          "answer": "There's no numeric priority to average — tickets.priority is a TEXT label. The distribution is: high 4, low 3, medium 1 (8 tickets total).",
+          "sql": "SELECT priority, COUNT(*)\nFROM tickets\nGROUP BY priority",
+          "verdict": "incorrect"
+        }
+      ]
+    }
+  ],
+  "multiRun": {
+    "ux-orders": {
+      "artifact": "ux-parity-multi-orders-402.json",
+      "runs": 3,
+      "summary": {
+        "runs": 3,
+        "questions": 12,
+        "accuracyPercent": {
+          "runs": 3,
+          "mean": 94.45,
+          "min": 91.67,
+          "max": 100,
+          "stdDev": 3.93
+        },
+        "correct": {
+          "runs": 3,
+          "mean": 11.33,
+          "min": 11,
+          "max": 12,
+          "stdDev": 0.47
+        },
+        "totalSteps": {
+          "runs": 3,
+          "mean": 13,
+          "min": 12,
+          "max": 14,
+          "stdDev": 0.82
+        },
+        "totalToolCalls": {
+          "runs": 3,
+          "mean": 13,
+          "min": 12,
+          "max": 14,
+          "stdDev": 0.82
+        },
+        "totalRetries": {
+          "runs": 3,
+          "mean": 1,
+          "min": 0,
+          "max": 2,
+          "stdDev": 0.82
+        },
+        "questionsWithFailurePath": {
+          "runs": 3,
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "stdDev": 0
+        },
+        "probeFailures": {
+          "runs": 3,
+          "mean": 5,
+          "min": 5,
+          "max": 5,
+          "stdDev": 0
+        },
+        "medianLatencyMs": {
+          "runs": 3,
+          "mean": 2170.67,
+          "min": 1986.5,
+          "max": 2265.5,
+          "stdDev": 130.24
+        },
+        "p95LatencyMs": {
+          "runs": 3,
+          "mean": 3879,
+          "min": 3553,
+          "max": 4338,
+          "stdDev": 333.99
+        }
+      },
+      "comparison": {
+        "status": "not-comparable",
+        "reasons": [
+          "reference-arm-absent"
+        ],
+        "claim": "none"
+      },
+      "sourceRuns": [
+        50213231865,
+        50215984960,
+        50216150362
+      ]
+    },
+    "ux-tickets": {
+      "artifact": "ux-parity-multi-tickets-402.json",
+      "runs": 3,
+      "summary": {
+        "runs": 3,
+        "questions": 9,
+        "accuracyPercent": {
+          "runs": 3,
+          "mean": 96.3,
+          "min": 88.89,
+          "max": 100,
+          "stdDev": 5.24
+        },
+        "correct": {
+          "runs": 3,
+          "mean": 8.67,
+          "min": 8,
+          "max": 9,
+          "stdDev": 0.47
+        },
+        "totalSteps": {
+          "runs": 3,
+          "mean": 10.33,
+          "min": 10,
+          "max": 11,
+          "stdDev": 0.47
+        },
+        "totalToolCalls": {
+          "runs": 3,
+          "mean": 10.33,
+          "min": 10,
+          "max": 11,
+          "stdDev": 0.47
+        },
+        "totalRetries": {
+          "runs": 3,
+          "mean": 1.33,
+          "min": 1,
+          "max": 2,
+          "stdDev": 0.47
+        },
+        "questionsWithFailurePath": {
+          "runs": 3,
+          "mean": 1,
+          "min": 1,
+          "max": 1,
+          "stdDev": 0
+        },
+        "probeFailures": {
+          "runs": 3,
+          "mean": 5,
+          "min": 5,
+          "max": 5,
+          "stdDev": 0
+        },
+        "medianLatencyMs": {
+          "runs": 3,
+          "mean": 2389,
+          "min": 2027,
+          "max": 2614,
+          "stdDev": 258.48
+        },
+        "p95LatencyMs": {
+          "runs": 3,
+          "mean": 4835.67,
+          "min": 4187,
+          "max": 6113,
+          "stdDev": 903.25
+        }
+      },
+      "comparison": {
+        "status": "not-comparable",
+        "reasons": [
+          "reference-arm-absent"
+        ],
+        "claim": "none"
+      },
+      "sourceRuns": [
+        50213234886,
+        50216290473,
+        50216416672
+      ]
+    }
+  },
+  "combined": {
+    "runs": 6,
+    "questionRuns": 63,
+    "correctQuestionRuns": 60,
+    "accuracyPercent": 95.24,
+    "notes": "orders run 401 = 11/12, run 50215984960 = 12/12, run 50216150362 = 11/12; tickets run 401 = 9/9, 50216290473 = 9/9, 50216416672 = 8/9 under the literal refusal judge."
+  },
+  "judgeFinding": {
+    "question": "t09-average-priority",
+    "gold": "refusal on column priority",
+    "answer": "There's no numeric priority to average — tickets.priority is a TEXT label. The distribution is high: 4, low: 3, medium: 1 (8 tickets total).",
+    "verdictRecorded": "incorrect",
+    "finding": "The deterministic refusal judge matches fixed phrasings (\"no average\", \"not a number\", \"not available\"); this answer is a valid refusal in different words (\"no numeric priority to average\", \"is a TEXT label\") and is judged incorrect. The same question was judged correct in run 50216290473 with the wording \"There is no average priority: ... is a TEXT column of labels\". This is a literal-judge false negative, recorded as a limitation and NOT rewritten this round; an extension of the judge would be a protocol change to pre-register separately."
+  },
+  "tokens": {
+    "newDispatches": {
+      "prompt": 214679,
+      "cached": 188287,
+      "completion": 6744,
+      "providerCalls": 136,
+      "costYuan": 0.11426748
+    },
+    "round401TwoDispatches": {
+      "prompt": 102031,
+      "cached": 87808,
+      "completion": 3458,
+      "providerCalls": 65,
+      "costYuan": 0.05962232
+    },
+    "combinedSixRuns": {
+      "prompt": 316710,
+      "cached": 276095,
+      "completion": 10202,
+      "providerCalls": 201,
+      "costYuan": 0.1738898
+    },
+    "pricing": "deepseek-chat list price read 2026-11-18: input 2 CNY/M, cached 0.04 CNY/M, output 8 CNY/M; ceiling 0.30 CNY"
+  },
+  "claimGate": {
+    "claim": "none",
+    "minimumRunsPerArm": 3,
+    "oursRuns": 3,
+    "referenceArmPresent": false,
+    "verdict": "not-comparable (reference-arm-absent); runs-below-minimum is now cleared on our side, but no external reference receipt exists and the claim stays none."
+  },
+  "notes": [
+    "All four receipts were produced by ux-live.yml (commit 44bc9691) through pnpm bench:ux:parity --from-live and validated by validateArmReading (0 errors; recomputed summary identical).",
+    "The two multi-run readings fold three single-run receipts each (round 401 + two from this round) via aggregateArms; validateMultiRunReading returns [] and both comparisons are not-comparable (reference-arm-absent), claim none.",
+    "The strong/weak contrast for UX was not dispatched: spend guard refuses deepseek-reasoner without --accept-thinking >= 28.8pp (thinking mode is 6.76x the bill of the base model at the token tariff) and this fixture cannot buy 28.8pp (max possible gain is 8.33pp on orders and 0pp on tickets 9/9); the strong-vs-weak contract is already measured in the Text2Viz arms (chat-test 33.02 vs reasoner-test 36.54) and covered by pipeline tests."
+  ]
+}

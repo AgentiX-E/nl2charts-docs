@@ -1,0 +1,33 @@
+{
+  "round": 402,
+  "domain": [
+    "text2sparql",
+    "text2cypher"
+  ],
+  "calls": 0,
+  "text2sparql": {
+    "task": "Spider4SPARQL dev, 1,034 questions, frozen vocabulary-arm answers (run 48946348339, 689/1,034 = 66.63%)",
+    "schemaforgeAlignment": "SchemaForge 64.18 EX is a 20-graph heterogeneous, 994-question routable test subset with gpt-oss-120b and a 5-agent pipeline (4.18 calls/question reported; counterfactual verifier ablation -3.65pp; no_graph_allocator -29.46pp); alignment verified not-comparable in round 400 (task, split, backbone, call budget differ).",
+    "twoCallBudgetCeiling": {
+      "argument": "A SchemaForge-style counterfactual verifier consumes at least three perturbed answer-set checks per candidate (round 400 alignment) and thus needs >= 3 model calls per question; under a 2-call budget only one conditional re-ask is possible, with no new database evidence beyond the first answer.",
+      "measuredCeilings": [
+        "Round 394 semantic census of 347 frozen failures: failures whose structural feature vector equals gold are content choices (entity/join/literal) invisible to any gold-free statement check; syntax axes are owned by closed levers.",
+        "Round 386 mechanism survey: five surveyed training-free mechanisms map to shipped facts, closed levers, or unavailable dependencies; no contract-backed prompt mechanism remained.",
+        "Closed levers join-retention / projection-rewrite / empty-rewrite / residual-rewrite / duplicates-rewrite: every deterministic rewrite ceiling below the 11-net-win bar (best 25 wins for the gold-reading oracle-join-insert, which uses gold)."
+      ],
+      "verdict": "no new arm; the counterfactual verifier is not reachable in 2 calls and its own ablation value (-3.65pp) is smaller than the reported framework gap, while the locally measured one-call residual is already mapped to closed levers. Zero calls, no pre-registration."
+    }
+  },
+  "text2cypher": {
+    "task": "CypherBench seven graphs, 2,348 questions, frozen post-clause answers 2,017/2,348 = 85.90% (PSJS 0.9032, executable 99.49%)",
+    "cypherguard": {
+      "reported": "CypherGuard 88.50 EX with gpt-5.4-mini (arXiv:2610.41755, 2026-10-30; +25.08pp over same-backbone zero-shot 63.42); no public code repository found (checked 2026-12-18). Gap 2.60pp is a reported-number comparison.",
+      "components": "structure-rule mining + database-grounded error correction; not released."
+    },
+    "ruleMiningCeiling": {
+      "measured": "Round 391 clause-residual census over the 331 post-normaliser failures: structure 217 (same edges 48, same edges and same projection 47, wider projection 5), constant 81, distinct 28, no-statement 2, case 2, edge-property 1. Candidate rewrite ceilings: case-recasing 2, distinct-add 7, edge-property-constraint 1, statement-recovery 2 (closed), question-conditioned-path-block 4 (closed). Maximum open ceiling 7 net wins vs the 24-net-win bar.",
+      "verdict": "No deterministic or automatic structural rule class clears the 24-net-win bar on the remaining 331 failures; the open ceilings are bounded by the shape census, so no rule-mining arm is pre-registered and no paid call is requested. A model-driven database-grounded correction loop would be multi-call and needs its own pre-registered ceiling before any dispatch."
+    }
+  },
+  "verdict": "No new arm pre-registered in either domain; both remain training-free prestudy only with zero calls and zero spend."
+}

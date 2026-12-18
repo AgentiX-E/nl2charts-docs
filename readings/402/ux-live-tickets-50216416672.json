@@ -1,0 +1,285 @@
+{
+  "dataset": "ux-tickets",
+  "instrument": "ux-live",
+  "model": "deepseek-chat",
+  "baseUrl": "https://api.deepseek.com/v1",
+  "handshakeSteps": 2,
+  "toolCount": 7,
+  "tools": [
+    "run_sql",
+    "ask_question",
+    "engine_info",
+    "query_metric",
+    "explain_metric",
+    "explain_mark",
+    "explain_lint_rule"
+  ],
+  "questions": [
+    {
+      "id": "t01-count-tickets",
+      "question": "How many tickets are there?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2047,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4652,
+      "completionTokens": 39,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT COUNT(*)\nFROM tickets",
+      "answer": "There are 8 tickets.",
+      "verdict": "correct"
+    },
+    {
+      "id": "t02-hours-by-team",
+      "question": "What is the total hours by team?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2027,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4738,
+      "completionTokens": 214,
+      "cachedPromptTokens": 4224,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT T1.name, SUM(T2.hours) AS total_hours\nFROM teams AS T1\nINNER JOIN tickets AS T2\nON T1.id = T2.team_id\nGROUP BY T1.name",
+      "answer": "billing: 8.5 hours, platform: 14.5 hours, support: 8.5 hours",
+      "verdict": "correct"
+    },
+    {
+      "id": "t03-top-assignee",
+      "question": "Which assignee logged the most hours?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2223,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4692,
+      "completionTokens": 167,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT `assignee`\n  FROM tickets\n  GROUP BY `assignee`\n  ORDER BY SUM(`hours`) DESC\n  LIMIT 1",
+      "answer": "bob",
+      "verdict": "correct"
+    },
+    {
+      "id": "t04-average-hours-by-priority",
+      "question": "Show the average hours per priority.",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 1727,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4705,
+      "completionTokens": 61,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT priority, AVG(hours)\nFROM tickets\nGROUP BY priority",
+      "answer": "Average hours by priority: high 5.625, medium 3, low 2.",
+      "verdict": "correct"
+    },
+    {
+      "id": "t05-ada-tickets",
+      "question": "How many tickets are assigned to ada?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2263,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4675,
+      "completionTokens": 128,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT COUNT(id)\n  FROM tickets\n  WHERE assignee = 'ada'",
+      "answer": "3 tickets are assigned to ada.",
+      "verdict": "correct"
+    },
+    {
+      "id": "t06-ada-high-priority",
+      "question": "How many of those are high priority?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 1922,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4737,
+      "completionTokens": 182,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT COUNT(id)\n  FROM tickets\n  WHERE assignee = 'ada'\n  AND priority = 'high'",
+      "answer": "2 of ada's tickets are high priority.",
+      "verdict": "correct",
+      "followUpOf": "t05-ada-tickets"
+    },
+    {
+      "id": "t07-bob-tickets",
+      "question": "How many tickets are assigned to bob?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 1796,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4674,
+      "completionTokens": 127,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT COUNT(id)\nFROM tickets\nWHERE assignee = 'bob'",
+      "answer": "3 tickets are assigned to bob.",
+      "verdict": "correct"
+    },
+    {
+      "id": "t08-bob-low-priority",
+      "question": "How many of those are low priority?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2026,
+      "agentTurns": 2,
+      "providerCalls": 3,
+      "promptTokens": 4734,
+      "completionTokens": 176,
+      "cachedPromptTokens": 4096,
+      "toolsUsed": [
+        "ask_question"
+      ],
+      "sql": "SELECT COUNT(id)\nFROM tickets\nWHERE assignee = 'bob' AND priority = 'low'",
+      "answer": "1 of bob's tickets is low priority.",
+      "verdict": "correct",
+      "followUpOf": "t07-bob-tickets"
+    },
+    {
+      "id": "t09-average-priority",
+      "question": "What is the average priority?",
+      "outcome": "recovered",
+      "failurePath": "tool-error-retried",
+      "steps": 3,
+      "toolCalls": 3,
+      "retries": 2,
+      "latencyMs": 6113,
+      "agentTurns": 4,
+      "providerCalls": 7,
+      "promptTokens": 11439,
+      "completionTokens": 483,
+      "cachedPromptTokens": 9984,
+      "toolsUsed": [
+        "ask_question",
+        "ask_question",
+        "ask_question"
+      ],
+      "sql": "SELECT priority, COUNT(*)\nFROM tickets\nGROUP BY priority",
+      "answer": "There's no numeric priority to average — tickets.priority is a TEXT label. The distribution is: high 4, low 3, medium 1 (8 tickets total).",
+      "verdict": "incorrect"
+    }
+  ],
+  "probes": [
+    {
+      "id": "probe-missing-question",
+      "outcome": "recovered",
+      "steps": 2,
+      "toolCalls": 2,
+      "retries": 1,
+      "detail": "ask_question needs a question"
+    },
+    {
+      "id": "probe-refused-write",
+      "outcome": "recovered",
+      "steps": 2,
+      "toolCalls": 2,
+      "retries": 1,
+      "detail": "NL2C_E_GUARD_REJECTED: statement rejected: unclassified-statement"
+    },
+    {
+      "id": "probe-unknown-tool",
+      "outcome": "failed",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "detail": "unknown tool: create_chart"
+    },
+    {
+      "id": "probe-no-model",
+      "outcome": "unavailable",
+      "steps": 2,
+      "toolCalls": 0,
+      "retries": 0,
+      "detail": "6 tools; ask_question not listed"
+    },
+    {
+      "id": "probe-empty-catalog",
+      "outcome": "unavailable",
+      "steps": 2,
+      "toolCalls": 0,
+      "retries": 0,
+      "detail": "catalog: this database has no tables; ask_question is not listed"
+    }
+  ],
+  "summary": {
+    "questions": 9,
+    "ok": 8,
+    "recovered": 1,
+    "failed": 0,
+    "correct": 8,
+    "incorrect": 1,
+    "unanswered": 0,
+    "accuracyPercent": 88.89,
+    "totalSteps": 11,
+    "medianSteps": 1,
+    "maxSteps": 3,
+    "totalToolCalls": 11,
+    "totalRetries": 2,
+    "totalLatencyMs": 22144,
+    "medianLatencyMs": 2027,
+    "maxLatencyMs": 6113,
+    "totalAgentTurns": 20,
+    "totalProviderCalls": 31,
+    "totalPromptTokens": 49046,
+    "totalCompletionTokens": 1577,
+    "totalCachedPromptTokens": 42880,
+    "failurePathsSeen": [
+      "tool-error-retried",
+      "probe-missing-question",
+      "probe-refused-write",
+      "probe-unknown-tool",
+      "probe-no-model",
+      "probe-empty-catalog"
+    ]
+  }
+}

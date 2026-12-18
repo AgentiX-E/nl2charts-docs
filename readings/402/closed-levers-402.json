@@ -1,0 +1,8 @@
+{
+  "round": 402,
+  "total": 24,
+  "byDomain": {"text2sql": 15, "text2sparql": 5, "text2cypher": 2, "text2viz": 2},
+  "opened": 0,
+  "closed": 0,
+  "note": "No new closed lever in round 402. card-lines-160 remains pre-registered (ceiling not approved); DeepEye-SQL overlap is a zero-call study that maps every measured component to an existing closed/shipped axis or the pre-registered repair arm; domain prestudy pre-registers no arm; UX multi-run is a usability receipt and changes no shipped default."
+}
