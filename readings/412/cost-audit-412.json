@@ -1,0 +1,83 @@
+{
+  "round": 412,
+  "kind": "cost-audit",
+  "calls": 0,
+  "providerCalls": 0,
+  "paidYuan": 0,
+  "budgetApproved": false,
+  "ceilingYuan": 0,
+  "work": [
+    {
+      "item": "single shipment manifest for four domains (tools/shipment-manifest.ts, 24 tests, gate:shipment-manifest in gate:all, eval/shipment-manifest.json generated): 4/4 agree, 0 refused; byte-level declaration/ledger digests; refusal on unconfirmed or gate-failing combinations",
+      "calls": 0,
+      "paidYuan": 0,
+      "files": [
+        "tools/shipment-manifest.ts",
+        "test/shipment-manifest.test.ts",
+        "eval/shipment-manifest.json",
+        "package.json"
+      ],
+      "reading": "product-consistency-412.json"
+    },
+    {
+      "item": "UX archive consistency re-run (16 receipts, 6 live readings / 63 questions, summary equals round 411)",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "ux-archive-consistency-412.json"
+    },
+    {
+      "item": "closed-levers de-duplication and review (25/25 unique, 0 duplicate ids/aliases/collisions)",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "closed-levers-412.json"
+    },
+    {
+      "item": "full gate:all (478 files, 12570 passed | 38 skipped; 10 packages within budget; 279/279 eval files >=95%; main 99.49/99.49/97.81/99.71; eval 99.71/99.71/100/98.79)",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "coverage-412.json"
+    },
+    {
+      "item": "external docs Round 412 + glossary terms; internal docs section; coverage receipt generated and --check verified",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "coverage-412.json"
+    }
+  ],
+  "reducibleCeiling": {
+    "note": "No paid arm was dispatched in round 412. The two single-lever tail ceilings remain separate quotes of 35.74 and 51.31 bill tokens a case at 5.36 yuan each (ceilingApproved false, dispatched false); the conditional two-lever combination (87.05 tokens, 27.46%) remains unregistered and dispatchable false, requiring both single levers confirmed twice and its own approval. The remaining 10.56-token user-lead ceiling is protocol-necessary."
+  },
+  "pendingApproval": [
+    {
+      "arm": "tail-user-lead",
+      "projectedYuan": 5.36,
+      "ceilingYuan": 5.36,
+      "dryRunCommand": "pnpm bench:spend --model deepseek-chat --limit 1532",
+      "preregistration": "readings/407/bird-tail-user-lead-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-closing-first",
+      "projectedYuan": 5.36,
+      "ceilingYuan": 5.36,
+      "dryRunCommand": "pnpm bench:spend --model deepseek-chat --limit 1532",
+      "preregistration": "readings/407/bird-tail-closing-first-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-user-lead-closing-first",
+      "projectedYuanPerDispatch": 5.36,
+      "maximumCeilingYuan": 10.72,
+      "conditional": true,
+      "preconditionsMet": false,
+      "registered": false,
+      "preregistration": "readings/409/bird-tail-combined-preregistration-409.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    }
+  ],
+  "rejectedOrClosed": [],
+  "note": "Round 412 spent nothing (0 model calls, 0 database calls, 0 yuan): the manifest tool, tests, audits and gates are all zero-call, no paid branch was dispatched, no default changed and npm remains unpublished. Both single-lever ceilings remain 5.36 yuan each (10.72 yuan combined at most) and unapproved."
+}
