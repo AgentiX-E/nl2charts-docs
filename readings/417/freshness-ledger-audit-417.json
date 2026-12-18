@@ -1,0 +1,74 @@
+{
+  "rows": [
+    {
+      "run": "44991167518",
+      "date": "2026-11-22",
+      "correct": 1010,
+      "total": 1532,
+      "accuracyPct": 65.92689295039165,
+      "deltaPp": 0,
+      "thresholdPp": 64.32010014528964,
+      "headroomPp": 1.6067928051020033,
+      "withinGate": true,
+      "billTokens": 317,
+      "billYuan": 0.00157844
+    },
+    {
+      "run": "49462063252",
+      "date": "2026-12-15",
+      "correct": 997,
+      "total": 1532,
+      "accuracyPct": 65.07832898172323,
+      "deltaPp": -0.8485639686684152,
+      "thresholdPp": 64.32010014528964,
+      "headroomPp": 0.7582288364335881,
+      "withinGate": true,
+      "billTokens": 412,
+      "billYuan": 0.0023384400000000002
+    },
+    {
+      "run": "49772626932",
+      "date": "2026-12-16",
+      "correct": 993,
+      "total": 1532,
+      "accuracyPct": 64.81723237597912,
+      "deltaPp": -1.1096605744125299,
+      "thresholdPp": 64.32010014528964,
+      "headroomPp": 0.49713223068947343,
+      "withinGate": true,
+      "billTokens": 411,
+      "billYuan": 0.00233044
+    }
+  ],
+  "canonical": {
+    "run": "44991167518",
+    "date": "2026-11-22",
+    "correct": 1010,
+    "total": 1532,
+    "tokens": {
+      "prompt": 3694,
+      "cached": 3511,
+      "completion": 134
+    }
+  },
+  "latest": {
+    "run": "49772626932",
+    "date": "2026-12-16",
+    "correct": 993,
+    "total": 1532,
+    "tokens": {
+      "prompt": 3694,
+      "cached": 3511,
+      "completion": 228
+    }
+  },
+  "tolerancePp": 1.5798998547103669,
+  "floorPp": 65.9,
+  "promptTokensStable": true,
+  "spend": {
+    "basisRun": "49772626932",
+    "perCaseYuan": 0.00233044,
+    "dispatchYuan": 10.72468488
+  },
+  "problems": []
+}

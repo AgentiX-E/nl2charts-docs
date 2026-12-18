@@ -1,0 +1,24 @@
+{
+  "round": 417,
+  "total": 27,
+  "byDomain": {
+    "text2sql": 18,
+    "text2viz": 2,
+    "text2cypher": 2,
+    "text2sparql": 5
+  },
+  "duplicateIds": [],
+  "duplicateAliases": [],
+  "aliasIdCollisions": [],
+  "normalizer": "tools/check-closed-levers.mjs normalizeName (non-alphanumeric runs fold to '-')",
+  "freshnessLedger": {
+    "path": "eval/baseline/bird-freshness.json",
+    "sha256": "8c0e2051be7f0d80423f280dce108fde824a8ad835cd3d26368184908d8e0528",
+    "readings": 3,
+    "canonicalRun": "44991167518",
+    "latestRun": "49772626932",
+    "completion": "134 -> 229 -> 228",
+    "promptTokensStable": true
+  },
+  "note": "Round 417 re-audited the closed-levers registry with the tool's own normalizeName: 27 unique ids (text2sql 18, text2sparql 5, text2cypher 2, text2viz 2), 0 duplicate ids, 0 duplicate aliases under the registry normalizer (the compact spellings 'userleadonly' and 'closingfirst' are distinct from their hyphenated aliases under that normalizer; round 416's reading script used a strip normalizer and listed them in duplicateAliases while its note said 0, a reporting inconsistency corrected here), 0 alias/id collisions. The same-arm ledger carries three readings with identical prompt/cached tokens and completion 134 -> 229 -> 228; the freshness audit orders readings by date and runs in gate:all and CI, and the verdict gate refuses a baseline artifact that names no run."
+}

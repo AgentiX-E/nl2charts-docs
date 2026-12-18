@@ -1,0 +1,228 @@
+{
+  "round": 417,
+  "kind": "ux-archive-consistency",
+  "protocolVersionCurrent": 2,
+  "receipts": [
+    {
+      "path": "readings/401/ux-parity-arm-orders-401.json",
+      "type": "arm",
+      "protocolVersion": 1,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": true,
+      "currentErrors": [
+        "fingerprint.protocolVersion must be 2"
+      ]
+    },
+    {
+      "path": "readings/401/ux-parity-arm-tickets-401.json",
+      "type": "arm",
+      "protocolVersion": 1,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": true,
+      "currentErrors": [
+        "fingerprint.protocolVersion must be 2"
+      ]
+    },
+    {
+      "path": "readings/402/ux-parity-arm-orders-50215984960.json",
+      "type": "arm",
+      "protocolVersion": 1,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": true,
+      "currentErrors": [
+        "fingerprint.protocolVersion must be 2"
+      ]
+    },
+    {
+      "path": "readings/402/ux-parity-arm-orders-50216150362.json",
+      "type": "arm",
+      "protocolVersion": 1,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": true,
+      "currentErrors": [
+        "fingerprint.protocolVersion must be 2"
+      ]
+    },
+    {
+      "path": "readings/402/ux-parity-arm-tickets-50216290473.json",
+      "type": "arm",
+      "protocolVersion": 1,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": true,
+      "currentErrors": [
+        "fingerprint.protocolVersion must be 2"
+      ]
+    },
+    {
+      "path": "readings/402/ux-parity-arm-tickets-50216416672.json",
+      "type": "arm",
+      "protocolVersion": 1,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": true,
+      "currentErrors": [
+        "fingerprint.protocolVersion must be 2"
+      ]
+    },
+    {
+      "path": "readings/402/ux-parity-multi-orders-402.json",
+      "type": "multi",
+      "protocolVersion": 1,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": true,
+      "currentErrors": [
+        "protocolVersion must be 2",
+        "fingerprint.protocolVersion must be 2",
+        "runs[0]: fingerprint.protocolVersion must be 2",
+        "runs[1]: fingerprint.protocolVersion must be 2",
+        "runs[2]: fingerprint.protocolVersion must be 2"
+      ]
+    },
+    {
+      "path": "readings/402/ux-parity-multi-tickets-402.json",
+      "type": "multi",
+      "protocolVersion": 1,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": true,
+      "currentErrors": [
+        "protocolVersion must be 2",
+        "fingerprint.protocolVersion must be 2",
+        "runs[0]: fingerprint.protocolVersion must be 2",
+        "runs[1]: fingerprint.protocolVersion must be 2",
+        "runs[2]: fingerprint.protocolVersion must be 2"
+      ]
+    },
+    {
+      "path": "readings/405/ux-parity-arm-orders-401-v2.json",
+      "type": "arm",
+      "protocolVersion": 2,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": false,
+      "currentErrors": []
+    },
+    {
+      "path": "readings/405/ux-parity-arm-orders-50215984960-v2.json",
+      "type": "arm",
+      "protocolVersion": 2,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": false,
+      "currentErrors": []
+    },
+    {
+      "path": "readings/405/ux-parity-arm-orders-50216150362-v2.json",
+      "type": "arm",
+      "protocolVersion": 2,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": false,
+      "currentErrors": []
+    },
+    {
+      "path": "readings/405/ux-parity-arm-tickets-401-v2.json",
+      "type": "arm",
+      "protocolVersion": 2,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": false,
+      "currentErrors": []
+    },
+    {
+      "path": "readings/405/ux-parity-arm-tickets-50216290473-v2.json",
+      "type": "arm",
+      "protocolVersion": 2,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": false,
+      "currentErrors": []
+    },
+    {
+      "path": "readings/405/ux-parity-arm-tickets-50216416672-v2.json",
+      "type": "arm",
+      "protocolVersion": 2,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": false,
+      "currentErrors": []
+    },
+    {
+      "path": "readings/405/ux-parity-multi-orders-405.json",
+      "type": "multi",
+      "protocolVersion": 2,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": false,
+      "currentErrors": []
+    },
+    {
+      "path": "readings/405/ux-parity-multi-tickets-405.json",
+      "type": "multi",
+      "protocolVersion": 2,
+      "errorsUnderOwnVersion": [],
+      "refusedUnderCurrentVersion": false,
+      "currentErrors": []
+    }
+  ],
+  "liveReadings": [
+    {
+      "path": "readings/401/ux-live-orders-401.json",
+      "dataset": "ux-orders",
+      "questions": 12,
+      "v1Matches": 12,
+      "v1Mismatches": [],
+      "v2Differs": []
+    },
+    {
+      "path": "readings/401/ux-live-tickets-401.json",
+      "dataset": "ux-tickets",
+      "questions": 9,
+      "v1Matches": 9,
+      "v1Mismatches": [],
+      "v2Differs": []
+    },
+    {
+      "path": "readings/402/ux-live-orders-50215984960.json",
+      "dataset": "ux-orders",
+      "questions": 12,
+      "v1Matches": 12,
+      "v1Mismatches": [],
+      "v2Differs": []
+    },
+    {
+      "path": "readings/402/ux-live-orders-50216150362.json",
+      "dataset": "ux-orders",
+      "questions": 12,
+      "v1Matches": 12,
+      "v1Mismatches": [],
+      "v2Differs": []
+    },
+    {
+      "path": "readings/402/ux-live-tickets-50216290473.json",
+      "dataset": "ux-tickets",
+      "questions": 9,
+      "v1Matches": 9,
+      "v1Mismatches": [],
+      "v2Differs": []
+    },
+    {
+      "path": "readings/402/ux-live-tickets-50216416672.json",
+      "dataset": "ux-tickets",
+      "questions": 9,
+      "v1Matches": 9,
+      "v1Mismatches": [],
+      "v2Differs": [
+        "t09-average-priority incorrect->correct"
+      ]
+    }
+  ],
+  "summary": {
+    "receipts": 16,
+    "arms": 12,
+    "multis": 4,
+    "v1Receipts": 8,
+    "v2Receipts": 8,
+    "allPassOwnVersion": true,
+    "oldRefusedByCurrent": true,
+    "currentAccepted": true,
+    "liveReadings": 6,
+    "liveQuestions": 63,
+    "liveV1Mismatches": 0,
+    "liveV2Diffs": [
+      "readings/402/ux-live-tickets-50216416672.json t09-average-priority incorrect->correct"
+    ]
+  },
+  "note": "Re-ran the round-408 archive audit unchanged in round 417 (zero model calls): every archived receipt still passes under the protocol version it was written for, every v1 receipt is still refused by the current protocol v2, every stored v1 live verdict still matches judgeAnswerV1 (63/63), v2 differs only on t09-average-priority, and the recomputed summary is byte-equal to rounds 408 through 416."
+}
