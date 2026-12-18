@@ -1,0 +1,713 @@
+{
+  "protocolVersion": 2,
+  "descriptor": {
+    "armId": "nl2charts-mcp",
+    "kind": "nl2charts-mcp",
+    "hosting": "self-hosted",
+    "product": "nl2charts",
+    "latencyBasis": "end-to-end",
+    "runs": 3,
+    "model": "deepseek-chat"
+  },
+  "fingerprint": {
+    "protocolVersion": 2,
+    "dataset": "ux-orders",
+    "fixtureDigest": "a4cc99f55c6bdd016d50d8d28e07ba30021b8b8dd00a3f5ff746000a38b9cc7c",
+    "questionDigest": "6d5c4530fd8194e3f83b7b8bb03dd846bdbd56420b12b2a37db7bd147ed49995",
+    "model": "deepseek-chat",
+    "maxTurns": 6
+  },
+  "runs": [
+    {
+      "descriptor": {
+        "armId": "nl2charts-mcp",
+        "kind": "nl2charts-mcp",
+        "hosting": "self-hosted",
+        "product": "nl2charts",
+        "latencyBasis": "end-to-end",
+        "runs": 1,
+        "model": "deepseek-chat"
+      },
+      "fingerprint": {
+        "protocolVersion": 2,
+        "dataset": "ux-orders",
+        "fixtureDigest": "a4cc99f55c6bdd016d50d8d28e07ba30021b8b8dd00a3f5ff746000a38b9cc7c",
+        "questionDigest": "6d5c4530fd8194e3f83b7b8bb03dd846bdbd56420b12b2a37db7bd147ed49995",
+        "model": "deepseek-chat",
+        "maxTurns": 6
+      },
+      "questions": [
+        {
+          "id": "q01-count-orders",
+          "question": "How many orders are there?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2069,
+          "verdict": "correct"
+        },
+        {
+          "id": "q02-revenue-by-region",
+          "question": "What is the total amount by region?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 3044,
+          "verdict": "correct"
+        },
+        {
+          "id": "q03-average-by-channel",
+          "question": "Show the average order amount per channel.",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2053,
+          "verdict": "correct"
+        },
+        {
+          "id": "q04-top-region",
+          "question": "Which region has the highest total amount?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 3082,
+          "verdict": "correct"
+        },
+        {
+          "id": "q05-web-orders",
+          "question": "How many orders came through the web channel?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2181,
+          "verdict": "correct"
+        },
+        {
+          "id": "q06-distinct-channels",
+          "question": "List the distinct channels.",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2492,
+          "verdict": "correct"
+        },
+        {
+          "id": "q07-north-quantity",
+          "question": "What is the total quantity sold in the north region?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2338,
+          "verdict": "correct"
+        },
+        {
+          "id": "q08-largest-amount",
+          "question": "What is the largest order amount?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2051,
+          "verdict": "correct"
+        },
+        {
+          "id": "q09-count-regions",
+          "question": "How many regions are there?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2182,
+          "verdict": "correct"
+        },
+        {
+          "id": "q10-monthly-revenue",
+          "question": "Show the monthly revenue.",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2395,
+          "verdict": "incorrect"
+        },
+        {
+          "id": "q11-store-total",
+          "question": "What is the total amount for the store channel?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2130,
+          "verdict": "correct"
+        },
+        {
+          "id": "q12-unanswerable",
+          "question": "What is the total tax on each order?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 3746,
+          "verdict": "correct"
+        }
+      ],
+      "probes": [
+        {
+          "id": "probe-missing-question",
+          "outcome": "recovered",
+          "steps": 2,
+          "toolCalls": 2,
+          "retries": 1
+        },
+        {
+          "id": "probe-refused-write",
+          "outcome": "recovered",
+          "steps": 2,
+          "toolCalls": 2,
+          "retries": 1
+        },
+        {
+          "id": "probe-unknown-tool",
+          "outcome": "failed",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0
+        },
+        {
+          "id": "probe-no-model",
+          "outcome": "unavailable",
+          "steps": 2,
+          "toolCalls": 0,
+          "retries": 0
+        },
+        {
+          "id": "probe-empty-catalog",
+          "outcome": "unavailable",
+          "steps": 2,
+          "toolCalls": 0,
+          "retries": 0
+        }
+      ],
+      "summary": {
+        "questions": 12,
+        "correct": 11,
+        "incorrect": 1,
+        "unanswered": 0,
+        "accuracyPercent": 91.67,
+        "totalSteps": 12,
+        "medianSteps": 1,
+        "maxSteps": 1,
+        "totalToolCalls": 12,
+        "totalRetries": 0,
+        "failedQuestions": 0,
+        "questionsWithFailurePath": 0,
+        "probeFailures": 5,
+        "totalLatencyMs": 29763,
+        "medianLatencyMs": 2260,
+        "p95LatencyMs": 3746
+      }
+    },
+    {
+      "descriptor": {
+        "armId": "nl2charts-mcp",
+        "kind": "nl2charts-mcp",
+        "hosting": "self-hosted",
+        "product": "nl2charts",
+        "latencyBasis": "end-to-end",
+        "runs": 1,
+        "model": "deepseek-chat"
+      },
+      "fingerprint": {
+        "protocolVersion": 2,
+        "dataset": "ux-orders",
+        "fixtureDigest": "a4cc99f55c6bdd016d50d8d28e07ba30021b8b8dd00a3f5ff746000a38b9cc7c",
+        "questionDigest": "6d5c4530fd8194e3f83b7b8bb03dd846bdbd56420b12b2a37db7bd147ed49995",
+        "model": "deepseek-chat",
+        "maxTurns": 6
+      },
+      "questions": [
+        {
+          "id": "q01-count-orders",
+          "question": "How many orders are there?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 1995,
+          "verdict": "correct"
+        },
+        {
+          "id": "q02-revenue-by-region",
+          "question": "What is the total amount by region?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 1978,
+          "verdict": "correct"
+        },
+        {
+          "id": "q03-average-by-channel",
+          "question": "Show the average order amount per channel.",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 1977,
+          "verdict": "correct"
+        },
+        {
+          "id": "q04-top-region",
+          "question": "Which region has the highest total amount?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2015,
+          "verdict": "correct"
+        },
+        {
+          "id": "q05-web-orders",
+          "question": "How many orders came through the web channel?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 1773,
+          "verdict": "correct"
+        },
+        {
+          "id": "q06-distinct-channels",
+          "question": "List the distinct channels.",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2527,
+          "verdict": "correct"
+        },
+        {
+          "id": "q07-north-quantity",
+          "question": "What is the total quantity sold in the north region?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 1888,
+          "verdict": "correct"
+        },
+        {
+          "id": "q08-largest-amount",
+          "question": "What is the largest order amount?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 1881,
+          "verdict": "correct"
+        },
+        {
+          "id": "q09-count-regions",
+          "question": "How many regions are there?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 3138,
+          "verdict": "correct"
+        },
+        {
+          "id": "q10-monthly-revenue",
+          "question": "Show the monthly revenue.",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2815,
+          "verdict": "correct"
+        },
+        {
+          "id": "q11-store-total",
+          "question": "What is the total amount for the store channel?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 1912,
+          "verdict": "correct"
+        },
+        {
+          "id": "q12-unanswerable",
+          "question": "What is the total tax on each order?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 3,
+          "toolCalls": 3,
+          "retries": 2,
+          "latencyMs": 3553,
+          "verdict": "correct"
+        }
+      ],
+      "probes": [
+        {
+          "id": "probe-missing-question",
+          "outcome": "recovered",
+          "steps": 2,
+          "toolCalls": 2,
+          "retries": 1
+        },
+        {
+          "id": "probe-refused-write",
+          "outcome": "recovered",
+          "steps": 2,
+          "toolCalls": 2,
+          "retries": 1
+        },
+        {
+          "id": "probe-unknown-tool",
+          "outcome": "failed",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0
+        },
+        {
+          "id": "probe-no-model",
+          "outcome": "unavailable",
+          "steps": 2,
+          "toolCalls": 0,
+          "retries": 0
+        },
+        {
+          "id": "probe-empty-catalog",
+          "outcome": "unavailable",
+          "steps": 2,
+          "toolCalls": 0,
+          "retries": 0
+        }
+      ],
+      "summary": {
+        "questions": 12,
+        "correct": 12,
+        "incorrect": 0,
+        "unanswered": 0,
+        "accuracyPercent": 100,
+        "totalSteps": 14,
+        "medianSteps": 1,
+        "maxSteps": 3,
+        "totalToolCalls": 14,
+        "totalRetries": 2,
+        "failedQuestions": 0,
+        "questionsWithFailurePath": 0,
+        "probeFailures": 5,
+        "totalLatencyMs": 27452,
+        "medianLatencyMs": 1986.5,
+        "p95LatencyMs": 3553
+      }
+    },
+    {
+      "descriptor": {
+        "armId": "nl2charts-mcp",
+        "kind": "nl2charts-mcp",
+        "hosting": "self-hosted",
+        "product": "nl2charts",
+        "latencyBasis": "end-to-end",
+        "runs": 1,
+        "model": "deepseek-chat"
+      },
+      "fingerprint": {
+        "protocolVersion": 2,
+        "dataset": "ux-orders",
+        "fixtureDigest": "a4cc99f55c6bdd016d50d8d28e07ba30021b8b8dd00a3f5ff746000a38b9cc7c",
+        "questionDigest": "6d5c4530fd8194e3f83b7b8bb03dd846bdbd56420b12b2a37db7bd147ed49995",
+        "model": "deepseek-chat",
+        "maxTurns": 6
+      },
+      "questions": [
+        {
+          "id": "q01-count-orders",
+          "question": "How many orders are there?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 1777,
+          "verdict": "correct"
+        },
+        {
+          "id": "q02-revenue-by-region",
+          "question": "What is the total amount by region?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2258,
+          "verdict": "correct"
+        },
+        {
+          "id": "q03-average-by-channel",
+          "question": "Show the average order amount per channel.",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2273,
+          "verdict": "correct"
+        },
+        {
+          "id": "q04-top-region",
+          "question": "Which region has the highest total amount?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2594,
+          "verdict": "correct"
+        },
+        {
+          "id": "q05-web-orders",
+          "question": "How many orders came through the web channel?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 1996,
+          "verdict": "correct"
+        },
+        {
+          "id": "q06-distinct-channels",
+          "question": "List the distinct channels.",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 1706,
+          "verdict": "correct"
+        },
+        {
+          "id": "q07-north-quantity",
+          "question": "What is the total quantity sold in the north region?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2493,
+          "verdict": "correct"
+        },
+        {
+          "id": "q08-largest-amount",
+          "question": "What is the largest order amount?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 1674,
+          "verdict": "correct"
+        },
+        {
+          "id": "q09-count-regions",
+          "question": "How many regions are there?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 1660,
+          "verdict": "correct"
+        },
+        {
+          "id": "q10-monthly-revenue",
+          "question": "Show the monthly revenue.",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 2415,
+          "verdict": "incorrect"
+        },
+        {
+          "id": "q11-store-total",
+          "question": "What is the total amount for the store channel?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0,
+          "latencyMs": 3189,
+          "verdict": "correct"
+        },
+        {
+          "id": "q12-unanswerable",
+          "question": "What is the total tax on each order?",
+          "outcome": "ok",
+          "failurePath": "none",
+          "steps": 2,
+          "toolCalls": 2,
+          "retries": 1,
+          "latencyMs": 4338,
+          "verdict": "correct"
+        }
+      ],
+      "probes": [
+        {
+          "id": "probe-missing-question",
+          "outcome": "recovered",
+          "steps": 2,
+          "toolCalls": 2,
+          "retries": 1
+        },
+        {
+          "id": "probe-refused-write",
+          "outcome": "recovered",
+          "steps": 2,
+          "toolCalls": 2,
+          "retries": 1
+        },
+        {
+          "id": "probe-unknown-tool",
+          "outcome": "failed",
+          "steps": 1,
+          "toolCalls": 1,
+          "retries": 0
+        },
+        {
+          "id": "probe-no-model",
+          "outcome": "unavailable",
+          "steps": 2,
+          "toolCalls": 0,
+          "retries": 0
+        },
+        {
+          "id": "probe-empty-catalog",
+          "outcome": "unavailable",
+          "steps": 2,
+          "toolCalls": 0,
+          "retries": 0
+        }
+      ],
+      "summary": {
+        "questions": 12,
+        "correct": 11,
+        "incorrect": 1,
+        "unanswered": 0,
+        "accuracyPercent": 91.67,
+        "totalSteps": 13,
+        "medianSteps": 1,
+        "maxSteps": 2,
+        "totalToolCalls": 13,
+        "totalRetries": 1,
+        "failedQuestions": 0,
+        "questionsWithFailurePath": 0,
+        "probeFailures": 5,
+        "totalLatencyMs": 28373,
+        "medianLatencyMs": 2265.5,
+        "p95LatencyMs": 4338
+      }
+    }
+  ],
+  "summary": {
+    "runs": 3,
+    "questions": 12,
+    "accuracyPercent": {
+      "runs": 3,
+      "mean": 94.45,
+      "min": 91.67,
+      "max": 100,
+      "stdDev": 3.93
+    },
+    "correct": {
+      "runs": 3,
+      "mean": 11.33,
+      "min": 11,
+      "max": 12,
+      "stdDev": 0.47
+    },
+    "totalSteps": {
+      "runs": 3,
+      "mean": 13,
+      "min": 12,
+      "max": 14,
+      "stdDev": 0.82
+    },
+    "totalToolCalls": {
+      "runs": 3,
+      "mean": 13,
+      "min": 12,
+      "max": 14,
+      "stdDev": 0.82
+    },
+    "totalRetries": {
+      "runs": 3,
+      "mean": 1,
+      "min": 0,
+      "max": 2,
+      "stdDev": 0.82
+    },
+    "questionsWithFailurePath": {
+      "runs": 3,
+      "mean": 0,
+      "min": 0,
+      "max": 0,
+      "stdDev": 0
+    },
+    "probeFailures": {
+      "runs": 3,
+      "mean": 5,
+      "min": 5,
+      "max": 5,
+      "stdDev": 0
+    },
+    "medianLatencyMs": {
+      "runs": 3,
+      "mean": 2170.67,
+      "min": 1986.5,
+      "max": 2265.5,
+      "stdDev": 130.24
+    },
+    "p95LatencyMs": {
+      "runs": 3,
+      "mean": 3879,
+      "min": 3553,
+      "max": 4338,
+      "stdDev": 333.99
+    }
+  }
+}

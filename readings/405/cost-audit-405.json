@@ -1,0 +1,81 @@
+{
+  "round": 405,
+  "kind": "cost-audit",
+  "calls": 1532,
+  "providerCalls": 1532,
+  "paidYuan": 3.62550864,
+  "budgetApproved": true,
+  "ceilingYuan": 5.36,
+  "approval": "owner approved the card-lines-160 dispatch under the ¥5.36 ceiling (quote 0.0023 CNY/case x 1,532 x 1.5); actual list-price spend was ¥3.62550864.",
+  "dispatches": [
+    {
+      "arm": "card-lines-160",
+      "workflow": "bird-dev",
+      "run": "50228891544",
+      "commit": "83ea26816249089d7b83414e07f8060be8281e50",
+      "cases": 1532,
+      "callsPerCase": 1,
+      "correct": 988,
+      "accuracyPercent": 64.49,
+      "tokensPerCase": {
+        "prompt": 3657,
+        "cached": 3463,
+        "completion": 230
+      },
+      "tokensTotal": {
+        "prompt": 5602524,
+        "cached": 5305316,
+        "completion": 352360
+      },
+      "listPriceYuan": 3.62550864,
+      "baseline": {
+        "arm": "macsql-prompt",
+        "run": "49462063252",
+        "correct": 997,
+        "accuracyPercent": 65.08,
+        "tokensPerCase": {
+          "prompt": 3694,
+          "cached": 3511,
+          "completion": 229
+        },
+        "listPriceYuan": 3.58249008
+      },
+      "paired": {
+        "examined": 1532,
+        "wins": 27,
+        "losses": 36,
+        "both": 961,
+        "neither": 508,
+        "deltaPp": -0.59,
+        "ci95Pp": [
+          -1.6,
+          0.43
+        ],
+        "exactMcNemarP": 0.31350305329644756
+      },
+      "verdict": "close (accuracy and cost bars failed; shapes passed); retired into closed-levers with no second arm"
+    }
+  ],
+  "totalTokens": {
+    "prompt": 5602524,
+    "cached": 5305316,
+    "completion": 352360
+  },
+  "zeroCallItems": [
+    "Refusal-judge v2 adoption: PARITY_PROTOCOL_VERSION 1 -> 2, six arm receipts and two multi-run receipts re-judged with --from-live --rejudge, no model call",
+    "External documentation import audit and test/docs-imports.test.ts (no network, no model call)",
+    "card-verdict arithmetic tool and frozen reading verification (no model call)",
+    "coverage / closed-levers / security / product-consistency readings"
+  ],
+  "pendingApproval": [],
+  "rejectedOrClosed": [
+    {
+      "arm": "card-lines-160",
+      "decision": "closed",
+      "reason": "paired verdict close: -0.59pp (CI [-1.60, +0.43], p = 0.3135) fails the -1.0pp lower-bound accuracy bar and bill-bearing 412 -> 424 (1.03x) fails the strict <1.00x cost bar; shape bar passed",
+      "calls": 1532,
+      "paidYuan": 3.62550864
+    }
+  ],
+  "note": "Round 405 spent ¥3.62550864 of the owner-approved ¥5.36 ceiling on one 1,532-question card-lines-160 arm; every other item made zero model and zero database calls; npm unpublished."
+}

@@ -1,0 +1,15 @@
+{
+  "round": 405,
+  "total": 25,
+  "byDomain": {
+    "text2sql": 16,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "added": [
+    "card-lines-160"
+  ],
+  "removed": [],
+  "note": "card-lines-160 retired into closed-levers after the paired verdict (readings/405/bird-card-verdict-405.json): accuracy bar failed (delta -0.59pp, CI [-1.60, +0.43], exact McNemar p = 0.3135, lower bound below -1.0pp) and cost bar failed (bill-bearing 412 -> 424 = 1.03x); shape bar passed. No second dispatch; BIRD_SCHEMA_LINES stays 400."
+}

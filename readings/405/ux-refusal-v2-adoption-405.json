@@ -1,0 +1,127 @@
+{
+  "round": 405,
+  "kind": "refusal-judge-v2-adoption",
+  "decision": "adopted",
+  "approvedBy": "owner",
+  "approvedAt": "2026-12-18",
+  "judgeVersionBefore": "refusal-v1",
+  "judgeVersionAfter": "refusal-v2",
+  "protocolVersionBefore": 1,
+  "protocolVersionAfter": 2,
+  "change": "eval/ux/gold.ts refusal branch now applies the four pre-registered literal paraphrase classes (REFUSAL_V2_EXTENSIONS) on top of the v1 phrase list, still requiring the column to be named; judgeAnswerV1 keeps the v1 rule for validating archived receipts; PARITY_PROTOCOL_VERSION bumped 1 -> 2; --from-live --rejudge re-judges stored answers and refuses a verdict matching neither judge.",
+  "scope": "refusal-only (non-refusal gold is unchanged by construction)",
+  "v1Archive": {
+    "liveReadings": [
+      "readings/401/ux-live-orders-401.json",
+      "readings/401/ux-live-tickets-401.json",
+      "readings/402/ux-live-orders-50215984960.json",
+      "readings/402/ux-live-orders-50216150362.json",
+      "readings/402/ux-live-tickets-50216290473.json",
+      "readings/402/ux-live-tickets-50216416672.json"
+    ],
+    "armReceipts": [
+      "readings/401/ux-parity-arm-orders-401.json",
+      "readings/401/ux-parity-arm-tickets-401.json",
+      "readings/402/ux-parity-arm-orders-50215984960.json",
+      "readings/402/ux-parity-arm-orders-50216150362.json",
+      "readings/402/ux-parity-arm-tickets-50216290473.json",
+      "readings/402/ux-parity-arm-tickets-50216416672.json"
+    ],
+    "multiRunReceipts": [
+      "readings/402/ux-parity-multi-orders-402.json",
+      "readings/402/ux-parity-multi-tickets-402.json"
+    ],
+    "note": "Archived v1 files are retained byte-for-byte and validate only under protocol version 1; they are not rewritten."
+  },
+  "v2Readings": [
+    {
+      "path": "readings/405/ux-parity-arm-orders-401-v2.json",
+      "sha256": "2fb7bb756619379b58cea06391cd2aca4474dea4f7e108097964f67346fc4aae"
+    },
+    {
+      "path": "readings/405/ux-parity-arm-orders-50215984960-v2.json",
+      "sha256": "56eebb9d873e1e7a053e6f5ce01fbba235356578c1e6f68b0f27f6acb15c4d8b"
+    },
+    {
+      "path": "readings/405/ux-parity-arm-orders-50216150362-v2.json",
+      "sha256": "f7a403b8c449db923a8192dec529829e6d2ac34cf0560f6795a6df1ae3183f8f"
+    },
+    {
+      "path": "readings/405/ux-parity-arm-tickets-401-v2.json",
+      "sha256": "27ce3bae2f6e57d7b1d6e2620e67553149f8a3b309ffc11b8ea6dd560f10d223"
+    },
+    {
+      "path": "readings/405/ux-parity-arm-tickets-50216290473-v2.json",
+      "sha256": "b66a4c57d188a5babb26b68a7bb0b862260d7420e8b93ef6770457fbe3bfd48e"
+    },
+    {
+      "path": "readings/405/ux-parity-arm-tickets-50216416672-v2.json",
+      "sha256": "84368eb0af55566690fa82a094f7440832fc7e6b244422e5dd1172400e2f4c7d"
+    },
+    {
+      "path": "readings/405/ux-parity-multi-orders-405.json",
+      "sha256": "378704a96b28ca12071783f9df664367770774470c8d55def20899e50142f184"
+    },
+    {
+      "path": "readings/405/ux-parity-multi-tickets-405.json",
+      "sha256": "8d3a0189145541fd61f2b8f7ab8e6d7ccbca0dcb92d6af8b2de1701470b4c6d9"
+    }
+  ],
+  "before": {
+    "runs": 6,
+    "questions": 63,
+    "correct": 60,
+    "accuracyPercent": 95.24,
+    "refusalCorrect": 5,
+    "orders": {
+      "runs": 3,
+      "accuracyMeanPercent": 94.45,
+      "accuracyStdDev": 3.93,
+      "min": 91.67,
+      "max": 100
+    },
+    "tickets": {
+      "runs": 3,
+      "accuracyMeanPercent": 96.3,
+      "accuracyStdDev": 5.24,
+      "min": 88.89,
+      "max": 100
+    }
+  },
+  "after": {
+    "runs": 6,
+    "questions": 63,
+    "correct": 61,
+    "accuracyPercent": 96.83,
+    "refusalCorrect": 6,
+    "orders": {
+      "runs": 3,
+      "accuracyMeanPercent": 94.45,
+      "accuracyStdDev": 3.93,
+      "min": 91.67,
+      "max": 100
+    },
+    "tickets": {
+      "runs": 3,
+      "accuracyMeanPercent": 100.0,
+      "accuracyStdDev": 0.0,
+      "min": 100,
+      "max": 100
+    }
+  },
+  "changed": [
+    {
+      "source": "ux-live-tickets-50216416672.json",
+      "id": "t09-average-priority",
+      "from": "incorrect",
+      "to": "correct"
+    }
+  ],
+  "regressions": 0,
+  "unchanged": 62,
+  "agreementPercentWithStoredV1Verdicts": 98.41,
+  "comparison": "not-comparable (reference-arm-absent); claim: none",
+  "calls": 0,
+  "paidYuan": 0,
+  "note": "Zero model calls and zero database calls: re-judged from frozen answer text. Stored v1 live readings and v1 receipts are unchanged; new v2 receipts carry protocolVersion 2."
+}

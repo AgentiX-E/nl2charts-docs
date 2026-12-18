@@ -1,0 +1,91 @@
+{
+  "round": 405,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518,
+    "schemaLines": 400
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "run": 49479122908
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "f1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 36.54
+    }
+  },
+  "shippedSparql": {
+    "correct": 689,
+    "total": 1034,
+    "pct": 66.63,
+    "run": 48946348339
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:bird:card-verdict",
+      "file": "eval/bird/card-verdict.ts",
+      "reading": "bird-card-verdict-405.json",
+      "calls": 0,
+      "note": "prices the pre-registered card-lines-160 bars from paired artifacts: verdict close, accuracy and cost bars failed, shape bar passed; frozen reading eval/baseline/bird-card-160-dev.json"
+    },
+    {
+      "command": "bench:ux:parity --from-live --rejudge",
+      "file": "eval/ux/parity.ts",
+      "reading": "ux-refusal-v2-adoption-405.json",
+      "calls": 0,
+      "note": "migrates six frozen v1 live receipts to refusal judge v2 under protocol version 2; orders 94.45% +/- 3.93 unchanged, tickets 100% +/- 0 (was 96.30% +/- 5.24), total 61/63 = 96.83%, one changed record, zero regressions"
+    }
+  ],
+  "productChanges": {
+    "refusalJudgeV2": "eval/ux/gold.ts adopts the four pre-registered literal paraphrase classes (refusal-only) and keeps judgeAnswerV1 for archived receipts; eval/ux/parity.ts bumps PARITY_PROTOCOL_VERSION to 2 and adds --from-live --rejudge",
+    "cardVerdictTool": "new evaluation instrument eval/bird/card-verdict.ts; benchmark-only",
+    "docsImports": "fixed five stale import specifiers in docs/guide/13, 14, 64, 70 and docs/USAGE.md; added test/docs-imports.test.ts (3 tests) verifying every package specifier and named export in shipped docs resolves to a real export",
+    "package": "bench:bird:card-verdict script added",
+    "shippedDefaults": "unchanged (DEFAULT_RULES, REASONING_RULES, SHIPPED_CHART_CONSTRAINTS, BIRD_SCHEMA_LINES 400, card width 400)"
+  },
+  "uxStatus": {
+    "claimsExceedGrafana": false,
+    "protocol": "eval/ux/parity.ts protocol version 2, multi-run ledger, claim gate none",
+    "referenceArmCollected": false,
+    "comparison": "not-comparable (reference-arm-absent)",
+    "runsPerArm": 3,
+    "accuracyCurrent": {
+      "ux-orders": "94.45% +/- 3.93 (3 runs, unchanged by v2)",
+      "ux-tickets": "100% +/- 0 (3 runs, was 96.30% +/- 5.24 under v1)"
+    },
+    "combined": "61/63 = 96.83% (was 60/63 = 95.24%), refusals 6/6"
+  },
+  "verdicts": {
+    "text2sql": "card-lines-160 dispatched (run 50228891544) and retired: 988/1532 = 64.49% vs macsql-prompt 997/1532 = 65.08%, -0.59pp CI [-1.60, +0.43], p = 0.3135; bill-bearing 412 -> 424 (1.03x); shapes passed. Shipped dev reading remains 65.93% (1,010/1,532) and is not SOTA; AskData leads at 83.40 test / 78.49 dev.",
+    "text2sparql": "unchanged; SchemaForge not comparable; Spider4SSC fine-tuned baselines not comparable; no new arm",
+    "text2cypher": "unchanged; CypherGuard 0.933 PSJS closed, open ceiling <= 7 vs 24-net-win bar",
+    "text2viz": "unchanged; Step-NL2VIS 81.50 training-dependent; training-free gap 2.88pp to Qwen3-235B-Step 78.62"
+  },
+  "totalClosedLevers": 25,
+  "closedByDomain": {
+    "text2sql": 16,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "evalLedgerFiles": 276,
+  "headline": "Owner approvals executed: card-lines-160 dispatched under the approved ceiling and retired after failing accuracy and cost bars; refusal judge v2 adopted with protocol version 2 and --rejudge migration (tickets 100%, combined 96.83%); five documentation import bugs fixed and guarded; 25 closed levers, no default changed, npm unpublished.",
+  "consistent": true,
+  "charts": {
+    "text2sql": "charts/r401_text2sql_accuracy_cost.png",
+    "text2viz": "charts/r398_text2viz_accuracy_cost.png",
+    "text2cypher": "charts/r398_text2cypher_accuracy_cost.png",
+    "text2sparql": "charts/r398_text2sparql_accuracy_cost.png"
+  }
+}

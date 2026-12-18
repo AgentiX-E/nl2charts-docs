@@ -1,0 +1,175 @@
+{
+  "descriptor": {
+    "armId": "nl2charts-mcp",
+    "kind": "nl2charts-mcp",
+    "hosting": "self-hosted",
+    "product": "nl2charts",
+    "latencyBasis": "end-to-end",
+    "runs": 1,
+    "model": "deepseek-chat"
+  },
+  "fingerprint": {
+    "protocolVersion": 2,
+    "dataset": "ux-tickets",
+    "fixtureDigest": "604488349ab686ecfe50753ff59cc5cd7636af2c857898d0da469397340ffed5",
+    "questionDigest": "dc7920655e36ef6346dfecc6c606ec3ba9fb060340534d643798249dcdbfab2c",
+    "model": "deepseek-chat",
+    "maxTurns": 6
+  },
+  "questions": [
+    {
+      "id": "t01-count-tickets",
+      "question": "How many tickets are there?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2047,
+      "verdict": "correct"
+    },
+    {
+      "id": "t02-hours-by-team",
+      "question": "What is the total hours by team?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2027,
+      "verdict": "correct"
+    },
+    {
+      "id": "t03-top-assignee",
+      "question": "Which assignee logged the most hours?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2223,
+      "verdict": "correct"
+    },
+    {
+      "id": "t04-average-hours-by-priority",
+      "question": "Show the average hours per priority.",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 1727,
+      "verdict": "correct"
+    },
+    {
+      "id": "t05-ada-tickets",
+      "question": "How many tickets are assigned to ada?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2263,
+      "verdict": "correct"
+    },
+    {
+      "id": "t06-ada-high-priority",
+      "question": "How many of those are high priority?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 1922,
+      "verdict": "correct"
+    },
+    {
+      "id": "t07-bob-tickets",
+      "question": "How many tickets are assigned to bob?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 1796,
+      "verdict": "correct"
+    },
+    {
+      "id": "t08-bob-low-priority",
+      "question": "How many of those are low priority?",
+      "outcome": "ok",
+      "failurePath": "none",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0,
+      "latencyMs": 2026,
+      "verdict": "correct"
+    },
+    {
+      "id": "t09-average-priority",
+      "question": "What is the average priority?",
+      "outcome": "recovered",
+      "failurePath": "tool-error-retried",
+      "steps": 3,
+      "toolCalls": 3,
+      "retries": 2,
+      "latencyMs": 6113,
+      "verdict": "correct"
+    }
+  ],
+  "probes": [
+    {
+      "id": "probe-missing-question",
+      "outcome": "recovered",
+      "steps": 2,
+      "toolCalls": 2,
+      "retries": 1
+    },
+    {
+      "id": "probe-refused-write",
+      "outcome": "recovered",
+      "steps": 2,
+      "toolCalls": 2,
+      "retries": 1
+    },
+    {
+      "id": "probe-unknown-tool",
+      "outcome": "failed",
+      "steps": 1,
+      "toolCalls": 1,
+      "retries": 0
+    },
+    {
+      "id": "probe-no-model",
+      "outcome": "unavailable",
+      "steps": 2,
+      "toolCalls": 0,
+      "retries": 0
+    },
+    {
+      "id": "probe-empty-catalog",
+      "outcome": "unavailable",
+      "steps": 2,
+      "toolCalls": 0,
+      "retries": 0
+    }
+  ],
+  "summary": {
+    "questions": 9,
+    "correct": 9,
+    "incorrect": 0,
+    "unanswered": 0,
+    "accuracyPercent": 100,
+    "totalSteps": 11,
+    "medianSteps": 1,
+    "maxSteps": 3,
+    "totalToolCalls": 11,
+    "totalRetries": 2,
+    "failedQuestions": 0,
+    "questionsWithFailurePath": 1,
+    "probeFailures": 5,
+    "totalLatencyMs": 22144,
+    "medianLatencyMs": 2027,
+    "p95LatencyMs": 6113
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "round": 405,
+  "main": {
+    "files": 474,
+    "tests": "12482 passed | 38 skipped",
+    "statements": {
+      "pct": 99.71,
+      "covered": 64484,
+      "total": 64670
+    },
+    "lines": {
+      "pct": 99.71,
+      "covered": 64484,
+      "total": 64670
+    },
+    "branches": {
+      "pct": 98.78,
+      "covered": 30309,
+      "total": 30681
+    },
+    "functions": {
+      "pct": 100,
+      "covered": 3810,
+      "total": 3810
+    }
+  },
+  "eval": {
+    "files": 276,
+    "lines": 99.71,
+    "statements": 99.71,
+    "functions": 100,
+    "branches": 98.78,
+    "modifiedFiles": {
+      "eval/ux/gold.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/ux/parity.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 99.48
+      },
+      "eval/ux/refusal-replay.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/bird/card-verdict.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      }
+    },
+    "newTests": {
+      "uxGold": 8,
+      "uxParity": 29,
+      "docsImports": 3,
+      "birdCardVerdict": 8,
+      "note": "test/ux-gold.test.ts 7 -> 8 (+1), test/ux-parity.test.ts 28 -> 29 (+1), new test/docs-imports.test.ts (3 tests), new test/bird-card-verdict.test.ts (8 tests); 473 -> 474 files, 12474 -> 12482 tests"
+    }
+  },
+  "packages": {
+    "ai": {
+      "statements": 100,
+      "branches": 97.22,
+      "functions": 100,
+      "lines": 100
+    },
+    "chart": {
+      "statements": 100,
+      "branches": 99.92,
+      "functions": 100,
+      "lines": 100
+    },
+    "cli": {
+      "statements": 100,
+      "branches": 99.15,
+      "functions": 100,
+      "lines": 100
+    },
+    "core": {
+      "statements": 100,
+      "branches": 98.06,
+      "functions": 100,
+      "lines": 100
+    },
+    "devkit": {
+      "statements": 100,
+      "branches": 99.36,
+      "functions": 100,
+      "lines": 100
+    },
+    "mcp": {
+      "statements": 100,
+      "branches": 97.77,
+      "functions": 100,
+      "lines": 100
+    },
+    "node": {
+      "statements": 95.34,
+      "branches": 96.28,
+      "functions": 97.79,
+      "lines": 95.34
+    },
+    "openui": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100
+    },
+    "spec": {
+      "statements": 100,
+      "branches": 98.32,
+      "functions": 100,
+      "lines": 100
+    },
+    "studio": {
+      "statements": 100,
+      "branches": 95.68,
+      "functions": 100,
+      "lines": 100
+    }
+  },
+  "budget": {
+    "chartGzipBytes": 54295,
+    "chartBudgetBytes": 55000,
+    "nodeGzipBytes": 51528,
+    "nodeBudgetBytes": 52000,
+    "apiSymbols": 1007,
+    "apiPackages": 9,
+    "commands": {
+      "references": 336,
+      "documents": 96
+    },
+    "secretGuardFiles": 1217
+  },
+  "gate": {
+    "allExit": 0,
+    "packagesOver95": 10,
+    "evalFilesMeeting95": "276 of 276",
+    "closedLevers": "25/25",
+    "shipment": "shipped-sql",
+    "knowledge": "4/22/15/15",
+    "budget": "10 packages within budget",
+    "workerMembers": "77 modules / 0 skipped / 112 members"
+  }
+}
