@@ -1,0 +1,321 @@
+{
+  "round": 401,
+  "accessedAt": "2026-12-18",
+  "spendYuan": 0,
+  "note": "Zero-call refresh of public leaderboards and papers only; no paid competitor test was re-run. Numbers are citations with their source and date, not local measurements.",
+  "text2sql": {
+    "leaderboard": "BIRD official Execution Accuracy leaderboard (https://bird-bench.github.io/, page updated 2026-11-09, read 2026-12-18)",
+    "our": {
+      "split": "dev",
+      "ex": 65.93,
+      "cases": 1010,
+      "total": 1532,
+      "run": "44991167518",
+      "onLeaderboard": false
+    },
+    "entries": [
+      {
+        "system": "SiriusAI-SQL",
+        "org": "Tencent Data Computing Platform Department",
+        "dev": null,
+        "test": 83.62,
+        "date": "2026-12-09",
+        "code": "not listed",
+        "hosting": "closed/unlisted"
+      },
+      {
+        "system": "AskData + GPT-4o",
+        "org": "AT&T CDO - DSAIR",
+        "dev": 78.49,
+        "test": 83.4,
+        "date": "2026-10-22",
+        "code": "paper arXiv:2505.19988, code not listed",
+        "hosting": "cloud API GPT-4o"
+      },
+      {
+        "system": "GrainSQL",
+        "org": "Sarim Chaudhry, Purdue University",
+        "dev": 77.77,
+        "test": 82.95,
+        "date": "2026-09-26",
+        "code": "not listed",
+        "hosting": "closed/unlisted"
+      },
+      {
+        "system": "DataGallery-Text2SQL",
+        "org": "Huawei 2012 Labs",
+        "dev": 78.1,
+        "test": 82.39,
+        "date": "2026-09-07",
+        "code": "benchmark link only",
+        "hosting": "cloud/unlisted"
+      },
+      {
+        "system": "Agentar-Scale-SQL",
+        "org": "Ant Group",
+        "dev": 74.9,
+        "test": 81.67,
+        "date": "2025-09-25",
+        "code": "github.com/antgroup/Agentar-Scale-SQL",
+        "hosting": "open-source + hosted LLM"
+      },
+      {
+        "system": "Sber Text2SQL",
+        "org": "SberData Research",
+        "dev": 75.74,
+        "test": 81.33,
+        "date": "2026-06-19",
+        "code": "not listed",
+        "hosting": "closed/unlisted"
+      },
+      {
+        "system": "Xiaomi Text2SQL",
+        "org": "Xiaomi ITP & Data",
+        "dev": 73.66,
+        "test": 80.83,
+        "date": "2026-05-27",
+        "code": "not listed",
+        "hosting": "closed/unlisted"
+      },
+      {
+        "system": "RAS",
+        "org": "Adya AI",
+        "dev": 72.49,
+        "test": 79.82,
+        "date": "2026-08-19",
+        "code": "not listed",
+        "hosting": "closed/unlisted"
+      },
+      {
+        "system": "DeepEye",
+        "org": "HKUST(GZ)",
+        "dev": 74.49,
+        "test": 79.09,
+        "date": "2026-07-14",
+        "code": "github.com/HKUSTDial/DeepEye",
+        "hosting": "open research"
+      },
+      {
+        "system": "MarkovSQL",
+        "org": "Anonymous",
+        "dev": 75.1,
+        "test": 78.7,
+        "date": "2026-07-04",
+        "code": "not listed",
+        "hosting": "closed/unlisted"
+      },
+      {
+        "system": "DeepEye-SQL",
+        "org": "HKUST(GZ)",
+        "dev": 74.49,
+        "test": 78.42,
+        "date": "2026-07-10",
+        "code": "github.com/HKUSTDial/DeepEye-SQL (27B trained)",
+        "hosting": "open weights/trained"
+      },
+      {
+        "system": "Spektr-SQL",
+        "org": "Amazon Ads - SpektrBot",
+        "dev": 73.09,
+        "test": 78.31,
+        "date": "2026-07-11",
+        "code": "notion submission only",
+        "hosting": "closed"
+      },
+      {
+        "system": "TriSQL",
+        "org": "NetEase Efficiency Engineering",
+        "dev": null,
+        "test": 78.31,
+        "date": "2026-11-06",
+        "code": "not listed",
+        "hosting": "closed/unlisted"
+      },
+      {
+        "system": "LongData-SQL",
+        "org": "LongShine AI Research",
+        "dev": 74.32,
+        "test": 77.53,
+        "date": "2025-07-14",
+        "code": "not listed",
+        "hosting": "closed"
+      }
+    ],
+    "trainingFreeBaselines": [
+      {
+        "system": "DecoSearch",
+        "dev": 70.53,
+        "backbone": "DeepSeek",
+        "spider": 88.31,
+        "source": "aitop.news/item/11102 (secondary report of paper)",
+        "openSource": "not verified open-source",
+        "note": "complexity-aware routing + plan-level repair; reports an order of magnitude fewer tokens than competing methods"
+      },
+      {
+        "system": "CHASE-SQL + Gemini 1.5 Pro",
+        "dev": 73.01,
+        "test": 73.0,
+        "openSource": "paper ICLR 2025, code not listed",
+        "note": "multi-path reasoning + preference-optimised selector"
+      },
+      {
+        "system": "XiYan-SQL",
+        "dev": 73.34,
+        "test": 75.63,
+        "openSource": "paper arXiv:2507.04701, code listed in paper",
+        "note": "multi-generator ensemble with fine-tuned selector; not fully training-free"
+      }
+    ],
+    "changeSinceRound400": "No existing baseline moved; the official page now lists additional 2026 systems (SiriusAI-SQL, GrainSQL, DataGallery, Sber, Xiaomi, RAS, MarkovSQL, Spektr-SQL, TriSQL) above the previous top entries. AskData remains the highest listed with a paper link at 78.49 dev / 83.40 test and is still the leading training-free reference by dev EX."
+  },
+  "text2viz": {
+    "leaderboard": "nvBench 2.0 paper (arXiv:2503.12880) and Benchmark Almanac entry refreshed 2026-12-13",
+    "our": {
+      "bestArm": "reasoner-test",
+      "f1At3": 36.54,
+      "cases": 751,
+      "metricNote": "constrained four-arm reading on the nvBench2 test split; F1@3 under the repository's own judge"
+    },
+    "entries": [
+      {
+        "system": "Step-NL2VIS",
+        "f1At3": 81.5,
+        "f1At5": 80.88,
+        "backbone": "Qwen2.5-7B-Instruct + SFT + Step-DPO",
+        "training": "trained (preference optimisation)",
+        "openSource": "code/data at nvbench2.github.io"
+      },
+      {
+        "system": "Qwen2.5-7B-SFT",
+        "f1At3": 75.79,
+        "training": "fine-tuned",
+        "openSource": "paper baseline"
+      },
+      {
+        "system": "Qwen2.5-7B-Step",
+        "f1At3": 68.56,
+        "training": "prompting only",
+        "openSource": "paper baseline"
+      },
+      {
+        "system": "GPT-4o-Step",
+        "f1At3": 60.78,
+        "backbone": "GPT-4o",
+        "hosting": "closed cloud API"
+      },
+      {
+        "system": "GPT-4o",
+        "f1At3": 58.96,
+        "training": "prompting only",
+        "hosting": "closed cloud API"
+      },
+      {
+        "system": "GPT-4o-mini-Step",
+        "f1At3": 59.29,
+        "hosting": "closed cloud API"
+      }
+    ],
+    "changeSinceRound400": "Leaderboard summary refreshed 2026-12-13 still lists Step-NL2VIS 81.5% top and Claude 3.5 Haiku 75.6% as the best tracked base model; no new published entry above 81.50 was found."
+  },
+  "text2cypher": {
+    "leaderboard": "CypherBench test split (seven graphs, 2,348 questions), as reported by CypherGuard (arXiv:2610.41755, submitted 2026-10-30)",
+    "our": {
+      "ex": 85.9,
+      "cases": 2017,
+      "total": 2348,
+      "psjs": 0.9032,
+      "executable": 99.49,
+      "run": "49479122908"
+    },
+    "entries": [
+      {
+        "system": "CypherGuard + gpt-5.4-mini",
+        "ex": 88.5,
+        "deltaVsZeroShot": 25.08,
+        "zeroShotSameBackbone": 63.42,
+        "training": "training-free",
+        "openSource": "no public repository found; searched GitHub 2026-12-18 returns unrelated projects",
+        "hosting": "closed framework on hosted API"
+      },
+      {
+        "system": "CypherSmith",
+        "ex": 74.8,
+        "training": "synthetic fine-tuning",
+        "openSource": "paper reference number, not re-run"
+      },
+      {
+        "system": "Cypher-RI",
+        "ex": 69.59,
+        "training": "trained",
+        "openSource": "paper reference"
+      },
+      {
+        "system": "gpt-5.4-mini zero-shot",
+        "ex": 63.42,
+        "training": "prompting only",
+        "hosting": "closed cloud API"
+      },
+      {
+        "system": "Neo4j text2cypher baselines",
+        "ex": "62.51 / 56.33",
+        "hosting": "Neo4j cloud"
+      }
+    ],
+    "changeSinceRound400": "CypherGuard abstract confirms 88.50% overall EX, +25.08 over the same-backbone zero-shot floor, and that it says a strong model plateaus at 71.76%; the 88.50 number is unchanged. Secondary summaries claim a stronger backbone exceeds 94%, but the abstract does not state that number and it is not adopted as a baseline. No code release was found, so the 2.60pp gap is a reported-number comparison, not a local paired run."
+  },
+  "text2sparql": {
+    "leaderboard": "Spider4SPARQL public test split, as reported in SchemaForge (arXiv:2508.01815v2) and the paper's baseline table",
+    "our": {
+      "split": "dev",
+      "ex": 66.63,
+      "cases": 689,
+      "total": 1034,
+      "run": "48946348339",
+      "note": "cross-split (dev vs test) comparison is not rankable"
+    },
+    "entries": [
+      {
+        "system": "SchemaForge",
+        "ex": 64.18,
+        "split": "test (20-graph heterogeneous setup, 994 routable questions)",
+        "backboneNote": "gpt-oss-120b as recorded in round 400 alignment",
+        "training": "training-free 5-agent",
+        "openSource": "not open-sourced as of 2026-12-18",
+        "avgGainAcrossBenchmarksPp": 11.5,
+        "backbone": "gpt-oss-120b"
+      },
+      {
+        "system": "AutoGen",
+        "ex": 54.86,
+        "split": "test"
+      },
+      {
+        "system": "ReAct",
+        "ex": 50.27,
+        "split": "test"
+      },
+      {
+        "system": "CoT",
+        "ex": 46.38,
+        "split": "test"
+      },
+      {
+        "system": "ValueNet",
+        "ex": 42.36,
+        "split": "test",
+        "training": "trained"
+      },
+      {
+        "system": "vanilla zero-shot",
+        "ex": 38.91,
+        "split": "test"
+      }
+    ],
+    "changeSinceRound400": "The SchemaForge paper replacement (v2, 2026-06-02) still reports 64.18% on Spider4SPARQL with 73.0% Top-1 and 97.0% Top-3 graph allocation, +11.50pp average over the strongest matched agent baseline across four benchmarks. No open-source implementation was found; alignment remains not-comparable (task, split, backbone and call budget differ)."
+  },
+  "implications": [
+    "No new training-free competitor above the recorded references was found; the gap narrative is unchanged, while the BIRD official board now shows more 2026 submissions above the previous top, widening the cited frontier from 83.40 to 83.62 test.",
+    "All four domains remain non-SOTA on cited public numbers; the only locally paired comparison possible with available receipts is none (no competitor receipt under our protocol).",
+    "The next paid Text2SQL lever already registered (card-lines-160) is a cost/non-inferiority test, not a SOTA move; the SOTA gap needs a new accuracy mechanism with a pre-registered bar."
+  ]
+}

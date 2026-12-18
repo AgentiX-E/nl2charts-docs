@@ -1,0 +1,241 @@
+{
+  "round": 401,
+  "instrument": "ux-parity",
+  "protocolVersion": 1,
+  "model": "deepseek-chat",
+  "baseUrl": "https://api.deepseek.com/v1",
+  "dispatches": [
+    {
+      "dataset": "ux-orders",
+      "run": 50213231865,
+      "commit": "cb5d41fa",
+      "workflow": "ux-live.yml",
+      "liveArtifact": "ux-live-orders-401.json",
+      "armArtifact": "ux-parity-arm-orders-401.json",
+      "tokens": {
+        "totalPromptTokens": 56343,
+        "totalCachedPromptTokens": 48000,
+        "totalCompletionTokens": 1960,
+        "totalProviderCalls": 36,
+        "totalAgentTurns": 24
+      },
+      "costYuan": 0.034286
+    },
+    {
+      "dataset": "ux-tickets",
+      "run": 50213234886,
+      "commit": "cb5d41fa",
+      "workflow": "ux-live.yml",
+      "liveArtifact": "ux-live-tickets-401.json",
+      "armArtifact": "ux-parity-arm-tickets-401.json",
+      "tokens": {
+        "totalPromptTokens": 45688,
+        "totalCachedPromptTokens": 39808,
+        "totalCompletionTokens": 1498,
+        "totalProviderCalls": 29,
+        "totalAgentTurns": 19
+      },
+      "costYuan": 0.02533632
+    }
+  ],
+  "arms": {
+    "ux-orders": {
+      "descriptor": {
+        "armId": "nl2charts-mcp",
+        "kind": "nl2charts-mcp",
+        "hosting": "self-hosted",
+        "product": "nl2charts",
+        "latencyBasis": "end-to-end",
+        "runs": 1,
+        "model": "deepseek-chat"
+      },
+      "fingerprint": {
+        "protocolVersion": 1,
+        "dataset": "ux-orders",
+        "fixtureDigest": "a4cc99f55c6bdd016d50d8d28e07ba30021b8b8dd00a3f5ff746000a38b9cc7c",
+        "questionDigest": "6d5c4530fd8194e3f83b7b8bb03dd846bdbd56420b12b2a37db7bd147ed49995",
+        "model": "deepseek-chat",
+        "maxTurns": 6
+      },
+      "summary": {
+        "questions": 12,
+        "correct": 11,
+        "incorrect": 1,
+        "unanswered": 0,
+        "accuracyPercent": 91.67,
+        "totalSteps": 12,
+        "medianSteps": 1,
+        "maxSteps": 1,
+        "totalToolCalls": 12,
+        "totalRetries": 0,
+        "failedQuestions": 0,
+        "questionsWithFailurePath": 0,
+        "probeFailures": 5,
+        "totalLatencyMs": 29763,
+        "medianLatencyMs": 2260,
+        "p95LatencyMs": 3746
+      },
+      "validationErrors": 0,
+      "comparison": {
+        "status": "not-comparable",
+        "reasons": [
+          "reference-arm-absent"
+        ],
+        "claim": "none"
+      }
+    },
+    "ux-tickets": {
+      "descriptor": {
+        "armId": "nl2charts-mcp",
+        "kind": "nl2charts-mcp",
+        "hosting": "self-hosted",
+        "product": "nl2charts",
+        "latencyBasis": "end-to-end",
+        "runs": 1,
+        "model": "deepseek-chat"
+      },
+      "fingerprint": {
+        "protocolVersion": 1,
+        "dataset": "ux-tickets",
+        "fixtureDigest": "604488349ab686ecfe50753ff59cc5cd7636af2c857898d0da469397340ffed5",
+        "questionDigest": "dc7920655e36ef6346dfecc6c606ec3ba9fb060340534d643798249dcdbfab2c",
+        "model": "deepseek-chat",
+        "maxTurns": 6
+      },
+      "summary": {
+        "questions": 9,
+        "correct": 9,
+        "incorrect": 0,
+        "unanswered": 0,
+        "accuracyPercent": 100,
+        "totalSteps": 10,
+        "medianSteps": 1,
+        "maxSteps": 2,
+        "totalToolCalls": 10,
+        "totalRetries": 1,
+        "failedQuestions": 0,
+        "questionsWithFailurePath": 1,
+        "probeFailures": 5,
+        "totalLatencyMs": 23748,
+        "medianLatencyMs": 2614,
+        "p95LatencyMs": 4207
+      },
+      "validationErrors": 0,
+      "comparison": {
+        "status": "not-comparable",
+        "reasons": [
+          "reference-arm-absent"
+        ],
+        "claim": "none"
+      }
+    }
+  },
+  "ledger": {
+    "orders": {
+      "questions": 12,
+      "ok": 12,
+      "recovered": 0,
+      "failed": 0,
+      "correct": 11,
+      "incorrect": 1,
+      "unanswered": 0,
+      "accuracyPercent": 91.67,
+      "totalSteps": 12,
+      "medianSteps": 1,
+      "maxSteps": 1,
+      "totalToolCalls": 12,
+      "totalRetries": 0,
+      "totalLatencyMs": 29763,
+      "medianLatencyMs": 2260,
+      "maxLatencyMs": 3746,
+      "totalAgentTurns": 24,
+      "totalProviderCalls": 36,
+      "totalPromptTokens": 56343,
+      "totalCompletionTokens": 1960,
+      "totalCachedPromptTokens": 48000,
+      "failurePathsSeen": [
+        "probe-missing-question",
+        "probe-refused-write",
+        "probe-unknown-tool",
+        "probe-no-model",
+        "probe-empty-catalog"
+      ]
+    },
+    "tickets": {
+      "questions": 9,
+      "ok": 8,
+      "recovered": 1,
+      "failed": 0,
+      "correct": 9,
+      "incorrect": 0,
+      "unanswered": 0,
+      "accuracyPercent": 100,
+      "totalSteps": 10,
+      "medianSteps": 1,
+      "maxSteps": 2,
+      "totalToolCalls": 10,
+      "totalRetries": 1,
+      "totalLatencyMs": 23748,
+      "medianLatencyMs": 2614,
+      "maxLatencyMs": 4207,
+      "totalAgentTurns": 19,
+      "totalProviderCalls": 29,
+      "totalPromptTokens": 45688,
+      "totalCompletionTokens": 1498,
+      "totalCachedPromptTokens": 39808,
+      "failurePathsSeen": [
+        "tool-error-retried",
+        "probe-missing-question",
+        "probe-refused-write",
+        "probe-unknown-tool",
+        "probe-no-model",
+        "probe-empty-catalog"
+      ]
+    },
+    "combined": {
+      "questions": 21,
+      "correct": 20,
+      "incorrect": 1,
+      "unanswered": 0,
+      "accuracyPercent": 95.24,
+      "totalSteps": 22,
+      "totalToolCalls": 22,
+      "totalRetries": 1,
+      "totalPromptTokens": 102031,
+      "totalCachedPromptTokens": 87808,
+      "totalCompletionTokens": 3458,
+      "totalProviderCalls": 65,
+      "costYuan": 0.05962232
+    }
+  },
+  "incorrectQuestions": [
+    {
+      "id": "q10-monthly-revenue",
+      "question": "Show the monthly revenue.",
+      "verdict": "incorrect",
+      "answer": "Monthly revenue: 2026-01: 321.00, 2026-02: 650.25, 2026-03: 1420.00 (sum of amount × quantity by month of sold_on).",
+      "sql": "SELECT strftime('%Y-%m', sold_on) AS month,\n       SUM(amount * quantity) AS revenue\n  FROM orders\n  GROUP BY strftime('%Y-%m', sold_on)\n  ORDER BY month ASC",
+      "note": "q10 asks for monthly revenue; the agent summed amount * quantity (321.00 / 650.25 / 1420.00) while the fixed gold is the sum of amount (200.5 / 250.25 / 400). The same question was judged incorrect in the round-359 reading and correct in round 360, so this is run-to-run answer variance at a fixed endpoint, not a judge or protocol change."
+    }
+  ],
+  "costLedger": {
+    "pricing": "deepseek-chat list price read 2026-11-18: input 2 CNY/M, cached 0.04 CNY/M, output 8 CNY/M",
+    "ordersYuan": 0.034286,
+    "ticketsYuan": 0.02533632,
+    "totalYuan": 0.05962232,
+    "ceilingYuan": 0.3,
+    "withinCeiling": true
+  },
+  "claimGate": {
+    "claim": "none",
+    "runsPerArm": 1,
+    "minimumRuns": 3,
+    "referenceArmPresent": false,
+    "verdict": "not-comparable (reference-arm-absent); this is this product's own end-to-end receipt, not a claim against Grafana"
+  },
+  "notes": [
+    "Both arm receipts were produced by the ux-live workflow through pnpm bench:ux:parity --from-live and validated by validateArmReading (0 errors; summary recomputed identical), then checked with compareArms: not-comparable (reference-arm-absent), claim none.",
+    "Latency basis is end-to-end (wall clock per question from first agent turn to terminal record); the round-400 offline arm remains harness-only and is not mixed with this receipt.",
+    "Orders q12 unanswerable column refusal judged correct; tickets includes one recovered tool-error retry (9/9 correct, 10 steps, 1 retry)."
+  ]
+}

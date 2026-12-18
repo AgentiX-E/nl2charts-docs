@@ -1,0 +1,13 @@
+{
+ "round": 401,
+ "total": 24,
+ "byDomain": {
+  "text2sql": 15,
+  "text2sparql": 5,
+  "text2cypher": 2,
+  "text2viz": 2
+ },
+ "opened": 0,
+ "closed": 0,
+ "note": "No new closed lever in round 401. card-lines-160 is pre-registered (ceiling not approved, not dispatched); the competitor snapshot is a zero-call literature/leaderboard refresh; UX live arm collection is a product-side usability receipt and changes no shipped default."
+}

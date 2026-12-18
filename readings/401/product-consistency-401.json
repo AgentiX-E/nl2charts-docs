@@ -1,0 +1,120 @@
+{
+  "round": 401,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "run": 49479122908,
+    "clauseNormaliser": true
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "f1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 36.54
+    }
+  },
+  "shippedSparql": {
+    "correct": 689,
+    "total": 1034,
+    "pct": 66.63,
+    "run": 48946348339
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:ux:parity",
+      "file": "eval/ux/parity.ts",
+      "reading": "ux-parity-live-401.json",
+      "calls": "0 offline / 65 live provider calls via ux-live workflow",
+      "note": "--from-live files ux-live.json as a canonical end-to-end arm receipt; compared by compareArms"
+    },
+    {
+      "command": "bench:spend",
+      "file": "eval/bird/spend.ts",
+      "reading": "bird-card-160-preregistration-401.json",
+      "calls": 0,
+      "note": "dry-run quote 0.0023 CNY/case x 1532 x 1.5 = 5.36 CNY ceiling; not approved; no dispatch"
+    },
+    {
+      "command": "bench:competitors:intake",
+      "file": "eval/competitors/intake.ts",
+      "reading": "competitor-snapshot-401.json",
+      "calls": 0,
+      "note": "public leaderboard/paper refresh only"
+    }
+  ],
+  "productChanges": {
+    "evalUxParity": "armFromLiveReceipt + describeArm + CLI --from-live/--max-turns; validates live reading shape before filing a canonical arm receipt; no shipped default change",
+    "birdArmLever": "cardLines optional lever on Arm (default absent = 400 lines byte-identical), runSchemaLines recorded in controls/truncation for single-arm runs; new on-demand arm card-lines-160 pre-registered, not dispatched",
+    "workflow": "ux-live.yml adds canonical parity arm step and ux-parity-arm artifact, no spend change",
+    "shippedDefaults": "unchanged (DEFAULT_RULES, REASONING_RULES, SHIPPED_CHART_CONSTRAINTS, card width 40/400, no arm dispatch)"
+  },
+  "uxStatus": {
+    "claimsExceedGrafana": false,
+    "protocol": "eval/ux/parity.ts six-metric ledger, fingerprint digest, validated receipts, claim gate none",
+    "referenceArmCollected": false,
+    "comparison": "not-comparable (reference-arm-absent)",
+    "liveEndToEndArms": {
+      "ux-orders": {
+        "run": 50213231865,
+        "correct": 11,
+        "questions": 12,
+        "accuracyPercent": 91.67,
+        "steps": 12,
+        "toolCalls": 12,
+        "retries": 0,
+        "medianLatencyMs": 2260,
+        "p95LatencyMs": 3746,
+        "note": "q10 monthly revenue judged incorrect (amount*quantity vs gold sum(amount))"
+      },
+      "ux-tickets": {
+        "run": 50213234886,
+        "correct": 9,
+        "questions": 9,
+        "accuracyPercent": 100,
+        "steps": 10,
+        "toolCalls": 10,
+        "retries": 1,
+        "medianLatencyMs": 2614,
+        "p95LatencyMs": 4207
+      }
+    },
+    "offlineArms": {
+      "ux-orders": "12/12 correct, 12 steps, 0 retries",
+      "ux-tickets": "9/9 correct, 9 steps, 0 retries"
+    }
+  },
+  "verdicts": {
+    "text2sql": "card-lines-160 arm built and pre-registered from round-400 sweep: non-inferiority margin -1.0pp + bill-bearing <1.00x; dry-run quote 5.36 CNY; ceiling not approved, not dispatched; public board refreshed (AskData 78.49/83.40 top with paper; new 2026 entries listed)",
+    "text2sparql": "SchemaForge 64.18 unchanged and not-comparable; still no single-call mechanism",
+    "text2cypher": "CypherGuard 88.50 unchanged, code not released; gap 2.60pp reported-number comparison; no preregistration",
+    "text2viz": "nvBench2 leaderboard refreshed: Step-NL2VIS 81.50 F1@3 still top; ours 36.54 best arm unchanged; no-new-arm"
+  },
+  "totalClosedLevers": 24,
+  "closedByDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "evalLedgerFiles": 270,
+  "headline": "UX live readings collected end-to-end as validated canonical parity arms (orders 11/12, tickets 9/9; 0.0596 CNY; claim none); card-lines-160 pre-registered with 5.36 CNY dry-run ceiling (not dispatched); four-domain competitor snapshot refreshed; 12,428 tests pass.",
+  "consistent": true,
+  "charts": {
+    "text2sql": "charts/r401_text2sql_accuracy_cost.png",
+    "text2viz": "charts/r398_text2viz_accuracy_cost.png",
+    "text2cypher": "charts/r398_text2cypher_accuracy_cost.png",
+    "text2sparql": "charts/r398_text2sparql_accuracy_cost.png"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "round": 401,
+  "domain": "text2sql",
+  "split": "dev",
+  "questions": 1532,
+  "arm": "card-lines-160",
+  "parent": "macsql-prompt",
+  "lever": "cardLines",
+  "mechanism": "Render the macsql-bird schema card at 160 column lines instead of the measured 400: the round-400 zero-call sweep (readings/400/bird-card-sweep-400.json) found 160 the smallest swept width that hides no gold table and no gold column on 1,532 dev questions, trimming the card by 31.66 estimated tokens a question (0.86% of the mean prompt, 9.99% of the bill-bearing count) at the artifact's ledger.",
+  "barGroundedIn": {
+    "zeroCallReading": "readings/400/bird-card-sweep-400.json",
+    "closedLevers": 24,
+    "contract": "eval/bird/card-sweep.ts; eval/bird/run.ts arm card-lines-160; test/bird-arms.test.ts catalogue and prompt test",
+    "note": "A width that hides nothing is a precondition for compression, not evidence that a smaller card answers as well: promotion needs this paired run."
+  },
+  "bars": {
+    "accuracy": "non-inferiority on paired answers against macsql-prompt: two-sided 95% confidence lower bound of the paired difference (card-lines-160 minus macsql-prompt) >= -1.0pp with exact McNemar counts; no superiority claim from this run",
+    "cost": "1 call/case; mean prompt tokens <= 1.00x; mean bill-bearing tokens ((prompt - cached) + completion) < 1.00x; cached share drop <= 0.5pp",
+    "shapes": "each of values, row-count, column-count, empty regresses by <= 1.0pp",
+    "procedure": "failure retires card-lines-160 into closed-levers with no second dispatch; passing requires a second confirming dispatch before the shipped BIRD_SCHEMA_LINES could move"
+  },
+  "budget": {
+    "dryRunCommand": "pnpm bench:spend --model deepseek-chat --limit 1532",
+    "projectedYuan": 5.36,
+    "ceilingYuan": 5.36,
+    "basis": "0.0023 yuan/case x 1532 x 1.5 safety against the spend ledger (macsql-prompt, run 49772626932, 3694 prompt / 3511 cached / 228 completion tokens a case)",
+    "ceilingApproved": false,
+    "dispatched": false,
+    "note": "Zero calls this round. The arm is built and catalogued; no dispatch occurs until the ceiling is approved."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "round": 401,
+  "kind": "cost-audit",
+  "calls": 65,
+  "providerCalls": 65,
+  "paidYuan": 0.05962232,
+  "budgetApproved": true,
+  "ceilingYuan": 0.3,
+  "dispatches": [
+    {
+      "workflow": "ux-live.yml",
+      "run": 50213231865,
+      "dataset": "ux-orders",
+      "questions": 12,
+      "model": "deepseek-chat",
+      "promptTokens": 56343,
+      "cachedPromptTokens": 48000,
+      "completionTokens": 1960,
+      "providerCalls": 36,
+      "costYuan": 0.034286,
+      "result": "11/12 correct, 12 steps, 0 retries"
+    },
+    {
+      "workflow": "ux-live.yml",
+      "run": 50213234886,
+      "dataset": "ux-tickets",
+      "questions": 9,
+      "model": "deepseek-chat",
+      "promptTokens": 45688,
+      "cachedPromptTokens": 39808,
+      "completionTokens": 1498,
+      "providerCalls": 29,
+      "costYuan": 0.02533632,
+      "result": "9/9 correct, 10 steps, 1 retry"
+    }
+  ],
+  "totalTokens": {
+    "prompt": 102031,
+    "cached": 87808,
+    "completion": 3458
+  },
+  "costFormula": "miss * 2 CNY/M + cached * 0.04 CNY/M + completion * 8 CNY/M (deepseek-chat list price read 2026-11-18)",
+  "historicalReference": {
+    "round397ScopedRepairYuan": 2.350268,
+    "round397MergedReasonerTestYuan": 14.184804,
+    "round398RoundYuan": 0,
+    "round399RoundYuan": 0,
+    "round400RoundYuan": 0
+  },
+  "zeroCallItems": [
+    "card-lines-160 pre-registration + spend dry-run quote (5.36 ceiling, not approved, not dispatched)",
+    "four-domain competitor snapshot refresh",
+    "closed-levers/coverage/security/product-consistency readings"
+  ],
+  "note": "Round 401 spent only on the two UX live usability readings (65 provider calls, 102,031 prompt / 87,808 cached / 3,458 completion tokens, 0.05962232 CNY), within the 0.30 CNY ceiling and 65x below the 14.184804 CNY round-397 benchmark dispatch. No benchmark arm was dispatched; no competitor test was re-run; npm unpublished."
+}
