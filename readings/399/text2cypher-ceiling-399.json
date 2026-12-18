@@ -1,0 +1,223 @@
+{
+ "round": 399,
+ "domain": "text2cypher",
+ "kind": "zero-call-post-normaliser-ceiling-decidability",
+ "clauseHeadroom": {
+  "parent": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+  "structureStatements": 252,
+  "classes": [
+   {
+    "id": "order-limit-trim",
+    "closedForm": true,
+    "ceiling": 5,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "aggregate-rewrite",
+    "closedForm": true,
+    "ceiling": 2,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "union-call-rewrite",
+    "closedForm": false,
+    "ceiling": 5,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "variable-length-guard",
+    "closedForm": true,
+    "ceiling": 3,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "with-grouping",
+    "closedForm": false,
+    "ceiling": 39,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "direction-normalise",
+    "closedForm": false,
+    "ceiling": 41,
+    "bar": 24,
+    "clearsBar": false
+   }
+  ],
+  "verdict": {
+   "action": "no-preregistration",
+   "candidate": null,
+   "reason": "Only non-closed-form classes reach the 24-net-win bar (with-grouping, direction-normalise); no gold-free closed-form candidate is pre-registered."
+  }
+ },
+ "clauseCeiling": {
+  "questions": 2348,
+  "failures": 370,
+  "unionCeiling": 29,
+  "verdict": {
+   "action": "preregister",
+   "candidate": "clause-normaliser",
+   "reason": "Only clause-normaliser has a zero-call ceiling of 29 against the 24-net-win bar."
+  }
+ },
+ "residualCeiling": {
+  "questions": 2348,
+  "failures": 370,
+  "kinds": {
+   "no-statement": 5,
+   "constant": 80,
+   "case": 2,
+   "edge-property": 1,
+   "distinct": 32,
+   "structure": 250
+  },
+  "subShapes": {
+   "structureTotal": 250,
+   "structureSameEdges": 61,
+   "structureSameEdgesSameProjection": 60,
+   "structureWider": 16,
+   "distinctTotal": 32,
+   "distinctSameEdges": 9,
+   "distinctSameEdgesSameProjection": 8
+  },
+  "candidates": [
+   {
+    "id": "case-recasing",
+    "ceiling": 2,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "distinct-add",
+    "ceiling": 8,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "edge-property-constraint",
+    "ceiling": 1,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "statement-recovery",
+    "ceiling": 5,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "question-conditioned-path-block",
+    "ceiling": 4,
+    "bar": 24,
+    "clearsBar": false
+   }
+  ],
+  "verdict": {
+   "action": "no-preregistration",
+   "candidate": null,
+   "reason": "No candidate clears the 24-net-win bar on this zero-call census; no arm is pre-registered and no dispatch is requested."
+  }
+ },
+ "constantHeadroom": {
+  "failures": 81,
+  "candidates": [
+   {
+    "id": "river-strip",
+    "gains": 18,
+    "lossRisk": 43,
+    "netCeiling": -25,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "lake-strip",
+    "gains": 3,
+    "lossRisk": 16,
+    "netCeiling": -13,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "ocean-suffix",
+    "gains": 2,
+    "lossRisk": 0,
+    "netCeiling": 2,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "genre-film-suffix",
+    "gains": 15,
+    "lossRisk": 2,
+    "netCeiling": 13,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "universe-suffix",
+    "gains": 5,
+    "lossRisk": 8,
+    "netCeiling": -3,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "industry-suffix",
+    "gains": 2,
+    "lossRisk": 13,
+    "netCeiling": -11,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "country-suffix",
+    "gains": 1,
+    "lossRisk": 0,
+    "netCeiling": 1,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "date-year-extract",
+    "gains": 3,
+    "lossRisk": 0,
+    "netCeiling": 3,
+    "bar": 24,
+    "clearsBar": false
+   },
+   {
+    "id": "schema-name-normaliser",
+    "gains": 47,
+    "lossRisk": 79,
+    "netCeiling": -32,
+    "bar": 24,
+    "clearsBar": false
+   }
+  ],
+  "verdict": {
+   "action": "no-preregistration",
+   "candidate": null,
+   "reason": "No closed-form class reaches the 24-net-win bar on this constant residual; no candidate is pre-registered."
+  }
+ },
+ "postNormaliserResidual": {
+  "from": "readings/398/text2cypher-seven-graph-replay-398.json",
+  "failures": 331,
+  "kinds": {
+   "structure": 217,
+   "constant": 81,
+   "distinct": 28,
+   "no-statement": 2,
+   "case": 2,
+   "edge-property": 1
+  }
+ },
+ "verdict": "no further gold-free closed-form candidate clears the 24-net-win bar; only non-closed-form classes (with-grouping 39, direction-normalise 41) remain above it; shipped clause-normaliser already verified by replay; no-preregistration",
+ "calls": 0,
+ "budgetYuan": 0
+}

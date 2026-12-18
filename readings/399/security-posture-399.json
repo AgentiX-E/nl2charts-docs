@@ -1,0 +1,31 @@
+{
+ "round": 399,
+ "openPullRequests": {
+  "nl2charts": 0,
+  "nl2charts-docs": 0
+ },
+ "openIssues": {
+  "nl2charts": [
+   1,
+   2
+  ],
+  "nl2charts-docs": []
+ },
+ "dependabot": {
+  "status": 403,
+  "message": "Dependabot alerts are disabled for this repository.",
+  "repositories": [
+   "nl2charts",
+   "nl2charts-docs"
+  ]
+ },
+ "codeScanning": {
+  "status": 404,
+  "message": "no analysis found",
+  "repositories": [
+   "nl2charts",
+   "nl2charts-docs"
+  ]
+ },
+ "note": "No open pull request to process on either repository; Dependabot alerts are disabled (HTTP 403) and no code-scanning analysis exists (HTTP 404). Secret guard is re-run in gate:all."
+}

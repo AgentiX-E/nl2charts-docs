@@ -1,0 +1,13 @@
+{
+ "round": 399,
+ "kind": "cost-audit",
+ "calls": 0,
+ "paidYuan": 0,
+ "budgetApproved": true,
+ "dispatches": [],
+ "historicalReference": {
+  "round397ScopedRepairYuan": 2.350268,
+  "round397MergedReasonerTestYuan": 14.184804
+ },
+ "note": "Round 399 is entirely zero-call: local BIRD dev corpus fetch and zero-call replays use no model API; embedding tests run against loopback HTTP servers; no arm dispatched; npm unpublished."
+}

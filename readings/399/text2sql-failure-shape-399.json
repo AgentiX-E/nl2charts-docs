@@ -1,0 +1,374 @@
+{
+ "round": 399,
+ "domain": "text2sql",
+ "kind": "zero-call-failure-shape-census",
+ "artifact": "frozen BIRD dev shipped arm macsql-prompt (run 44991167518, 1,532 scored, 1,010 correct, 522 failing)",
+ "shapes": {
+  "total": 522,
+  "counts": {
+   "error": 28,
+   "empty": 57,
+   "row-count": 121,
+   "column-count": 51,
+   "scale": 0,
+   "values": 265
+  },
+  "rowCount": {
+   "total": 121,
+   "more": 68,
+   "fewer": 53,
+   "buckets": {
+    "tables": 37,
+    "literal-missing": 14,
+    "predicate": 47,
+    "projection": 13,
+    "aggregate": 6,
+    "grain": 1,
+    "window": 3
+   }
+  },
+  "columnCount": {
+   "total": 51,
+   "wide": 22,
+   "narrow": 29,
+   "recovered": 13,
+   "buckets": {
+    "projection": 22,
+    "literal-missing": 3,
+    "predicate": 11,
+    "tables": 11,
+    "aggregate": 4
+   }
+  },
+  "empty": {
+   "total": 57,
+   "buckets": {
+    "predicate": 16,
+    "tables": 10,
+    "literal-missing": 20,
+    "literal-case": 9,
+    "grain": 1,
+    "unclassified": 1
+   },
+   "literal": {
+    "sites": 39,
+    "unread": 0,
+    "kinds": {
+     "case": 16,
+     "padding": 1,
+     "parenthetical": 1,
+     "absent": 21
+    },
+    "repairable": 18
+   }
+  }
+ },
+ "deterministicRules": [
+  {
+   "rule": "add-distinct",
+   "kind": "deterministic",
+   "changed": 1471,
+   "wins": 1,
+   "losses": 11
+  },
+  {
+   "rule": "drop-distinct",
+   "kind": "deterministic",
+   "changed": 63,
+   "wins": 0,
+   "losses": 3
+  },
+  {
+   "rule": "drop-limit",
+   "kind": "deterministic",
+   "changed": 240,
+   "wins": 2,
+   "losses": 140
+  }
+ ],
+ "oracleCeilings": [
+  {
+   "rule": "oracle-gold-distinct",
+   "changed": 33,
+   "wins": 0,
+   "losses": 0
+  },
+  {
+   "rule": "oracle-gold-limit",
+   "changed": 13,
+   "wins": 6,
+   "losses": 0
+  },
+  {
+   "rule": "oracle-trim-columns",
+   "changed": 22,
+   "wins": 13,
+   "losses": 0
+  }
+ ],
+ "shapeDecision": {
+  "bar": 16,
+  "bestRule": "drop-limit",
+  "bestWins": 2,
+  "bestLosses": 140,
+  "closes": true
+ },
+ "census": {
+  "firstDifferingPart": {
+   "tables": 173,
+   "grain": 46,
+   "aggregate": 108,
+   "window": 17,
+   "projection": 115,
+   "filter": 53,
+   "tie": 5,
+   "unmodelled": 5,
+   "unretained": 0
+  },
+  "solePart": {
+   "tables": 0,
+   "grain": 2,
+   "aggregate": 0,
+   "window": 5,
+   "projection": 50,
+   "filter": 53
+  },
+  "direction": {
+   "missing": 81,
+   "extra": 37,
+   "both": 55
+  },
+  "difficulty": {
+   "simple": {
+    "tables": 77,
+    "grain": 19,
+    "aggregate": 51,
+    "window": 13,
+    "projection": 60,
+    "filter": 33,
+    "tie": 3,
+    "unmodelled": 1,
+    "unretained": 0
+   },
+   "moderate": {
+    "tables": 70,
+    "grain": 20,
+    "aggregate": 49,
+    "window": 3,
+    "projection": 45,
+    "filter": 16,
+    "tie": 1,
+    "unmodelled": 2,
+    "unretained": 0
+   },
+   "challenging": {
+    "tables": 26,
+    "grain": 7,
+    "aggregate": 8,
+    "window": 1,
+    "projection": 10,
+    "filter": 4,
+    "tie": 1,
+    "unmodelled": 2,
+    "unretained": 0
+   }
+  }
+ },
+ "residualAudit": {
+  "scored": 1532,
+  "passed": 1010,
+  "failing": 522,
+  "shapes": {
+   "error": 28,
+   "empty": 57,
+   "row-count": 121,
+   "column-count": 51,
+   "scale": 0,
+   "values": 265
+  },
+  "reported": {
+   "match": 1010,
+   "values": 418,
+   "column-count": 76,
+   "error": 28
+  },
+  "uncovered": [],
+  "unclassified": 0
+ },
+ "reach": [
+  {
+   "lines": 40,
+   "questions": 1532,
+   "tables": 53,
+   "columns": 383,
+   "hiddenTables": 695,
+   "questionsHiding": 587,
+   "hiddenColumns": 372,
+   "questionsHidingColumn": 210,
+   "unmodelledColumns": 0,
+   "ownNames": 15
+  },
+  {
+   "lines": 400,
+   "questions": 1532,
+   "tables": 75,
+   "columns": 798,
+   "hiddenTables": 0,
+   "questionsHiding": 0,
+   "hiddenColumns": 0,
+   "questionsHidingColumn": 0,
+   "unmodelledColumns": 1,
+   "ownNames": 15
+  }
+ ],
+ "mechanismCeiling": {
+  "failures": 522,
+  "rows": [
+   {
+    "id": "memo-structured-decomposition",
+    "source": "Memo-SQL (arXiv:2601.10011)",
+    "reach": 522,
+    "bar": 16,
+    "clearsBar": true,
+    "blockers": [
+     "requires-multi-call"
+    ],
+    "status": "inadmissible",
+    "reason": "Selection over a widened pool is closed (92-95% of ceiling, three selectors); a multi-call ensemble also breaks the one-call budget bar."
+   },
+   {
+    "id": "memo-error-fix-memory",
+    "source": "Memo-SQL (arXiv:2601.10011)",
+    "reach": 522,
+    "bar": 16,
+    "clearsBar": true,
+    "blockers": [
+     "requires-history-corpus"
+    ],
+    "status": "inadmissible",
+    "reason": "Retrieved training demonstrations scored -0.46pp (p = 0.636) and the error-fix corpus is the same train split; dev gold as examples would leak the board."
+   },
+   {
+    "id": "apex-hypothesis-verify-linking",
+    "source": "APEX-SQL (arXiv:2602.16720)",
+    "reach": 406,
+    "bar": 16,
+    "clearsBar": true,
+    "blockers": [
+     "requires-multi-call"
+    ],
+    "status": "inadmissible",
+    "reason": "The EXPLORE loop needs several database probes and model calls per question; the product ships it as an optional module, not the one-call BIRD arm."
+   },
+   {
+    "id": "dpc-dual-paradigm-consistency",
+    "source": "DPC (arXiv:2604.15163)",
+    "reach": 339,
+    "bar": 16,
+    "clearsBar": true,
+    "blockers": [
+     "ships-as-optional-module"
+    ],
+    "status": "inadmissible",
+    "reason": "A candidate selector over a multi-candidate pool; the selector axis is closed and the module is already in the product."
+   },
+   {
+    "id": "attnlink-attention-linking",
+    "source": "AttnLink (arXiv:2608.00693)",
+    "reach": 173,
+    "bar": 16,
+    "clearsBar": true,
+    "blockers": [
+     "requires-decoder-attention"
+    ],
+    "status": "inadmissible",
+    "reason": "The provider-agnostic chat contract exposes no token-level attention weights."
+   },
+   {
+    "id": "pascal-interactive-clarification",
+    "source": "PASCAL (EMNLP 2026)",
+    "reach": 522,
+    "bar": 16,
+    "clearsBar": true,
+    "blockers": [
+     "requires-user-interaction"
+    ],
+    "status": "inadmissible",
+    "reason": "The static BIRD dev board answers a question in one shot with no user in the loop."
+   },
+   {
+    "id": "sql-zero-self-play",
+    "source": "SQL-Zero (arXiv:2609.04697)",
+    "reach": 522,
+    "bar": 16,
+    "clearsBar": true,
+    "blockers": [
+     "requires-training"
+    ],
+    "status": "inadmissible",
+    "reason": "Training a model is outside the training-free constraint."
+   },
+   {
+    "id": "luthorsql-system1",
+    "source": "LuthorSQL (arXiv:2611.17780)",
+    "reach": 522,
+    "bar": 16,
+    "clearsBar": true,
+    "blockers": [
+     "requires-training"
+    ],
+    "status": "inadmissible",
+    "reason": "A trained model and validator, outside the training-free constraint."
+   },
+   {
+    "id": "alpha-sql-mcts",
+    "source": "Alpha-SQL (ICML 2025, HKUSTDial/Alpha-SQL)",
+    "reach": 522,
+    "bar": 16,
+    "clearsBar": true,
+    "blockers": [
+     "replicated-negative"
+    ],
+    "status": "inadmissible",
+    "reason": "Replicated in an earlier round: 46.00% vs 46.60% (-0.60pp, p = 0.791) at +15% cost on the same 500 questions."
+   }
+  ],
+  "decision": {
+   "action": "no-new-arm",
+   "candidate": null,
+   "reason": "No admissible mechanism clears the 16-net-win bar on the frozen 535-failure census; no arm is pre-registered and no dispatch is requested."
+  }
+ },
+ "decoSearch": {
+  "status": "paper-only",
+  "paper": "arXiv:2606.17821",
+  "reportedDev": 70.53,
+  "backbone": "DeepSeek-V3 (deepseek-chat)",
+  "mechanisms": [
+   "complexity-aware routing by one llm judger call per question",
+   "dag decomposition into atomic sub-questions each answered by its own generation",
+   "rag over semantically similar training examples grounding the decomposer",
+   "topology refiner that rebuilds the plan when execution fails",
+   "schema selector pruning the card before generation"
+  ],
+  "ownAblation": {
+   "fullPipeline": 69.48,
+   "subset": 770,
+   "alwaysDecomposePp": -10.65,
+   "noDecompositionPp": -1.43,
+   "noTopologyRefinerPp": -0.78,
+   "noSchemaSelectorPp": -1.82,
+   "tokensFactor": 6.3
+  },
+  "whyNotAdmissible": "five-mechanism multi-call agent; breaks the one-call BIRD arm bar and its RAG mechanism reads BIRD train examples, which would leak the dev board if rebuilt from the same training split"
+ },
+ "verdict": {
+  "bar": 16,
+  "bestRule": "drop-limit",
+  "bestWins": 2,
+  "bestLosses": 140,
+  "closes": true
+ },
+ "calls": 0,
+ "budgetYuan": 0
+}

@@ -1,0 +1,95 @@
+{
+ "round": 399,
+ "kind": "llm-and-embedding-contract-audit",
+ "calls": 0,
+ "budgetYuan": 0,
+ "embeddingFixes": [
+  {
+   "file": "packages/ai/src/embedding.ts",
+   "area": "parseEmbeddingBody index identity",
+   "bug": "records were sorted by index without validating index identity: duplicate, fractional, non-numeric or out-of-range indices could pass the count and dimension checks and silently attach a vector to the wrong text",
+   "fix": "an explicit index must be an integer in 0..expectedCount-1; only omitted indices are filled from record position; duplicates and gaps are rejected",
+   "tests": [
+    "duplicate indices rejected",
+    "out-of-range index rejected even when record count matches",
+    "fractional/non-numeric explicit index rejected",
+    "partial omitted index filled without collision"
+   ]
+  },
+  {
+   "file": "packages/ai/src/embedding.ts",
+   "area": "declared dimensions vs response width",
+   "bug": "createHttpEmbeddingProvider never compared a reply vector width with a declared dimensions option, so a 1024-dimension deployment could accept 256-wide vectors and fail later in cosine",
+   "fix": "reject any batch whose width contradicts the declared dimensions; empty batches skip the check",
+   "tests": [
+    "wrong width rejected",
+    "empty batch with declared dimensions accepted without a request"
+   ]
+  }
+ ],
+ "embeddingTestCount": {
+  "before": 51,
+  "after": 58,
+  "added": 7
+ },
+ "embeddingCoverage": {
+  "statements": 100,
+  "branches": 100,
+  "functions": 100,
+  "lines": 100
+ },
+ "extraContractTests": [
+  "batch-boundary abort stops before the next request"
+ ],
+ "providerContract": {
+  "interfaces": [
+   "LlmProvider",
+   "EmbeddingProvider"
+  ],
+  "customProviderCaptureTests": 32,
+  "capabilityTests": "test/model-capabilities.test.ts",
+  "parameterPassthroughTests": {
+   "recallOptions": "test/pipeline-recall.test.ts"
+  }
+ },
+ "strongWeakEvidence": {
+  "nvbench2Dev": {
+   "chat": 31.96,
+   "reasoner": 34.92,
+   "deltaPp": 2.96
+  },
+  "nvbench2Test": {
+   "chat": 33.02,
+   "reasoner": 36.54,
+   "deltaPp": 3.52,
+   "reasonerStatus": "measurement (751/751)"
+  },
+  "direction": "strong model leads on both splits"
+ },
+ "shippedReadings": {
+  "text2sql": {
+   "correct": 1010,
+   "total": 1532,
+   "pct": 65.93,
+   "run": 44991167518
+  },
+  "text2cypher": {
+   "correct": 2017,
+   "total": 2348,
+   "pct": 85.9,
+   "run": 49479122908
+  },
+  "text2viz": {
+   "chat-dev": 31.96,
+   "reasoner-dev": 34.92,
+   "chat-test": 33.02,
+   "reasoner-test": 36.54
+  },
+  "text2sparql": {
+   "correct": 689,
+   "total": 1034,
+   "pct": 66.63,
+   "run": 48946348339
+  }
+ }
+}

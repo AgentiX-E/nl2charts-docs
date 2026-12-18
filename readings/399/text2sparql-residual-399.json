@@ -1,0 +1,911 @@
+{
+ "round": 399,
+ "domain": "text2sparql",
+ "kind": "zero-call-residual-and-semantics-census",
+ "answersDigest": {
+  "algorithm": "sha256",
+  "hex": "95c2fa6b87661429e9ec0b0bae1aec114938d3c2d465caffe47c1c73bfab5942",
+  "bytes": 512287
+ },
+ "asked": 1034,
+ "scored": 1034,
+ "residual": {
+  "baseline": {
+   "equal": 687,
+   "values-differ": 66,
+   "row-count-differs": 85,
+   "answer-returned-nothing": 49,
+   "duplicates-differ": 8,
+   "columns-reordered": 41,
+   "columns-projection:gold-more": 19,
+   "answer-would-not-run:other": 11,
+   "columns-projection:model-more": 33,
+   "columns-differ": 29,
+   "gold-would-not-run": 6
+  },
+  "target": {
+   "values-differ": 66,
+   "row-count-differs": 85
+  },
+  "classes": {
+   "limit": 13,
+   "distinct": 13,
+   "aggregate-missing": 5,
+   "aggregate-extra": 0,
+   "count-distinct": 15,
+   "grouping": 9,
+   "ordering": 1,
+   "literal-case": 1,
+   "literal-missing": 6,
+   "predicate-subset": 6,
+   "predicate-superset": 3,
+   "predicate-mixed": 53,
+   "other-structure": 26
+  },
+  "classesByBucket": {
+   "row-count-differs": {
+    "limit": 11,
+    "distinct": 11,
+    "aggregate-missing": 5,
+    "aggregate-extra": 0,
+    "count-distinct": 4,
+    "grouping": 9,
+    "ordering": 1,
+    "literal-case": 1,
+    "literal-missing": 0,
+    "predicate-subset": 4,
+    "predicate-superset": 0,
+    "predicate-mixed": 20,
+    "other-structure": 19
+   },
+   "values-differ": {
+    "limit": 2,
+    "distinct": 2,
+    "aggregate-missing": 0,
+    "aggregate-extra": 0,
+    "count-distinct": 11,
+    "grouping": 0,
+    "ordering": 0,
+    "literal-case": 0,
+    "literal-missing": 6,
+    "predicate-subset": 2,
+    "predicate-superset": 3,
+    "predicate-mixed": 33,
+    "other-structure": 7
+   }
+  },
+  "rules": [
+   {
+    "rule": "drop-limit",
+    "kind": "deterministic",
+    "changed": 200,
+    "wins": 0,
+    "losses": 84
+   },
+   {
+    "rule": "lowercase-literals",
+    "kind": "deterministic",
+    "changed": 294,
+    "wins": 31,
+    "losses": 146
+   },
+   {
+    "rule": "add-distinct",
+    "kind": "deterministic",
+    "changed": 925,
+    "wins": 5,
+    "losses": 14
+   },
+   {
+    "rule": "drop-distinct",
+    "kind": "deterministic",
+    "changed": 109,
+    "wins": 3,
+    "losses": 31
+   },
+   {
+    "rule": "drop-count-distinct",
+    "kind": "deterministic",
+    "changed": 83,
+    "wins": 8,
+    "losses": 17
+   },
+   {
+    "rule": "oracle-gold-limit",
+    "kind": "ceiling",
+    "changed": 13,
+    "wins": 6,
+    "losses": 0
+   },
+   {
+    "rule": "oracle-gold-distinct",
+    "kind": "ceiling",
+    "changed": 13,
+    "wins": 0,
+    "losses": 0
+   },
+   {
+    "rule": "oracle-gold-literals",
+    "kind": "ceiling",
+    "changed": 5,
+    "wins": 3,
+    "losses": 0
+   },
+   {
+    "rule": "oracle-gold-pattern",
+    "kind": "ceiling",
+    "changed": 151,
+    "wins": 46,
+    "losses": 0
+   }
+  ],
+  "decision": {
+   "bar": 11,
+   "bestRule": "lowercase-literals",
+   "bestWins": 31,
+   "bestLosses": 146,
+   "closes": true
+  }
+ },
+ "structure": {
+  "questions": 1034,
+  "equal": 687,
+  "failing": 347,
+  "mappedFailures": 347,
+  "unmappedFailures": 0,
+  "candidates": [
+   {
+    "id": null,
+    "touched": null,
+    "lossRisk": 3,
+    "net": null,
+    "bar": 11
+   },
+   {
+    "id": null,
+    "touched": null,
+    "lossRisk": 58,
+    "net": null,
+    "bar": 11
+   },
+   {
+    "id": null,
+    "touched": null,
+    "lossRisk": 0,
+    "net": null,
+    "bar": 11
+   }
+  ],
+  "verdict": {
+   "action": "no-preregistration",
+   "candidate": null,
+   "reason": "No gold-free closed-form rewrite reaches the 11-net-win bar on the frozen statements; no candidate is pre-registered."
+  }
+ },
+ "semantics": {
+  "questions": 1034,
+  "equal": 687,
+  "failing": 347,
+  "structuralAgree": 171,
+  "buckets": {
+   "values-differ": {
+    "failing": 66,
+    "structuralAgree": 28,
+    "mismatches": {
+     "class-assertion": {
+      "missing": 0,
+      "extra": 0
+     },
+     "aggregate": {
+      "missing": 1,
+      "extra": 0
+     },
+     "group-by": {
+      "missing": 0,
+      "extra": 0
+     },
+     "order-by": {
+      "missing": 0,
+      "extra": 1
+     },
+     "limit": {
+      "missing": 0,
+      "extra": 1
+     },
+     "distinct": {
+      "missing": 2,
+      "extra": 11
+     },
+     "count-distinct": {
+      "missing": 0,
+      "extra": 11
+     },
+     "filter": {
+      "missing": 22,
+      "extra": 0
+     },
+     "subquery": {
+      "missing": 6,
+      "extra": 1
+     },
+     "union": {
+      "missing": 0,
+      "extra": 1
+     },
+     "optional": {
+      "missing": 0,
+      "extra": 2
+     },
+     "prefix": {
+      "missing": 4,
+      "extra": 0
+     },
+     "language-tag": {
+      "missing": 0,
+      "extra": 0
+     },
+     "label": {
+      "missing": 0,
+      "extra": 0
+     },
+     "year-function": {
+      "missing": 0,
+      "extra": 0
+     }
+    },
+    "singleAxis": {
+     "subquery": 1,
+     "filter": 17,
+     "prefix": 2,
+     "optional": 2
+    }
+   },
+   "row-count-differs": {
+    "failing": 85,
+    "structuralAgree": 35,
+    "mismatches": {
+     "class-assertion": {
+      "missing": 1,
+      "extra": 0
+     },
+     "aggregate": {
+      "missing": 10,
+      "extra": 0
+     },
+     "group-by": {
+      "missing": 4,
+      "extra": 0
+     },
+     "order-by": {
+      "missing": 0,
+      "extra": 8
+     },
+     "limit": {
+      "missing": 0,
+      "extra": 5
+     },
+     "distinct": {
+      "missing": 5,
+      "extra": 8
+     },
+     "count-distinct": {
+      "missing": 5,
+      "extra": 6
+     },
+     "filter": {
+      "missing": 17,
+      "extra": 5
+     },
+     "subquery": {
+      "missing": 18,
+      "extra": 9
+     },
+     "union": {
+      "missing": 1,
+      "extra": 0
+     },
+     "optional": {
+      "missing": 0,
+      "extra": 0
+     },
+     "prefix": {
+      "missing": 0,
+      "extra": 0
+     },
+     "language-tag": {
+      "missing": 0,
+      "extra": 0
+     },
+     "label": {
+      "missing": 0,
+      "extra": 0
+     },
+     "year-function": {
+      "missing": 0,
+      "extra": 0
+     }
+    },
+    "singleAxis": {
+     "group-by": 2,
+     "filter": 6,
+     "subquery": 10,
+     "order-by": 1
+    }
+   },
+   "answer-returned-nothing": {
+    "failing": 49,
+    "structuralAgree": 26,
+    "mismatches": {
+     "class-assertion": {
+      "missing": 0,
+      "extra": 0
+     },
+     "aggregate": {
+      "missing": 6,
+      "extra": 0
+     },
+     "group-by": {
+      "missing": 1,
+      "extra": 0
+     },
+     "order-by": {
+      "missing": 0,
+      "extra": 2
+     },
+     "limit": {
+      "missing": 0,
+      "extra": 2
+     },
+     "distinct": {
+      "missing": 6,
+      "extra": 1
+     },
+     "count-distinct": {
+      "missing": 0,
+      "extra": 0
+     },
+     "filter": {
+      "missing": 12,
+      "extra": 4
+     },
+     "subquery": {
+      "missing": 5,
+      "extra": 1
+     },
+     "union": {
+      "missing": 0,
+      "extra": 0
+     },
+     "optional": {
+      "missing": 0,
+      "extra": 0
+     },
+     "prefix": {
+      "missing": 0,
+      "extra": 0
+     },
+     "language-tag": {
+      "missing": 0,
+      "extra": 0
+     },
+     "label": {
+      "missing": 0,
+      "extra": 0
+     },
+     "year-function": {
+      "missing": 0,
+      "extra": 0
+     }
+    },
+    "singleAxis": {
+     "filter": 9,
+     "subquery": 1,
+     "distinct": 2
+    }
+   },
+   "duplicates-differ": {
+    "failing": 8,
+    "structuralAgree": 0,
+    "mismatches": {
+     "class-assertion": {
+      "missing": 0,
+      "extra": 0
+     },
+     "aggregate": {
+      "missing": 1,
+      "extra": 0
+     },
+     "group-by": {
+      "missing": 0,
+      "extra": 0
+     },
+     "order-by": {
+      "missing": 0,
+      "extra": 0
+     },
+     "limit": {
+      "missing": 0,
+      "extra": 0
+     },
+     "distinct": {
+      "missing": 4,
+      "extra": 3
+     },
+     "count-distinct": {
+      "missing": 0,
+      "extra": 0
+     },
+     "filter": {
+      "missing": 5,
+      "extra": 0
+     },
+     "subquery": {
+      "missing": 2,
+      "extra": 0
+     },
+     "union": {
+      "missing": 0,
+      "extra": 0
+     },
+     "optional": {
+      "missing": 0,
+      "extra": 0
+     },
+     "prefix": {
+      "missing": 0,
+      "extra": 0
+     },
+     "language-tag": {
+      "missing": 0,
+      "extra": 0
+     },
+     "label": {
+      "missing": 0,
+      "extra": 0
+     },
+     "year-function": {
+      "missing": 0,
+      "extra": 0
+     }
+    },
+    "singleAxis": {
+     "distinct": 1
+    }
+   },
+   "columns-reordered": {
+    "failing": 41,
+    "structuralAgree": 29,
+    "mismatches": {
+     "class-assertion": {
+      "missing": 0,
+      "extra": 0
+     },
+     "aggregate": {
+      "missing": 0,
+      "extra": 0
+     },
+     "group-by": {
+      "missing": 0,
+      "extra": 0
+     },
+     "order-by": {
+      "missing": 0,
+      "extra": 2
+     },
+     "limit": {
+      "missing": 0,
+      "extra": 0
+     },
+     "distinct": {
+      "missing": 0,
+      "extra": 1
+     },
+     "count-distinct": {
+      "missing": 0,
+      "extra": 1
+     },
+     "filter": {
+      "missing": 1,
+      "extra": 1
+     },
+     "subquery": {
+      "missing": 0,
+      "extra": 0
+     },
+     "union": {
+      "missing": 0,
+      "extra": 0
+     },
+     "optional": {
+      "missing": 0,
+      "extra": 0
+     },
+     "prefix": {
+      "missing": 7,
+      "extra": 0
+     },
+     "language-tag": {
+      "missing": 0,
+      "extra": 0
+     },
+     "label": {
+      "missing": 0,
+      "extra": 0
+     },
+     "year-function": {
+      "missing": 0,
+      "extra": 0
+     }
+    },
+    "singleAxis": {
+     "order-by": 2,
+     "prefix": 7,
+     "filter": 2
+    }
+   },
+   "columns-projection:gold-more": {
+    "failing": 19,
+    "structuralAgree": 7,
+    "mismatches": {
+     "class-assertion": {
+      "missing": 1,
+      "extra": 0
+     },
+     "aggregate": {
+      "missing": 4,
+      "extra": 0
+     },
+     "group-by": {
+      "missing": 4,
+      "extra": 1
+     },
+     "order-by": {
+      "missing": 0,
+      "extra": 1
+     },
+     "limit": {
+      "missing": 0,
+      "extra": 1
+     },
+     "distinct": {
+      "missing": 2,
+      "extra": 2
+     },
+     "count-distinct": {
+      "missing": 0,
+      "extra": 2
+     },
+     "filter": {
+      "missing": 1,
+      "extra": 0
+     },
+     "subquery": {
+      "missing": 1,
+      "extra": 2
+     },
+     "union": {
+      "missing": 0,
+      "extra": 1
+     },
+     "optional": {
+      "missing": 0,
+      "extra": 0
+     },
+     "prefix": {
+      "missing": 0,
+      "extra": 0
+     },
+     "language-tag": {
+      "missing": 0,
+      "extra": 0
+     },
+     "label": {
+      "missing": 0,
+      "extra": 0
+     },
+     "year-function": {
+      "missing": 0,
+      "extra": 0
+     }
+    },
+    "singleAxis": {
+     "subquery": 2,
+     "class-assertion": 1,
+     "union": 1,
+     "distinct": 2
+    }
+   },
+   "answer-would-not-run:other": {
+    "failing": 11,
+    "structuralAgree": 6,
+    "mismatches": {
+     "class-assertion": {
+      "missing": 0,
+      "extra": 0
+     },
+     "aggregate": {
+      "missing": 4,
+      "extra": 0
+     },
+     "group-by": {
+      "missing": 0,
+      "extra": 0
+     },
+     "order-by": {
+      "missing": 0,
+      "extra": 1
+     },
+     "limit": {
+      "missing": 0,
+      "extra": 1
+     },
+     "distinct": {
+      "missing": 0,
+      "extra": 0
+     },
+     "count-distinct": {
+      "missing": 0,
+      "extra": 0
+     },
+     "filter": {
+      "missing": 2,
+      "extra": 0
+     },
+     "subquery": {
+      "missing": 2,
+      "extra": 0
+     },
+     "union": {
+      "missing": 0,
+      "extra": 0
+     },
+     "optional": {
+      "missing": 0,
+      "extra": 0
+     },
+     "prefix": {
+      "missing": 0,
+      "extra": 0
+     },
+     "language-tag": {
+      "missing": 0,
+      "extra": 0
+     },
+     "label": {
+      "missing": 0,
+      "extra": 0
+     },
+     "year-function": {
+      "missing": 0,
+      "extra": 0
+     }
+    },
+    "singleAxis": {
+     "aggregate": 3
+    }
+   },
+   "columns-projection:model-more": {
+    "failing": 33,
+    "structuralAgree": 20,
+    "mismatches": {
+     "class-assertion": {
+      "missing": 0,
+      "extra": 0
+     },
+     "aggregate": {
+      "missing": 3,
+      "extra": 4
+     },
+     "group-by": {
+      "missing": 1,
+      "extra": 4
+     },
+     "order-by": {
+      "missing": 0,
+      "extra": 2
+     },
+     "limit": {
+      "missing": 0,
+      "extra": 2
+     },
+     "distinct": {
+      "missing": 0,
+      "extra": 0
+     },
+     "count-distinct": {
+      "missing": 0,
+      "extra": 0
+     },
+     "filter": {
+      "missing": 2,
+      "extra": 0
+     },
+     "subquery": {
+      "missing": 0,
+      "extra": 0
+     },
+     "union": {
+      "missing": 0,
+      "extra": 0
+     },
+     "optional": {
+      "missing": 0,
+      "extra": 0
+     },
+     "prefix": {
+      "missing": 4,
+      "extra": 0
+     },
+     "language-tag": {
+      "missing": 0,
+      "extra": 0
+     },
+     "label": {
+      "missing": 0,
+      "extra": 0
+     },
+     "year-function": {
+      "missing": 0,
+      "extra": 0
+     }
+    },
+    "singleAxis": {
+     "filter": 2,
+     "prefix": 4
+    }
+   },
+   "columns-differ": {
+    "failing": 29,
+    "structuralAgree": 20,
+    "mismatches": {
+     "class-assertion": {
+      "missing": 0,
+      "extra": 0
+     },
+     "aggregate": {
+      "missing": 2,
+      "extra": 1
+     },
+     "group-by": {
+      "missing": 0,
+      "extra": 1
+     },
+     "order-by": {
+      "missing": 0,
+      "extra": 4
+     },
+     "limit": {
+      "missing": 0,
+      "extra": 3
+     },
+     "distinct": {
+      "missing": 0,
+      "extra": 3
+     },
+     "count-distinct": {
+      "missing": 1,
+      "extra": 3
+     },
+     "filter": {
+      "missing": 1,
+      "extra": 1
+     },
+     "subquery": {
+      "missing": 1,
+      "extra": 2
+     },
+     "union": {
+      "missing": 0,
+      "extra": 3
+     },
+     "optional": {
+      "missing": 0,
+      "extra": 1
+     },
+     "prefix": {
+      "missing": 2,
+      "extra": 0
+     },
+     "language-tag": {
+      "missing": 0,
+      "extra": 0
+     },
+     "label": {
+      "missing": 0,
+      "extra": 0
+     },
+     "year-function": {
+      "missing": 0,
+      "extra": 0
+     }
+    },
+    "singleAxis": {
+     "prefix": 2,
+     "union": 1
+    }
+   },
+   "gold-would-not-run": {
+    "failing": 6,
+    "structuralAgree": 0,
+    "mismatches": {
+     "class-assertion": {
+      "missing": 0,
+      "extra": 0
+     },
+     "aggregate": {
+      "missing": 0,
+      "extra": 0
+     },
+     "group-by": {
+      "missing": 0,
+      "extra": 0
+     },
+     "order-by": {
+      "missing": 0,
+      "extra": 0
+     },
+     "limit": {
+      "missing": 0,
+      "extra": 0
+     },
+     "distinct": {
+      "missing": 2,
+      "extra": 0
+     },
+     "count-distinct": {
+      "missing": 0,
+      "extra": 0
+     },
+     "filter": {
+      "missing": 0,
+      "extra": 0
+     },
+     "subquery": {
+      "missing": 6,
+      "extra": 0
+     },
+     "union": {
+      "missing": 0,
+      "extra": 0
+     },
+     "optional": {
+      "missing": 0,
+      "extra": 0
+     },
+     "prefix": {
+      "missing": 0,
+      "extra": 0
+     },
+     "language-tag": {
+      "missing": 0,
+      "extra": 0
+     },
+     "label": {
+      "missing": 0,
+      "extra": 0
+     },
+     "year-function": {
+      "missing": 0,
+      "extra": 0
+     }
+    },
+    "singleAxis": {
+     "subquery": 4
+    }
+   }
+  },
+  "maxSingleAxis": {
+   "feature": "filter",
+   "count": 36
+  },
+  "bar": 11,
+  "verdict": {
+   "action": "no-mechanism",
+   "candidate": null,
+   "reason": "171 of 347 failing statements carry the same structural feature vector as gold; the largest single-axis mismatch is filter on 36 questions (bar 11), a content-bearing axis no gold-free statement rewrite can synthesize; no mechanism is pre-registered."
+  }
+ },
+ "verdict": "text2sparql-residual-axis-closed-no-preregistration-no-mechanism; deterministic rules all loss-making; 171 of 347 structural agreement is gold-free-unrepairable content mismatch",
+ "calls": 0,
+ "budgetYuan": 0
+}
