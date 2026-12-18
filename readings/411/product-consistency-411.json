@@ -1,0 +1,229 @@
+{
+  "round": 411,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518,
+    "schemaLines": 400
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "run": 49479122908
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "rules": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "reasoningRules": [
+      "count",
+      "corpus",
+      "corpus2"
+    ],
+    "f1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 36.54
+    }
+  },
+  "shippedSparql": {
+    "correct": 689,
+    "total": 1034,
+    "pct": 66.63,
+    "run": 48946348339
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:bird:tail",
+      "file": "eval/bird/tail.ts",
+      "readings": [
+        "bird-tail-user-lead-407.json",
+        "bird-tail-closing-first-407.json"
+      ],
+      "calls": 0,
+      "note": "candidate mode unchanged: prices tail-user-lead (ceiling 35.74 bill tokens/case, 11.27%) and tail-closing-first (51.31, 16.19%) with 1532/1532 transform verification"
+    },
+    {
+      "command": "eval/bird/tail.ts exported contract",
+      "file": "eval/bird/tail.ts",
+      "reads": [
+        "TAIL_COMBINATION",
+        "tailCombinationGate",
+        "estimateTailCombination",
+        "verifyCombinedTransform"
+      ],
+      "calls": 0,
+      "note": "conditional combination contract unchanged from round 409: registered=false, dispatchable=false, not in ARMS/ON_DEMAND_ARMS/PAIRS; ceiling 87.05 (27.46%), band [229.95, 281.26]; gate requires both single-lever candidates confirm twice"
+    },
+    {
+      "command": "user-lead ceiling audit",
+      "file": "readings/409/user-lead-ceiling-409.json",
+      "reads": [
+        "readings/407/bird-tail-user-lead-407.json"
+      ],
+      "calls": 0,
+      "note": "10.56 bill tokens/case (3.33% of 317) are the fixed 22-char user-turn lead `Use the schema above.\\n` (7 estimated tokens, unique on 1532/1532); four removal/shrink options audit concludes protocol-necessary under the multi-provider chat contract, no arm and no default change"
+    },
+    {
+      "command": "node tools/coverage-reading.mjs --legacy-audit readings/406..409 --round 411 --out readings/411/legacy-coverage-audit-411.json",
+      "file": "tools/coverage-reading.mjs",
+      "reads": [
+        "coverage/coverage-summary.json",
+        "coverage-eval/coverage-summary.json"
+      ],
+      "calls": 0,
+      "note": "new read-only legacy audit records missing thresholds/sources, the main-mirrors-eval signature (rounds 406-408) and current-checker problems for the four pre-round-409 readings without rewriting them: 4 of 4 refused, 0 accepted; 8 new tests (4 unit + 4 CLI) in test/coverage-reading.test.ts (16 total) and self-test extended; CLI verifies --legacy-audit, --check, --round/--out paths"
+    },
+    {
+      "command": "custom LlmProvider contract pin",
+      "file": "packages/ai/test/provider.test.ts",
+      "reads": [
+        "withCallCounter preserves declared capabilities by identity",
+        "omitted() counts dropped parameters per answer",
+        "hand-written provider with no capabilities and no usage runs the full pipeline"
+      ],
+      "calls": 0,
+      "note": "3 new tests pin the provider-agnostic contract: capabilities preserved by identity when declared, omitted when absent; omitted parameters counted per answer; a hand-written LlmProvider with no capabilities and no usage completes through createPipeline and is counted as unbilled rather than zero cost"
+    },
+    {
+      "command": "bench:bird:tail-verdict",
+      "file": "eval/bird/tail-verdict.ts",
+      "reads": [
+        "eval/bird/paired-verdict.ts"
+      ],
+      "calls": 0,
+      "note": "verdict arithmetic unchanged from round 408 for both single-lever candidates; no candidate dispatched"
+    }
+  ],
+  "productChanges": {
+    "tools": "tools/coverage-reading.mjs: added exported auditLegacyReadings and CLI --legacy-audit; records missing thresholds/sources, main-mirrors-eval, refused-by-check problems read-only without rewriting history; d.mts declarations extended; test/coverage-reading.test.ts 12 -> 20 tests (4 unit + 4 CLI).",
+    "tests": "3 new custom-provider contract tests: provider.test.ts +2 (capabilities identity/omission under withCallCounter; omitted parameter counts), ai.test.ts +1 (hand-written provider with no capabilities/usage through pipeline, unbilled cost); test files 477 unchanged, tests 12535 -> 12546 passed | 38 skipped (+11); source unchanged after tests confirmed the contract already held.",
+    "tailContract": "unchanged from round 409: TAIL_COMBINATION not registered; no arm dispatched",
+    "budget": "budgets.json unchanged; ai 185159 B within 186000 B; all 10 packages within budget",
+    "docs": "docs/benchmarks.md Round 411, docs/glossary.md (Legacy coverage audit, Provider-agnostic contract pin)",
+    "combination": "readings/409/bird-tail-combined-preregistration-409.json remains conditional and unregistered",
+    "userLeadAudit": "readings/409/user-lead-ceiling-409.json remains protocol-necessary; no new arm",
+    "legacyCoverageAudit": "readings/411/legacy-coverage-audit-411.json: 4 of 4 pre-round-409 coverage readings refused by the current tool (406-408: missing-threshold, missing-source, main-mirrors-eval, refused-by-check; 409: missing-threshold, refused-by-check); history left unmodified"
+  },
+  "defaultsUnchanged": {
+    "BIRD_SCHEMA_LINES": 400,
+    "cardLines": 400,
+    "SHIPPED_CHART_CONSTRAINTS": [
+      "count-group-color"
+    ],
+    "DEFAULT_RULES": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "REASONING_RULES": [
+      "count",
+      "corpus",
+      "corpus2"
+    ]
+  },
+  "uxStatus": {
+    "claimsExceedGrafana": false,
+    "protocol": "eval/ux/parity.ts protocol version 2, multi-run ledger, claim gate none",
+    "referenceArmCollected": false,
+    "comparison": "not-comparable (reference-arm-absent)",
+    "accuracyCurrent": {
+      "ux-orders": "94.45% +/- 3.93 (3 runs)",
+      "ux-tickets": "100% +/- 0 (3 runs)"
+    },
+    "combined": "61/63 = 96.83%",
+    "archiveAudit": "re-run in round 411 with no drift: 16 receipts (12 arm, 4 multi; 8 v1 + 8 v2) and 6 live readings (63 questions) pass under their own protocol version; v1 refused by current v2; v2 accepted; 63/63 v1 live verdicts match judgeAnswerV1; one v2 difference (t09-average-priority); recomputed summary matches round 410"
+  },
+  "verdicts": {
+    "text2sql": "unchanged; shipped dev 65.93% (1,010/1,532) is not SOTA; AskData 83.40 test / 78.49 dev leads; two pending single-lever tail candidates remain undispatched; the conditional two-lever combination remains designed and gated, not registered; verdict tool remains ready",
+    "text2sparql": "unchanged; SchemaForge not comparable; no new arm",
+    "text2cypher": "unchanged; CypherGuard 0.933 PSJS closed, no new arm",
+    "text2viz": "unchanged; Step-NL2VIS 81.50 training-dependent; training-free gap 2.88pp to Qwen3-235B-Step 78.62"
+  },
+  "totalClosedLevers": 25,
+  "closedByDomain": {
+    "text2sql": 16,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "pendingApproval": [
+    {
+      "arm": "tail-user-lead",
+      "lever": "userLeadOnly",
+      "ceilingBillTokensMean": 35.74,
+      "ceilingShareOfBillBearingPercent": 11.27,
+      "projectedYuan": 5.36,
+      "preregistration": "readings/407/bird-tail-user-lead-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-closing-first",
+      "lever": "closingFirst",
+      "ceilingBillTokensMean": 51.31,
+      "ceilingShareOfBillBearingPercent": 16.19,
+      "projectedYuan": 5.36,
+      "preregistration": "readings/407/bird-tail-closing-first-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-user-lead-closing-first",
+      "lever": "userLeadOnly + closingFirst",
+      "ceilingBillTokensMean": 87.05,
+      "ceilingShareOfBillBearingPercent": 27.46,
+      "projectedYuanPerDispatch": 5.36,
+      "maximumCeilingYuan": 10.72,
+      "preregistration": "readings/409/bird-tail-combined-preregistration-409.json",
+      "conditional": true,
+      "preconditionsMet": false,
+      "registered": false,
+      "ceilingApproved": false,
+      "dispatched": false
+    }
+  ],
+  "tailVerdict": {
+    "commands": "pnpm bench:bird:tail-verdict --artifact <candidate.json> --baseline <macsql.json> --right tail-user-lead|tail-closing-first --out <verdict.json>",
+    "left": "macsql-prompt",
+    "bars": {
+      "minLowerBoundPp": -1,
+      "maxCallsMean": 1,
+      "maxPromptRatio": 1,
+      "maxBillBearingRatio": 1,
+      "maxCachedShareDropPp": 0.5,
+      "maxShapeRegressionPp": 1
+    },
+    "promptSlackTokens": {
+      "tail-user-lead": 0,
+      "tail-closing-first": 1
+    },
+    "verdicts": {
+      "confirm": "second-confirming-dispatch",
+      "close": "close-lever",
+      "unreadable": "fix-artifact"
+    },
+    "sharedWithCard": "eval/bird/paired-verdict.ts; frozen card-lines-160 verdict reproduced unchanged"
+  },
+  "headline": "Zero-call round: read-only legacy coverage audit (readings 406-409 refused with named structural categories, 4/4, history untouched) with 8 new tests including CLI paths; custom LlmProvider contract pinned by 3 new tests (capabilities identity/omission, omitted parameter meter, hand-written no-capability/no-usage pipeline run); UX archive audit no drift; 25 closed levers unique; defaults unchanged; tests 12546 passed | 38 skipped; npm unpublished.",
+  "consistent": true,
+  "charts": {
+    "text2sql": "charts/r401_text2sql_accuracy_cost.png",
+    "text2viz": "charts/r398_text2viz_accuracy_cost.png",
+    "text2cypher": "charts/r398_text2cypher_accuracy_cost.png",
+    "text2sparql": "charts/r398_text2sparql_accuracy_cost.png"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "round": 411,
+  "kind": "cost-audit",
+  "calls": 0,
+  "providerCalls": 0,
+  "paidYuan": 0,
+  "budgetApproved": false,
+  "ceilingYuan": 0,
+  "work": [
+    {
+      "item": "read-only legacy coverage audit for readings 406-409 (tools/coverage-reading.mjs auditLegacyReadings + --legacy-audit CLI, d.mts declarations, 8 new tests: 4 unit + 4 CLI; receipt readings/411/legacy-coverage-audit-411.json, 4/4 refused, no history rewritten)",
+      "calls": 0,
+      "paidYuan": 0,
+      "files": [
+        "tools/coverage-reading.mjs",
+        "tools/coverage-reading.d.mts",
+        "test/coverage-reading.test.ts"
+      ],
+      "reading": "legacy-coverage-audit-411.json"
+    },
+    {
+      "item": "custom LlmProvider contract pin: withCallCounter capabilities identity/omission, omitted() counts, hand-written no-capability/no-usage pipeline run; 3 new tests, no source change needed; ai bundle unchanged at 185159 B",
+      "calls": 0,
+      "paidYuan": 0,
+      "files": [
+        "packages/ai/test/provider.test.ts",
+        "packages/ai/test/ai.test.ts"
+      ],
+      "reading": "product-consistency-411.json"
+    },
+    {
+      "item": "UX archive consistency re-run (16 receipts, 6 live readings, 63 questions) with summary matching round 410",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "ux-archive-consistency-411.json"
+    },
+    {
+      "item": "closed-levers de-duplication and product-consistency review (25/25 unique, no duplicates or alias collisions)",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "closed-levers-411.json"
+    },
+    {
+      "item": "full gate:all (477 files, 12546 passed | 38 skipped; 10 packages within budget; 279/279 eval files >=95%; main 99.49/99.49/97.81/99.71; eval 99.71/99.71/100/98.79)",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "coverage-411.json"
+    }
+  ],
+  "reducibleCeiling": {
+    "note": "The two single-lever candidates remain separate quotes of 35.74 and 51.31 bill tokens a case (11.27% and 16.19% of the 317-token bill); the conditional combination ceiling is 87.05 tokens (27.46%) with an estimated band of 229.95 (closing cached) to 281.26 (not cached). The remaining 10.56-token (3.33%) user-lead ceiling is the fixed user-turn lead, audited as protocol-necessary. No paid arm was dispatched in round 411."
+  },
+  "pendingApproval": [
+    {
+      "arm": "tail-user-lead",
+      "projectedYuan": 5.36,
+      "ceilingYuan": 5.36,
+      "dryRunCommand": "pnpm bench:spend --model deepseek-chat --limit 1532",
+      "preregistration": "readings/407/bird-tail-user-lead-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-closing-first",
+      "projectedYuan": 5.36,
+      "ceilingYuan": 5.36,
+      "dryRunCommand": "pnpm bench:spend --model deepseek-chat --limit 1532",
+      "preregistration": "readings/407/bird-tail-closing-first-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-user-lead-closing-first",
+      "projectedYuanPerDispatch": 5.36,
+      "maximumCeilingYuan": 10.72,
+      "conditional": true,
+      "preconditionsMet": false,
+      "registered": false,
+      "preregistration": "readings/409/bird-tail-combined-preregistration-409.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    }
+  ],
+  "rejectedOrClosed": [],
+  "note": "Round 411 spent nothing: every instrument, audit and test is zero-call, no paid branch was dispatched, and npm remains unpublished. The two pending single-lever ceilings total at most 10.72 yuan if both are approved and dispatched separately; the conditional combination needs both single levers confirmed twice plus its own approval (at most 10.72 yuan across two dispatches). Nothing is approved."
+}

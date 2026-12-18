@@ -1,0 +1,158 @@
+{
+  "round": 411,
+  "kind": "legacy-coverage-audit",
+  "readOnly": true,
+  "rewritten": false,
+  "threshold": 95,
+  "entries": [
+    {
+      "path": "readings/406/coverage-406.json",
+      "round": 406,
+      "accepted": false,
+      "missingThreshold": [
+        "main",
+        "eval"
+      ],
+      "missingSource": [
+        "main",
+        "eval"
+      ],
+      "mainMirrorsEval": true,
+      "categories": [
+        "missing-threshold",
+        "missing-source",
+        "main-mirrors-eval",
+        "refused-by-check"
+      ],
+      "problems": [
+        "main: the main block does not record a numeric threshold",
+        "main: source undefined must be coverage/coverage-summary.json (packages only)",
+        "main.lines pct 99.71 does not match 99.49",
+        "main.lines covered 64766/64952 does not match 16669/16753",
+        "main.statements pct 99.71 does not match 99.49",
+        "main.statements covered 64766/64952 does not match 16669/16753",
+        "main.branches pct 98.79 does not match 97.8",
+        "main.branches covered 30407/30779 does not match 9021/9223",
+        "main.functions pct 100 does not match 99.71",
+        "main.functions covered 3824/3824 does not match 1045/1048",
+        "main.files 475 does not match 147",
+        "eval: the eval block does not record a numeric threshold",
+        "eval: source undefined must be coverage-eval/coverage-summary.json (eval only)",
+        "eval.files 277 does not match 279",
+        "eval.totals.lines is missing",
+        "eval.totals.statements is missing",
+        "eval.totals.branches is missing",
+        "eval.totals.functions is missing"
+      ]
+    },
+    {
+      "path": "readings/407/coverage-407.json",
+      "round": 407,
+      "accepted": false,
+      "missingThreshold": [
+        "main",
+        "eval"
+      ],
+      "missingSource": [
+        "main",
+        "eval"
+      ],
+      "mainMirrorsEval": true,
+      "categories": [
+        "missing-threshold",
+        "missing-source",
+        "main-mirrors-eval",
+        "refused-by-check"
+      ],
+      "problems": [
+        "main: the main block does not record a numeric threshold",
+        "main: source undefined must be coverage/coverage-summary.json (packages only)",
+        "main.lines pct 99.71 does not match 99.49",
+        "main.lines covered 64903/65089 does not match 16669/16753",
+        "main.statements pct 99.71 does not match 99.49",
+        "main.statements covered 64903/65089 does not match 16669/16753",
+        "main.branches pct 98.79 does not match 97.8",
+        "main.branches covered 30455/30827 does not match 9021/9223",
+        "main.functions pct 100 does not match 99.71",
+        "main.functions covered 3828/3828 does not match 1045/1048",
+        "main.files 475 does not match 147",
+        "eval: the eval block does not record a numeric threshold",
+        "eval: source undefined must be coverage-eval/coverage-summary.json (eval only)",
+        "eval.files 277 does not match 279",
+        "eval.totals.lines is missing",
+        "eval.totals.statements is missing",
+        "eval.totals.branches is missing",
+        "eval.totals.functions is missing"
+      ]
+    },
+    {
+      "path": "readings/408/coverage-408.json",
+      "round": 408,
+      "accepted": false,
+      "missingThreshold": [
+        "main",
+        "eval"
+      ],
+      "missingSource": [
+        "main",
+        "eval"
+      ],
+      "mainMirrorsEval": true,
+      "categories": [
+        "missing-threshold",
+        "missing-source",
+        "main-mirrors-eval",
+        "refused-by-check"
+      ],
+      "problems": [
+        "main: the main block does not record a numeric threshold",
+        "main: source undefined must be coverage/coverage-summary.json (packages only)",
+        "main.lines pct 99.71 does not match 99.49",
+        "main.lines covered 65054/65240 does not match 16669/16753",
+        "main.statements pct 99.71 does not match 99.49",
+        "main.statements covered 65054/65240 does not match 16669/16753",
+        "main.branches pct 98.79 does not match 97.8",
+        "main.branches covered 30524/30896 does not match 9021/9223",
+        "main.functions pct 100 does not match 99.71",
+        "main.functions covered 3837/3837 does not match 1045/1048",
+        "main.files 476 does not match 147",
+        "eval: the eval block does not record a numeric threshold",
+        "eval: source undefined must be coverage-eval/coverage-summary.json (eval only)",
+        "eval.totals.lines is missing",
+        "eval.totals.statements is missing",
+        "eval.totals.branches is missing",
+        "eval.totals.functions is missing"
+      ]
+    },
+    {
+      "path": "readings/409/coverage-409.json",
+      "round": 409,
+      "accepted": false,
+      "missingThreshold": [
+        "main",
+        "eval"
+      ],
+      "missingSource": [],
+      "mainMirrorsEval": false,
+      "categories": [
+        "missing-threshold",
+        "refused-by-check"
+      ],
+      "problems": [
+        "main: the main block does not record a numeric threshold",
+        "main.lines covered 16653/16737 does not match 16669/16753",
+        "main.statements covered 16653/16737 does not match 16669/16753",
+        "main.branches covered 9010/9212 does not match 9021/9223",
+        "main.functions covered 1044/1047 does not match 1045/1048",
+        "main.files 476 does not match 147",
+        "eval: the eval block does not record a numeric threshold",
+        "eval.totals.branches 30541/30913 does not match 30543/30915"
+      ]
+    }
+  ],
+  "summary": {
+    "files": 4,
+    "accepted": 0,
+    "refused": 4
+  }
+}
