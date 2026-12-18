@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "kind": "prearm-design-report",
+  "generatedBy": "eval/prearms/register.ts",
+  "ok": true,
+  "closedLevers": {
+    "total": 25,
+    "byDomain": {
+      "text2sql": 16,
+      "text2viz": 2,
+      "text2cypher": 2,
+      "text2sparql": 5
+    }
+  },
+  "benchmarks": {
+    "bird-dev": {
+      "domain": "text2sql",
+      "scored": 1532,
+      "metric": "EX"
+    },
+    "cypherbench-test": {
+      "domain": "text2cypher",
+      "scored": 2348,
+      "metric": "EX"
+    },
+    "spider4sparql-dev": {
+      "domain": "text2sparql",
+      "scored": 1034,
+      "metric": "EA"
+    },
+    "nvbench2-dev": {
+      "domain": "text2viz",
+      "scored": 750,
+      "metric": "F1@3"
+    },
+    "nvbench2-test": {
+      "domain": "text2viz",
+      "scored": 751,
+      "metric": "F1@3"
+    }
+  },
+  "candidates": [
+    {
+      "id": "deepeye-tool-chain-revision",
+      "domain": "text2sql",
+      "status": "measured-closed",
+      "benchmark": "bird-dev",
+      "requiredNetWins": 16,
+      "ceilingMeetsBar": null,
+      "cost": {
+        "kind": "token",
+        "perCaseYuan": 0.2317,
+        "projectedYuan": 354.9644,
+        "ceilingYuan": 532.45
+      },
+      "approval": {
+        "registered": false,
+        "ceilingApproved": false,
+        "dispatched": false
+      },
+      "dispatchable": false
+    },
+    {
+      "id": "agentar-scaled-candidate-selection",
+      "domain": "text2sql",
+      "status": "measured-closed",
+      "benchmark": "bird-dev",
+      "requiredNetWins": 16,
+      "ceilingMeetsBar": null,
+      "cost": {
+        "kind": "token",
+        "perCaseYuan": 0.163131,
+        "projectedYuan": 249.9164,
+        "ceilingYuan": 374.88
+      },
+      "approval": {
+        "registered": false,
+        "ceilingApproved": false,
+        "dispatched": false
+      },
+      "dispatchable": false
+    },
+    {
+      "id": "cypherguard-db-grounded-repair",
+      "domain": "text2cypher",
+      "status": "blocked",
+      "benchmark": "cypherbench-test",
+      "requiredNetWins": 24,
+      "ceilingMeetsBar": null,
+      "cost": {
+        "kind": "measured",
+        "perCaseYuan": 0.007149,
+        "projectedYuan": 19.1514,
+        "ceilingYuan": 28.73
+      },
+      "approval": {
+        "registered": false,
+        "ceilingApproved": false,
+        "dispatched": false
+      },
+      "dispatchable": false
+    },
+    {
+      "id": "schemaforge-counterfactual-verifier",
+      "domain": "text2sparql",
+      "status": "blocked",
+      "benchmark": "spider4sparql-dev",
+      "requiredNetWins": 11,
+      "ceilingMeetsBar": null,
+      "cost": {
+        "kind": "measured",
+        "perCaseYuan": 0.001663,
+        "projectedYuan": 5.4303,
+        "ceilingYuan": 8.15
+      },
+      "approval": {
+        "registered": false,
+        "ceilingApproved": false,
+        "dispatched": false
+      },
+      "dispatchable": false
+    },
+    {
+      "id": "text2viz-execution-repair",
+      "domain": "text2viz",
+      "status": "below-bar",
+      "benchmark": "nvbench2-dev",
+      "requiredNetWins": 15,
+      "ceilingMeetsBar": false,
+      "cost": {
+        "kind": "zero-call",
+        "perCaseYuan": 0,
+        "projectedYuan": 0,
+        "ceilingYuan": 0
+      },
+      "approval": {
+        "registered": false,
+        "ceilingApproved": false,
+        "dispatched": false
+      },
+      "dispatchable": false
+    },
+    {
+      "id": "stepnvis-step-dpo",
+      "domain": "text2viz",
+      "status": "training-dependent",
+      "benchmark": "nvbench2-dev",
+      "requiredNetWins": 15,
+      "ceilingMeetsBar": null,
+      "cost": {
+        "kind": "zero-call",
+        "perCaseYuan": 0,
+        "projectedYuan": 0,
+        "ceilingYuan": 0
+      },
+      "approval": {
+        "registered": false,
+        "ceilingApproved": false,
+        "dispatched": false
+      },
+      "dispatchable": false
+    }
+  ],
+  "decision": {
+    "action": "no-dispatch",
+    "reason": "No candidate is ready for approval: every candidate is measured-closed, below-bar, blocked or training-dependent.",
+    "awaitingApproval": [],
+    "dispatchable": []
+  },
+  "refusals": []
+}

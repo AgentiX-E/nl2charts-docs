@@ -1,0 +1,378 @@
+{
+  "round": 413,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518,
+    "schemaLines": 400
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "run": 49479122908
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "rules": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "reasoningRules": [
+      "count",
+      "corpus",
+      "corpus2"
+    ],
+    "f1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 36.54
+    }
+  },
+  "shippedSparql": {
+    "correct": 689,
+    "total": 1034,
+    "pct": 66.63,
+    "run": 48946348339
+  },
+  "zeroCallTools": [
+    {
+      "command": "tsx eval/prearms/register.ts --check",
+      "file": "eval/prearms/register.ts",
+      "reads": [
+        "eval/prearms/designs.json",
+        "eval/bird/shipment.json",
+        "eval/graph/default-arm.json",
+        "eval/baseline/spider4sparql-arm.json",
+        "eval/baseline/closed-levers.json"
+      ],
+      "calls": 0,
+      "note": "cross-domain pre-arm register: 6 candidates across 4 domains, 0 ready, 0 dispatchable, decision no-dispatch; derived net-win bars 16/24/11/15; computed cost ceilings deepeye 532.45 CNY, agentar 374.88, cypherguard 28.73, schemaforge 8.15, two zero-call; 31 new tests, 47 targeted mutation refusals, new eval file 100/100/100/100"
+    },
+    {
+      "command": "tsx tools/shipment-manifest.ts --check",
+      "file": "tools/shipment-manifest.ts",
+      "reads": [
+        "eval/shipment-manifest.json",
+        "packages/ai/src/recipe.ts",
+        "packages/ai/src/graph-recipe.ts",
+        "packages/ai/src/graph-ask.ts",
+        "packages/chart/src/constraints.ts"
+      ],
+      "calls": 0,
+      "note": "single shipment manifest binds the four domains to product declaration literals and evidence ledgers; 4/4 agree, 0 refused; cost-normalized scores text2sql macsql-prompt 207.98 (assembled 86.92), text2cypher clauses 89.26 (arrow 87.53), text2sparql sparql-arm@3 40066.15 points/CNY, text2viz rule-recommender zero-cost null; 24 new tests including 7 tampered-tree refusals and a real CLI process; self-test 9 checks, 3 tampered manifests refused"
+    },
+    {
+      "command": "bench:bird:tail",
+      "file": "eval/bird/tail.ts",
+      "readings": [
+        "bird-tail-user-lead-407.json",
+        "bird-tail-closing-first-407.json"
+      ],
+      "calls": 0,
+      "note": "candidate mode unchanged: prices tail-user-lead (ceiling 35.74 bill tokens/case, 11.27%) and tail-closing-first (51.31, 16.19%) with 1532/1532 transform verification; neither approved nor dispatched"
+    },
+    {
+      "command": "eval/bird/tail.ts exported contract",
+      "file": "eval/bird/tail.ts",
+      "reads": [
+        "TAIL_COMBINATION",
+        "tailCombinationGate",
+        "estimateTailCombination",
+        "verifyCombinedTransform"
+      ],
+      "calls": 0,
+      "note": "conditional combination contract unchanged from round 409: registered=false, dispatchable=false, not in ARMS/ON_DEMAND_ARMS/PAIRS; ceiling 87.05 (27.46%), band [229.95, 281.26]; gate requires both single-lever candidates confirm twice"
+    },
+    {
+      "command": "user-lead ceiling audit",
+      "file": "readings/409/user-lead-ceiling-409.json",
+      "reads": [
+        "readings/407/bird-tail-user-lead-407.json"
+      ],
+      "calls": 0,
+      "note": "10.56 bill tokens/case (3.33% of 317) are the fixed user-turn lead; audited protocol-necessary under the multi-provider chat contract; no arm and no default change"
+    },
+    {
+      "command": "bench:bird:tail-verdict",
+      "file": "eval/bird/tail-verdict.ts",
+      "reads": [
+        "eval/bird/paired-verdict.ts"
+      ],
+      "calls": 0,
+      "note": "verdict arithmetic unchanged from round 408 for both single-lever candidates; no candidate dispatched"
+    },
+    {
+      "command": "node tools/coverage-reading.mjs --round 413 --tests \"12601 passed | 38 skipped\" --out readings/413/coverage-413.json",
+      "file": "tools/coverage-reading.mjs",
+      "reads": [
+        "coverage/coverage-summary.json",
+        "coverage-eval/coverage-summary.json"
+      ],
+      "calls": 0,
+      "note": "round-413 coverage receipt written and --check verified against both summaries; main 147 files 99.49/99.49/97.81/99.71; eval 280 files 99.71/99.71/100/98.80; no threshold drift"
+    }
+  ],
+  "productChanges": {
+    "tools": "eval/prearms/register.ts + eval/prearms/designs.json: cross-domain pre-arm register with derived net-win bars from ledger denominators, token/measured cost ceilings under the shared 1.5 safety multiple, closed-lever and alias collision refusal, evidence path validation, status rules and an approval gate; CLI --check/--out; check wired into gate:all; report decision no-dispatch (6 candidates, 0 ready, 0 dispatchable).",
+    "tests": "test/prearms.test.ts: 31 tests (bar rounding, ledger-derived denominators, token/measured/zero cost projections including the known 5.36 CNY ceiling, committed report, 47 mutation refusals, open-lever refusal, ready-for-approval flow, CLI parsing and exits); test files 478 -> 479, tests 12570 -> 12601 passed | 38 skipped (+31); new eval file 100/100/100/100; source defaults unchanged and no model/database call.",
+    "prearmRegister": {
+      "path": "eval/prearms/designs.json",
+      "sha256": "19330988bfc891f331b130fb5537f42e904ec1e641c7d7c96c21003641e9ff06",
+      "tool": {
+        "path": "eval/prearms/register.ts",
+        "sha256": "195fe4f1a05c66807418481b89ebea624ac4b06a0a6f5ee0e11165549d8ad2ee"
+      },
+      "report": {
+        "path": "readings/413/prearm-register-413.json",
+        "sha256": "f09aaca3adc44aa8b3d3e5aa1be0fa5365473609e0618f38574b76efc07891b7"
+      },
+      "summary": {
+        "candidates": 6,
+        "domains": 4,
+        "ready": 0,
+        "dispatchable": 0,
+        "decision": "no-dispatch",
+        "closedLevers": {
+          "total": 25,
+          "text2sql": 16,
+          "text2sparql": 5,
+          "text2cypher": 2,
+          "text2viz": 2
+        },
+        "costCeilingsYuan": {
+          "deepeye-tool-chain-revision": 532.45,
+          "agentar-scaled-candidate-selection": 374.88,
+          "cypherguard-db-grounded-repair": 28.73,
+          "schemaforge-counterfactual-verifier": 8.15,
+          "text2viz-execution-repair": 0,
+          "stepnvis-step-dpo": 0
+        }
+      }
+    },
+    "manifest": {
+      "path": "eval/shipment-manifest.json",
+      "sha256": "b79b2bbdd4d7f99e5482ff75be2937193066df03c9a0f12099158ffb6c3c8786",
+      "summary": {
+        "domains": 4,
+        "agreed": 4,
+        "refused": 0,
+        "allAgree": true,
+        "normalizedScoreDomains": [
+          "text2sql",
+          "text2cypher",
+          "text2sparql"
+        ],
+        "zeroCostDomains": [
+          "text2viz"
+        ]
+      },
+      "selections": [
+        {
+          "domain": "text2sql",
+          "winner": "macsql-prompt",
+          "score": 207.98,
+          "gatePassed": true,
+          "agrees": true
+        },
+        {
+          "domain": "text2cypher",
+          "winner": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+          "score": 89.26,
+          "gatePassed": true,
+          "agrees": true
+        },
+        {
+          "domain": "text2sparql",
+          "winner": "sparql-arm@3",
+          "score": 40066.15,
+          "gatePassed": true,
+          "agrees": true
+        },
+        {
+          "domain": "text2viz",
+          "winner": "rule-recommender",
+          "score": null,
+          "gatePassed": true,
+          "agrees": true
+        }
+      ]
+    },
+    "budget": "budgets.json unchanged; ai 185159 B within 186000 B; all 10 packages within budget",
+    "docs": "docs/benchmarks.md Round 413, docs/glossary.md (Pre-arm register, Zero-call ceiling, Candidate cost ceiling)",
+    "tailContract": "unchanged from round 409: TAIL_COMBINATION not registered; no arm dispatched",
+    "combination": "readings/409/bird-tail-combined-preregistration-409.json remains conditional and unregistered",
+    "userLeadAudit": "readings/409/user-lead-ceiling-409.json remains protocol-necessary; no new arm",
+    "uxArchive": "re-run in round 413 with no drift: readings/413/ux-archive-consistency-413.json summary equals rounds 408-412 (16 receipts, 6 live readings / 63 questions, 63/63 v1 matches, one v2 difference t09-average-priority)"
+  },
+  "defaultsUnchanged": {
+    "BIRD_SCHEMA_LINES": 400,
+    "cardLines": 400,
+    "SHIPPED_CHART_CONSTRAINTS": [
+      "count-group-color"
+    ],
+    "DEFAULT_RULES": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "REASONING_RULES": [
+      "count",
+      "corpus",
+      "corpus2"
+    ]
+  },
+  "uxStatus": {
+    "claimsExceedGrafana": false,
+    "protocol": "eval/ux/parity.ts protocol version 2, multi-run ledger, claim gate none",
+    "referenceArmCollected": false,
+    "comparison": "not-comparable (reference-arm-absent)",
+    "accuracyCurrent": {
+      "ux-orders": "94.45% +/- 3.93 (3 runs)",
+      "ux-tickets": "100% +/- 0 (3 runs)"
+    },
+    "combined": "61/63 = 96.83%",
+    "archiveAudit": "re-run in round 413 with no drift: 16 receipts (12 arm, 4 multi; 8 v1 + 8 v2) and 6 live readings (63 questions) pass under their own protocol version; v1 refused by current v2; v2 accepted; 63/63 v1 live verdicts match judgeAnswerV1; one v2 difference (t09-average-priority); recomputed summary matches rounds 408-412"
+  },
+  "verdicts": {
+    "text2sql": "unchanged; shipped dev 65.93% (1,010/1,532) is not SOTA; AskData 83.40 test / 78.49 dev leads; two pending single-lever tail candidates remain undispatched; the conditional two-lever combination remains designed and gated, not registered; verdict tool remains ready",
+    "text2sparql": "unchanged; SchemaForge not comparable; no new arm",
+    "text2cypher": "unchanged; CypherGuard 0.933 PSJS closed, no new arm",
+    "text2viz": "unchanged; Step-NL2VIS 81.50 training-dependent; training-free gap 2.88pp to Qwen3-235B-Step 78.62"
+  },
+  "totalClosedLevers": 25,
+  "closedByDomain": {
+    "text2sql": 16,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "pendingApproval": [
+    {
+      "arm": "tail-user-lead",
+      "lever": "userLeadOnly",
+      "ceilingBillTokensMean": 35.74,
+      "ceilingShareOfBillBearingPercent": 11.27,
+      "projectedYuan": 5.36,
+      "preregistration": "readings/407/bird-tail-user-lead-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-closing-first",
+      "lever": "closingFirst",
+      "ceilingBillTokensMean": 51.31,
+      "ceilingShareOfBillBearingPercent": 16.19,
+      "projectedYuan": 5.36,
+      "preregistration": "readings/407/bird-tail-closing-first-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-user-lead-closing-first",
+      "lever": "userLeadOnly + closingFirst",
+      "ceilingBillTokensMean": 87.05,
+      "ceilingShareOfBillBearingPercent": 27.46,
+      "projectedYuanPerDispatch": 5.36,
+      "maximumCeilingYuan": 10.72,
+      "preregistration": "readings/409/bird-tail-combined-preregistration-409.json",
+      "conditional": true,
+      "preconditionsMet": false,
+      "registered": false,
+      "ceilingApproved": false,
+      "dispatched": false
+    }
+  ],
+  "tailVerdict": {
+    "commands": "pnpm bench:bird:tail-verdict --artifact <candidate.json> --baseline <macsql.json> --right tail-user-lead|tail-closing-first --out <verdict.json>",
+    "left": "macsql-prompt",
+    "bars": {
+      "minLowerBoundPp": -1,
+      "maxCallsMean": 1,
+      "maxPromptRatio": 1,
+      "maxBillBearingRatio": 1,
+      "maxCachedShareDropPp": 0.5,
+      "maxShapeRegressionPp": 1
+    },
+    "promptSlackTokens": {
+      "tail-user-lead": 0,
+      "tail-closing-first": 1
+    },
+    "verdicts": {
+      "confirm": "second-confirming-dispatch",
+      "close": "close-lever",
+      "unreadable": "fix-artifact"
+    },
+    "sharedWithCard": "eval/bird/paired-verdict.ts; frozen card-lines-160 verdict reproduced unchanged"
+  },
+  "headline": "Zero-call round: cross-domain pre-arm register (6 candidates, 0 dispatchable, 0 ready, decision no-dispatch) derives bars 16/24/11/15 and cost ceilings 532.45/374.88/28.73/8.15 CNY with two zero-call designs, backed by 31 tests and 100/100/100/100 coverage; UX archive audit and 25 closed levers unchanged; defaults unchanged; tests 12601 passed | 38 skipped; npm unpublished.",
+  "consistent": true,
+  "charts": {
+    "text2sql": "charts/r401_text2sql_accuracy_cost.png",
+    "text2viz": "charts/r398_text2viz_accuracy_cost.png",
+    "text2cypher": "charts/r398_text2cypher_accuracy_cost.png",
+    "text2sparql": "charts/r398_text2sparql_accuracy_cost.png"
+  },
+  "shipmentManifest": {
+    "path": "eval/shipment-manifest.json",
+    "sha256": "b79b2bbdd4d7f99e5482ff75be2937193066df03c9a0f12099158ffb6c3c8786",
+    "summary": {
+      "domains": 4,
+      "agreed": 4,
+      "refused": 0,
+      "allAgree": true,
+      "normalizedScoreDomains": [
+        "text2sql",
+        "text2cypher",
+        "text2sparql"
+      ],
+      "zeroCostDomains": [
+        "text2viz"
+      ]
+    }
+  },
+  "prearmRegister": {
+    "path": "eval/prearms/designs.json",
+    "sha256": "19330988bfc891f331b130fb5537f42e904ec1e641c7d7c96c21003641e9ff06",
+    "tool": {
+      "path": "eval/prearms/register.ts",
+      "sha256": "195fe4f1a05c66807418481b89ebea624ac4b06a0a6f5ee0e11165549d8ad2ee"
+    },
+    "report": {
+      "path": "readings/413/prearm-register-413.json",
+      "sha256": "f09aaca3adc44aa8b3d3e5aa1be0fa5365473609e0618f38574b76efc07891b7"
+    },
+    "summary": {
+      "candidates": 6,
+      "domains": 4,
+      "ready": 0,
+      "dispatchable": 0,
+      "decision": "no-dispatch",
+      "closedLevers": {
+        "total": 25,
+        "text2sql": 16,
+        "text2sparql": 5,
+        "text2cypher": 2,
+        "text2viz": 2
+      },
+      "costCeilingsYuan": {
+        "deepeye-tool-chain-revision": 532.45,
+        "agentar-scaled-candidate-selection": 374.88,
+        "cypherguard-db-grounded-repair": 28.73,
+        "schemaforge-counterfactual-verifier": 8.15,
+        "text2viz-execution-repair": 0,
+        "stepnvis-step-dpo": 0
+      }
+    }
+  }
+}

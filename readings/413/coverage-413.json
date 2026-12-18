@@ -1,0 +1,119 @@
+{
+  "round": 413,
+  "main": {
+    "files": 147,
+    "threshold": 95,
+    "source": "coverage/coverage-summary.json (packages only)",
+    "lines": {
+      "pct": 99.49,
+      "covered": 16669,
+      "total": 16753
+    },
+    "statements": {
+      "pct": 99.49,
+      "covered": 16669,
+      "total": 16753
+    },
+    "branches": {
+      "pct": 97.81,
+      "covered": 9023,
+      "total": 9225
+    },
+    "functions": {
+      "pct": 99.71,
+      "covered": 1045,
+      "total": 1048
+    },
+    "tests": "12601 passed | 38 skipped"
+  },
+  "eval": {
+    "files": 280,
+    "threshold": 95,
+    "source": "coverage-eval/coverage-summary.json (eval only)",
+    "lines": 99.71,
+    "statements": 99.71,
+    "branches": 98.8,
+    "functions": 100,
+    "totals": {
+      "lines": {
+        "covered": 65705,
+        "total": 65891
+      },
+      "statements": {
+        "covered": 65705,
+        "total": 65891
+      },
+      "branches": {
+        "covered": 30842,
+        "total": 31214
+      },
+      "functions": {
+        "covered": 3859,
+        "total": 3859
+      }
+    }
+  },
+  "packages": {
+    "ai": {
+      "lines": 100,
+      "statements": 100,
+      "branches": 97.23,
+      "functions": 100
+    },
+    "chart": {
+      "lines": 100,
+      "statements": 100,
+      "branches": 99.92,
+      "functions": 100
+    },
+    "cli": {
+      "lines": 100,
+      "statements": 100,
+      "branches": 99.15,
+      "functions": 100
+    },
+    "core": {
+      "lines": 100,
+      "statements": 100,
+      "branches": 98.06,
+      "functions": 100
+    },
+    "devkit": {
+      "lines": 100,
+      "statements": 100,
+      "branches": 99.35,
+      "functions": 100
+    },
+    "mcp": {
+      "lines": 100,
+      "statements": 100,
+      "branches": 97.77,
+      "functions": 100
+    },
+    "node": {
+      "lines": 95.34,
+      "statements": 95.34,
+      "branches": 96.28,
+      "functions": 97.79
+    },
+    "openui": {
+      "lines": 100,
+      "statements": 100,
+      "branches": 100,
+      "functions": 100
+    },
+    "spec": {
+      "lines": 100,
+      "statements": 100,
+      "branches": 98.31,
+      "functions": 100
+    },
+    "studio": {
+      "lines": 100,
+      "statements": 100,
+      "branches": 95.68,
+      "functions": 100
+    }
+  },
+  "problems": []
+}
