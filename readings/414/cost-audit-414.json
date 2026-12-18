@@ -1,0 +1,83 @@
+{
+  "round": 414,
+  "kind": "cost-audit",
+  "calls": 0,
+  "providerCalls": 0,
+  "paidYuan": 0,
+  "budgetApproved": false,
+  "ceilingYuan": 0,
+  "work": [
+    {
+      "item": "cross-domain pre-arm register grounded in the shipment manifest (eval/prearms/register.ts, eval/prearms/designs.json, 39 tests, check wired into gate:all): 6 candidates across 4 domains, 0 ready/0 dispatchable, decision no-dispatch; derived bars 16/24/11/15 net wins; computed cost ceilings deepeye 532.45, agentar 374.88, cypherguard 28.73, schemaforge 8.15 CNY, two zero-call; 14 evidence files pinned by SHA-256; 94 mutation refusals (53 register + 41 manifest)",
+      "calls": 0,
+      "paidYuan": 0,
+      "files": [
+        "eval/prearms/register.ts",
+        "eval/prearms/designs.json",
+        "test/prearms.test.ts",
+        "package.json"
+      ],
+      "reading": "prearm-register-414.json"
+    },
+    {
+      "item": "UX archive consistency re-run (16 receipts, 6 live readings / 63 questions, summary equals rounds 408-413)",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "ux-archive-consistency-414.json"
+    },
+    {
+      "item": "closed-levers de-duplication and review (25/25 unique, 0 duplicates, register collision gate)",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "closed-levers-414.json"
+    },
+    {
+      "item": "full gate:all (479 files, 12609 passed | 38 skipped; 10 packages within budget; 280/280 eval files >=95%; main 99.49/99.49/97.81/99.71; eval 99.71/99.71/100/98.81)",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "coverage-414.json"
+    },
+    {
+      "item": "external docs Round 414 + three glossary terms; internal docs section; coverage receipt generated and --check verified",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "coverage-414.json"
+    }
+  ],
+  "reducibleCeiling": {
+    "note": "No paid arm was dispatched in round 414. The two single-lever tail ceilings remain separate quotes of 35.74 and 51.31 bill tokens a case at 5.36 yuan each (ceilingApproved false, dispatched false). The pre-arm register priced the remaining training-free competitor candidates as hypothetical cost ceilings: DeepEye 532.45, Agentar 374.88, CypherGuard 28.73, SchemaForge 8.15 CNY; all are measured-closed, blocked, below-bar or training-dependent and none is registered or approved. The conditional two-lever combination (87.05 tokens, 27.46%) remains unregistered; the remaining 10.56-token user-lead ceiling is protocol-necessary."
+  },
+  "pendingApproval": [
+    {
+      "arm": "tail-user-lead",
+      "projectedYuan": 5.36,
+      "ceilingYuan": 5.36,
+      "dryRunCommand": "pnpm bench:spend --model deepseek-chat --limit 1532",
+      "preregistration": "readings/407/bird-tail-user-lead-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-closing-first",
+      "projectedYuan": 5.36,
+      "ceilingYuan": 5.36,
+      "dryRunCommand": "pnpm bench:spend --model deepseek-chat --limit 1532",
+      "preregistration": "readings/407/bird-tail-closing-first-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-user-lead-closing-first",
+      "projectedYuanPerDispatch": 5.36,
+      "maximumCeilingYuan": 10.72,
+      "conditional": true,
+      "preconditionsMet": false,
+      "registered": false,
+      "preregistration": "readings/409/bird-tail-combined-preregistration-409.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    }
+  ],
+  "rejectedOrClosed": [],
+  "note": "Round 414 spent nothing (0 model calls, 0 database calls, 0 yuan): the shipment-grounded pre-arm register, tests, audits and gates are all zero-call, no paid branch was dispatched, no default changed and npm remains unpublished. Both single-lever ceilings remain 5.36 yuan each (10.72 yuan combined at most) and unapproved; the register's 6 designs are all non-dispatchable."
+}

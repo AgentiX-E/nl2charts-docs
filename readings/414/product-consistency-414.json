@@ -1,0 +1,433 @@
+{
+  "round": 414,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518,
+    "schemaLines": 400
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "run": 49479122908
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "rules": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "reasoningRules": [
+      "count",
+      "corpus",
+      "corpus2"
+    ],
+    "f1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 36.54
+    }
+  },
+  "shippedSparql": {
+    "correct": 689,
+    "total": 1034,
+    "pct": 66.63,
+    "run": 48946348339
+  },
+  "zeroCallTools": [
+    {
+      "command": "tsx eval/prearms/register.ts --check",
+      "file": "eval/prearms/register.ts",
+      "reads": [
+        "eval/prearms/designs.json",
+        "eval/bird/shipment.json",
+        "eval/graph/default-arm.json",
+        "eval/baseline/spider4sparql-arm.json",
+        "eval/baseline/closed-levers.json",
+        "eval/shipment-manifest.json"
+      ],
+      "calls": 0,
+      "note": "cross-domain pre-arm register: 6 candidates across 4 domains, 0 ready, 0 dispatchable, decision no-dispatch; derived net-win bars 16/24/11/15; shipment anchors rebuilt from eval/shipment-manifest.json (accuracy 65.93=1010/1532, 85.90=2017/2348, 66.63=689/1034, 45.99=676/1470; normalized scores 207.98/89.26/40066.15/null); evidenceSha256 pinned for 14 files; 39 tests, 53 register + 41 manifest mutation refusals; new module 100/100/100/100"
+    },
+    {
+      "command": "tsx tools/shipment-manifest.ts --check",
+      "file": "tools/shipment-manifest.ts",
+      "reads": [
+        "eval/shipment-manifest.json",
+        "packages/ai/src/recipe.ts",
+        "packages/ai/src/graph-recipe.ts",
+        "packages/ai/src/graph-ask.ts",
+        "packages/chart/src/constraints.ts"
+      ],
+      "calls": 0,
+      "note": "single shipment manifest binds the four domains to product declaration literals and evidence ledgers; 4/4 agree, 0 refused; cost-normalized scores text2sql macsql-prompt 207.98 (assembled 86.92), text2cypher clauses 89.26 (arrow 87.53), text2sparql sparql-arm@3 40066.15 points/CNY, text2viz rule-recommender zero-cost null; 24 new tests including 7 tampered-tree refusals and a real CLI process; self-test 9 checks, 3 tampered manifests refused"
+    },
+    {
+      "command": "bench:bird:tail",
+      "file": "eval/bird/tail.ts",
+      "readings": [
+        "bird-tail-user-lead-407.json",
+        "bird-tail-closing-first-407.json"
+      ],
+      "calls": 0,
+      "note": "candidate mode unchanged: prices tail-user-lead (ceiling 35.74 bill tokens/case, 11.27%) and tail-closing-first (51.31, 16.19%) with 1532/1532 transform verification; neither approved nor dispatched"
+    },
+    {
+      "command": "eval/bird/tail.ts exported contract",
+      "file": "eval/bird/tail.ts",
+      "reads": [
+        "TAIL_COMBINATION",
+        "tailCombinationGate",
+        "estimateTailCombination",
+        "verifyCombinedTransform"
+      ],
+      "calls": 0,
+      "note": "conditional combination contract unchanged from round 409: registered=false, dispatchable=false, not in ARMS/ON_DEMAND_ARMS/PAIRS; ceiling 87.05 (27.46%), band [229.95, 281.26]; gate requires both single-lever candidates confirm twice"
+    },
+    {
+      "command": "user-lead ceiling audit",
+      "file": "readings/409/user-lead-ceiling-409.json",
+      "reads": [
+        "readings/407/bird-tail-user-lead-407.json"
+      ],
+      "calls": 0,
+      "note": "10.56 bill tokens/case (3.33% of 317) are the fixed user-turn lead; audited protocol-necessary under the multi-provider chat contract; no arm and no default change"
+    },
+    {
+      "command": "bench:bird:tail-verdict",
+      "file": "eval/bird/tail-verdict.ts",
+      "reads": [
+        "eval/bird/paired-verdict.ts"
+      ],
+      "calls": 0,
+      "note": "verdict arithmetic unchanged from round 408 for both single-lever candidates; no candidate dispatched"
+    },
+    {
+      "command": "node tools/coverage-reading.mjs --round 414 --tests \"12609 passed | 38 skipped\" --out readings/414/coverage-414.json",
+      "file": "tools/coverage-reading.mjs",
+      "reads": [
+        "coverage/coverage-summary.json",
+        "coverage-eval/coverage-summary.json"
+      ],
+      "calls": 0,
+      "note": "round-414 coverage receipt written and --check verified against both summaries; main 147 files 99.49/99.49/97.81/99.71 (16669/16753, 9022/9224, 1045/1048); eval 280 files 99.71/99.71/100/98.81; no threshold drift"
+    }
+  ],
+  "productChanges": {
+    "tools": "eval/prearms/register.ts + eval/prearms/designs.json: cross-domain pre-arm register with derived net-win bars from ledger denominators, token/measured cost ceilings under the shared 1.5 safety multiple, closed-lever and alias collision refusal, status rules and an approval gate; round 414 grounds every bar in the four-domain shipment manifest (loadShipmentAnchors rebuilds 65.93=1010/1532, 85.90=2017/2348, 66.63=689/1034, 45.99=676/1470 and normalized scores 207.98/89.26/40066.15/null), aligns three shared ledgers via manifestTotalFor, pins 14 evidence files by SHA-256 and echoes anchors and digests in the report; check wired into gate:all; decision no-dispatch (6 candidates, 0 ready, 0 dispatchable).",
+    "tests": "test/prearms.test.ts: 39 tests (bar rounding, ledger-derived denominators, token/measured/zero cost projections including the known 5.36 CNY ceiling and exact rounding of all six projections, four-domain shipment anchors, 41 named manifest mutation refusals, bench-mark alignment cases, pinned evidence digests and six evidence mutations, a committed report, 53 register mutation refusals, open-lever refusal, ready-for-approval flow, CLI parsing and exits); test files 479, tests 12601 -> 12609 passed | 38 skipped (+8); new eval file 100/100/100/100; source defaults unchanged and no model/database call.",
+    "prearmRegister": {
+      "path": "eval/prearms/designs.json",
+      "sha256": "c2fdbcecd83cb5134c0f8c1fd16632c7e08beb680d92ea2eb6310d81ffd0aaff",
+      "tool": {
+        "path": "eval/prearms/register.ts",
+        "sha256": "2384e58c55140cb763fda831d80774dd8fd5448d3be4ac3e73caf9527b2c222f"
+      },
+      "report": {
+        "path": "readings/414/prearm-register-414.json",
+        "sha256": "fcf99ce8e2585a48482c1f21fe6a353608febf175f94df3eb4f44fe13a68f273"
+      },
+      "summary": {
+        "candidates": 6,
+        "domains": 4,
+        "ready": 0,
+        "dispatchable": 0,
+        "decision": "no-dispatch",
+        "closedLevers": {
+          "total": 25,
+          "text2sql": 16,
+          "text2sparql": 5,
+          "text2cypher": 2,
+          "text2viz": 2
+        },
+        "costCeilingsYuan": {
+          "deepeye-tool-chain-revision": 532.45,
+          "agentar-scaled-candidate-selection": 374.88,
+          "cypherguard-db-grounded-repair": 28.73,
+          "schemaforge-counterfactual-verifier": 8.15,
+          "text2viz-execution-repair": 0,
+          "stepnvis-step-dpo": 0
+        }
+      },
+      "shipmentGrounding": {
+        "anchorsSha256": "b79b2bbdd4d7f99e5482ff75be2937193066df03c9a0f12099158ffb6c3c8786",
+        "accuracy": {
+          "text2sql": "65.93=1010/1532",
+          "text2cypher": "85.90=2017/2348",
+          "text2sparql": "66.63=689/1034",
+          "text2viz": "45.99=676/1470"
+        },
+        "normalizedScore": {
+          "text2sql": 207.98,
+          "text2cypher": 89.26,
+          "text2sparql": 40066.15,
+          "text2viz": null
+        },
+        "alignedBenchmarks": [
+          "bird-dev=1532",
+          "cypherbench-test=2348",
+          "spider4sparql-dev=1034"
+        ],
+        "text2vizBarDistinct": "nvbench2 dev 750 / test 751 bar; manifest anchors the 1470-row Text2Vis baseline; verified internally, never equated",
+        "evidenceDigestsPinned": 14,
+        "mutationRefusals": {
+          "register": 53,
+          "shipmentManifest": 41,
+          "total": 94
+        }
+      }
+    },
+    "manifest": {
+      "path": "eval/shipment-manifest.json",
+      "sha256": "b79b2bbdd4d7f99e5482ff75be2937193066df03c9a0f12099158ffb6c3c8786",
+      "summary": {
+        "domains": 4,
+        "agreed": 4,
+        "refused": 0,
+        "allAgree": true,
+        "normalizedScoreDomains": [
+          "text2sql",
+          "text2cypher",
+          "text2sparql"
+        ],
+        "zeroCostDomains": [
+          "text2viz"
+        ]
+      },
+      "selections": [
+        {
+          "domain": "text2sql",
+          "winner": "macsql-prompt",
+          "score": 207.98,
+          "gatePassed": true,
+          "agrees": true
+        },
+        {
+          "domain": "text2cypher",
+          "winner": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+          "score": 89.26,
+          "gatePassed": true,
+          "agrees": true
+        },
+        {
+          "domain": "text2sparql",
+          "winner": "sparql-arm@3",
+          "score": 40066.15,
+          "gatePassed": true,
+          "agrees": true
+        },
+        {
+          "domain": "text2viz",
+          "winner": "rule-recommender",
+          "score": null,
+          "gatePassed": true,
+          "agrees": true
+        }
+      ]
+    },
+    "budget": "budgets.json unchanged; ai 185159 B within 186000 B; all 10 packages within budget",
+    "docs": "docs/benchmarks.md Round 414, docs/glossary.md (Shipment anchor, Evidence digest pin, Manifest denominator alignment); internal docs round 414",
+    "tailContract": "unchanged from round 409: TAIL_COMBINATION not registered; no arm dispatched",
+    "combination": "readings/409/bird-tail-combined-preregistration-409.json remains conditional and unregistered",
+    "userLeadAudit": "readings/409/user-lead-ceiling-409.json remains protocol-necessary; no new arm",
+    "uxArchive": "re-run in round 414 with no drift: readings/414/ux-archive-consistency-414.json summary equals rounds 408-413 (16 receipts, 6 live readings / 63 questions, 63/63 v1 matches, one v2 difference t09-average-priority)"
+  },
+  "defaultsUnchanged": {
+    "BIRD_SCHEMA_LINES": 400,
+    "cardLines": 400,
+    "SHIPPED_CHART_CONSTRAINTS": [
+      "count-group-color"
+    ],
+    "DEFAULT_RULES": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "REASONING_RULES": [
+      "count",
+      "corpus",
+      "corpus2"
+    ]
+  },
+  "uxStatus": {
+    "claimsExceedGrafana": false,
+    "protocol": "eval/ux/parity.ts protocol version 2, multi-run ledger, claim gate none",
+    "referenceArmCollected": false,
+    "comparison": "not-comparable (reference-arm-absent)",
+    "accuracyCurrent": {
+      "ux-orders": "94.45% +/- 3.93 (3 runs)",
+      "ux-tickets": "100% +/- 0 (3 runs)"
+    },
+    "combined": "61/63 = 96.83%",
+    "archiveAudit": "re-run in round 414 with no drift: 16 receipts (12 arm, 4 multi; 8 v1 + 8 v2) and 6 live readings (63 questions) pass under their own protocol version; v1 refused by current v2; v2 accepted; 63/63 v1 live verdicts match judgeAnswerV1; one v2 difference (t09-average-priority); recomputed summary matches rounds 408-413"
+  },
+  "verdicts": {
+    "text2sql": "unchanged; shipped dev 65.93% (1,010/1,532) is not SOTA; AskData 83.40 test / 78.49 dev leads; two pending single-lever tail candidates remain undispatched; the conditional two-lever combination remains designed and gated, not registered; verdict tool remains ready",
+    "text2sparql": "unchanged; SchemaForge not comparable; no new arm",
+    "text2cypher": "unchanged; CypherGuard 0.933 PSJS closed, no new arm",
+    "text2viz": "unchanged; Step-NL2VIS 81.50 training-dependent; training-free gap 2.88pp to Qwen3-235B-Step 78.62"
+  },
+  "totalClosedLevers": 25,
+  "closedByDomain": {
+    "text2sql": 16,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "pendingApproval": [
+    {
+      "arm": "tail-user-lead",
+      "lever": "userLeadOnly",
+      "ceilingBillTokensMean": 35.74,
+      "ceilingShareOfBillBearingPercent": 11.27,
+      "projectedYuan": 5.36,
+      "preregistration": "readings/407/bird-tail-user-lead-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-closing-first",
+      "lever": "closingFirst",
+      "ceilingBillTokensMean": 51.31,
+      "ceilingShareOfBillBearingPercent": 16.19,
+      "projectedYuan": 5.36,
+      "preregistration": "readings/407/bird-tail-closing-first-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-user-lead-closing-first",
+      "lever": "userLeadOnly + closingFirst",
+      "ceilingBillTokensMean": 87.05,
+      "ceilingShareOfBillBearingPercent": 27.46,
+      "projectedYuanPerDispatch": 5.36,
+      "maximumCeilingYuan": 10.72,
+      "preregistration": "readings/409/bird-tail-combined-preregistration-409.json",
+      "conditional": true,
+      "preconditionsMet": false,
+      "registered": false,
+      "ceilingApproved": false,
+      "dispatched": false
+    }
+  ],
+  "tailVerdict": {
+    "commands": "pnpm bench:bird:tail-verdict --artifact <candidate.json> --baseline <macsql.json> --right tail-user-lead|tail-closing-first --out <verdict.json>",
+    "left": "macsql-prompt",
+    "bars": {
+      "minLowerBoundPp": -1,
+      "maxCallsMean": 1,
+      "maxPromptRatio": 1,
+      "maxBillBearingRatio": 1,
+      "maxCachedShareDropPp": 0.5,
+      "maxShapeRegressionPp": 1
+    },
+    "promptSlackTokens": {
+      "tail-user-lead": 0,
+      "tail-closing-first": 1
+    },
+    "verdicts": {
+      "confirm": "second-confirming-dispatch",
+      "close": "close-lever",
+      "unreadable": "fix-artifact"
+    },
+    "sharedWithCard": "eval/bird/paired-verdict.ts; frozen card-lines-160 verdict reproduced unchanged"
+  },
+  "headline": "Zero-call round 414: pre-arm register grounded in the four-domain shipment manifest (accuracy 65.93/85.90/66.63/45.99 rebuilt from correct/total; normalized scores 207.98/89.26/40066.15/null), 14 evidence files pinned by SHA-256, 6 candidates 0 ready / 0 dispatchable / decision no-dispatch; 39 tests, 94 mutation refusals (53 register + 41 manifest), new module 100/100/100/100; tests 12609 passed | 38 skipped; UX archive and 25 closed levers unchanged; defaults unchanged; npm unpublished.",
+  "consistent": true,
+  "charts": {
+    "text2sql": "charts/r401_text2sql_accuracy_cost.png",
+    "text2viz": "charts/r398_text2viz_accuracy_cost.png",
+    "text2cypher": "charts/r398_text2cypher_accuracy_cost.png",
+    "text2sparql": "charts/r398_text2sparql_accuracy_cost.png"
+  },
+  "shipmentManifest": {
+    "path": "eval/shipment-manifest.json",
+    "sha256": "b79b2bbdd4d7f99e5482ff75be2937193066df03c9a0f12099158ffb6c3c8786",
+    "summary": {
+      "domains": 4,
+      "agreed": 4,
+      "refused": 0,
+      "allAgree": true,
+      "normalizedScoreDomains": [
+        "text2sql",
+        "text2cypher",
+        "text2sparql"
+      ],
+      "zeroCostDomains": [
+        "text2viz"
+      ]
+    }
+  },
+  "prearmRegister": {
+    "path": "eval/prearms/designs.json",
+    "sha256": "c2fdbcecd83cb5134c0f8c1fd16632c7e08beb680d92ea2eb6310d81ffd0aaff",
+    "tool": {
+      "path": "eval/prearms/register.ts",
+      "sha256": "2384e58c55140cb763fda831d80774dd8fd5448d3be4ac3e73caf9527b2c222f"
+    },
+    "report": {
+      "path": "readings/414/prearm-register-414.json",
+      "sha256": "fcf99ce8e2585a48482c1f21fe6a353608febf175f94df3eb4f44fe13a68f273"
+    },
+    "summary": {
+      "candidates": 6,
+      "domains": 4,
+      "ready": 0,
+      "dispatchable": 0,
+      "decision": "no-dispatch",
+      "closedLevers": {
+        "total": 25,
+        "text2sql": 16,
+        "text2sparql": 5,
+        "text2cypher": 2,
+        "text2viz": 2
+      },
+      "costCeilingsYuan": {
+        "deepeye-tool-chain-revision": 532.45,
+        "agentar-scaled-candidate-selection": 374.88,
+        "cypherguard-db-grounded-repair": 28.73,
+        "schemaforge-counterfactual-verifier": 8.15,
+        "text2viz-execution-repair": 0,
+        "stepnvis-step-dpo": 0
+      }
+    },
+    "shipmentGrounding": {
+      "anchorsSha256": "b79b2bbdd4d7f99e5482ff75be2937193066df03c9a0f12099158ffb6c3c8786",
+      "accuracy": {
+        "text2sql": "65.93=1010/1532",
+        "text2cypher": "85.90=2017/2348",
+        "text2sparql": "66.63=689/1034",
+        "text2viz": "45.99=676/1470"
+      },
+      "normalizedScore": {
+        "text2sql": 207.98,
+        "text2cypher": 89.26,
+        "text2sparql": 40066.15,
+        "text2viz": null
+      },
+      "alignedBenchmarks": [
+        "bird-dev=1532",
+        "cypherbench-test=2348",
+        "spider4sparql-dev=1034"
+      ],
+      "text2vizBarDistinct": "nvbench2 dev 750 / test 751 bar; manifest anchors the 1470-row Text2Vis baseline; verified internally, never equated",
+      "evidenceDigestsPinned": 14,
+      "mutationRefusals": {
+        "register": 53,
+        "shipmentManifest": 41,
+        "total": 94
+      }
+    }
+  }
+}

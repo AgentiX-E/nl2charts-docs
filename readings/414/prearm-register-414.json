@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "kind": "prearm-design-report",
+  "generatedBy": "eval/prearms/register.ts",
+  "ok": true,
+  "closedLevers": {
+    "total": 25,
+    "byDomain": {
+      "text2sql": 16,
+      "text2viz": 2,
+      "text2cypher": 2,
+      "text2sparql": 5
+    }
+  },
+  "benchmarks": {
+    "bird-dev": {
+      "domain": "text2sql",
+      "scored": 1532,
+      "metric": "EX"
+    },
+    "cypherbench-test": {
+      "domain": "text2cypher",
+      "scored": 2348,
+      "metric": "EX"
+    },
+    "spider4sparql-dev": {
+      "domain": "text2sparql",
+      "scored": 1034,
+      "metric": "EA"
+    },
+    "nvbench2-dev": {
+      "domain": "text2viz",
+      "scored": 750,
+      "metric": "F1@3"
+    },
+    "nvbench2-test": {
+      "domain": "text2viz",
+      "scored": 751,
+      "metric": "F1@3"
+    }
+  },
+  "shipment": {
+    "text2sql": {
+      "domain": "text2sql",
+      "winner": "macsql-prompt",
+      "correct": 1010,
+      "total": 1532,
+      "accuracyPercent": 65.93,
+      "costUnit": "tokensPerCase",
+      "costValue": 317,
+      "normalizedScore": 207.98,
+      "ledgerPath": "eval/bird/shipment.json"
+    },
+    "text2cypher": {
+      "domain": "text2cypher",
+      "winner": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+      "correct": 2017,
+      "total": 2348,
+      "accuracyPercent": 85.9,
+      "costUnit": "tokensPerCase",
+      "costValue": 962.36,
+      "normalizedScore": 89.26,
+      "ledgerPath": "eval/graph/default-arm.json"
+    },
+    "text2sparql": {
+      "domain": "text2sparql",
+      "winner": "sparql-arm@3",
+      "correct": 689,
+      "total": 1034,
+      "accuracyPercent": 66.63,
+      "costUnit": "yuanPerCase",
+      "costValue": 0.001663,
+      "normalizedScore": 40066.15,
+      "ledgerPath": "eval/baseline/spider4sparql-arm.json"
+    },
+    "text2viz": {
+      "domain": "text2viz",
+      "winner": "rule-recommender",
+      "correct": 676,
+      "total": 1470,
+      "accuracyPercent": 45.99,
+      "costUnit": "tokensPerCase",
+      "costValue": 0,
+      "normalizedScore": null,
+      "ledgerPath": "eval/text2vis/baseline.json"
+    }
+  },
+  "candidates": [
+    {
+      "id": "deepeye-tool-chain-revision",
+      "domain": "text2sql",
+      "status": "measured-closed",
+      "benchmark": "bird-dev",
+      "requiredNetWins": 16,
+      "ceilingMeetsBar": null,
+      "cost": {
+        "kind": "token",
+        "perCaseYuan": 0.2317,
+        "projectedYuan": 354.9644,
+        "ceilingYuan": 532.45
+      },
+      "evidence": [
+        {
+          "path": "eval/bird/deepeye.ts",
+          "sha256": "1ddcf7ad46464aaeb0c041af0cd9fcd60e6a9f1802a88f3047c326e85859fef2"
+        },
+        {
+          "path": "eval/baseline/bird-refusals.json",
+          "sha256": "5ee0e21bbeef092eec919bb6fff59dd725ec8900445c320a591e76403beb9aff"
+        },
+        {
+          "path": "eval/baseline/closed-levers.json",
+          "sha256": "32d50378f5f8b4e87e4767f3e8af3c7317b12eaa77a4123ada5ce5acd9bdcefa"
+        }
+      ],
+      "approval": {
+        "registered": false,
+        "ceilingApproved": false,
+        "dispatched": false
+      },
+      "dispatchable": false
+    },
+    {
+      "id": "agentar-scaled-candidate-selection",
+      "domain": "text2sql",
+      "status": "measured-closed",
+      "benchmark": "bird-dev",
+      "requiredNetWins": 16,
+      "ceilingMeetsBar": null,
+      "cost": {
+        "kind": "token",
+        "perCaseYuan": 0.163131,
+        "projectedYuan": 249.9164,
+        "ceilingYuan": 374.88
+      },
+      "evidence": [
+        {
+          "path": "eval/bird/agentar.ts",
+          "sha256": "1beb75386a61e2e6d5c1df68ebbb010df8462b7a76558f92a81dc2da930287dc"
+        },
+        {
+          "path": "eval/bird/shipment.json",
+          "sha256": "e9ad8cb4490f52688037b2d9222368a6478a9bc7f71d26e983672e4a29dd8d46"
+        },
+        {
+          "path": "eval/baseline/closed-levers.json",
+          "sha256": "32d50378f5f8b4e87e4767f3e8af3c7317b12eaa77a4123ada5ce5acd9bdcefa"
+        }
+      ],
+      "approval": {
+        "registered": false,
+        "ceilingApproved": false,
+        "dispatched": false
+      },
+      "dispatchable": false
+    },
+    {
+      "id": "cypherguard-db-grounded-repair",
+      "domain": "text2cypher",
+      "status": "blocked",
+      "benchmark": "cypherbench-test",
+      "requiredNetWins": 24,
+      "ceilingMeetsBar": null,
+      "cost": {
+        "kind": "measured",
+        "perCaseYuan": 0.007149,
+        "projectedYuan": 19.1514,
+        "ceilingYuan": 28.73
+      },
+      "evidence": [
+        {
+          "path": "eval/graph/default-arm.json",
+          "sha256": "d660f40a4bdfa8e4d69196d1dc202d58f2b77458bab3b1f6dd41091994c7ea2d"
+        },
+        {
+          "path": "eval/graph/real-metrics.json",
+          "sha256": "1807e4bf529e380bf98b07c660a5b32ec8bdcd92714f382d0967ef142892adc7"
+        },
+        {
+          "path": "eval/graph/clause-headroom.ts",
+          "sha256": "7e284fb734fad9ec87a8dcc3ca600ee54e88e277ac5438bc3b0354f05ad026cc"
+        },
+        {
+          "path": "eval/baseline/closed-levers.json",
+          "sha256": "32d50378f5f8b4e87e4767f3e8af3c7317b12eaa77a4123ada5ce5acd9bdcefa"
+        }
+      ],
+      "approval": {
+        "registered": false,
+        "ceilingApproved": false,
+        "dispatched": false
+      },
+      "dispatchable": false
+    },
+    {
+      "id": "schemaforge-counterfactual-verifier",
+      "domain": "text2sparql",
+      "status": "blocked",
+      "benchmark": "spider4sparql-dev",
+      "requiredNetWins": 11,
+      "ceilingMeetsBar": null,
+      "cost": {
+        "kind": "measured",
+        "perCaseYuan": 0.001663,
+        "projectedYuan": 5.4303,
+        "ceilingYuan": 8.15
+      },
+      "evidence": [
+        {
+          "path": "eval/text2sparql/validator.ts",
+          "sha256": "6ca4bf0bd83ebf7822452d173fb84497d5269573df70b589d9d1a4f3c35b7d4c"
+        },
+        {
+          "path": "eval/text2sparql/structure.ts",
+          "sha256": "642a694b2926f84c1bd90e37b798ec8e48ac15b0c3ee78105d80b15b3ebeb5bf"
+        },
+        {
+          "path": "eval/baseline/spider4sparql-arm.json",
+          "sha256": "390714752743d043fa26ed1282d693d99abbb4d18f5491ac5e8ec582b48c571b"
+        },
+        {
+          "path": "eval/baseline/closed-levers.json",
+          "sha256": "32d50378f5f8b4e87e4767f3e8af3c7317b12eaa77a4123ada5ce5acd9bdcefa"
+        }
+      ],
+      "approval": {
+        "registered": false,
+        "ceilingApproved": false,
+        "dispatched": false
+      },
+      "dispatchable": false
+    },
+    {
+      "id": "text2viz-execution-repair",
+      "domain": "text2viz",
+      "status": "below-bar",
+      "benchmark": "nvbench2-dev",
+      "requiredNetWins": 15,
+      "ceilingMeetsBar": false,
+      "cost": {
+        "kind": "zero-call",
+        "perCaseYuan": 0,
+        "projectedYuan": 0,
+        "ceilingYuan": 0
+      },
+      "evidence": [
+        {
+          "path": "eval/text2vis/generation-repair.ts",
+          "sha256": "cb7b6d5df2137cdea234193178d50c9f3a992000b45b84a8637df34df89a8e61"
+        },
+        {
+          "path": "eval/text2vis/baseline.json",
+          "sha256": "de4eaa6835ad2bbbbcbf796165cc2d0097b13a86d5468185cb2bbcbce921e463"
+        },
+        {
+          "path": "eval/baseline/closed-levers.json",
+          "sha256": "32d50378f5f8b4e87e4767f3e8af3c7317b12eaa77a4123ada5ce5acd9bdcefa"
+        }
+      ],
+      "approval": {
+        "registered": false,
+        "ceilingApproved": false,
+        "dispatched": false
+      },
+      "dispatchable": false
+    },
+    {
+      "id": "stepnvis-step-dpo",
+      "domain": "text2viz",
+      "status": "training-dependent",
+      "benchmark": "nvbench2-dev",
+      "requiredNetWins": 15,
+      "ceilingMeetsBar": null,
+      "cost": {
+        "kind": "zero-call",
+        "perCaseYuan": 0,
+        "projectedYuan": 0,
+        "ceilingYuan": 0
+      },
+      "evidence": [
+        {
+          "path": "eval/nvbench2/stepnvis.ts",
+          "sha256": "7adf6b1e7a7ff8a899d9ca09d722e347c380c522ca6ffec183a5360a7827f59c"
+        },
+        {
+          "path": "eval/text2vis/baseline.json",
+          "sha256": "de4eaa6835ad2bbbbcbf796165cc2d0097b13a86d5468185cb2bbcbce921e463"
+        }
+      ],
+      "approval": {
+        "registered": false,
+        "ceilingApproved": false,
+        "dispatched": false
+      },
+      "dispatchable": false
+    }
+  ],
+  "decision": {
+    "action": "no-dispatch",
+    "reason": "No candidate is ready for approval: every candidate is measured-closed, below-bar, blocked or training-dependent.",
+    "awaitingApproval": [],
+    "dispatchable": []
+  },
+  "refusals": []
+}
