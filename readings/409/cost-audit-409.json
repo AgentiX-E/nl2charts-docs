@@ -1,0 +1,81 @@
+{
+  "round": 409,
+  "kind": "cost-audit",
+  "calls": 0,
+  "providerCalls": 0,
+  "paidYuan": 0,
+  "budgetApproved": false,
+  "ceilingYuan": 0,
+  "work": [
+    {
+      "item": "conditional two-lever combination contract (TAIL_COMBINATION, tailCombinationGate, estimateTailCombination, verifyCombinedTransform) with 4 TDD tests in test/bird-tail.test.ts; 1532/1532 transform verified zero-call; not registered, not dispatched",
+      "calls": 0,
+      "paidYuan": 0,
+      "files": [
+        "eval/bird/tail.ts",
+        "test/bird-tail.test.ts"
+      ],
+      "reading": "bird-tail-combined-preregistration-409.json"
+    },
+    {
+      "item": "remaining user-lead ceiling audit: 10.56 bill tokens/case (3.33%) is the fixed user-turn lead, non-cacheable and protocol-necessary; options and blockers documented; no arm",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "user-lead-ceiling-409.json"
+    },
+    {
+      "item": "UX archive consistency re-run (16 receipts, 6 live readings, 63 questions) with summary byte-equal to round 408",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "ux-archive-consistency-409.json"
+    },
+    {
+      "item": "closed-levers de-duplication and product-consistency review",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "closed-levers-409.json"
+    },
+    {
+      "item": "coverage ledger check and full gate:all",
+      "calls": 0,
+      "paidYuan": 0,
+      "reading": "coverage-409.json"
+    }
+  ],
+  "reducibleCeiling": {
+    "note": "The two single-lever candidates remain separate quotes of 35.74 and 51.31 bill tokens a case (11.27% and 16.19% of the 317-token bill); the conditional combination ceiling is 87.05 tokens (27.46%) with an estimated band of 229.95 (closing cached) to 281.26 (not cached). The remaining 10.56-token (3.33%) user-lead ceiling is the fixed user-turn lead, audited as protocol-necessary. No paid arm was dispatched in round 409."
+  },
+  "pendingApproval": [
+    {
+      "arm": "tail-user-lead",
+      "projectedYuan": 5.36,
+      "ceilingYuan": 5.36,
+      "dryRunCommand": "pnpm bench:spend --model deepseek-chat --limit 1532",
+      "preregistration": "readings/407/bird-tail-user-lead-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-closing-first",
+      "projectedYuan": 5.36,
+      "ceilingYuan": 5.36,
+      "dryRunCommand": "pnpm bench:spend --model deepseek-chat --limit 1532",
+      "preregistration": "readings/407/bird-tail-closing-first-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-user-lead-closing-first",
+      "projectedYuanPerDispatch": 5.36,
+      "maximumCeilingYuan": 10.72,
+      "conditional": true,
+      "preconditionsMet": false,
+      "registered": false,
+      "preregistration": "readings/409/bird-tail-combined-preregistration-409.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    }
+  ],
+  "rejectedOrClosed": [],
+  "note": "Round 409 spent nothing: every instrument, contract, audit and review is zero-call, no paid branch was dispatched, and npm remains unpublished. The two pending single-lever ceilings total at most 10.72 yuan if both are approved and dispatched separately; the conditional combination would need both single levers confirmed twice plus its own approval (at most 10.72 yuan across two dispatches). Nothing is approved."
+}

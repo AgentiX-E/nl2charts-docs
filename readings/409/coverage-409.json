@@ -1,0 +1,185 @@
+{
+  "round": 409,
+  "main": {
+    "files": 476,
+    "tests": "12520 passed | 38 skipped",
+    "statements": {
+      "pct": 99.49,
+      "covered": 16653,
+      "total": 16737
+    },
+    "lines": {
+      "pct": 99.49,
+      "covered": 16653,
+      "total": 16737
+    },
+    "branches": {
+      "pct": 97.8,
+      "covered": 9010,
+      "total": 9212
+    },
+    "functions": {
+      "pct": 99.71,
+      "covered": 1044,
+      "total": 1047
+    },
+    "source": "coverage/coverage-summary.json (packages only)"
+  },
+  "eval": {
+    "files": 279,
+    "lines": 99.71,
+    "statements": 99.71,
+    "functions": 100,
+    "branches": 98.79,
+    "totals": {
+      "lines": {
+        "covered": 65147,
+        "total": 65333
+      },
+      "statements": {
+        "covered": 65147,
+        "total": 65333
+      },
+      "functions": {
+        "covered": 3842,
+        "total": 3842
+      },
+      "branches": {
+        "covered": 30541,
+        "total": 30913
+      }
+    },
+    "source": "coverage-eval/coverage-summary.json (eval only)",
+    "modifiedFiles": {
+      "eval/bird/tail.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/bird/run.ts": {
+        "lines": 99.63,
+        "statements": 99.63,
+        "functions": 100,
+        "branches": 96.13
+      },
+      "eval/bird/tail-verdict.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/bird/paired-verdict.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
+      "eval/bird/card-verdict.ts": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      }
+    },
+    "newTests": {
+      "tail": 20,
+      "combination": 4,
+      "note": "test/bird-tail.test.ts grew 16 -> 20 with four conditional-combination contract tests (unregistered status, two cache-boundary bills and ceiling, combined transform check, two-confirmations gate); eval ledger unchanged at 279 files with eval/bird/tail.ts at 100/100/100/100; 476 files 12516 -> 12520 passed"
+    }
+  },
+  "packages": {
+    "ai": {
+      "statements": 100,
+      "branches": 97.23,
+      "functions": 100,
+      "lines": 100
+    },
+    "chart": {
+      "statements": 100,
+      "branches": 99.92,
+      "functions": 100,
+      "lines": 100
+    },
+    "cli": {
+      "statements": 100,
+      "branches": 99.15,
+      "functions": 100,
+      "lines": 100
+    },
+    "core": {
+      "statements": 100,
+      "branches": 98.06,
+      "functions": 100,
+      "lines": 100
+    },
+    "devkit": {
+      "statements": 100,
+      "branches": 99.36,
+      "functions": 100,
+      "lines": 100
+    },
+    "mcp": {
+      "statements": 100,
+      "branches": 97.77,
+      "functions": 100,
+      "lines": 100
+    },
+    "node": {
+      "statements": 95.34,
+      "branches": 96.28,
+      "functions": 97.79,
+      "lines": 95.34
+    },
+    "openui": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100
+    },
+    "spec": {
+      "statements": 100,
+      "branches": 98.32,
+      "functions": 100,
+      "lines": 100
+    },
+    "studio": {
+      "statements": 100,
+      "branches": 95.68,
+      "functions": 100,
+      "lines": 100
+    }
+  },
+  "budget": {
+    "chartGzipBytes": 54295,
+    "chartBudgetBytes": 55000,
+    "aiGzipBytes": 184849,
+    "aiBudgetBytes": 185000,
+    "nodeGzipBytes": 51528,
+    "nodeBudgetBytes": 52000,
+    "coreGzipBytes": 42824,
+    "coreBudgetBytes": 43000,
+    "apiSymbols": 1007,
+    "apiPackages": 9,
+    "commands": {
+      "references": 341,
+      "documents": 96
+    },
+    "secretGuardFiles": 1226
+  },
+  "gate": {
+    "allExit": 0,
+    "packagesOver95": 10,
+    "evalFilesMeeting95": "279 of 279",
+    "closedLevers": "25/25",
+    "shipment": "shipped-sql",
+    "knowledge": "4/22/15/15",
+    "budget": "10 packages within budget",
+    "workerMembers": "77 modules / 0 skipped / 112 members",
+    "tailCombinationTests": 4,
+    "cardVerdictFrozen": "unchanged",
+    "uxArchiveAudit": "no drift, 16 receipts / 6 live readings / 63 questions, summary byte-equal to round 408",
+    "combinationCeiling": "87.05 bill tokens/case (27.46% of 317), band [229.95, 281.26], transform verified 1532/1532, registered=false"
+  },
+  "reportingNote": "Self-audit finding fixed in round 409: rounds 406-408 recorded the eval totals in the main block of their coverage readings. The main block now comes from coverage/coverage-summary.json (packages only) and the eval block from coverage-eval/coverage-summary.json; no threshold, ledger entry or gate changed, and both scopes remain >=95% on every dimension."
+}

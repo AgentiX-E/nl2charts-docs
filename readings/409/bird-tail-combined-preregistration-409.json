@@ -1,0 +1,70 @@
+{
+  "round": 409,
+  "domain": "text2sql",
+  "split": "dev",
+  "questions": 1532,
+  "parent": "macsql-prompt",
+  "closedLevers": 25,
+  "kind": "conditional-combination-preregistration",
+  "arm": "tail-user-lead-closing-first",
+  "status": "conditional-design-not-registered-not-dispatched",
+  "condition": {
+    "preconditions": [
+      "tail-user-lead confirmed in its first paired run and confirmed again by a second confirming dispatch",
+      "tail-closing-first confirmed in its first paired run and confirmed again by a second confirming dispatch",
+      "no closed lever is reopened or re-dispatched",
+      "a separate combined-arm registration (explicit two-lever exception to the one-lever PAIRS invariant) and a separate ceiling approval precede any dispatch"
+    ],
+    "gate": "eval/bird/tail.ts tailCombinationGate: requires action=confirm and confirmations>=2 for both tail-user-lead and tail-closing-first; returns eligible=false with a named reason otherwise",
+    "conditionsMet": false,
+    "contract": "eval/bird/tail.ts TAIL_COMBINATION, tailCombinationGate, estimateTailCombination, verifyCombinedTransform; test/bird-tail.test.ts; zero-call transform verified 1532/1532 via promptOf + buildAskMessages with both opt-in levers",
+    "zeroCallReading": "readings/409/bird-tail-combined-preregistration-409.json"
+  },
+  "mechanism": "Apply both single-lever changes to the same parent prompt: userLeadOnly drops the echoed question from the user turn (keeping the fixed lead) and closingFirst renders the fixed closing instruction before the Question block so the shared prefix cache can serve it. The two levers touch disjoint sections of the parent ledger (user-question, closing), so their ceilings add.",
+  "estimate": {
+    "levers": [
+      "userLeadOnly",
+      "closingFirst"
+    ],
+    "sections": [
+      "user-question",
+      "closing"
+    ],
+    "sectionsDisjoint": true,
+    "baselineBillBearingMean": 317,
+    "ceilingBillTokensMean": 87.05,
+    "ceilingShareOfBillBearingPercent": 27.46,
+    "ifClosingCachedBillBearingMean": 229.95,
+    "ifClosingNotCachedBillBearingMean": 281.26,
+    "estimatedBillBearingBand": {
+      "low": 229.95,
+      "high": 281.26
+    },
+    "transformVerifiedQuestions": 1532,
+    "transformMismatches": 0,
+    "parentPromptPrefixTokensMean": 2013.31,
+    "combinedPromptPrefixTokensMean": 2047.31,
+    "parentPromptTotalTokensMean": 2134.57,
+    "combinedPromptTotalTokensMean": 2110.89,
+    "note": "Estimator ceiling only; the band reflects whether the moved closing is actually served from the endpoint prefix cache. Only a pre-registered paired run can test it."
+  },
+  "bars": {
+    "accuracy": "non-inferiority on paired answers against macsql-prompt: two-sided 95% confidence lower bound of the paired difference (combination minus macsql-prompt) >= -1.0pp with exact McNemar counts; no superiority claim from this run",
+    "cost": "1 call/case; mean prompt tokens <= 1.00x + 1 token slack (same characters and length for closingFirst); mean bill-bearing tokens ((prompt - cached) + completion) strictly < 1.00x vs macsql-prompt; cached share drop <= 0.5pp",
+    "shapes": "each of values, row-count, column-count, empty regresses by <= 1.0pp",
+    "procedure": "failure retires only the combination (single levers keep their own evidence); passing requires a second confirming dispatch before any default could move; opt-in only, default path byte-identical"
+  },
+  "budget": {
+    "dryRunCommand": "pnpm bench:spend --model deepseek-chat --limit 1532",
+    "projectedYuanPerDispatch": 5.36,
+    "ceilingYuanPerDispatch": 5.36,
+    "maximumDispatches": 2,
+    "maximumCeilingYuan": 10.72,
+    "basis": "0.0023 yuan/case x 1532 x 1.5 safety against the spend ledger (macsql-prompt, run 49772626932, 3694 prompt / 3511 cached / 228 completion tokens a case)",
+    "ceilingApproved": false,
+    "dispatched": false,
+    "registered": false,
+    "note": "Zero calls. The combination is a conditional design only: it is not an arm, has no ARMS/ON_DEMAND_ARMS/PAIRS entry, and cannot be dispatched until both single-lever candidates confirm twice and a separate combined pre-registration and ceiling approval are granted."
+  },
+  "closedLeversDuplicateCheck": "no closed lever is reopened; the combination is two opt-in levers from the shipped macsql-prompt, not a previously closed lever"
+}

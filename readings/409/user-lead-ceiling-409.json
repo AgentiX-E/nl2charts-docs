@@ -1,0 +1,80 @@
+{
+  "round": 409,
+  "domain": "text2sql",
+  "kind": "user-lead-ceiling-audit",
+  "calls": 0,
+  "paidYuan": 0,
+  "source": {
+    "artifact": "/workspace/tmp/bird/bird-eval.json",
+    "generatedAt": "2026-11-22T05:57:05.047Z",
+    "run": 44991167518,
+    "split": "dev",
+    "questions": 1532,
+    "readings": [
+      "readings/407/bird-tail-user-lead-407.json",
+      "readings/408/tail-combination-408.json"
+    ],
+    "note": "Recomputed zero-call from the shipped dev artifact with pnpm bench:bird:tail and a promptOf render over all 1532 questions; no provider call."
+  },
+  "section": {
+    "id": "user-lead",
+    "cached": false,
+    "billableFixed": true,
+    "duplicate": false,
+    "charsMean": 22,
+    "tokensMean": 7,
+    "shareOfPromptPercent": 0.33,
+    "billTokensMean": 10.56,
+    "shareOfBillBearingPercent": 3.33
+  },
+  "observed": {
+    "uniqueUserLeads": 1,
+    "leadText": "Use the schema above.\n",
+    "chars": 22,
+    "containsQuestion": 0,
+    "questions": 1532
+  },
+  "remainingReducibleTail": {
+    "user-lead": 10.56,
+    "shareOfBillBearingPercent": 3.33
+  },
+  "remainingTailBill": {
+    "question": 40.77,
+    "evidence": 44.62,
+    "user-lead": 10.56
+  },
+  "options": [
+    {
+      "id": "omit-user-turn",
+      "change": "send only the system message",
+      "ceilingBillTokensMean": 10.56,
+      "blocker": "The ask contract returns a system+user message pair (buildAskMessages) and every provider transport serialises both roles; dropping the user turn changes the multi-provider chat contract and would need cross-provider contract tests plus its own pre-registration.",
+      "feasibleWithoutNewArm": false
+    },
+    {
+      "id": "empty-user-content",
+      "change": "send an empty user content",
+      "ceilingBillTokensMean": 10.56,
+      "blocker": "An empty chat turn is not a valid request across providers and is the same failure shape as an empty model response; there is no zero-token user turn.",
+      "feasibleWithoutNewArm": false
+    },
+    {
+      "id": "lead-in-prefix",
+      "change": "move `Use the schema above.` into the cached prefix before the live Question block",
+      "ceilingBillTokensMean": 10.56,
+      "blocker": "The user turn would still need legal non-empty content, and the fixed lead itself would only become cacheable if the user turn were dropped or emptied; moving text inside the system prompt cannot move a user-role message into the shared prefix.",
+      "feasibleWithoutNewArm": false
+    },
+    {
+      "id": "minimal-user-turn",
+      "change": "shrink the fixed lead to the shortest valid token",
+      "ceilingBillTokensMean": 10.56,
+      "blocker": "Would need a provider-by-provider minimum-content audit and a new single-lever candidate pre-registration; a punctuation token still bills and may degrade instruction following.",
+      "feasibleWithoutNewArm": false
+    }
+  ],
+  "conclusion": "The 10.56 bill tokens (3.33% of the 317-token bill) are the fixed user-turn lead `Use the schema above.\\n` (22 characters, 7 estimated tokens, byte-identical on 1532/1532 questions). It cannot be cached because the user turn always follows the system prompt and the prefix cache stops at the per-question question; removing or shrinking it changes the chat-protocol contract for every provider rather than a prompt-order lever. It is not made into an arm and no default moves; if ever pursued it requires its own pre-registration, cross-provider contract tests and ceiling approval.",
+  "defaultChanged": false,
+  "dispatched": false,
+  "combinedWith": "After both tail levers, the remaining billable tail is question 40.77 + evidence 44.62 + user-lead 10.56; only the 10.56 fixed lead is flagged billableFixed, the question and evidence carry per-question information and are irreducible."
+}
