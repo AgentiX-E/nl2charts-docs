@@ -1,0 +1,217 @@
+{
+  "round": 410,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518,
+    "schemaLines": 400
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "run": 49479122908
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "rules": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "reasoningRules": [
+      "count",
+      "corpus",
+      "corpus2"
+    ],
+    "f1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 36.54
+    }
+  },
+  "shippedSparql": {
+    "correct": 689,
+    "total": 1034,
+    "pct": 66.63,
+    "run": 48946348339
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:bird:tail",
+      "file": "eval/bird/tail.ts",
+      "readings": [
+        "bird-tail-user-lead-407.json",
+        "bird-tail-closing-first-407.json"
+      ],
+      "calls": 0,
+      "note": "candidate mode unchanged: prices tail-user-lead (ceiling 35.74 bill tokens/case, 11.27%) and tail-closing-first (51.31, 16.19%) with 1532/1532 transform verification"
+    },
+    {
+      "command": "eval/bird/tail.ts exported contract",
+      "file": "eval/bird/tail.ts",
+      "reads": [
+        "TAIL_COMBINATION",
+        "tailCombinationGate",
+        "estimateTailCombination",
+        "verifyCombinedTransform"
+      ],
+      "calls": 0,
+      "note": "conditional combination contract unchanged from round 409: registered=false, dispatchable=false, not in ARMS/ON_DEMAND_ARMS/PAIRS; ceiling 87.05 (27.46%), band [229.95, 281.26]; gate requires both single-lever candidates confirm twice"
+    },
+    {
+      "command": "user-lead ceiling audit",
+      "file": "readings/409/user-lead-ceiling-409.json",
+      "reads": [
+        "readings/407/bird-tail-user-lead-407.json"
+      ],
+      "calls": 0,
+      "note": "10.56 bill tokens/case (3.33% of 317) are the fixed 22-char user-turn lead `Use the schema above.\\n` (7 estimated tokens, unique on 1532/1532); four removal/shrink options audit concludes protocol-necessary under the multi-provider chat contract, no arm and no default change"
+    },
+    {
+      "command": "node tools/coverage-reading.mjs --round 410 --tests \"12535 passed | 38 skipped\" --out readings/410/coverage-410.json",
+      "file": "tools/coverage-reading.mjs",
+      "reads": [
+        "coverage/coverage-summary.json",
+        "coverage-eval/coverage-summary.json"
+      ],
+      "calls": 0,
+      "note": "new read-only provenance tool for coverage readings: main block from packages entries only, eval block from eval entries only, both record threshold 95 and their source; refuses a summary carrying the other scope's entries, names a main block that carries eval figures as mixed scope, refuses a missing or lowered threshold; 12 tests in test/coverage-reading.test.ts (TDD red first) and a --self-test wired into gate:all"
+    },
+    {
+      "command": "bench:bird:tail-verdict",
+      "file": "eval/bird/tail-verdict.ts",
+      "reads": [
+        "eval/bird/paired-verdict.ts"
+      ],
+      "calls": 0,
+      "note": "verdict arithmetic unchanged from round 408 for both single-lever candidates; no candidate dispatched"
+    }
+  ],
+  "productChanges": {
+    "packages": "packages/ai/src/select.ts: chooseCandidatePairwise reads provider.capabilities?.thinksAloud, sends a think-first instruction and reads the final line; buildPairwisePrompt/parsePairwise take SelectionPromptOptions and share parseReasonedChoice; default chat prompt byte-identical. packages/ai/src/columnRecall.ts: embedAll refuses a custom EmbeddingProvider whose vector count differs from its text count instead of crashing in cosine or silently dropping rows.",
+    "tests": "3 new tests (select.test.ts 59 -> 60; columnRecall.test.ts 25 -> 27); test/coverage-reading.test.ts new with 12 tests; test files 476 -> 477, tests 12520 -> 12535 passed | 38 skipped; card-verdict frozen reading unchanged",
+    "tailContract": "unchanged from round 409: TAIL_COMBINATION not registered; no arm dispatched",
+    "budget": "budgets.json ai 185000 -> 186000 reviewed (185159 B measured, +310 B for the two audited capability fixes); all other budgets unchanged",
+    "docs": "docs/benchmarks.md Round 410, docs/glossary.md (Coverage reading tool, Pairwise reasoning contract)",
+    "combination": "readings/409/bird-tail-combined-preregistration-409.json remains conditional and unregistered",
+    "userLeadAudit": "readings/409/user-lead-ceiling-409.json remains protocol-necessary; no new arm"
+  },
+  "defaultsUnchanged": {
+    "BIRD_SCHEMA_LINES": 400,
+    "cardLines": 400,
+    "SHIPPED_CHART_CONSTRAINTS": [
+      "count-group-color"
+    ],
+    "DEFAULT_RULES": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "REASONING_RULES": [
+      "count",
+      "corpus",
+      "corpus2"
+    ]
+  },
+  "uxStatus": {
+    "claimsExceedGrafana": false,
+    "protocol": "eval/ux/parity.ts protocol version 2, multi-run ledger, claim gate none",
+    "referenceArmCollected": false,
+    "comparison": "not-comparable (reference-arm-absent)",
+    "accuracyCurrent": {
+      "ux-orders": "94.45% +/- 3.93 (3 runs)",
+      "ux-tickets": "100% +/- 0 (3 runs)"
+    },
+    "combined": "61/63 = 96.83%",
+    "archiveAudit": "re-run in round 410 with no drift: 16 receipts (12 arm, 4 multi; 8 v1 + 8 v2) and 6 live readings (63 questions) pass under their own protocol version; v1 refused by current v2; v2 accepted; 63/63 v1 live verdicts match judgeAnswerV1; one v2 difference (t09-average-priority); recomputed summary byte-equal to rounds 408 and 409"
+  },
+  "verdicts": {
+    "text2sql": "unchanged; shipped dev 65.93% (1,010/1,532) is not SOTA; AskData 83.40 test / 78.49 dev leads; two pending single-lever tail candidates remain undispatched; the conditional two-lever combination remains designed and gated, not registered; verdict tool remains ready",
+    "text2sparql": "unchanged; SchemaForge not comparable; no new arm",
+    "text2cypher": "unchanged; CypherGuard 0.933 PSJS closed, no new arm",
+    "text2viz": "unchanged; Step-NL2VIS 81.50 training-dependent; training-free gap 2.88pp to Qwen3-235B-Step 78.62"
+  },
+  "totalClosedLevers": 25,
+  "closedByDomain": {
+    "text2sql": 16,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "pendingApproval": [
+    {
+      "arm": "tail-user-lead",
+      "lever": "userLeadOnly",
+      "ceilingBillTokensMean": 35.74,
+      "ceilingShareOfBillBearingPercent": 11.27,
+      "projectedYuan": 5.36,
+      "preregistration": "readings/407/bird-tail-user-lead-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-closing-first",
+      "lever": "closingFirst",
+      "ceilingBillTokensMean": 51.31,
+      "ceilingShareOfBillBearingPercent": 16.19,
+      "projectedYuan": 5.36,
+      "preregistration": "readings/407/bird-tail-closing-first-preregistration-407.json",
+      "ceilingApproved": false,
+      "dispatched": false
+    },
+    {
+      "arm": "tail-user-lead-closing-first",
+      "lever": "userLeadOnly + closingFirst",
+      "ceilingBillTokensMean": 87.05,
+      "ceilingShareOfBillBearingPercent": 27.46,
+      "projectedYuanPerDispatch": 5.36,
+      "maximumCeilingYuan": 10.72,
+      "preregistration": "readings/409/bird-tail-combined-preregistration-409.json",
+      "conditional": true,
+      "preconditionsMet": false,
+      "registered": false,
+      "ceilingApproved": false,
+      "dispatched": false
+    }
+  ],
+  "tailVerdict": {
+    "commands": "pnpm bench:bird:tail-verdict --artifact <candidate.json> --baseline <macsql.json> --right tail-user-lead|tail-closing-first --out <verdict.json>",
+    "left": "macsql-prompt",
+    "bars": {
+      "minLowerBoundPp": -1.0,
+      "maxCallsMean": 1,
+      "maxPromptRatio": 1.0,
+      "maxBillBearingRatio": 1.0,
+      "maxCachedShareDropPp": 0.5,
+      "maxShapeRegressionPp": 1.0
+    },
+    "promptSlackTokens": {
+      "tail-user-lead": 0,
+      "tail-closing-first": 1
+    },
+    "verdicts": {
+      "confirm": "second-confirming-dispatch",
+      "close": "close-lever",
+      "unreadable": "fix-artifact"
+    },
+    "sharedWithCard": "eval/bird/paired-verdict.ts; frozen card-lines-160 verdict reproduced unchanged"
+  },
+  "headline": "Zero-call round: coverage reading provenance tool (main/eval dual scope, threshold required, mixed-scope detection) with 12 TDD tests and gate:all self-test; strong/weak provider audit closed two contract gaps (pairwise selector reads thinksAloud and its final-line reader; custom EmbeddingProvider vector-count guard) with 3 TDD tests and a reviewed ai budget raise to 186000 B; UX archive audit re-run with no drift; 25 closed levers unique; defaults unchanged; npm unpublished.",
+  "consistent": true,
+  "charts": {
+    "text2sql": "charts/r401_text2sql_accuracy_cost.png",
+    "text2viz": "charts/r398_text2viz_accuracy_cost.png",
+    "text2cypher": "charts/r398_text2cypher_accuracy_cost.png",
+    "text2sparql": "charts/r398_text2sparql_accuracy_cost.png"
+  }
+}
