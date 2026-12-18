@@ -1,0 +1,53 @@
+{
+  "round": 404,
+  "decisionPoint": "ux-refusal-judge-v2-adoption",
+  "status": "pending-owner-approval",
+  "defaultIfUnanswered": "keep-v1",
+  "preregistration": "readings/403/ux-refusal-judge-preregistration-403.json",
+  "replay": "readings/403/ux-refusal-replay-403.json",
+  "options": [
+    {
+      "id": "keep-v1",
+      "description": "Stored verdicts, the v1 phrase list in eval/ux/gold.ts, PARITY_PROTOCOL_VERSION and all published UX readings stay as they are.",
+      "effect": "no change to any published number"
+    },
+    {
+      "id": "adopt-v2",
+      "description": "Replace the refusal phrase list with refusal-v2-candidate, bump the parity protocol version and re-issue multi-run readings under the new version while keeping every v1 receipt and reading archived.",
+      "effect": "six frozen readings re-judge from 60/63 (95.24%) to 61/63 (96.83%); one record changes; stored receipts preserved"
+    }
+  ],
+  "impactTable": {
+    "readings": 6,
+    "questions": 63,
+    "refusalQuestions": 6,
+    "nonRefusalQuestions": 57,
+    "v1": {
+      "refusalCorrect": 5,
+      "totalCorrect": 60,
+      "accuracyPercent": 95.24
+    },
+    "v2Candidate": {
+      "refusalCorrect": 6,
+      "totalCorrect": 61,
+      "accuracyPercent": 96.83
+    },
+    "changed": [
+      {
+        "source": "ux-live-tickets-50216416672.json",
+        "id": "t09-average-priority",
+        "from": "incorrect",
+        "to": "correct"
+      }
+    ],
+    "unchanged": 62,
+    "regressions": 0,
+    "agreementPercent": 98.41
+  },
+  "invariants": [
+    "No stored receipt or frozen reading is modified.",
+    "No claim is produced either way; UX comparison remains not-comparable (reference-arm-absent).",
+    "Adoption requires a protocol version bump so v1 and v2 receipts cannot be mixed."
+  ],
+  "recommendation": "defer to owner: v2 is a strict one-record recovery with zero regressions, but widening a judge is a protocol decision and v1 remains the published reading until approved."
+}

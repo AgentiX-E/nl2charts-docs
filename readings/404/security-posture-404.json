@@ -1,0 +1,8 @@
+{
+  "round": 404,
+  "openPullRequests": { "nl2charts": 0, "nl2charts-docs": 0 },
+  "openIssues": { "nl2charts": [1, 2], "nl2charts-docs": [] },
+  "dependabot": { "status": 403, "message": "Dependabot alerts are disabled for this repository." },
+  "codeScanning": { "status": 404, "message": "no analysis found" },
+  "note": "Read 2026-12-18 before the round-404 push; secret guard re-run in gate:all over 1,213 tracked files; PAT/API keys never staged."
+}

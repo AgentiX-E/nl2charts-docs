@@ -1,0 +1,41 @@
+{
+  "round": 404,
+  "kind": "cost-audit",
+  "calls": 0,
+  "providerCalls": 0,
+  "paidYuan": 0,
+  "budgetApproved": true,
+  "ceilingYuan": 0,
+  "dispatches": [],
+  "totalTokens": { "prompt": 0, "cached": 0, "completion": 0 },
+  "zeroCallItems": [
+    "Agentar-Scale-SQL zero-call audit against closed-lever registry (no network, no model call)",
+    "Step-NL2VIS training-free component audit (no network, no model call)",
+    "Refusal-judge v2 adoption decision table packaged from frozen round-403 replay",
+    "Four-domain competitor snapshot recorded read-only",
+    "coverage / closed-levers / security / product-consistency readings"
+  ],
+  "pendingApproval": [
+    {
+      "arm": "card-lines-160",
+      "projectedYuan": 5.36,
+      "ceilingApproved": false,
+      "dispatched": false
+    }
+  ],
+  "rejectedOrClosed": [
+    {
+      "arm": "Agentar-Scale-SQL components",
+      "decision": "no-new-arm",
+      "reason": "70 nominal calls per question (1 + 17 + 1 + 51) against a 1-call budget; 2 RL-trained components; selection/refinement code and Selection-32B unreleased; no public dev predictions; 4 of 5 ablation axes measured-closed, 1 training-dependent",
+      "calls": 0
+    },
+    {
+      "arm": "Step-NL2VIS components",
+      "decision": "no-new-arm",
+      "reason": "training-free components (step prompting, multi-proposal) already shipped; remaining gap is SFT on 6,377 train queries plus Step-DPO on dev",
+      "calls": 0
+    }
+  ],
+  "note": "Round 404 made zero model and zero database calls (0 CNY). No benchmark arm was dispatched; no competitor test was re-run; npm unpublished."
+}

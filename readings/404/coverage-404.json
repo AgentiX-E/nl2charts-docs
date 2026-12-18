@@ -1,0 +1,59 @@
+{
+  "round": 404,
+  "main": {
+    "files": 472,
+    "tests": "12469 passed | 38 skipped",
+    "statements": { "pct": 99.71, "covered": 64175, "total": 64361 },
+    "lines": { "pct": 99.71, "covered": 64175, "total": 64361 },
+    "branches": { "pct": 98.77, "covered": 30155, "total": 30528 },
+    "functions": { "pct": 100, "covered": 3797, "total": 3797 }
+  },
+  "eval": {
+    "files": 275,
+    "lines": 99.71,
+    "statements": 99.71,
+    "functions": 100,
+    "branches": 98.77,
+    "newFiles": {
+      "eval/bird/agentar.ts": { "lines": 100, "statements": 100, "functions": 100, "branches": 100 },
+      "eval/nvbench2/stepnvis.ts": { "lines": 100, "statements": 100, "functions": 100, "branches": 100 }
+    },
+    "newTests": {
+      "birdAgentar": 6,
+      "nvbench2Stepnvis": 6,
+      "note": "new test/bird-agentar.test.ts (6 tests) and test/nvbench2-stepnvis.test.ts (6 tests); 273 -> 275 eval files"
+    }
+  },
+  "packages": {
+    "ai": { "statements": 100, "branches": 97.22, "functions": 100, "lines": 100 },
+    "chart": { "statements": 100, "branches": 99.92, "functions": 100, "lines": 100 },
+    "cli": { "statements": 100, "branches": 99.15, "functions": 100, "lines": 100 },
+    "core": { "statements": 100, "branches": 98.06, "functions": 100, "lines": 100 },
+    "devkit": { "statements": 100, "branches": 99.36, "functions": 100, "lines": 100 },
+    "mcp": { "statements": 100, "branches": 97.77, "functions": 100, "lines": 100 },
+    "node": { "statements": 95.34, "branches": 96.28, "functions": 97.79, "lines": 95.34 },
+    "openui": { "statements": 100, "branches": 100, "functions": 100, "lines": 100 },
+    "spec": { "statements": 100, "branches": 98.32, "functions": 100, "lines": 100 },
+    "studio": { "statements": 100, "branches": 95.68, "functions": 100, "lines": 100 }
+  },
+  "budget": {
+    "chartGzipBytes": 54295,
+    "chartBudgetBytes": 55000,
+    "nodeGzipBytes": 51528,
+    "nodeBudgetBytes": 52000,
+    "apiSymbols": 1007,
+    "apiPackages": 9,
+    "commands": { "references": 331, "documents": 96 },
+    "secretGuardFiles": 1213
+  },
+  "gate": {
+    "allExit": 0,
+    "packagesOver95": 10,
+    "evalFilesMeeting95": "275 of 275",
+    "closedLevers": "24/24",
+    "shipment": "shipped-sql",
+    "knowledge": "4/22/15/15",
+    "budget": "10 packages within budget",
+    "workerMembers": "77 modules / 0 skipped / 112 members"
+  }
+}

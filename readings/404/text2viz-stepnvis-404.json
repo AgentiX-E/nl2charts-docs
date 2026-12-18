@@ -1,0 +1,64 @@
+{
+  "competitor": "step-nl2vis",
+  "claim": {
+    "source": "nvBench 2.0 paper (arXiv:2503.12880, NeurIPS 2025 D&B), Table 3 and Section 5.1",
+    "method": "Step-Text2Vis",
+    "backbone": "Qwen2.5-7B-Instruct",
+    "f1At3": 81.5,
+    "f1At5": 80.88,
+    "training": {
+      "supervised": "SFT on 6,377 nvBench 2.0 training queries, 3 epochs",
+      "preference": "Step-DPO on reasoning paths from the 750-question dev split, 1 epoch"
+    },
+    "trainingFreeBest": {
+      "name": "Qwen3-235B-Step",
+      "f1At3": 78.62
+    },
+    "promptingBaseline": {
+      "name": "GPT-4o",
+      "f1At3": 58.96
+    }
+  },
+  "components": [
+    {
+      "id": "stepwise-reasoning",
+      "paperName": "Step Prompting (explicit reasoning before visualizations)",
+      "trainingFree": true,
+      "status": "shipped",
+      "evidence": "The reasoning tier arm measured 36.54 F1@3 test against 33.02 chat; the steps rule asks the model to write a STEPS block before the array."
+    },
+    {
+      "id": "multi-proposal",
+      "paperName": "Multiple candidate visualizations (K = 1..5) in one call",
+      "trainingFree": true,
+      "status": "shipped",
+      "evidence": "The zero-shot arm asks for k charts in one call; over 250 dev questions ask=5 read 29.50 F1@3 against 27.46 for ask=3."
+    },
+    {
+      "id": "supervised-fine-tuning",
+      "paperName": "Supervised fine-tuning of Qwen2.5-7B-Instruct",
+      "trainingFree": false,
+      "status": "training-dependent",
+      "evidence": "Needs the 6,377-query train split and GPU fine-tuning, outside the training-free product contract."
+    },
+    {
+      "id": "step-dpo",
+      "paperName": "Step-DPO preference optimization on reasoning paths",
+      "trainingFree": false,
+      "status": "training-dependent",
+      "evidence": "Needs preference pairs built from the corpus dev split; the 81.50 headline cannot be produced without training."
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "trainingFree": 2,
+    "trainingDependent": 2,
+    "unshippedTrainingFree": []
+  },
+  "gaps": {
+    "toPromptingBaselinePp": 22.54,
+    "toBestTrainingFreePp": 2.88
+  },
+  "verdict": "not-replicable-training-free",
+  "reason": "every training-free component is already in the zero-shot arm; the remaining gap is fine-tuning and preference learning"
+}

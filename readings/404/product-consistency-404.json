@@ -1,0 +1,55 @@
+{
+  "round": 404,
+  "shippedSql": { "arm": "macsql-prompt", "correct": 1010, "total": 1532, "pct": 65.93, "tokensPerCase": 317, "run": 44991167518 },
+  "shippedCypher": { "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses", "correct": 2017, "total": 2348, "pct": 85.9, "run": 49479122908 },
+  "shippedViz": { "constraint": "count-group-color", "f1At3": { "chat-dev": 31.96, "reasoner-dev": 34.92, "chat-test": 33.02, "reasoner-test": 36.54 } },
+  "shippedSparql": { "correct": 689, "total": 1034, "pct": 66.63, "run": 48946348339 },
+  "zeroCallTools": [
+    {
+      "command": "bench:bird:agentar",
+      "file": "eval/bird/agentar.ts",
+      "reading": "bird-agentar-404.json",
+      "calls": 0,
+      "note": "70 nominal calls/question (1+17+1+51) vs 1; 17 candidates; 4 of 5 ablation axes measured-closed, 1 training-dependent; Selection-32B and generation/refinement/selection code unreleased; no public dev predictions; decision no-new-arm"
+    },
+    {
+      "command": "bench:nvbench2:stepnvis",
+      "file": "eval/nvbench2/stepnvis.ts",
+      "reading": "text2viz-stepnvis-404.json",
+      "calls": 0,
+      "note": "81.50 F1@3 is SFT on 6,377 train queries + Step-DPO on dev; training-free components (step prompting, multi-proposal) already shipped; verdict not-replicable-training-free"
+    }
+  ],
+  "productChanges": {
+    "agentarAudit": "new evaluation instrument eval/bird/agentar.ts; benchmark-only",
+    "stepnvisAudit": "new evaluation instrument eval/nvbench2/stepnvis.ts; benchmark-only",
+    "package": "bench:bird:agentar and bench:nvbench2:stepnvis scripts added",
+    "shippedDefaults": "unchanged (DEFAULT_RULES, REASONING_RULES, SHIPPED_CHART_CONSTRAINTS, card width 40/400, no arm dispatch)"
+  },
+  "uxStatus": {
+    "claimsExceedGrafana": false,
+    "protocol": "eval/ux/parity.ts multi-run ledger, claim gate none",
+    "referenceArmCollected": false,
+    "comparison": "not-comparable (reference-arm-absent)",
+    "runsPerArm": 3,
+    "accuracyCurrent": { "ux-orders": "94.45% +/- 3.93 (3 runs)", "ux-tickets": "96.30% +/- 5.24 (3 runs)" },
+    "pendingProtocol": "refusal-v2-candidate adoption decision packaged in readings/404/ux-refusal-v2-decision-404.json; default keep-v1, no protocol bump"
+  },
+  "verdicts": {
+    "text2sql": "Agentar-Scale-SQL audited: multi-call (70 nominal), RL-trained, unreleased selection/refinement, no public dev predictions; four of five axes already measured-closed; no-new-arm. DeepEye remains the only zero-call scored competitor (74.48%). card-lines-160 still pending approval (5.36 CNY).",
+    "text2sparql": "unchanged; SchemaForge not comparable; Spider4SSC fine-tuned baselines not comparable; no new arm",
+    "text2cypher": "unchanged; CypherGuard 0.933 PSJS closed, open ceiling <= 7 vs 24-net-win bar",
+    "text2viz": "Step-NL2VIS 81.50 is training-dependent; training-free gap 2.88pp to Qwen3-235B-Step 78.62; no new arm"
+  },
+  "totalClosedLevers": 24,
+  "closedByDomain": { "text2sql": 15, "text2sparql": 5, "text2cypher": 2, "text2viz": 2 },
+  "evalLedgerFiles": 275,
+  "headline": "Zero-call round: Agentar-Scale-SQL audited to no-new-arm (70 nominal calls, RL-trained, no predictions, axes closed); Step-NL2VIS split shows 81.50 is fine-tuning (training-free parts shipped); refusal-v2 adoption packaged as owner decision; four-domain snapshot updated; 12,469 tests pass, 275 eval files all >=95% (new files 100%).",
+  "consistent": true,
+  "charts": {
+    "text2sql": "charts/r401_text2sql_accuracy_cost.png",
+    "text2viz": "charts/r398_text2viz_accuracy_cost.png",
+    "text2cypher": "charts/r398_text2cypher_accuracy_cost.png",
+    "text2sparql": "charts/r398_text2sparql_accuracy_cost.png"
+  }
+}

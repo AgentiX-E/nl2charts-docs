@@ -1,0 +1,57 @@
+{
+  "round": 404,
+  "asOf": "2026-12-18",
+  "policy": "read-only snapshot; no competitor re-run; no paid arm; every entry maps to a closed lever or is marked training-dependent",
+  "domains": {
+    "text2sql": {
+      "benchmark": "BIRD dev 1,532 / official test",
+      "snapshotDate": "2026-10-29 (leaderboard aggregator read 2026-12-18)",
+      "leaders": [
+        { "name": "AskData (AT&T)", "testEx": 83.4, "devEx": 78.49, "hosting": "closed-cloud" },
+        { "name": "GrainSQL", "testEx": 82.95, "devEx": 77.77, "hosting": "closed" },
+        { "name": "DataGallery-Text2SQL", "testEx": 82.39, "devEx": 78.1, "hosting": "closed" },
+        { "name": "SiriusAI-SQL", "testEx": 82.28, "devEx": 77.77, "hosting": "closed" },
+        { "name": "Agentar-Scale-SQL", "testEx": 81.67, "devEx": 74.9, "hosting": "open-source-self-hosted" },
+        { "name": "DeepEye-SQL", "testEx": 79.09, "devEx": 74.49, "hosting": "open-source-self-hosted" }
+      ],
+      "ours": { "devEx": 65.93, "correct": 1010, "total": 1532, "run": 44991167518, "billBearingTokens": 317 },
+      "audit": "readings/404/bird-agentar-404.json",
+      "dedup": "Agentar five ablation axes map to 9 closed levers; 4 of 5 measured-closed, 1 training-dependent; nominal 70 calls per question"
+    },
+    "text2viz": {
+      "benchmark": "nvBench 2.0 (7,878 queries; 6,377 train / 750 dev / 751 test)",
+      "snapshotDate": "2026-12-18",
+      "leaders": [
+        { "name": "Step-NL2VIS (Step-Text2Vis)", "f1At3": 81.5, "f1At5": 80.88, "hosting": "open-weights-fine-tuned", "training": "SFT + Step-DPO" },
+        { "name": "Qwen3-235B-Step", "f1At3": 78.62, "hosting": "closed-cloud" },
+        { "name": "GPT-4o-Step", "f1At3": 60.78, "hosting": "closed-cloud" },
+        { "name": "GPT-4o", "f1At3": 58.96, "hosting": "closed-cloud" }
+      ],
+      "ours": { "chatDev": 31.96, "reasonerDev": 34.92, "chatTest": 33.02, "reasonerTest": 36.54 },
+      "audit": "readings/404/text2viz-stepnvis-404.json",
+      "dedup": "training-free components (step prompting, multi-proposal) already shipped; gap is SFT + Step-DPO; no new arm"
+    },
+    "text2cypher": {
+      "benchmark": "CypherBench 2,348 questions",
+      "snapshotDate": "2026-12-18",
+      "leaders": [
+        { "name": "CypherGuard + gpt-5.4-mini", "psjs": 0.933, "executablePct": 99.83, "hosting": "closed", "training": "training-free DB-grounded correction, no public code" },
+        { "name": "CypherGuard + claude-sonnet-4.6", "psjs": 0.9468, "hosting": "closed", "training": "same harness" },
+        { "name": "CypherSmith", "ex": 74.8, "hosting": "open-weights-fine-tuned", "training": "synthetic instruction tuning" }
+      ],
+      "ours": { "accuracyPercent": 85.9, "correct": 2017, "total": 2348, "psjs": 0.9032, "executablePct": 99.49, "run": 49479122908 },
+      "dedup": "round 403 prestudy: 331 post-execution failures, every open single-call candidate <= 7 net wins against a 24-net-win bar; no new arm"
+    },
+    "text2sparql": {
+      "benchmark": "Spider4SPARQL fixed single-graph dev 1,034",
+      "snapshotDate": "2026-12-18",
+      "leaders": [
+        { "name": "SchemaForge", "testEx": 64.18, "hosting": "closed", "training": "training-free, 4.18 calls/question, 20-graph dev", "comparable": false },
+        { "name": "SPARQL-LLM (TEXT2SPARQL 2026)", "f1En": 0.7192, "hosting": "open-source-self-hosted", "training": "challenge DBpedia/Corporate KGs", "comparable": false },
+        { "name": "Spider4SSC T5 baselines", "ex": 17.2, "hosting": "open-source-fine-tuned", "training": "fine-tuning", "comparable": false }
+      ],
+      "ours": { "accuracyPercent": 66.63, "correct": 689, "total": 1034, "run": 48946348339 },
+      "dedup": "round 403 prestudy: counterfactual verifier needs >= 3 perturbation checks per candidate; deterministic rewrites below 11-net-win bar; no new arm"
+    }
+  }
+}

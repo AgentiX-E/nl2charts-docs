@@ -1,0 +1,139 @@
+{
+  "competitor": "agentar-scale-sql",
+  "claim": {
+    "source": "antgroup/Agentar-Scale-SQL README and arXiv:2509.24403v6 (2025-12-10)",
+    "repository": "https://github.com/antgroup/Agentar-Scale-SQL",
+    "license": "Apache-2.0",
+    "devEx": 74.9,
+    "testEx": 81.67,
+    "rVes": 77,
+    "candidatesPerQuestion": 17,
+    "callsPerQuestion": {
+      "taskUnderstanding": 1,
+      "generation": 17,
+      "refinement": 1,
+      "selection": 51
+    },
+    "releasedCode": [
+      "light-schema-engine",
+      "offline-preprocessing-pipeline"
+    ],
+    "unreleasedCode": [
+      "task-understanding",
+      "icl-generator",
+      "reasoning-generator",
+      "iterative-refinement",
+      "sql-selection"
+    ],
+    "releasedModels": [
+      "Agentar-Scale-SQL-Generation-32B"
+    ],
+    "unreleasedModels": [
+      "Agentar-Scale-SQL-Selection-32B"
+    ],
+    "publicDevPredictions": false,
+    "tokenCostReported": false
+  },
+  "calls": {
+    "nominal": 70,
+    "multiple": 70,
+    "candidates": 17
+  },
+  "ourOneCall": {
+    "arm": "macsql-prompt",
+    "run": 44991167518,
+    "correct": 1010,
+    "total": 1532,
+    "devEx": 65.93,
+    "promptTokens": 3694,
+    "billBearingTokens": 317
+  },
+  "modules": [
+    {
+      "id": "task-understanding",
+      "paperName": "Task Understanding (keyword extraction + cell retrieval, skeleton + example retrieval)",
+      "ablationPp": -0.45,
+      "status": "measured-closed",
+      "leverIds": [
+        "values-rewrite",
+        "corpus-compound",
+        "askdata-demonstrations"
+      ],
+      "evidence": "Value block and corpus compound closed; retrieved demonstrations scored -0.46pp at 3.2x bill (run 49415389833)."
+    },
+    {
+      "id": "reasoning-generator",
+      "paperName": "Reasoning SQL Generator (Omni-SQL-32B with GRPO RL)",
+      "ablationPp": -4.89,
+      "status": "training-dependent",
+      "leverIds": [
+        "decoding-mode",
+        "sql-like-prompt"
+      ],
+      "evidence": "Requires RL training on BIRD train; the training-free nearest axes (thinking pair and SQL-like prompt) are closed."
+    },
+    {
+      "id": "icl-generator",
+      "paperName": "ICL SQL Generator (light schema, nine candidates)",
+      "ablationPp": -3.78,
+      "status": "measured-closed",
+      "leverIds": [
+        "askdata-demonstrations",
+        "corpus-compound"
+      ],
+      "evidence": "Retrieved demonstrations closed below bar; nine-candidate sampling is the closed candidate-pool-width axis."
+    },
+    {
+      "id": "iterative-refinement",
+      "paperName": "Iterative Refinement (SQL fixer + SQL revisor)",
+      "ablationPp": -0.52,
+      "status": "measured-closed",
+      "leverIds": [
+        "bird-error-rewrite",
+        "shape-rewrite"
+      ],
+      "evidence": "Error and shape rewrites closed; paired repair shared +0.39pp at p = 0.0703 (run 45866761911), reviewed no-dispatch."
+    },
+    {
+      "id": "sql-selection-scaling",
+      "paperName": "Tournament SQL Selection (execution grouping + pairwise round robin)",
+      "ablationPp": -1.82,
+      "status": "measured-closed",
+      "leverIds": [
+        "candidate-pool-width",
+        "selector-redesign"
+      ],
+      "evidence": "Pool width and selector redesign closed at 92-95% of ceiling over three selectors."
+    }
+  ],
+  "moduleSummary": {
+    "total": 5,
+    "measuredClosed": 4,
+    "trainingDependent": 1,
+    "open": 0
+  },
+  "closedLeversCited": [
+    "askdata-demonstrations",
+    "bird-error-rewrite",
+    "candidate-pool-width",
+    "corpus-compound",
+    "decoding-mode",
+    "selector-redesign",
+    "shape-rewrite",
+    "sql-like-prompt",
+    "values-rewrite"
+  ],
+  "admission": {
+    "singleCall": false,
+    "trainingFree": false,
+    "zeroCallComparable": false
+  },
+  "reasons": [
+    "70 nominal calls per question (1 + 17 + 1 + 51) against a 1-call budget",
+    "17 candidate SQLs per question; Table 5 total is printed ambiguously",
+    "1 of 5 ablation axes training-dependent; Generation-32B weights released, Selection-32B and selection/refinement code unreleased",
+    "no public BIRD dev predictions, so no zero-call overlap like DeepEye is possible",
+    "all 5 ablation axes are measured-closed or training-dependent"
+  ],
+  "decision": "no-new-arm"
+}

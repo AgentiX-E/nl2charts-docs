@@ -1,0 +1,11 @@
+{
+  "round": 404,
+  "total": 24,
+  "byDomain": {
+    "text2sql": 15,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "note": "Registry unchanged in round 404; Agentar and Step-NL2VIS audits cite existing closed levers only (9 distinct closed levers cited by Agentar, all registered) and open no new paid arm."
+}
