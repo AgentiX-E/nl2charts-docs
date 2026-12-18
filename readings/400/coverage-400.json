@@ -1,0 +1,139 @@
+{
+ "round": 400,
+ "main": {
+  "files": 467,
+  "tests": "12423 passed | 38 skipped",
+  "statements": {
+   "pct": 99.49,
+   "covered": 16645,
+   "total": 16729
+  },
+  "lines": {
+   "pct": 99.49,
+   "covered": 16645,
+   "total": 16729
+  },
+  "branches": {
+   "pct": 97.8,
+   "covered": 8994,
+   "total": 9196
+  },
+  "functions": {
+   "pct": 99.71,
+   "covered": 1044,
+   "total": 1047
+  },
+  "ciCoveragePercent": 100
+ },
+ "eval": {
+  "files": 270,
+  "lines": 99.7,
+  "statements": 99.7,
+  "functions": 100,
+  "branches": 98.76,
+  "newFiles": {
+   "eval/ux/parity.ts": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 98.08
+   },
+   "eval/bird/card-sweep.ts": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 99.07
+   }
+  },
+  "newTests": {
+   "uxParity": 17,
+   "birdCardSweep": 12,
+   "embeddingContract": 1,
+   "note": "embedding.test.ts 58 -> 59 tests; 2 new test files"
+  }
+ },
+ "packages": {
+  "ai": {
+   "statements": 100,
+   "branches": 97.22,
+   "functions": 100,
+   "lines": 100
+  },
+  "chart": {
+   "statements": 100,
+   "branches": 99.92,
+   "functions": 100,
+   "lines": 100
+  },
+  "cli": {
+   "statements": 100,
+   "branches": 99.15,
+   "functions": 100,
+   "lines": 100
+  },
+  "core": {
+   "statements": 100,
+   "branches": 98.06,
+   "functions": 100,
+   "lines": 100
+  },
+  "devkit": {
+   "statements": 100,
+   "branches": 99.36,
+   "functions": 100,
+   "lines": 100
+  },
+  "mcp": {
+   "statements": 100,
+   "branches": 97.77,
+   "functions": 100,
+   "lines": 100
+  },
+  "node": {
+   "statements": 95.34,
+   "branches": 96.28,
+   "functions": 97.79,
+   "lines": 95.34
+  },
+  "openui": {
+   "statements": 100,
+   "branches": 100,
+   "functions": 100,
+   "lines": 100
+  },
+  "spec": {
+   "statements": 100,
+   "branches": 98.32,
+   "functions": 100,
+   "lines": 100
+  },
+  "studio": {
+   "statements": 100,
+   "branches": 95.68,
+   "functions": 100,
+   "lines": 100
+  }
+ },
+ "budget": {
+  "chartGzipBytes": 54295,
+  "chartBudgetBytes": 55000,
+  "nodeGzipBytes": 51528,
+  "nodeBudgetBytes": 52000,
+  "apiSymbols": 1007,
+  "apiPackages": 9,
+  "commands": {
+   "references": 320,
+   "documents": 96
+  },
+  "secretGuardFiles": 1203
+ },
+ "gate": {
+  "allExit": 0,
+  "packagesOver95": 10,
+  "evalFilesMeeting95": "270 of 270",
+  "closedLevers": "24/24",
+  "shipment": "shipped-sql",
+  "knowledge": "4/22/15/15",
+  "budget": "10 packages within budget"
+ }
+}

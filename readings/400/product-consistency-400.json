@@ -1,0 +1,79 @@
+{
+ "round": 400,
+ "shippedSql": {
+  "arm": "macsql-prompt",
+  "correct": 1010,
+  "total": 1532,
+  "pct": 65.93,
+  "tokensPerCase": 317,
+  "run": 44991167518
+ },
+ "shippedCypher": {
+  "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+  "correct": 2017,
+  "total": 2348,
+  "pct": 85.9,
+  "run": 49479122908,
+  "clauseNormaliser": true
+ },
+ "shippedViz": {
+  "constraint": "count-group-color",
+  "f1At3": {
+   "chat-dev": 31.96,
+   "reasoner-dev": 34.92,
+   "chat-test": 33.02,
+   "reasoner-test": 36.54
+  }
+ },
+ "shippedSparql": {
+  "correct": 689,
+  "total": 1034,
+  "pct": 66.63,
+  "run": 48946348339
+ },
+ "zeroCallTools": [
+  {
+   "command": "bench:ux:parity",
+   "file": "eval/ux/parity.ts",
+   "reading": "ux-parity-orders-400.json",
+   "calls": 0
+  },
+  {
+   "command": "bench:bird:card-sweep",
+   "file": "eval/bird/card-sweep.ts",
+   "reading": "bird-card-sweep-400.json",
+   "calls": 0
+  }
+ ],
+ "productChanges": {
+  "evalUxLive": "per-question latencyMs plus summary total/median/max latency added; existing steps/toolCalls/retries/failurePath/verdict unchanged",
+  "embeddingProvider": "constructor refuses non-positive/fractional retries and dimensions; no default change",
+  "shippedDefaults": "unchanged (DEFAULT_RULES, REASONING_RULES, SHIPPED_CHART_CONSTRAINTS, card width 40/400 unchanged)"
+ },
+ "uxStatus": {
+  "claimsExceedGrafana": false,
+  "protocol": "eval/ux/parity.ts six-metric ledger, fingerprint digest, validated receipts, claim gate none",
+  "referenceArmCollected": false,
+  "comparison": "not-comparable (reference-arm-absent)",
+  "offlineArms": {
+   "ux-orders": "12/12 correct, 12 steps, 0 retries",
+   "ux-tickets": "9/9 correct, 9 steps, 0 retries"
+  }
+ },
+ "verdicts": {
+  "text2sql": "card width 160 lines first safe width; 31.66 card tokens/question saved vs 400 = 0.86% prompt / 9.99% bill-bearing; pre-price only, no default change",
+  "text2sparql": "SchemaForge 64.18 not-comparable (994-question 20-graph routable dev subset, gpt-oss-120b, 4.18 calls); no mechanism within single-call budget",
+  "text2cypher": "unchanged from round 399; no-preregistration",
+  "text2viz": "unchanged from round 398; no-new-arm"
+ },
+ "totalClosedLevers": 24,
+ "closedByDomain": {
+  "text2sql": 15,
+  "text2sparql": 5,
+  "text2cypher": 2,
+  "text2viz": 2
+ },
+ "evalLedgerFiles": 270,
+ "headline": "Zero-call UX parity protocol and BIRD card-width sweep shipped with tests; SchemaForge aligned as not-comparable; embedding constructor validation fixed; 12,423 tests pass; 0 calls, ¥0.",
+ "consistent": true
+}

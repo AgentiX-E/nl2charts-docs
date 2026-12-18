@@ -1,0 +1,68 @@
+{
+ "round": 400,
+ "kind": "competitor-alignment",
+ "calls": 0,
+ "budgetYuan": 0,
+ "competitor": {
+  "name": "SchemaForge",
+  "paper": "arXiv:2508.01815v3 (From Graph Retrieval to Schema Realization: Counterfactual Validation for Text-to-SPARQL over Heterogeneous Knowledge Graphs)",
+  "authors": [
+   "Chengxiao Dai",
+   "Yue Xiu",
+   "Dusit Niyato"
+  ],
+  "backbone": "gpt-oss-120b",
+  "trainingFree": true,
+  "codeReleased": false,
+  "spider4sparqlSetting": "994-question routable dev subset over a 20-graph heterogeneous collection; includes graph allocation (Top-1 73.0%, Top-3 97.0%)",
+  "spider4sparqlEaPercent": 64.18,
+  "baselinesOnSameSubset": {
+   "ValueNet4SPARQL_finetuned": 42.36,
+   "vanilla_llm": 38.91,
+   "CoT_Planner": 46.38,
+   "ReAct": 50.27,
+   "AutoGen": 54.86
+  },
+  "llmCallsPerQuestion": 4.18,
+  "tokenUsageVsVanilla": "2.15x ATU",
+  "ablationDeltaPp": {
+   "no_graph_allocator": -29.46,
+   "no_decomposer": -24.72,
+   "no_agentic_collaboration": -16.5,
+   "no_verifier": -9.27,
+   "no_counterfactual_check": -3.65,
+   "no_skeleton_templates": -6.92,
+   "no_symbolic_validation": -6.34
+  },
+  "mechanisms": [
+   "question-conditioned schema-slice alignment over heterogeneous graph collections",
+   "DAG decomposition into sub-goals with dependency edges",
+   "weak embedding retrieval then strong schema coverage re-ranking for graph allocation",
+   "schema-grounded skeleton templates with repair budget 3",
+   "counterfactual answer-set check: three type-preserving perturbations (predicate/entity/filter/drop-triple) executed on the KG, Jaccard threshold 0.8"
+  ]
+ },
+ "ourReading": {
+  "setting": "Spider4SPARQL full dev, fixed single graph per question, single-call pipeline",
+  "correct": 689,
+  "total": 1034,
+  "eaPercent": 66.63,
+  "run": 48946348339
+ },
+ "comparability": {
+  "status": "not-comparable",
+  "reasons": [
+   "different task: heterogeneous 20-graph schema allocation vs fixed single graph",
+   "different population: 994-question routable dev subset vs full 1,034-question dev",
+   "different backbone: gpt-oss-120b vs our shipped arm's model",
+   "different call budget: 4.18 LLM calls/question and 2.15x ATU vs single call"
+  ]
+ },
+ "singleGraphReduction": "Paper states that with one graph the formulation reduces to standard schema-grounded single-KG text-to-SPARQL; the allocator has no object and the counterfactual verifier still requires >= 3 perturbed executions plus generation (4.18 calls at default).",
+ "admissibility": {
+  "withinOneCallBudget": false,
+  "candidateRegistered": false,
+  "closedLeverAdded": false,
+  "verdict": "not-comparable; no mechanism fits the single-call budget; no paid arm requested"
+ }
+}

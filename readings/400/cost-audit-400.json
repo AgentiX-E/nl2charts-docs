@@ -1,0 +1,15 @@
+{
+ "round": 400,
+ "kind": "cost-audit",
+ "calls": 0,
+ "paidYuan": 0,
+ "budgetApproved": true,
+ "dispatches": [],
+ "historicalReference": {
+  "round397ScopedRepairYuan": 2.350268,
+  "round397MergedReasonerTestYuan": 14.184804,
+  "round398RoundYuan": 0,
+  "round399RoundYuan": 0
+ },
+ "note": "Round 400 is entirely zero-call: parity protocol and BIRD card sweep are offline replays of local fixtures/artifacts; embedding tests use loopback only; SchemaForge alignment is a literature/artifact comparison; no arm dispatched; npm unpublished."
+}

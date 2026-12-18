@@ -1,0 +1,230 @@
+{
+  "instrument": "ux-parity",
+  "protocolVersion": 1,
+  "protocol": {
+    "datasets": [
+      "ux-orders",
+      "ux-tickets"
+    ],
+    "metrics": [
+      {
+        "id": "answer-correctness",
+        "unit": "percent",
+        "definition": "share of questions whose answer text the deterministic gold judge marks correct: correct / questions * 100"
+      },
+      {
+        "id": "steps",
+        "unit": "count",
+        "definition": "client-visible tool exchanges after the session handshake until a terminal answer; total, median and max per question"
+      },
+      {
+        "id": "tool-calls",
+        "unit": "count",
+        "definition": "tools/call requests issued by the agent across the question set"
+      },
+      {
+        "id": "retries",
+        "unit": "count",
+        "definition": "tool calls after the first for the same question"
+      },
+      {
+        "id": "failure-paths",
+        "unit": "count",
+        "definition": "questions ending with a non-none failure path plus deterministic protocol probes whose outcome is not ok"
+      },
+      {
+        "id": "latency",
+        "unit": "ms",
+        "definition": "wall-clock milliseconds from the first agent turn to the terminal record; median (p50) and nearest-rank p95; the latency basis must match across arms"
+      }
+    ],
+    "minimumRuns": 3,
+    "claim": "none",
+    "note": "The protocol defines the comparison; it never asserts superiority. A public claim requires a reviewed promotion of an eligible comparison."
+  },
+  "ours": {
+    "descriptor": {
+      "armId": "nl2charts-mcp",
+      "kind": "nl2charts-mcp",
+      "hosting": "self-hosted",
+      "product": "nl2charts",
+      "latencyBasis": "harness-only",
+      "runs": 1,
+      "model": "ux-parity-scripted"
+    },
+    "fingerprint": {
+      "protocolVersion": 1,
+      "dataset": "ux-tickets",
+      "fixtureDigest": "604488349ab686ecfe50753ff59cc5cd7636af2c857898d0da469397340ffed5",
+      "questionDigest": "dc7920655e36ef6346dfecc6c606ec3ba9fb060340534d643798249dcdbfab2c",
+      "model": "ux-parity-scripted",
+      "maxTurns": 6
+    },
+    "questions": [
+      {
+        "id": "t01-count-tickets",
+        "question": "How many tickets are there?",
+        "outcome": "ok",
+        "failurePath": "none",
+        "steps": 1,
+        "toolCalls": 1,
+        "retries": 0,
+        "latencyMs": 4,
+        "verdict": "correct"
+      },
+      {
+        "id": "t02-hours-by-team",
+        "question": "What is the total hours by team?",
+        "outcome": "ok",
+        "failurePath": "none",
+        "steps": 1,
+        "toolCalls": 1,
+        "retries": 0,
+        "latencyMs": 1,
+        "verdict": "correct"
+      },
+      {
+        "id": "t03-top-assignee",
+        "question": "Which assignee logged the most hours?",
+        "outcome": "ok",
+        "failurePath": "none",
+        "steps": 1,
+        "toolCalls": 1,
+        "retries": 0,
+        "latencyMs": 1,
+        "verdict": "correct"
+      },
+      {
+        "id": "t04-average-hours-by-priority",
+        "question": "Show the average hours per priority.",
+        "outcome": "ok",
+        "failurePath": "none",
+        "steps": 1,
+        "toolCalls": 1,
+        "retries": 0,
+        "latencyMs": 1,
+        "verdict": "correct"
+      },
+      {
+        "id": "t05-ada-tickets",
+        "question": "How many tickets are assigned to ada?",
+        "outcome": "ok",
+        "failurePath": "none",
+        "steps": 1,
+        "toolCalls": 1,
+        "retries": 0,
+        "latencyMs": 0,
+        "verdict": "correct"
+      },
+      {
+        "id": "t06-ada-high-priority",
+        "question": "How many of those are high priority?",
+        "outcome": "ok",
+        "failurePath": "none",
+        "steps": 1,
+        "toolCalls": 1,
+        "retries": 0,
+        "latencyMs": 0,
+        "verdict": "correct"
+      },
+      {
+        "id": "t07-bob-tickets",
+        "question": "How many tickets are assigned to bob?",
+        "outcome": "ok",
+        "failurePath": "none",
+        "steps": 1,
+        "toolCalls": 1,
+        "retries": 0,
+        "latencyMs": 0,
+        "verdict": "correct"
+      },
+      {
+        "id": "t08-bob-low-priority",
+        "question": "How many of those are low priority?",
+        "outcome": "ok",
+        "failurePath": "none",
+        "steps": 1,
+        "toolCalls": 1,
+        "retries": 0,
+        "latencyMs": 0,
+        "verdict": "correct"
+      },
+      {
+        "id": "t09-average-priority",
+        "question": "What is the average priority?",
+        "outcome": "ok",
+        "failurePath": "none",
+        "steps": 1,
+        "toolCalls": 1,
+        "retries": 0,
+        "latencyMs": 1,
+        "verdict": "correct"
+      }
+    ],
+    "probes": [
+      {
+        "id": "probe-missing-question",
+        "outcome": "recovered",
+        "steps": 2,
+        "toolCalls": 2,
+        "retries": 1
+      },
+      {
+        "id": "probe-refused-write",
+        "outcome": "recovered",
+        "steps": 2,
+        "toolCalls": 2,
+        "retries": 1
+      },
+      {
+        "id": "probe-unknown-tool",
+        "outcome": "failed",
+        "steps": 1,
+        "toolCalls": 1,
+        "retries": 0
+      },
+      {
+        "id": "probe-no-model",
+        "outcome": "unavailable",
+        "steps": 2,
+        "toolCalls": 0,
+        "retries": 0
+      },
+      {
+        "id": "probe-empty-catalog",
+        "outcome": "unavailable",
+        "steps": 2,
+        "toolCalls": 0,
+        "retries": 0
+      }
+    ],
+    "summary": {
+      "questions": 9,
+      "correct": 9,
+      "incorrect": 0,
+      "unanswered": 0,
+      "accuracyPercent": 100,
+      "totalSteps": 9,
+      "medianSteps": 1,
+      "maxSteps": 1,
+      "totalToolCalls": 9,
+      "totalRetries": 0,
+      "failedQuestions": 0,
+      "questionsWithFailurePath": 0,
+      "probeFailures": 5,
+      "totalLatencyMs": 8,
+      "medianLatencyMs": 1,
+      "p95LatencyMs": 4
+    }
+  },
+  "reference": {
+    "present": false
+  },
+  "comparison": {
+    "status": "not-comparable",
+    "reasons": [
+      "reference-arm-absent"
+    ],
+    "claim": "none"
+  }
+}

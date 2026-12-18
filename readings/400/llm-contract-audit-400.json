@@ -1,0 +1,94 @@
+{
+ "round": 400,
+ "kind": "llm-and-embedding-contract-audit",
+ "calls": 0,
+ "budgetYuan": 0,
+ "fixes": [
+  {
+   "file": "packages/ai/src/embedding.ts",
+   "area": "constructor validation of retries and declared dimensions",
+   "bug": "createHttpEmbeddingProvider accepted retries <= 0 (the transport loop ran zero times and threw 'embedding: endpoint returned 0' as if the server had answered) and non-positive or fractional dimensions (sent to the endpoint only to fail there)",
+   "fix": "refuse non-positive/fractional retries and dimensions at construction with explicit messages beside the existing batchSize guard",
+   "tests": [
+    "retries 0/-1/1.5 rejected",
+    "dimensions 0/-8/1.5 rejected"
+   ],
+   "coverage": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+   }
+  }
+ ],
+ "embeddingTestCount": {
+  "before": 58,
+  "after": 59,
+  "added": 1
+ },
+ "providerSurfaceAudit": {
+  "options": [
+   {
+    "option": "temperature",
+    "contract": "number | null; null omits the field",
+    "evidence": "packages/ai/test/provider.test.ts"
+   },
+   {
+    "option": "json",
+    "contract": "response_format json_object; refused/adapted by capability",
+    "evidence": "test/model-capabilities.test.ts"
+   },
+   {
+    "option": "thinking",
+    "contract": "two-state object sent only when thinkingSwitch is declared; omitted otherwise and counted in samplingOmitted",
+    "evidence": "packages/ai/test/provider.test.ts, thinking.test.ts"
+   },
+   {
+    "option": "imageDialect",
+    "contract": "data-url and bare-base64 wire encodings, parts array only when images present",
+    "evidence": "packages/ai/test/vision.test.ts, provider.test.ts"
+   },
+   {
+    "option": "retries/retryDelayMs/retryJitter/random/sleep",
+    "contract": "retryable 429/5xx and transport failures; Retry-After honoured; caller abort never retried",
+    "evidence": "packages/ai/test/provider.test.ts"
+   },
+   {
+    "option": "timeoutMs",
+    "contract": "one deadline per attempt; 0 disables",
+    "evidence": "packages/ai/test/provider.test.ts"
+   },
+   {
+    "option": "budgetEscalations/capabilities",
+    "contract": "answer budget floor escalates on length-truncated empty replies up to declared ceiling",
+    "evidence": "packages/ai/test/provider.test.ts, model-capabilities.test.ts"
+   }
+  ],
+  "pipelineForwarding": {
+   "temperature": "number | null forwarded to planner, generator and repair calls (packages/ai/src/pipeline.ts)",
+   "thinking": "optional boolean forwarded to the same calls",
+   "recallOptions": "threshold and topK forwarded to the recaller (test/pipeline-recall.test.ts)"
+  },
+  "embeddingProviderAudit": {
+   "batchSize": "validated positive integer; chunked requests; default 64",
+   "retries": "total attempts, validated positive integer (round 400)",
+   "dimensions": "declared width validated (round 400) and checked against every returned batch (round 399)",
+   "cache": "withEmbeddingCache preserves order, duplicates and dimensions; provider failure not cached",
+   "abort": "pre-aborted and mid-flight caller aborts never retried"
+  }
+ },
+ "evalQuoteContract": {
+  "nvbench2": "eval/nvbench2/arm.ts quotes only unpurchased rows: pendingOf excludes cache hits and --only limits the population; unpriced model or quote above --budget refuses before any call",
+  "bird": "dry run executes gold and renders prompts with zero model calls; spend guard projects the dispatch cost before authorization"
+ },
+ "remainingGaps": [],
+ "strongWeakEvidence": {
+  "nvbench2": {
+   "chatDev": 31.96,
+   "reasonerDev": 34.92,
+   "chatTest": 33.02,
+   "reasonerTest": 36.54,
+   "direction": "strong model leads on both splits"
+  }
+ }
+}
