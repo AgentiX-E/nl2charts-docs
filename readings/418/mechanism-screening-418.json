@@ -1,0 +1,256 @@
+{
+  "split": "dev",
+  "arm": "macsql-prompt",
+  "scored": 1532,
+  "passed": 997,
+  "failures": 535,
+  "buckets": {
+    "empty": 0,
+    "same-statement": 3,
+    "table-set": 162,
+    "predicate": 288,
+    "aggregate": 30,
+    "grain": 5,
+    "projection": 39,
+    "window": 5,
+    "other": 3
+  },
+  "rows": [
+    {
+      "id": "memo-structured-decomposition",
+      "source": "Memo-SQL (arXiv:2601.10011)",
+      "year": 2026,
+      "mechanism": "Three explicit decomposition strategies (entity, hierarchy, atomic sequence) generating diverse candidate SQL for ensemble selection.",
+      "buckets": [
+        "empty",
+        "same-statement",
+        "table-set",
+        "predicate",
+        "aggregate",
+        "grain",
+        "projection",
+        "window",
+        "other"
+      ],
+      "closedLevers": [
+        "selector-redesign",
+        "candidate-pool-width"
+      ],
+      "blockers": [
+        "requires-multi-call"
+      ],
+      "decision": "no-new-arm",
+      "reason": "Selection over a widened pool is closed (92-95% of ceiling, three selectors); a multi-call ensemble also breaks the one-call budget bar.",
+      "reach": 535,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    },
+    {
+      "id": "memo-error-fix-memory",
+      "source": "Memo-SQL (arXiv:2601.10011)",
+      "year": 2026,
+      "mechanism": "Retrieval-augmented memory of historical error-fix pairs used to revise the candidate at inference time.",
+      "buckets": [
+        "empty",
+        "same-statement",
+        "table-set",
+        "predicate",
+        "aggregate",
+        "grain",
+        "projection",
+        "window",
+        "other"
+      ],
+      "closedLevers": [
+        "askdata-demonstrations"
+      ],
+      "blockers": [
+        "requires-history-corpus"
+      ],
+      "decision": "no-new-arm",
+      "reason": "Retrieved training demonstrations scored -0.46pp (p = 0.636) and the error-fix corpus is the same train split; dev gold as examples would leak the board.",
+      "reach": 535,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    },
+    {
+      "id": "apex-hypothesis-verify-linking",
+      "source": "APEX-SQL (arXiv:2602.16720)",
+      "year": 2026,
+      "mechanism": "Agentic hypothesis-verify loop over the database: logical-plan grounding, dual-path pruning and parallel data profiling before SQL synthesis.",
+      "buckets": [
+        "table-set",
+        "predicate"
+      ],
+      "closedLevers": [],
+      "blockers": [
+        "requires-multi-call"
+      ],
+      "decision": "no-new-arm",
+      "reason": "The EXPLORE loop needs several database probes and model calls per question; the product ships it as an optional module, not the one-call BIRD arm.",
+      "reach": 450,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    },
+    {
+      "id": "dpc-dual-paradigm-consistency",
+      "source": "DPC (arXiv:2604.15163)",
+      "year": 2026,
+      "mechanism": "Independent second paradigm (Python) recomputing the answer and selecting the SQL candidate whose result agrees.",
+      "buckets": [
+        "predicate",
+        "aggregate",
+        "grain",
+        "projection",
+        "window"
+      ],
+      "closedLevers": [
+        "selector-redesign"
+      ],
+      "blockers": [
+        "ships-as-optional-module"
+      ],
+      "decision": "no-new-arm",
+      "reason": "A candidate selector over a multi-candidate pool; the selector axis is closed and the module is already in the product.",
+      "reach": 367,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    },
+    {
+      "id": "attnlink-attention-linking",
+      "source": "AttnLink (arXiv:2608.00693)",
+      "year": 2026,
+      "mechanism": "Continuous schema-link relevance scores read from the decoder attention at the generation start position.",
+      "buckets": [
+        "table-set"
+      ],
+      "closedLevers": [],
+      "blockers": [
+        "requires-decoder-attention"
+      ],
+      "decision": "not-applicable",
+      "reason": "The provider-agnostic chat contract exposes no token-level attention weights.",
+      "reach": 162,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    },
+    {
+      "id": "pascal-interactive-clarification",
+      "source": "PASCAL (EMNLP 2026)",
+      "year": 2026,
+      "mechanism": "Cost-aware interactive acquisition on BIRD-Interact: proactive clarification, refined questions and retry interruption.",
+      "buckets": [
+        "empty",
+        "same-statement",
+        "table-set",
+        "predicate",
+        "aggregate",
+        "grain",
+        "projection",
+        "window",
+        "other"
+      ],
+      "closedLevers": [],
+      "blockers": [
+        "requires-user-interaction"
+      ],
+      "decision": "not-applicable",
+      "reason": "The static BIRD dev board answers a question in one shot with no user in the loop.",
+      "reach": 535,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    },
+    {
+      "id": "sql-zero-self-play",
+      "source": "SQL-Zero (arXiv:2609.04697)",
+      "year": 2026,
+      "mechanism": "Proposer-solver self-play updated with GRPO from database execution feedback.",
+      "buckets": [
+        "empty",
+        "same-statement",
+        "table-set",
+        "predicate",
+        "aggregate",
+        "grain",
+        "projection",
+        "window",
+        "other"
+      ],
+      "closedLevers": [],
+      "blockers": [
+        "requires-training"
+      ],
+      "decision": "blocked",
+      "reason": "Training a model is outside the training-free constraint.",
+      "reach": 535,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    },
+    {
+      "id": "luthorsql-system1",
+      "source": "LuthorSQL (arXiv:2611.17780)",
+      "year": 2026,
+      "mechanism": "Non-autoregressive 7B plan generator with a trained validator selecting among up to 32 candidate plans.",
+      "buckets": [
+        "empty",
+        "same-statement",
+        "table-set",
+        "predicate",
+        "aggregate",
+        "grain",
+        "projection",
+        "window",
+        "other"
+      ],
+      "closedLevers": [],
+      "blockers": [
+        "requires-training"
+      ],
+      "decision": "blocked",
+      "reason": "A trained model and validator, outside the training-free constraint.",
+      "reach": 535,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    },
+    {
+      "id": "alpha-sql-mcts",
+      "source": "Alpha-SQL (ICML 2025, HKUSTDial/Alpha-SQL)",
+      "year": 2025,
+      "mechanism": "Monte Carlo tree search over progressive SQL construction with a self-supervised reward.",
+      "buckets": [
+        "empty",
+        "same-statement",
+        "table-set",
+        "predicate",
+        "aggregate",
+        "grain",
+        "projection",
+        "window",
+        "other"
+      ],
+      "closedLevers": [],
+      "blockers": [
+        "replicated-negative"
+      ],
+      "decision": "no-new-arm",
+      "reason": "Replicated in an earlier round: 46.00% vs 46.60% (-0.60pp, p = 0.791) at +15% cost on the same 500 questions.",
+      "reach": 535,
+      "bar": 16,
+      "clearsBar": true,
+      "status": "inadmissible"
+    }
+  ],
+  "decision": {
+    "action": "no-new-arm",
+    "candidate": null,
+    "reason": "No admissible mechanism clears the 16-net-win bar on the frozen 535-failure census; no arm is pre-registered and no dispatch is requested."
+  }
+}

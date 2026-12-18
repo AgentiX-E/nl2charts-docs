@@ -1,0 +1,24 @@
+{
+  "round": 418,
+  "total": 27,
+  "byDomain": {
+    "text2sql": 18,
+    "text2viz": 2,
+    "text2cypher": 2,
+    "text2sparql": 5
+  },
+  "duplicateIds": [],
+  "duplicateAliases": [],
+  "aliasIdCollisions": [],
+  "normalizer": "tools/check-closed-levers.mjs normalizeName (non-alphanumeric runs fold to '-')",
+  "freshnessLedger": {
+    "path": "eval/baseline/bird-freshness.json",
+    "sha256": "8c0e2051be7f0d80423f280dce108fde824a8ad835cd3d26368184908d8e0528",
+    "readings": 3,
+    "canonicalRun": "44991167518",
+    "latestRun": "49772626932",
+    "completion": "134 -> 229 -> 228",
+    "promptTokensStable": true
+  },
+  "note": "Round 418 re-audited the closed-levers registry with the tool's own normalizeName and re-hashed the same-arm ledger: 27 unique ids (text2sql 18, text2sparql 5, text2cypher 2, text2viz 2), 0 duplicate ids, 0 duplicate aliases, 0 alias/id collisions; the ledger still carries three readings with identical prompt/cached tokens and completion 134 -> 229 -> 228. The freshness gate now also refuses a ledger declaring another model/served set or naming one run twice, and the ledger audit refuses a spend row priced from another arm or served set."
+}

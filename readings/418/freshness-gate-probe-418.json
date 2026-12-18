@@ -1,0 +1,117 @@
+{
+  "round": 418,
+  "kind": "freshness-gate-probe",
+  "note": "Zero-call probe of the round-418 freshness ledger identity rules against the frozen BIRD artifacts (canonical run 44991167518 on 2026-11-22, December re-read run 49462063252 on 2026-12-15). The stale and anonymous-baseline refusals are unchanged; a ledger declaring another model or served set, or naming one run twice, is now refused by name, and the spend ledger audit refuses a row priced from another arm or served set.",
+  "canonical": {
+    "run": "44991167518",
+    "generatedAt": "2026-11-22T05:57:05.047Z"
+  },
+  "fresh": {
+    "run": "49462063252",
+    "generatedAt": "2026-12-15T04:24:45.822Z"
+  },
+  "staleAgainstCanonical": {
+    "verdict": "unreadable",
+    "action": "fix-artifact",
+    "problems": [
+      "stale-baseline: baseline is 22.9 day(s) from the challenger (limit 14 day(s)); select a same-window baseline",
+      "stale-completion-baseline: baseline run 44991167518 records completion 134 but the newest same-arm reading (run 49772626932, 2026-12-16) records 228 (drift 94 > 10 tokens); select a same-window baseline"
+    ],
+    "freshness": {
+      "windowDays": 14,
+      "baselineAgeDays": 22.94,
+      "completionDriftTokens": 94
+    }
+  },
+  "readableAgainstFresh": {
+    "verdict": "close",
+    "action": "close-lever",
+    "problems": [],
+    "freshness": {
+      "windowDays": 14,
+      "baselineAgeDays": 0,
+      "completionDriftTokens": 1
+    },
+    "bars": [
+      [
+        "accuracy",
+        true,
+        "lower bound 0.00pp (limit >= -1.0pp); delta +0.00pp (0 won, 0 lost), CI [0.00, 0.00], exact McNemar p = 1.0000"
+      ],
+      [
+        "cost",
+        false,
+        "calls 1.00 -> 1.00 (limit 1); prompt 1.00x (limit <= 1.00x); bill-bearing 412 -> 412 (1.00x, limit < 1.00x); cached share 95.0% -> 95.0% (drop 0.00pp, limit <= 0.5pp)"
+      ],
+      [
+        "shapes",
+        true,
+        "limit +1.0pp each; values +0.00pp, row-count +0.00pp, column-count +0.00pp, empty +0.00pp"
+      ]
+    ]
+  },
+  "noRunBaseline": {
+    "verdict": "unreadable",
+    "action": "fix-artifact",
+    "problems": [
+      "freshness-baseline-run-unknown: baseline artifact names no provenance run, so the same-arm ledger cannot be matched"
+    ],
+    "freshness": {
+      "windowDays": 14,
+      "baselineAgeDays": 0,
+      "completionDriftTokens": null
+    }
+  },
+  "ledgerModelMismatch": {
+    "verdict": "unreadable",
+    "action": "fix-artifact",
+    "problems": [
+      "freshness-ledger-model-mismatch: ledger tracks model 'deepseek-reasoner' but the baseline model is 'deepseek-chat'",
+      "freshness-ledger-model-mismatch: ledger tracks model 'deepseek-reasoner' but the challenger model is 'deepseek-chat'"
+    ],
+    "freshness": {
+      "windowDays": 14,
+      "baselineAgeDays": 0,
+      "completionDriftTokens": 1
+    }
+  },
+  "ledgerServedMismatch": {
+    "verdict": "unreadable",
+    "action": "fix-artifact",
+    "problems": [
+      "freshness-ledger-served-mismatch: ledger tracks served [deepseek-chat-1228] but baseline served [deepseek-flash]",
+      "freshness-ledger-served-mismatch: ledger tracks served [deepseek-chat-1228] but challenger served [deepseek-flash]"
+    ],
+    "freshness": {
+      "windowDays": 14,
+      "baselineAgeDays": 0,
+      "completionDriftTokens": 1
+    }
+  },
+  "ledgerDuplicateRun": {
+    "verdict": "unreadable",
+    "action": "fix-artifact",
+    "problems": [
+      "freshness-ledger-duplicate-run: ledger names run '49772626932' more than once"
+    ],
+    "freshness": {
+      "windowDays": 14,
+      "baselineAgeDays": 0,
+      "completionDriftTokens": null
+    }
+  },
+  "spendLedgerAudit": {
+    "cleanProblems": [],
+    "wrongArmProblems": [
+      "the spend ledger's arm for deepseek-chat is 'select-mixed-rule', not 'macsql-prompt'"
+    ],
+    "wrongServedProblems": [
+      "the spend ledger's served models for deepseek-chat are [deepseek-chat-1228], not [deepseek-flash]"
+    ],
+    "duplicateRunProblems": [
+      "the freshness ledger names run 49772626932 more than once"
+    ],
+    "latest": "49772626932",
+    "spendBasis": "49772626932"
+  }
+}
