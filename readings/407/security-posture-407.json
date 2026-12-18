@@ -1,0 +1,19 @@
+{
+  "round": 407,
+  "openPullRequests": {
+    "nl2charts": 0,
+    "nl2charts-docs": 0
+  },
+  "openIssues": {
+    "nl2charts": [
+      1,
+      2
+    ],
+    "nl2charts-docs": []
+  },
+  "dependabot": "403 (alerts endpoint unavailable to this token)",
+  "codeScanning": "404 (no analysis configured)",
+  "secretGuard": "tracked files clean; no PAT or API key committed",
+  "patSource": "local /tmp/.gh-token only",
+  "note": "No issue or PR was opened, closed or modified in round 407; both repositories were audited read-only and the secret guard passes."
+}

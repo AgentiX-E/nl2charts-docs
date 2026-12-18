@@ -1,0 +1,113 @@
+{
+  "split": "dev",
+  "arm": "tail-user-lead",
+  "ledgerArm": "macsql-prompt",
+  "source": {
+    "path": "/workspace/tmp/bird/bird-eval.json",
+    "generatedAt": "2026-11-22T05:57:05.047Z"
+  },
+  "questions": 1532,
+  "ledger": {
+    "promptMean": 3694,
+    "cachedMean": 3511,
+    "completionMean": 134,
+    "missMean": 183,
+    "billBearingMean": 317
+  },
+  "sections": [
+    {
+      "id": "prefix",
+      "cached": true,
+      "billableFixed": false,
+      "duplicate": false,
+      "charsMean": 7188.96,
+      "tokensMean": 2013.31,
+      "shareOfPromptPercent": 94.32,
+      "billTokensMean": 0,
+      "shareOfBillBearingPercent": 0
+    },
+    {
+      "id": "question",
+      "cached": false,
+      "billableFixed": false,
+      "duplicate": false,
+      "charsMean": 94.7,
+      "tokensMean": 27.02,
+      "shareOfPromptPercent": 1.27,
+      "billTokensMean": 40.77,
+      "shareOfBillBearingPercent": 12.86
+    },
+    {
+      "id": "evidence",
+      "cached": false,
+      "billableFixed": false,
+      "duplicate": false,
+      "charsMean": 103.72,
+      "tokensMean": 29.56,
+      "shareOfPromptPercent": 1.38,
+      "billTokensMean": 44.62,
+      "shareOfBillBearingPercent": 14.08
+    },
+    {
+      "id": "closing",
+      "cached": false,
+      "billableFixed": true,
+      "duplicate": false,
+      "charsMean": 121,
+      "tokensMean": 34,
+      "shareOfPromptPercent": 1.59,
+      "billTokensMean": 51.31,
+      "shareOfBillBearingPercent": 16.19
+    },
+    {
+      "id": "user-lead",
+      "cached": false,
+      "billableFixed": true,
+      "duplicate": false,
+      "charsMean": 22,
+      "tokensMean": 7,
+      "shareOfPromptPercent": 0.33,
+      "billTokensMean": 10.56,
+      "shareOfBillBearingPercent": 3.33
+    },
+    {
+      "id": "user-question",
+      "cached": false,
+      "billableFixed": false,
+      "duplicate": true,
+      "charsMean": 82.7,
+      "tokensMean": 23.68,
+      "shareOfPromptPercent": 1.11,
+      "billTokensMean": 35.74,
+      "shareOfBillBearingPercent": 11.27
+    }
+  ],
+  "estimates": {
+    "totalTokensMean": 2134.57,
+    "prefixTokensMean": 2013.31,
+    "tailTokensMean": 121.26,
+    "billableFixedTokensMean": 41,
+    "duplicateTokensMean": 23.68,
+    "reducibleTokensMean": 64.68,
+    "reducibleShareOfTailPercent": 53.34,
+    "reducibleCeilingBillTokensMean": 97.61,
+    "reducibleCeilingShareOfBillBearingPercent": 30.79
+  },
+  "candidate": {
+    "arm": "tail-user-lead",
+    "parent": "macsql-prompt",
+    "lever": "userLeadOnly",
+    "section": "user-question",
+    "action": "removed",
+    "mechanism": "send only the fixed lead in the user turn: the question already appears once in the system prompt, and the echoed copy follows the cached prefix",
+    "sectionTokensMean": 23.68,
+    "ceilingBillTokensMean": 35.74,
+    "ceilingShareOfBillBearingPercent": 11.27,
+    "estimatedBillBearingMean": 281.26,
+    "verifiedQuestions": 1532,
+    "mismatches": 0,
+    "problems": []
+  },
+  "verdict": "candidate tail-user-lead (userLeadOnly) removes the user-question section: 23.68 estimated tokens a case, at most 35.74 bill-bearing tokens a case (11.27% of the bill-bearing ledger), estimated bill-bearing 281.26; the declared transform matched 1532 of 1532 question(s) against macsql-prompt — a ceiling that only a pre-registered paired accuracy run can test",
+  "problems": []
+}

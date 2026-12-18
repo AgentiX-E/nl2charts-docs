@@ -1,0 +1,138 @@
+{
+  "round": 407,
+  "shippedSql": {
+    "arm": "macsql-prompt",
+    "correct": 1010,
+    "total": 1532,
+    "pct": 65.93,
+    "tokensPerCase": 317,
+    "run": 44991167518,
+    "schemaLines": 400
+  },
+  "shippedCypher": {
+    "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses",
+    "correct": 2017,
+    "total": 2348,
+    "pct": 85.9,
+    "run": 49479122908
+  },
+  "shippedViz": {
+    "constraint": "count-group-color",
+    "rules": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "reasoningRules": [
+      "count",
+      "corpus",
+      "corpus2"
+    ],
+    "f1At3": {
+      "chat-dev": 31.96,
+      "reasoner-dev": 34.92,
+      "chat-test": 33.02,
+      "reasoner-test": 36.54
+    }
+  },
+  "shippedSparql": {
+    "correct": 689,
+    "total": 1034,
+    "pct": 66.63,
+    "run": 48946348339
+  },
+  "zeroCallTools": [
+    {
+      "command": "bench:bird:tail",
+      "file": "eval/bird/tail.ts",
+      "readings": [
+        "bird-tail-user-lead-407.json",
+        "bird-tail-closing-first-407.json"
+      ],
+      "calls": 0,
+      "note": "candidate mode added: prices tail-user-lead (ceiling 35.74 bill tokens/case, 11.27%, estimated bill-bearing 281.26) and tail-closing-first (ceiling 51.31, 16.19%, estimated bill-bearing 265.69) from the macsql-prompt ledger; verifyTailTransform matched 1532/1532 rendered candidate prompts each"
+    }
+  ],
+  "productChanges": {
+    "promptOptions": "packages/ai/src/pipeline.ts PromptOptions gains opt-in userLeadOnly and closingFirst; both throw without a template prompt, userLeadOnly requires linking: false, and absent they leave the request byte-identical",
+    "template": "packages/ai/src/template.ts renderMacSqlBirdPrompt accepts closingFirst and renders the closing instruction before the \u3010Question\u3011 block; same characters, same length, default order unchanged",
+    "tailCandidate": "eval/bird/tail.ts gains TAIL_CANDIDATES, TAIL_CANDIDATE_SPECS, tailCandidateOf, verifyTailTransform, estimateTailCandidate and candidate pricing in runTail; describeTail prints ledger source and candidate line",
+    "arms": "eval/bird/run.ts registers tail-user-lead and tail-closing-first as one-lever on-demand arms on macsql-prompt with pre-registration notes, PAIRS entries and promptFor forwarding; DEFAULT_ARMS budget unchanged",
+    "docs": "docs/benchmarks.md Round 407, docs/glossary.md (Tail candidate arm, Prompt tail options), docs/guide/05-natural-language.md (Two opt-in tail options)",
+    "tests": "packages/ai/test/template.test.ts 45 -> 51, test/bird-tail.test.ts 9 -> 15, test/bird-arms.test.ts 250 -> 252"
+  },
+  "defaultsUnchanged": {
+    "BIRD_SCHEMA_LINES": 400,
+    "cardLines": 400,
+    "SHIPPED_CHART_CONSTRAINTS": [
+      "count-group-color"
+    ],
+    "DEFAULT_RULES": [
+      "count",
+      "ranks",
+      "corpus",
+      "corpus2",
+      "steps"
+    ],
+    "REASONING_RULES": [
+      "count",
+      "corpus",
+      "corpus2"
+    ]
+  },
+  "uxStatus": {
+    "claimsExceedGrafana": false,
+    "protocol": "eval/ux/parity.ts protocol version 2, multi-run ledger, claim gate none",
+    "referenceArmCollected": false,
+    "comparison": "not-comparable (reference-arm-absent)",
+    "accuracyCurrent": {
+      "ux-orders": "94.45% +/- 3.93 (3 runs)",
+      "ux-tickets": "100% +/- 0 (3 runs)"
+    },
+    "combined": "61/63 = 96.83%",
+    "archiveAudit": "re-run in round 407 with no drift: 16 receipts and 6 live readings (63 questions) pass under their own protocol version; v1 refused by current; 63/63 v1 live verdicts match judgeAnswerV1; one v2 difference (t09-average-priority)"
+  },
+  "verdicts": {
+    "text2sql": "unchanged; shipped dev 65.93% (1,010/1,532) is not SOTA; AskData 83.40 test / 78.49 dev leads; two pending tail candidates stay undispatched",
+    "text2sparql": "unchanged; SchemaForge not comparable; no new arm",
+    "text2cypher": "unchanged; CypherGuard 0.933 PSJS closed, no new arm",
+    "text2viz": "unchanged; Step-NL2VIS 81.50 training-dependent; training-free gap 2.88pp to Qwen3-235B-Step 78.62"
+  },
+  "totalClosedLevers": 25,
+  "closedByDomain": {
+    "text2sql": 16,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 2
+  },
+  "pendingApproval": [
+    {
+      "arm": "tail-user-lead",
+      "ceilingBillTokensMean": 35.74,
+      "ceilingShareOfBillBearingPercent": 11.27,
+      "projectedYuan": 5.36,
+      "preregistration": "readings/407/bird-tail-user-lead-preregistration-407.json",
+      "dispatched": false,
+      "lever": "userLeadOnly"
+    },
+    {
+      "arm": "tail-closing-first",
+      "ceilingBillTokensMean": 51.31,
+      "ceilingShareOfBillBearingPercent": 16.19,
+      "projectedYuan": 5.36,
+      "preregistration": "readings/407/bird-tail-closing-first-preregistration-407.json",
+      "dispatched": false,
+      "lever": "closingFirst"
+    }
+  ],
+  "headline": "Zero-call round: two independent single-lever candidates on the shipped prompt's billable tail (tail-user-lead, tail-closing-first) registered, transform-verified 1532/1532 and priced at 35.74 / 51.31 bill-bearing tokens a case (11.27% / 16.19%), each quoted 5.36 yuan and left undispatched pending ceiling approval; UX archive audit re-run with no drift; 25 closed levers unique; defaults unchanged; npm unpublished.",
+  "consistent": true,
+  "charts": {
+    "text2sql": "charts/r401_text2sql_accuracy_cost.png",
+    "text2viz": "charts/r398_text2viz_accuracy_cost.png",
+    "text2cypher": "charts/r398_text2cypher_accuracy_cost.png",
+    "text2sparql": "charts/r398_text2sparql_accuracy_cost.png"
+  }
+}

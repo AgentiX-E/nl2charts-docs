@@ -1,0 +1,44 @@
+{
+  "round": 407,
+  "domain": "text2sql",
+  "split": "dev",
+  "questions": 1532,
+  "parent": "macsql-prompt",
+  "closedLevers": 25,
+  "arm": "tail-closing-first",
+  "lever": "closingFirst",
+  "mechanism": "Render the fixed closing instruction before the 【Question】 block instead of after 【Evidence】: the closing sentence repeats for every case and follows the per-question question in the shipped order, so a prefix cache cannot serve it. One lever from macsql-prompt (PromptOptions.closingFirst; template-only); default path byte-identical when absent.",
+  "barGroundedIn": {
+    "zeroCallReading": "readings/407/bird-tail-closing-first-407.json",
+    "tailAudit": "readings/406/bird-tail-406.json",
+    "closedLevers": 25,
+    "contract": "eval/bird/tail.ts; eval/bird/run.ts arm tail-closing-first; packages/ai/src/template.ts closingFirst; test/bird-tail.test.ts; packages/ai/test/template.test.ts",
+    "note": "The tail audit allocates the artifact metered miss over the uncached tail by estimated section share; 1532 of 1532 rendered candidate prompts matched the declared single-lever reorder (the same characters, one separator block reordered). The ceiling is an estimate on that estimator scale; only a paired run can test it."
+  },
+  "estimate": {
+    "section": "closing",
+    "action": "moved-to-prefix",
+    "sectionTokensMean": 34,
+    "ceilingBillTokensMean": 51.31,
+    "ceilingShareOfBillBearingPercent": 16.19,
+    "baselineBillBearingMean": 317,
+    "estimatedBillBearingMean": 265.69,
+    "transformVerifiedQuestions": 1532,
+    "transformMismatches": 0
+  },
+  "bars": {
+    "accuracy": "non-inferiority on paired answers against macsql-prompt: two-sided 95% confidence lower bound of the paired difference (tail-closing-first minus macsql-prompt) >= -1.0pp with exact McNemar counts; no superiority claim from this run",
+    "cost": "1 call/case; mean prompt tokens <= 1.00x + 1 token slack (the reorder keeps the same characters and length; the slack covers tokenisation); mean bill-bearing tokens ((prompt - cached) + completion) strictly < 1.00x; cached share drop <= 0.5pp",
+    "shapes": "each of values, row-count, column-count, empty regresses by <= 1.0pp",
+    "procedure": "failure retires tail-closing-first into closed-levers with no second dispatch; passing requires a second confirming dispatch before the shipped prompt could move; opt-in only, default path byte-identical"
+  },
+  "budget": {
+    "dryRunCommand": "pnpm bench:spend --model deepseek-chat --limit 1532",
+    "projectedYuan": 5.36,
+    "ceilingYuan": 5.36,
+    "basis": "0.0023 yuan/case x 1532 x 1.5 safety against the spend ledger (macsql-prompt, run 49772626932, 3694 prompt / 3511 cached / 228 completion tokens a case)",
+    "ceilingApproved": false,
+    "dispatched": false,
+    "note": "Zero calls this round. The arm is built, catalogued and verified zero-call against the shipped dev artifact; no dispatch occurs until the ceiling is approved."
+  }
+}
