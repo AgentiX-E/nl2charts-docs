@@ -1,0 +1,33 @@
+{
+  "round": 416,
+  "kind": "candidate-screening",
+  "inputs": [
+    "readings/416/mechanism-screening-416.json",
+    "readings/416/prearm-register-416.json",
+    "readings/416/closed-levers-416.json"
+  ],
+  "mechanism": {
+    "scored": 1532,
+    "passed": 997,
+    "failures": 535,
+    "surveyed": 9,
+    "admissible": 0,
+    "decision": "no-new-arm"
+  },
+  "prearm": {
+    "candidates": 6,
+    "ready": 0,
+    "dispatchable": 0,
+    "decision": "no-dispatch",
+    "statuses": {
+      "measured-closed": 2,
+      "blocked": 2,
+      "below-bar": 1,
+      "training-dependent": 1
+    }
+  },
+  "newCandidates": [],
+  "newRegistrations": [],
+  "ceilingRequests": [],
+  "note": "Round 416 re-screened training-free candidates with zero calls: the mechanism census over the frozen 997/1,532 reading finds all nine surveyed mechanisms inadmissible (closed axes, multi-call budgets, history corpus, training or unavailable attention weights) and none clears the 16-net-win bar; the pre-arm register holds 6 candidates and none is ready or dispatchable. No new arm is pre-registered, no ceiling is requested and nothing is dispatched; the freshness gate refuses stale baselines before any future candidate is priced."
+}

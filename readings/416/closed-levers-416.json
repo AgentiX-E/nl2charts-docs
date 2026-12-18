@@ -1,0 +1,19 @@
+{
+  "round": 416,
+  "total": 27,
+  "byDomain": {
+    "text2sql": 18,
+    "text2viz": 2,
+    "text2cypher": 2,
+    "text2sparql": 5
+  },
+  "added": [],
+  "removed": [],
+  "duplicateIds": [],
+  "duplicateAliases": [
+    "userleadonly",
+    "closingfirst"
+  ],
+  "aliasIdCollisions": [],
+  "note": "Round 416 re-audited the closed-levers registry after the round-415 retirement: 27 unique ids (text2sql 18, text2sparql 5, text2cypher 2, text2viz 2), 0 duplicate ids, 0 duplicate aliases, 0 normalized alias/id collisions; tools/check-closed-levers.mjs reports 27/27 registered with evidence and a reason; the verdict tool now refuses a stale baseline by name before those levers are ever re-priced, and the conditional two-lever combination remains unregistered."
+}

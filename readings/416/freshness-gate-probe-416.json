@@ -1,0 +1,53 @@
+{
+  "round": 416,
+  "kind": "freshness-gate-probe",
+  "note": "Zero-call probe of the new baseline freshness gate against the frozen BIRD artifacts: canonical macsql-prompt (run 44991167518, 2026-11-22, completion 134) and the December re-read (run 49462063252, 2026-12-15, completion 229), with eval/baseline/bird-freshness.json as the same-arm ledger. Both arms in the probe are the unchanged frozen macsql-prompt row (no relabel and no dispatch); the probe shows the gate flips the pair from a silent close/confirm arithmetic to a named unreadable refusal, and that a same-window pair is still readable.",
+  "canonical": {
+    "run": "44991167518",
+    "generatedAt": "2026-11-22T05:57:05.047Z"
+  },
+  "fresh": {
+    "run": "49462063252",
+    "generatedAt": "2026-12-15T04:24:45.822Z"
+  },
+  "staleAgainstCanonical": {
+    "verdict": "unreadable",
+    "action": "fix-artifact",
+    "problems": [
+      "stale-baseline: baseline is 22.9 day(s) from the challenger (limit 14 day(s)); select a same-window baseline",
+      "stale-completion-baseline: baseline run 44991167518 records completion 134 but the newest same-arm reading (run 49772626932, 2026-12-16) records 228 (drift 94 > 10 tokens); select a same-window baseline"
+    ],
+    "freshness": {
+      "windowDays": 14,
+      "baselineAgeDays": 22.94,
+      "completionDriftTokens": 94
+    }
+  },
+  "readableAgainstFresh": {
+    "verdict": "close",
+    "action": "close-lever",
+    "problems": [],
+    "freshness": {
+      "windowDays": 14,
+      "baselineAgeDays": 0,
+      "completionDriftTokens": 1
+    },
+    "bars": [
+      [
+        "accuracy",
+        true,
+        "lower bound 0.00pp (limit >= -1.0pp); delta +0.00pp (0 won, 0 lost), CI [0.00, 0.00], exact McNemar p = 1.0000"
+      ],
+      [
+        "cost",
+        false,
+        "calls 1.00 -> 1.00 (limit 1); prompt 1.00x (limit <= 1.00x); bill-bearing 412 -> 412 (1.00x, limit < 1.00x); cached share 95.0% -> 95.0% (drop 0.00pp, limit <= 0.5pp)"
+      ],
+      [
+        "shapes",
+        true,
+        "limit +1.0pp each; values +0.00pp, row-count +0.00pp, column-count +0.00pp, empty +0.00pp"
+      ]
+    ]
+  }
+}
