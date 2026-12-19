@@ -1,0 +1,238 @@
+{
+  "round": 433,
+  "kind": "microglia-live-paired-dispatch",
+  "status": "completed (confirmatory bar not reached: netWins 13, p 0.09837; within ceiling)",
+  "scope": "Host-side microglia connector live paired dispatch: harness, workflow, P2 diagnostic probe, P3 fresh-store baseline, P0 train-warmed confirmatory target",
+  "implementation": {
+    "harness": "eval/bird/microglia-live.ts",
+    "tests": "test/bird-microglia-live.test.ts (23 tests)",
+    "moduleCoverage": {
+      "statements": 99.71,
+      "branches": 98.82,
+      "functions": 97.67,
+      "lines": 99.71
+    },
+    "workflow": ".github/workflows/microglia-live.yml (dispatch-only, inputs slice/warmup/limit/ceiling/namespace/concurrency)",
+    "visibleFailureIds": [
+      49,
+      80,
+      83,
+      371,
+      416,
+      635,
+      642,
+      662,
+      901,
+      960,
+      1094,
+      1127,
+      1199,
+      1213,
+      1267,
+      1269,
+      1270,
+      1271,
+      1274,
+      1275,
+      1276,
+      1277,
+      1452,
+      1481
+    ],
+    "ceilingDefaultsYuan": {
+      "probe": 0.25,
+      "all": 10.8,
+      "allTrain": 43.8
+    },
+    "bugsFixedBeforeDelivery": [
+      "control arm summary reused memory repairs/packs totals (per-case and paired counts unaffected)",
+      "test fixture literal of eight characters matched SEC1 assigned-secret; replaced with short placeholder"
+    ]
+  },
+  "p2": {
+    "target": "diagnostic mechanism probe, not confirmatory",
+    "run": "50508298229",
+    "head": "446ba58",
+    "durationSeconds": 209,
+    "slice": 24,
+    "excluded": 0,
+    "ceilingYuan": 0.25,
+    "arms": {
+      "control": {
+        "correct": 1,
+        "total": 24,
+        "calls": 24,
+        "promptTokens": 95093,
+        "completionTokens": 6752,
+        "cachedTokens": 90365,
+        "repairs": 0,
+        "packs": 0
+      },
+      "memory": {
+        "correct": 3,
+        "total": 24,
+        "calls": 40,
+        "promptTokens": 165519,
+        "completionTokens": 8926,
+        "cachedTokens": 156925,
+        "repairs": 16,
+        "packs": 10
+      }
+    },
+    "paired": {
+      "onlyControl": 1,
+      "onlyMemory": 3,
+      "netWins": 2,
+      "deltaPp": 8.3333,
+      "p": 0.625
+    },
+    "billYuan": 0.1619596,
+    "verdict": "diagnostic only: packs delivered into 10 of 16 real repair turns; no accuracy claim",
+    "artifactNote": "the archived report predates the control-summary fix, so its arms.control repairs/packs fields repeat memory totals; per-case rows and paired counts are the source"
+  },
+  "p3": {
+    "target": "fresh-store baseline, must not be registered as confirmatory",
+    "run": "50508928416",
+    "head": "db73e3e",
+    "durationSeconds": 759,
+    "total": 1532,
+    "excluded": 2,
+    "excludedIds": [
+      518,
+      701
+    ],
+    "ceilingYuan": 10.8,
+    "arms": {
+      "control": {
+        "correct": 996,
+        "total": 1532,
+        "calls": 1532,
+        "promptTokens": 5659823,
+        "completionTokens": 353446,
+        "cachedTokens": 5379093,
+        "repairs": 0,
+        "packs": 0
+      },
+      "memory": {
+        "correct": 994,
+        "total": 1532,
+        "calls": 1556,
+        "promptTokens": 5759951,
+        "completionTokens": 351924,
+        "cachedTokens": 5474069,
+        "repairs": 24,
+        "packs": 12
+      }
+    },
+    "paired": {
+      "onlyControl": 22,
+      "onlyMemory": 20,
+      "netWins": -2,
+      "deltaPp": -0.1305,
+      "p": 0.8776
+    },
+    "discordant": 42,
+    "discordantWithoutRepair": 38,
+    "packWins": [
+      662,
+      901
+    ],
+    "billYuan": 7.21031048,
+    "verdict": "within the registered fresh-store ceiling of at most 6 net wins; consistent with zero and dominated by sampling noise; not confirmatory"
+  },
+  "p0": {
+    "target": "confirmatory paired dispatch after a one-arm train warm-up",
+    "run": "50509614761",
+    "head": "e43e550",
+    "durationSeconds": 2398,
+    "warmup": {
+      "cases": 9428,
+      "calls": 9801,
+      "repairs": 373,
+      "packs": 350,
+      "promptTokens": 24746704,
+      "completionTokens": 2372167,
+      "cachedTokens": 22243328,
+      "billYuan": 24.87382112
+    },
+    "total": 1532,
+    "excluded": 2,
+    "ceilingYuan": 43.8,
+    "arms": {
+      "control": {
+        "correct": 991,
+        "total": 1532,
+        "calls": 1532,
+        "promptTokens": 5656442,
+        "completionTokens": 351027,
+        "cachedTokens": 5375893,
+        "repairs": 0,
+        "packs": 0
+      },
+      "memory": {
+        "correct": 1004,
+        "total": 1532,
+        "calls": 1553,
+        "promptTokens": 5746638,
+        "completionTokens": 353916,
+        "cachedTokens": 5460885,
+        "repairs": 21,
+        "packs": 15
+      }
+    },
+    "paired": {
+      "onlyControl": 20,
+      "onlyMemory": 33,
+      "netWins": 13,
+      "deltaPp": 0.8486,
+      "p": 0.09837
+    },
+    "bar": {
+      "netWins": 16,
+      "alpha": 0.05,
+      "reached": false
+    },
+    "discordant": 53,
+    "discordantWithoutRepair": 50,
+    "packFlips": [
+      662,
+      901
+    ],
+    "packLoss": [
+      1432
+    ],
+    "devBillYuan": 7.20561912,
+    "billYuan": 32.07944024,
+    "verdict": "confirmatory bar not reached (netWins 13 < 16, p = 0.09837 >= 0.05); 50 of 53 discordant pairs had no repair or pack; accuracyLift remains unproven; default parameters unchanged"
+  },
+  "p1": {
+    "status": "not dispatched",
+    "reason": "host-side semantic-failure detection and host-owned repair/recall path do not exist; the registered 1,024 asks (2 x 512) do not include the repair calls after a semantic failure, so a fresh preregistration and ceiling are required"
+  },
+  "gates": {
+    "fullUnitSuite": {
+      "files": 491,
+      "passed": 12824,
+      "skipped": 38,
+      "failed": 0
+    },
+    "mainCoverage": {
+      "statements": 99.51,
+      "branches": 97.83,
+      "functions": 99.72,
+      "lines": 99.51
+    },
+    "evalCoverage": {
+      "files": "283/283",
+      "lines": 99.72,
+      "statements": 99.72,
+      "functions": 99.97,
+      "branches": 98.81
+    },
+    "workflows": 27,
+    "ciRuns": [
+      "50510553810",
+      "50511348829"
+    ]
+  }
+}
