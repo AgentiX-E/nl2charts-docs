@@ -1,0 +1,57 @@
+{
+  "round": 428,
+  "kind": "deepeye-p1-real-embedding-gate1-preregistration",
+  "status": "dispatched-under-owner-instruction",
+  "ownerInstruction": "启动P1使用真实Embedding比较才有意义",
+  "workflow": ".github/workflows/bird-deepeye.yml",
+  "mode": "live",
+  "slice": "gate1-25",
+  "population": "197 DeepEye-only BIRD dev questions (frozen macsql-prompt miss, DeepEye public-prediction hit)",
+  "sample": {
+    "questions": 25,
+    "ids": [4, 57, 98, 131, 214, 411, 451, 517, 610, 711, 736, 766, 860, 948, 957, 1017, 1042, 1235, 1276, 1296, 1298, 1376, 1407, 1512, 1526],
+    "note": "the same frozen Gate 1 slice drawn in round 423 and revalidated in round 426"
+  },
+  "arm": "pinned upstream DeepEye-SQL@252ab45a with eval/bird/deepeye-upstream/zhipu-embedding.patch: deviation D1 (lexical hashed bag-of-words) is removed and the real Zhipu embedding-3 encoder embeds the 1,076,019-value index, the 13,202-text few-shot index and every runtime query (dimensions 512, batches of 64, L2 normalised, key from the org secret). Every other deviation from the upstream template is unchanged from readings/424/gate1-amendment-424.json: D2 --skip_mask_llm, D3 deepseek-chat split sampling (temperature 0.6/0.7, max_tokens 4096), D4 parallelism 4, D5 uv.lock mirror rewrite.",
+  "why": "The closed lexical arm's 50.9% pooled capture (89/175) was measured with a vector that is token overlap, not a semantic encoder, so it cannot be compared with DeepEye's 74.48% (which uses Qwen3-Embedding-0.6B). P1 changes D1 only; the 25-question slice is paired against the lexical arm's 14/25 on the same ids.",
+  "baselineForComparison": {
+    "arm": "lexical-embedding.patch + --skip_mask_llm + deepseek-chat",
+    "captured": 14,
+    "slice": 25,
+    "passedIds": [4, 57, 98, 411, 451, 736, 766, 860, 1017, 1042, 1235, 1296, 1376, 1526],
+    "source": "readings/426/gate1-revalidation-result-426.json"
+  },
+  "decisionRule": "captured >= 16/25 -> continue P1 to the 150-question extension with real embedding under a separate registration and ceiling; captured <= 15/25 -> stop P1",
+  "cost": {
+    "deepseek": {
+      "projectedYuan": 10.86,
+      "ceilingYuan": 16.30,
+      "basis": "1.5 x the 10.8582 measured on the same 25 questions in round 426"
+    },
+    "embedding3": {
+      "provider": "https://open.bigmodel.cn/api/paas/v4 (org secret ZHIPU_API_KEY)",
+      "model": "embedding-3",
+      "dimensions": 512,
+      "projectedTokens": {
+        "valueIndex": 9636145,
+        "fewShotIndex": 449334,
+        "runtimeQueries": "negligible relative to the two indexes",
+        "total": 10100000
+      },
+      "tokenCeiling": 12000000,
+      "listPriceYuanPerMillionTokens": 0.5,
+      "projectedListPriceYuan": 5.05,
+      "funding": "owner's Zhipu embedding-3 token pack (no cash outlay); list price recorded for accounting only",
+      "note": "projection counts 1,076,019 distinct values (32.7M characters) and 6,601 train questions with their SQL; the probe's earlier few-shot-only figure (about 0.45M tokens) excluded the value index, which this registration includes so no embedding call in the pipeline is left lexical"
+    }
+  },
+  "guard": "embedding-usage --ceiling-tokens 12000000 runs after the two embedding-3 index builds and before the first DeepSeek call (exit 3 stops the workflow); then the six per-stage snapshot guards run with --expect 25 --ceiling 16.30 --out (no shell pipes)",
+  "hardStops": [
+    "the embedding-usage guard exits 3 at 12,000,000 embedding-3 tokens, stopping the run before any DeepSeek call",
+    "every stage snapshot guard exits 3 at the DeepSeek ceiling CNY 16.30 and stops later stages",
+    "no dispatch of extension150 under this registration; any further paid step needs its own registration and ceiling",
+    "a failed embedding build spends no DeepSeek tokens (the index builds precede every paid chat stage)"
+  ],
+  "noDryRunRationale": "both embedding index builds run before any DeepSeek call, so a separate dry-run would only re-embed the same 1,076,019 values a second time on the owner's token pack for no protective gain",
+  "estimatedDurationMinutes": 90
+}
