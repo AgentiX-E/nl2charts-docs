@@ -1,0 +1,59 @@
+{
+  "round": 427,
+  "kind": "deepeye-gate1-150-extension-ceiling-approval",
+  "preregistration": "readings/426/gate1-150-extension-preregistration.json",
+  "preregistrationSha256": "546527909d7bfe6afbae280b8769c8270cf5b09749b740449f8a5fff03361e0c",
+  "approvedCeilingYuan": 97.72,
+  "projectedCostYuan": 65.1492,
+  "approval": {
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-19T11:40:58+08:00",
+    "statement": "批准ceiling并继续按上述计划推进。"
+  },
+  "costBasis": {
+    "model": "deepseek-chat only (no embedding call, no masking call)",
+    "unitYuanPerQuestion": 0.434328,
+    "projection": "round-426 25-question revalidation bill CNY 10.8582 / 25 x 150 = CNY 65.1492",
+    "ceilingRule": "1.5 x projection = 97.7238, rounded to the approved 97.72",
+    "projectedTokens150": {
+      "prompt": 22697460,
+      "completion": 2469258,
+      "hiddenPreliminaryPrompt": 7189896,
+      "hiddenPreliminaryCompletion": 616980
+    }
+  },
+  "slice": {
+    "name": "extension150",
+    "size": 150,
+    "population": 197,
+    "remainingAfterGate1": 172,
+    "rule": "same 11-database largest-remainder stratification over the 172 remaining and within-database sha256('r423-deepeye-fastfail:' + question_id) order, taking the allocated prefix per database",
+    "perDbAllocation": {
+      "california_schools": 14,
+      "card_games": 16,
+      "codebase_community": 10,
+      "debit_card_specializing": 12,
+      "european_football_2": 7,
+      "financial": 12,
+      "formula_1": 25,
+      "student_club": 11,
+      "superhero": 10,
+      "thrombosis_prediction": 26,
+      "toxicology": 7
+    },
+    "derivationCheck": "applying the identical rule to the 197-question population reproduces the frozen round-423 25 ids exactly (per-db counts 2,3,2,2,1,2,4,2,2,4,1)",
+    "idsSha256CommaJoined": "227e33c083663c39cf79ade4223fea4adbd5dc5acc637830918440c22aea715f",
+    "disjointFromGate1Slice": true
+  },
+  "dispatch": {
+    "workflow": ".github/workflows/bird-deepeye.yml",
+    "ref": "master",
+    "mode": "live",
+    "slice": "extension150",
+    "expectItems": 150,
+    "ceilingYuan": 97.72,
+    "guard": "eval/bird/deepeye-probe.ts guard --expect 150 --ceiling 97.72 --out per stage, no shell pipe; hiddenPreliminaryTokens fail-closed",
+    "scoring": "eval/bird/deepeye-probe.ts score --slice extension150: captured/150 with Wilson 95% CI, pooled with the 14/25 revalidation (175/197)"
+  },
+  "notes": "Ceiling approved above the CNY 10 no-approval line. Spend is expected near CNY 65.15; every stage guard stops the workflow at CNY 97.72 spend or above. No expansion past 150 questions without a separate registration and ceiling."
+}
