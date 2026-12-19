@@ -205,5 +205,17 @@
     "microglia": "https://github.com/AgentiX-E/microglia/issues/1",
     "microgliaDocs": "https://github.com/AgentiX-E/microglia-docs/issues/1"
   },
-  "nl2chartsCommit": "3e1737d7a446c0d82a21cb5281693938ea24b236"
+  "nl2chartsCommit": "3e1737d7a446c0d82a21cb5281693938ea24b236",
+  "nl2chartsCommits": {
+    "feature": "3e1737d7a446c0d82a21cb5281693938ea24b236",
+    "ciFix": "5da542ecaec24b493a5104b74185951b46de5de4"
+  },
+  "ci": {
+    "nl2chartsCiRun": 50499860307,
+    "nl2chartsCiConclusion": "success",
+    "nl2chartsPagesRun": 50498900628,
+    "nl2chartsPagesConclusion": "success",
+    "docsPocRun": 50498982131,
+    "docsPocConclusion": "success"
+  }
 }
