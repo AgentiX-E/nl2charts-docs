@@ -1,0 +1,167 @@
+{
+  "round": 432,
+  "kind": "microglia-host-fixture-ownership-and-live-pairing-plan",
+  "status": "completed, zero model calls, linked pre-release microglia at a5c3e2b6",
+  "scope": "AgentiX-E/nl2charts ownership correction (connector is host-side, not a product export) + pre-registered live pairing targets, slices and costs",
+  "ownership": {
+    "correction": "microglia integration belongs to the host, not to nl2charts product packages",
+    "fixture": "test/fixtures/microglia/bridge.ts",
+    "compatibilityTest": "test/fixtures/microglia/connector.test.ts (runs against the real linked package inside the CI gate suite via vitest test glob)",
+    "productExportsRemoved": 14,
+    "productExportsRemaining": [
+      "PipelineOptions.observability",
+      "PipelineOptions.onTraceStart",
+      "PipelineOptions.recallOnFailure",
+      "PromptOptions.knowledge",
+      "AskResult.traceId"
+    ],
+    "packagesImportFixtureOrMicroglia": 0,
+    "evalReplayImport": "eval/bird/microglia-value.ts imports the host fixture, not a package export",
+    "docs": "guide 78 rewritten as host-side fixture guide; USAGE/README/architecture/glossary/guide 77 updated"
+  },
+  "tests": {
+    "fixtureCompatibility": 11,
+    "pipelineGenericHooks": 4,
+    "zeroCallReplay": 10,
+    "docsImports": 3,
+    "fullSuite": {
+      "files": 490,
+      "passed": 12801,
+      "skipped": 38,
+      "failed": 0
+    }
+  },
+  "gates": {
+    "typecheck": "clean",
+    "coverage": {
+      "statements": 99.51,
+      "branches": 97.82,
+      "functions": 99.72,
+      "lines": 99.51
+    },
+    "gateCoverage": "10/10 packages >= 95% (ai 99.98/97.27/100/99.98)",
+    "evalCoverage": {
+      "files": "282/282 >= 95%",
+      "lines": 99.72,
+      "statements": 99.72,
+      "functions": 100,
+      "branches": 98.81
+    },
+    "exports": {
+      "symbols": 1036,
+      "drift": false
+    },
+    "budgets": {
+      "aiGzip": 194916,
+      "aiBudget": 195500,
+      "previousBudget": 203000,
+      "all": "10/10 within budget"
+    },
+    "gateParity": "31 check commands covered",
+    "workflows": 26,
+    "docInventory": "10 packages agree",
+    "allNonTurboGateSteps": "exit 0 (local turbo spawn fails on a broken nvm pnpm shim in this sandbox; CI runs the same pnpm build)"
+  },
+  "preRegisteredLivePairing": {
+    "costBasis": {
+      "model": "deepseek-chat",
+      "promptTokens": 3694,
+      "cachedTokens": 3511,
+      "completionTokens": 228,
+      "askYuan": 0.00233,
+      "run": "49772626932",
+      "safetyMultiple": 1.5,
+      "grading": "BIRD execution accuracy, zero judge calls"
+    },
+    "targets": [
+      {
+        "id": "P0",
+        "target": "confirmatory, callback-only, pre-warmed store",
+        "slice": "full dev 1,532 after one-arm BIRD train 9,428 warm-up",
+        "pairedAsks": 3088,
+        "warmupAsks": 9428,
+        "costYuan": 29.2,
+        "costYuanSafety": 43.8,
+        "power": "<=23 discordant pairs: MDE 0.90pp < bar",
+        "bar": "net wins >= 16 (+1.04pp), exact McNemar p<0.05",
+        "viable": "only deployable confirmatory path today"
+      },
+      {
+        "id": "P1",
+        "target": "confirmatory, semantic feedback (host-side extension required)",
+        "slice": "semantic-failure stratum 512 (values 437 + column-count 75)",
+        "pairedAsks": 1024,
+        "costYuan": 2.4,
+        "costYuanSafety": 3.6,
+        "power": "assumed 10% discordant: MDE 3.92pp",
+        "bar": "net wins >= 20 (+3.91pp) on stratum, p<0.05",
+        "viable": "requires a host-owned semantic failure/recall path; pre-answer recall measured -3.7pp"
+      },
+      {
+        "id": "P2",
+        "target": "diagnostic mechanism probe (not confirmatory)",
+        "slice": "pipeline-visible failure stratum 24",
+        "pairedAsks": 71,
+        "costYuan": 0.17,
+        "costYuanSafety": 0.25,
+        "power": "no accuracy claim",
+        "bar": "reports packs delivered and repairs changed",
+        "viable": "cheap wiring check only"
+      },
+      {
+        "id": "P3",
+        "target": "full dev, fresh store (must not be registered as confirmatory)",
+        "slice": "full dev 1,532",
+        "pairedAsks": 3087,
+        "costYuan": 7.2,
+        "costYuanSafety": 10.8,
+        "power": "ceiling <= 6 net wins",
+        "bar": "unreachable",
+        "viable": "only binding (14) passes 8 traces, leaving 6 recall-eligible cases < 16"
+      }
+    ],
+    "subStrata": [
+      {
+        "slice": "values 437",
+        "costYuan": 2.04,
+        "costYuanSafety": 3.06
+      },
+      {
+        "slice": "column-count 75",
+        "costYuan": 0.35,
+        "costYuanSafety": 0.52
+      },
+      {
+        "slice": "BIRD train warm-up 9,428",
+        "costYuan": 21.97,
+        "costYuanSafety": 32.96
+      },
+      {
+        "slice": "150-question probe",
+        "costYuan": 0.75,
+        "costYuanSafety": 1.13
+      }
+    ],
+    "decision": "not dispatched; awaiting owner choice"
+  },
+  "cost": {
+    "modelCalls": 0,
+    "databaseCalls": 0,
+    "yuan": 0
+  },
+  "commits": {
+    "nl2chartsFirstLocal": "a0e8fc4",
+    "nl2chartsFirstRemote": "b8b7c7cb0933b22b21a93017e6ed6772c57a50b5",
+    "nl2chartsSecondLocal": "1a01f7e",
+    "nl2chartsSecondRemote": "3103f8adbd4aa73662bf4231604843e65ee264c7"
+  },
+  "ci": {
+    "nl2chartsCiFirstRun": 50503017759,
+    "nl2chartsCiFirstConclusion": "success",
+    "nl2chartsPagesRun": 50503017778,
+    "nl2chartsPagesConclusion": "success",
+    "nl2chartsCiSecondRun": 50503941684,
+    "nl2chartsCiSecondConclusion": "success",
+    "docsPoc": "pending"
+  }
+}
