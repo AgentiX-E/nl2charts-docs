@@ -1,0 +1,30 @@
+{
+  "round": 426,
+  "kind": "deepeye-gate1-150-extension-preregistration",
+  "status": "pending-ceiling-approval",
+  "dispatched": false,
+  "workflow": ".github/workflows/bird-deepeye.yml",
+  "mode": "live",
+  "population": "197 DeepEye-only BIRD dev questions (frozen macsql-prompt miss, DeepEye public-prediction hit)",
+  "sample": {
+    "questions": 150,
+    "drawnFrom": "the 172 DeepEye-only questions not in the 25-question Gate 1 slice",
+    "selection": "same 11-database largest-remainder stratification and within-database sha256('r423-deepeye-fastfail:' + question_id) order, taking the first 150 of the remaining 172",
+    "note": "round 423 fixed the ordering key before any call; extending with the same key keeps the 25-question slice a prefix of the ordering and adds the next 150"
+  },
+  "arm": "identical pinned upstream DeepEye-SQL@252ab45a probe: lexical-embedding.patch, --skip_mask_llm, deepseek-chat split sampling (temperature 0.6/0.7, max_tokens 4096, parallelism 4)",
+  "guard": "corrected probe --expect 150 --ceiling <approved> --out per stage (no pipe); hiddenPreliminaryTokens included from preparation onward",
+  "measuredUnitCostYuanPerQuestion": 0.434328,
+  "projectedCostYuan": 65.1492,
+  "ceilingProposalYuan": 97.72,
+  "ceilingRule": "1.5 x projection from the measured round-426 25-question bill (10.8582 / 25 x 150 = 65.1492, x 1.5 = 97.7238)",
+  "estimatedDurationMinutes": 90,
+  "informationGoal": "144 captures are needed out of the 197 DeepEye-only questions to reach 74.48% (1,141/1,532); the 25-question slice already holds 14, so the remaining 172 must contribute 130 (75.6%). The extension measures the capture rate on 150 of those 172 with a Wilson interval wide enough to decide whether the DeepEye pipeline is worth continuing before paying for anything else.",
+  "decisionUse": "Report captured/150 with a Wilson 95% interval and pool it with the 14/25 to give an estimate of the 197-question capture rate; any further paid step (including the last 22 questions) needs its own registration and ceiling.",
+  "hardStops": [
+    "abort before dispatch if the projection or ceiling changes",
+    "every stage guard exits 3 at the approved ceiling and stops the workflow (with --out now that the pipe defect is fixed)",
+    "no expansion past 150 questions without a separate registration and ceiling"
+  ],
+  "decisionNeeded": "Owner approval of the CNY 97.72 ceiling (projected spend about CNY 65.15, worst case CNY 97.72) before any dispatch; no paid call was made for this extension."
+}

@@ -1,0 +1,79 @@
+{
+  "round": 426,
+  "kind": "deepeye-gate1-revalidation-result",
+  "workflow": ".github/workflows/bird-deepeye.yml",
+  "runId": 50434320724,
+  "runUrl": "https://github.com/AgentiX-E/nl2charts/actions/runs/50434320724",
+  "headSha": "75b70203c65d0612f85ebcdfcda1cc8de069e382",
+  "mode": "live",
+  "runCreatedAt": "2026-12-19T02:53:38Z",
+  "runUpdatedAt": "2026-12-19T03:08:45Z",
+  "preregistration": "readings/425/gate1-revalidation-425.json",
+  "ceilingApproval": "readings/425/gate1-ceiling-approval-425.json",
+  "approvedCeilingYuan": 15.96,
+  "scoring": {
+    "slice": 25,
+    "captured": 14,
+    "ratePercent": 56.0,
+    "wilson95Percent": [37.1, 73.3],
+    "passAtLeast": 14,
+    "passedByRule": true,
+    "passedIds": [4, 57, 98, 411, 451, 736, 766, 860, 1017, 1042, 1235, 1296, 1376, 1526],
+    "failedIds": [131, 214, 517, 610, 711, 948, 957, 1276, 1298, 1407, 1512],
+    "perDb": {
+      "california_schools": [2, 2],
+      "card_games": [2, 3],
+      "codebase_community": [0, 2],
+      "debit_card_specializing": [1, 2],
+      "european_football_2": [1, 1],
+      "financial": [1, 2],
+      "formula_1": [2, 4],
+      "student_club": [1, 2],
+      "superhero": [2, 2],
+      "thrombosis_prediction": [2, 4],
+      "toxicology": [0, 1]
+    },
+    "predictions": 25,
+    "nonEmptyPredictions": 25,
+    "identicalCaseVerdictsToRound424b": true
+  },
+  "bill": {
+    "stageGuardsRepricedAtApprovedCeiling": [
+      { "stage": "value_retrieval", "promptTokens": 12802, "completionTokens": 969, "costYuan": 0.0334 },
+      { "stage": "few_shot_preparation", "promptTokens": 1211118, "completionTokens": 103799, "costYuan": 3.2526 },
+      { "stage": "schema_linking", "promptTokens": 2489890, "completionTokens": 163852, "costYuan": 6.2906 },
+      { "stage": "sql_generation", "promptTokens": 3305454, "completionTokens": 301368, "costYuan": 9.0219 },
+      { "stage": "sql_revision", "promptTokens": 3744915, "completionTokens": 411383, "costYuan": 10.7809 },
+      { "stage": "sql_selection", "promptTokens": 3782910, "completionTokens": 411543, "costYuan": 10.8582 }
+    ],
+    "hiddenPreliminaryPrompt": 1198316,
+    "hiddenPreliminaryCompletion": 102830,
+    "finalPromptTokens": 3782910,
+    "finalCompletionTokens": 411543,
+    "finalCostYuan": 10.8582,
+    "ceilingYuan": 15.96,
+    "marginYuan": 5.1018,
+    "withinApprovedCeiling": true
+  },
+  "enforcementDefect": {
+    "finding": "Two bugs meant the guard did not enforce the approved ceiling during the run: (1) the guard hard-coded the round-423 CNY 8.69 constant with no --ceiling flag, so from sql_generation onward it wrote over=true against 8.69; (2) the workflow ran `guard ... | tee`, and GitHub's default `bash -e` shell does not enable pipefail, so the guard's exit code 3 was swallowed by tee and later stages still ran. Actual spend CNY 10.8582 stayed below the approved CNY 15.96 ceiling, so no approved-ceiling breach occurred; had spend crossed 15.96 the workflow would not have stopped.",
+    "fix": "guard accepts --ceiling (positive number, default the round-423 constant) and --out (writes the JSON report); all six workflow guards now run --expect 25 --ceiling 15.96 --out probe-out/guard-<stage>.json with no shell pipe, so a non-zero exit stops the job directly",
+    "tests": 23,
+    "probeCoverage": { "lines": 100, "statements": 100, "functions": 100, "branches": 97.94 },
+    "probeSha256": "48c1d8e8911d536b81d29436b50bf7ce8de5127e6433aada9aa2f9f8ea69d9ca",
+    "testSha256": "3888c1cf053b4bcdea89f5344e916da9e1b295093d89b1dd4b6187dcf5922f55",
+    "workflowSha256": "ee415b4f2ccb907a6fd32ae93b5ad32d68c57982407e4e8d37fada5e62601263",
+    "replayAtApprovedCeiling": "all six snapshots exit 0: 0.0334 -> 3.2526 -> 6.2906 -> 9.0219 -> 10.7809 -> 10.8582; replay at 8.69 exits 3 at sql_generation"
+  },
+  "methodAudit": {
+    "goldLeakage": "none; gold_sql only read in schema_linking._eval_schema_linking_recall",
+    "dataSubset": "official BIRD dev zip narrowed to the 25 pre-registered ids by deepeye-probe subset",
+    "allStagesCompleted": "value_retrieval, few_shot_preparation, schema_linking, sql_generation, sql_revision, sql_selection each 25/25 items; 25/25 final predictions present"
+  },
+  "verdict": {
+    "status": "clean-on-spend-with-disclosed-guard-defect",
+    "reading": "14/25 captured (56.0%, Wilson 37.1-73.3%) at CNY 10.8582 spend, within the owner-approved CNY 15.96 ceiling; all 25 case verdicts match the exploratory round-424b reading exactly",
+    "enforcement": "guard enforcement was defective during this run (stale 8.69 constant, pipe swallowing exit code) and is fixed and tested; no spend breach occurred, but future paid dispatch requires the fix in place",
+    "next": "150-question extension is pre-registered in readings/426/gate1-150-extension-preregistration.json and not dispatched; it needs a separate ceiling approval"
+  }
+}
