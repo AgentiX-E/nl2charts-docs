@@ -1,0 +1,84 @@
+{
+  "round": 428,
+  "kind": "deepeye-p1-real-embedding-gate1-attempt3-ceiling-approval",
+  "status": "owner approved raising the per-run embedding-3 token ceiling and retrying the gate1-25 live probe",
+  "approval": {
+    "channel": "AskUserQuestion",
+    "question": "第 2 次 P1 真实嵌入运行已用修复后的补丁成功建完 11 个库的索引，但实际嵌入用量 18,865,162 tokens（¥9.4326）触发了预注册的 12,000,000 token 上限闸门，在任何 DeepSeek 调用前硬停；两次尝试累计已耗嵌入 26,180,860 tokens（¥13.0904），DeepSeek 花费仍为 ¥0。是否批准上调嵌入 token 上限并重跑第 3 次 live？",
+    "answer": "上调并重跑 (Recommended)"
+  },
+  "registration": {
+    "round": 428,
+    "kind": "deepeye-p1-real-embedding-gate1-preregistration",
+    "slice": "gate1-25",
+    "ids": [
+      4,
+      57,
+      98,
+      131,
+      214,
+      411,
+      451,
+      517,
+      610,
+      711,
+      736,
+      766,
+      860,
+      948,
+      957,
+      1017,
+      1042,
+      1235,
+      1276,
+      1296,
+      1298,
+      1376,
+      1407,
+      1512,
+      1526
+    ],
+    "arm": "pinned upstream DeepEye-SQL@252ab45a plus the blank-value-safe zhipu-embedding.patch: embedding-3, 512 dimensions, batches of 64, L2 normalized; D2-D5 unchanged",
+    "decisionRule": "captured >= 16/25 -> continue P1 to the 150-question extension with real embedding under a separate registration and ceiling; captured <= 15/25 -> stop P1",
+    "baseline": {
+      "arm": "lexical-embedding.patch",
+      "captured": 14,
+      "slice": 25,
+      "passedIds": [
+        4,
+        57,
+        98,
+        411,
+        451,
+        736,
+        766,
+        860,
+        1017,
+        1042,
+        1235,
+        1296,
+        1376,
+        1526
+      ]
+    }
+  },
+  "cost": {
+    "deepseek": {
+      "projectedYuan": 10.86,
+      "ceilingYuan": 16.3,
+      "spentSoFarYuan": 0.0
+    },
+    "embedding3": {
+      "perRunTokenCeiling": 22000000,
+      "previousPerRunTokenCeiling": 12000000,
+      "attempt3ProjectedTokens": 18865162,
+      "attempt3ProjectedListPriceYuan": 9.4326,
+      "cumulativeSpentBeforeAttempt3Tokens": 26180860,
+      "cumulativeProjectedAfterAttempt3Tokens": 45045948,
+      "cumulativeProjectedListPriceYuan": 22.523,
+      "funding": "owner's Zhipu embedding-3 token pack (list price recorded for accounting only)",
+      "note": "raised because the vendor billed 18,865,162 tokens for the full eleven-database index in attempt 2, 1.87x the round-428 projection of 10.1M tokens; 22M leaves about 3.1M tokens of margin for runtime queries and minor variance"
+    }
+  },
+  "workaroundConsidered": "Reusing the attempt-2 indexes is impossible because the ephemeral runner deleted its workspace when the job ended; a third run must re-embed all eleven databases under the approved ceiling."
+}
