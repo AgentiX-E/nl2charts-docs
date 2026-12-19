@@ -1,0 +1,80 @@
+{
+  "round": 425,
+  "kind": "deepeye-token-accounting-audit",
+  "modelCalls": 0,
+  "databaseCalls": 0,
+  "costYuan": 0,
+  "upstream": "HKUSTDial/DeepEye-SQL@252ab45a7adf9f88fb93d1ff27ca019d20f0449a",
+  "scope": "Every LLM instantiation site in the pinned upstream tree, checked against how its token usage reaches pipeline_artifacts.metrics.total_llm_cost after the round 424b hidden preliminary-SQL finding.",
+  "llmCallSites": [
+    {
+      "site": "app/pipeline/value_retrieval/value_retrieval.py:_extract_keywords",
+      "accounted": "value_retrieval_llm_cost added to total_llm_cost (lines 262, 355-359)",
+      "ledgered": true
+    },
+    {
+      "site": "app/pipeline/schema_linking/schema_linking.py",
+      "accounted": "schema_linking_llm_cost added to total_llm_cost (lines 165-170)",
+      "ledgered": true
+    },
+    {
+      "site": "app/pipeline/sql_generation/sql_generation.py",
+      "accounted": "sql_generation_llm_cost added to total_llm_cost (lines 140-145)",
+      "ledgered": true
+    },
+    {
+      "site": "app/pipeline/sql_revision/sql_revision.py",
+      "accounted": "sql_revision_llm_cost added to total_llm_cost on both branches (lines 155-160, 214-219)",
+      "ledgered": true
+    },
+    {
+      "site": "app/pipeline/sql_selection/sql_selection.py",
+      "accounted": "sql_selection_llm_cost added to total_llm_cost on all three branches (lines 315-350, 407-412)",
+      "ledgered": true
+    },
+    {
+      "site": "app/few_shot/preliminary_sql.py",
+      "accounted": "preliminary_result.token_usage stored only in input.few_shot_preparation_metadata.preliminary_sql.token_usage; never added upstream; now added by the probe's hiddenPreliminaryTokens",
+      "ledgered": "fixed-by-probe-424b"
+    },
+    {
+      "site": "runner/build_few_shot_index.py:65",
+      "accounted": "LLM constructed only when --skip_mask_llm is absent; the workflow passes --skip_mask_llm",
+      "ledgered": "skipped-by-flag"
+    },
+    {
+      "site": "runner/run_few_shot_preparation.py:102",
+      "accounted": "llm=None under --skip_mask_llm; only the preliminary SQL generator remains active and is counted by the probe",
+      "ledgered": "skipped-by-flag"
+    }
+  ],
+  "otherHiddenPaths": [],
+  "caveat": "A request that raises after the provider billed it but before a response object returns cannot be priced from token_usage; no such error appears in the round 424b snapshot (25/25 items complete in every stage).",
+  "hardening": {
+    "hiddenPreliminaryTokens": "fail-closed: present usage must be an object with non-negative finite numeric prompt_tokens and completion_tokens, and source=generated without usage throws; absence before preparation still contributes zero",
+    "guardExpect": "--expect 25 added to all six guard steps; a snapshot with a different item count throws instead of undercounting a truncated bill",
+    "realSnapshotReplay": [
+      { "stage": "value_retrieval", "items": 25, "costYuan": 0.0335, "exit": 0 },
+      { "stage": "few_shot_preparation", "items": 25, "costYuan": 3.2179, "exit": 0 },
+      { "stage": "schema_linking", "items": 25, "costYuan": 6.2923, "exit": 0 },
+      { "stage": "sql_generation", "items": 25, "costYuan": 8.9832, "exit": 3 },
+      { "stage": "sql_revision", "items": 25, "costYuan": 10.5274, "exit": 3 },
+      { "stage": "sql_selection", "items": 25, "costYuan": 10.6361, "exit": 3 }
+    ],
+    "tests": 22,
+    "probeCoverage": { "lines": 100, "statements": 100, "functions": 100, "branches": 97.76 },
+    "probeSha256": "d8a2ee31c687f98fc3d4abfd79ee98356c40762363683e174aa3f9db810d904c",
+    "testSha256": "d403093091f7ccd14d48b4b4775cb8b1f92b76c61ea39abb1f5dbbe1438ce698",
+    "workflowSha256": "6b0fdae2e61aa66456890d31f45785e64ef2f65796a91fd8455c0a74444418a1"
+  },
+  "ceilingImplication": {
+    "observedFullPipelineYuan": 10.6361,
+    "stageAfterSqlGenerationYuan": 8.9832,
+    "registeredCeilingYuan": 8.69,
+    "finding": "Under the registered CNY 8.69 ceiling the corrected guard exits 3 after sql_generation at CNY 8.9832, before sql_revision, sql_selection and scoring: the full six-stage probe cannot complete under CNY 8.69.",
+    "rerunProjectionYuan": 10.6361,
+    "rerunCeilingProposalYuan": 15.96,
+    "proposalRule": "1.5 x observed full-pipeline bill 10.6361 = 15.96, which is above the CNY 10 no-approval line and therefore requires the owner's ceiling approval before dispatch"
+  },
+  "verdict": "No other hidden token path found; probe guard is fail-closed on malformed usage and truncated snapshots; no paid call this round; a clean Gate 1 rerun needs an approved ceiling above CNY 10.64"
+}

@@ -1,0 +1,28 @@
+{
+  "round": 425,
+  "kind": "deepeye-gate1-revalidation-preregistration",
+  "status": "pending-ceiling-approval",
+  "dispatched": false,
+  "workflow": ".github/workflows/bird-deepeye.yml",
+  "mode": "live",
+  "slice": {
+    "questions": 25,
+    "ids": [4, 57, 98, 131, 214, 411, 451, 517, 610, 711, 736, 766, 860, 948, 957, 1017, 1042, 1235, 1276, 1296, 1298, 1376, 1407, 1512, 1526],
+    "ordering": "same frozen round-423 slice (sha256 of r423-deepeye-fastfail + question_id within each database)"
+  },
+  "arm": "pinned upstream DeepEye-SQL@252ab45a with lexical-embedding.patch, --skip_mask_llm, deepseek-chat split sampling (temperature 0.6/0.7, max_tokens 4096, parallelism 4), identical to the round 424b amendment D1-D5",
+  "guard": "corrected probe: hiddenPreliminaryTokens fail-closed and --expect 25 on every stage guard",
+  "projectedCostYuan": 10.6361,
+  "ceilingProposalYuan": 15.96,
+  "ceilingRule": "1.5 x observed full-pipeline bill from run 50427565223 (10.6361)",
+  "passAtLeast": 14,
+  "killRule": "continue only at >= 14/25 captured; stop at <= 13/25",
+  "estimatedDurationMinutes": 16,
+  "rationale": "The round 424b reading (14/25) is exploratory because the CNY 8.69 ceiling was crossed. The corrected guard aborts after sql_generation at CNY 8.9832, so no clean six-stage reading can exist under CNY 8.69. The registered ceiling must therefore be raised above the observed bill; CNY 15.96 is the 1.5x safety multiple on the measured CNY 10.6361.",
+  "hardStops": [
+    "abort before dispatch if the projection or ceiling changes",
+    "every stage guard exits 3 at the approved ceiling and stops the workflow",
+    "no expansion past 25 questions without a separate registration and ceiling"
+  ],
+  "decisionNeeded": "Owner approval of the CNY 15.96 ceiling (expected spend about CNY 10.64, worst case CNY 15.96) before any dispatch; no paid call was made this round."
+}
