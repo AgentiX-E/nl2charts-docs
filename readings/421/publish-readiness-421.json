@@ -8,8 +8,9 @@
   "staticGate": {
     "command": "pnpm gate:npm-publish",
     "packages": 10,
-    "rules": 8,
-    "passed": true
+    "rules": 11,
+    "passed": true,
+    "note": "PUB1-PUB8 passed initially; PUB9-PUB11 added in round 421 after the tarball audit exposed three release-workflow blockers"
   },
   "tarballCheck": {
     "method": "pnpm --filter ./packages/* pack --pack-destination <tmp> (real pnpm pack, not npm publish)",
@@ -254,11 +255,18 @@
     "prerequisitesGreen": [
       "typecheck",
       "build",
-      "12,648 tests",
+      "12,654 tests",
       "coverage gates",
-      "PUB1-PUB8",
-      "packed tarball audit"
+      "PUB1-PUB11",
+      "packed tarball audit",
+      "release workflow rewritten to publish all 10 packages via pnpm pack tarballs"
     ],
     "note": "Signal recorded; npm publish itself is not executed in this round and remains the final step reserved for the owner."
+  },
+  "releaseFixes": {
+    "PUB9": "release workflow publish loop listed 9 of 10 packages (cli omitted, README npx command would 404); now iterates packages/*",
+    "PUB10": "npm publish ./packages/<dir> keeps workspace:* literal (verified with npm pack) and omits root LICENSE; workflow now runs pnpm --dir <dir> pack and publishes the tarball",
+    "PUB11": "no package declared repository, required by npm publish --provenance; all 10 manifests now declare git+https://github.com/AgentiX-E/nl2charts.git with packages/<dir>",
+    "tests": "test/npm-publish.test.ts 6 tests written red first; check-npm-publish self-test 11 rules both branches"
   }
 }
