@@ -1,0 +1,119 @@
+{
+  "round": 430,
+  "kind": "observability-contract-metrics-and-stage-callbacks",
+  "status": "completed, zero model calls, zero database calls",
+  "scope": "AgentiX-E/nl2charts packages spec/core/ai/mcp plus external docs and guide 77",
+  "problemBeforeRound": {
+    "hadMetrics": false,
+    "hadStageCallbacks": false,
+    "hadFailureCallbacks": false,
+    "hadTransportEvents": false,
+    "existing": "RunnerConfig.onSpan (legacy runner-level SpanEvent) and offline studio trace sealing only"
+  },
+  "contract": {
+    "owner": "packages/spec/src/observability.ts",
+    "executionStages": [
+      "validate", "prompt", "interpret", "plan", "generate", "guard", "execute",
+      "repair", "rewrite", "ground", "audit", "retry", "classify", "render", "transport"
+    ],
+    "failureClasses": [
+      "guard", "syntax", "binding", "ambiguity", "type", "grouping", "permission", "timeout", "shape", "unknown"
+    ],
+    "events": ["StageEvent", "LlmCallEvent", "TransportEvent", "FailureEvent"],
+    "options": {
+      "onEvent": "(event: ObservabilityEvent) => void",
+      "onFailure": "(failure: FailureEvent) => void"
+    },
+    "helpers": ["createObserver", "createMetricsCollector", "EXECUTION_STAGES", "FAILURE_CLASSES"],
+    "isolation": "dispatch() runs onEvent and onFailure in independent try/catch blocks; a throwing host handler never fails or alters a query; FailureEvent is derived after an error-ending StageEvent even if onEvent throws",
+    "terminalSemantics": "terminal=true marks a request-ending failure; repairable attempts inside generate/repair/retry loops emit terminal=false and the enclosing retry span records fired/recovered, ending as error only when the retry budget is exhausted",
+    "metricsSnapshot": {
+      "fields": [
+        "events", "startedAt", "updatedAt", "traces",
+        "stages (15 keys, all closed-vocabulary stages present)",
+        "llm.calls/errors/unbilled/totalMs/promptTokens/completionTokens/cachedPromptTokens/reasoningTokens/byPurpose",
+        "transport.attempts/retries/errors/httpStatuses",
+        "failures.total/terminal/byClass/byCode/byStage"
+      ],
+      "isolation": "snapshot() returns a deep copy; reset() rebuilds to empty"
+    },
+    "compatibility": "RunnerConfig.onSpan preserved unchanged as legacy; observability is additive and optional on every entry point"
+  },
+  "instrumentation": {
+    "core": "packages/core/src/runner.ts: guard and execute spans for sql() and stream(); guard refusals classified 'guard' with terminal=true; engine failures 'unknown'; timeouts/aborts 'timeout' with NL2C_E_TIMEOUT and nl2charts.aborted; successful streams record streaming/rows/truncated; streaming failures record emitted rows; falls back to execute when engine.stream is absent",
+    "aiPipeline": "packages/ai/src/pipeline.ts: interpret, plan, prompt, per-turn generate/repair with attempt and reply chars/finish, guard, audit, ground, rewrite (cap-strip, null-order, rewrite.fired), non-numeric aggregate refusal, execute (rows.measured/rows), empty-retry loop; exhausted repairs raise NL2C_E_GUARD_REJECTED for guard/permission else NL2C_E_ENGINE_FAILED",
+    "aiGraphGenerator": "packages/ai/src/graph-llm.ts: generate/repair stage spans, LLM call events with usage and finishReason, optional deterministic rewrite span; provider failure wrapped as NL2C_E_LLM_UNAVAILABLE",
+    "aiGraphAsker": "packages/ai/src/graph-ask.ts: validate, plan, execute (initial/arrow-probe/vocabulary-repair), rewrite (adopted true/false), classify (EMPTY->NL2C_E_EMPTY_RESULT, malformed->NL2C_E_CONTRACT_VIOLATION), render, retry (empty/failure) with nested plan attempt=2 and retry turn",
+    "aiProvider": "packages/ai/src/provider.ts: one transport event per HTTP attempt with attempt/maxAttempts/status/httpStatus/errorCode/retrying/terminal; 429/5xx retryable, 4xx NL2C_E_LLM_REJECTED, non-JSON NL2C_E_LLM_INVALID_RESPONSE (not retried), timeouts carry nl2charts.transport.timedOut",
+    "mcp": "packages/mcp/src/ask.ts and packages/mcp/src/graph-tools.ts forward observability to createPipeline, createGraphLlmGenerator and createGraphAsk"
+  },
+  "verification": {
+    "newTestFiles": {
+      "packages/spec/test/observability.test.ts": 10,
+      "packages/core/test/runner-observability.test.ts": 14,
+      "packages/ai/test/observability.test.ts": 55,
+      "packages/mcp/test/observability.test.ts": 3
+    },
+    "fullSuite": {
+      "command": "pnpm test:coverage",
+      "testFiles": 487,
+      "passed": 12776,
+      "skipped": 38,
+      "failed": 0,
+      "statementsPct": 99.52,
+      "branchesPct": 97.83,
+      "functionsPct": 99.72,
+      "linesPct": 99.52
+    },
+    "gateCoverage": "PASS 10/10 packages, all dimensions >= 95%",
+    "perFileCoverage": {
+      "packages/spec/src/observability.ts": "100/99.28/100/100",
+      "packages/ai/src/observe.ts": "100/100/100/100",
+      "packages/ai/src/pipeline.ts": "100/95.92/100/100",
+      "packages/ai/src/graph-ask.ts": "100/96.53/100/100",
+      "packages/ai/src/graph-llm.ts": "100/98.55/100/100",
+      "packages/ai/src/provider.ts": "100/99.66/100/100",
+      "packages/core/src/runner.ts": "100/95.23/100/100",
+      "packages/mcp/src/ask.ts": "100/95.57/100/100",
+      "packages/mcp/src/graph-tools.ts": "100/100/100/100"
+    },
+    "typecheck": "clean",
+    "build": "per-package builds succeeded (turbo launcher hits environment Exec format error in this sandbox)",
+    "exportSnapshot": {
+      "symbolsBefore": 1007,
+      "symbolsAfter": 1034,
+      "checkExports": "no drift"
+    },
+    "budgets": {
+      "spec": { "beforeBytes": 16500, "afterBytes": 21000, "measuredGzipBytes": 20521 },
+      "core": { "beforeBytes": 43000, "afterBytes": 44000, "measuredGzipBytes": 43450 },
+      "ai": { "beforeBytes": 186000, "afterBytes": 199000, "measuredGzipBytes": 194409 },
+      "checkBudgets": "10 packages within budget"
+    },
+    "docsGates": [
+      "gate:doc-inventory", "gate:commands", "gate:knowledge", "gate:layering",
+      "gate:platform", "gate:secrets", "gate:config", "gate:exports", "gate:budgets"
+    ],
+    "docTests": "test/docs-imports.test.ts, test/runbooks.test.ts, test/doc-inventory.test.ts passed"
+  },
+  "documentation": {
+    "newGuide": "docs/guide/77-observability-metrics-and-callbacks.md",
+    "updated": [
+      "README.md",
+      "docs/USAGE.md",
+      "docs/architecture.md",
+      "docs/glossary.md",
+      "docs/guide/04-first-query.md",
+      "docs/guide/07-production.md",
+      "docs/guide/74-what-a-failure-means.md",
+      "api-surface.json",
+      "budgets.json"
+    ],
+    "internalDocsUpdated": [
+      "技术设计方案.md: ADR-121 added and §1.7/§4.13 annotated with the observability contract"
+    ]
+  },
+  "cost": { "llmCalls": 0, "databaseCalls": 0, "rmb": 0 },
+  "defaultsChanged": false,
+  "npmPublished": false
+}
