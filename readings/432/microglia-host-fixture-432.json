@@ -162,6 +162,9 @@
     "nl2chartsPagesConclusion": "success",
     "nl2chartsCiSecondRun": 50503941684,
     "nl2chartsCiSecondConclusion": "success",
-    "docsPoc": "pending"
+    "docsPoc": {
+      "run": 50504858260,
+      "conclusion": "success"
+    }
   }
 }
