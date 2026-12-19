@@ -1,0 +1,209 @@
+{
+  "round": 431,
+  "kind": "microglia-connector-and-zero-call-bird-replay",
+  "status": "completed, zero model calls, linked pre-release microglia at a5c3e2b6",
+  "scope": "AgentiX-E/nl2charts ai connector + pipeline seams + eval/bird/microglia-value.ts; issues to AgentiX-E/microglia and AgentiX-E/microglia-docs",
+  "connector": {
+    "module": "createMicrogliaBridge",
+    "owner": "packages/ai/src/microglia.ts",
+    "importsMicroglia": false,
+    "hostContract": "MicrogliaHost { recall(query), openTask({ taskId, taskType, sessionId? }) }",
+    "lifecycle": "one trace -> one microglia task (taskId=traceId), one attempt -> one run; failed repairable attempt -> run.complete(failed) + outcome(false, failureClass, stage[:errorCode]); terminal failure -> output failure + abandoned task reasonCode=failureClass; accepted answer -> record() completes run and accepts task; edit/rate/clarify/abstain/outcome forward to the accepted run",
+    "seams": [
+      "PipelineOptions.observability",
+      "PipelineOptions.onTraceStart",
+      "PipelineOptions.recallOnFailure",
+      "PromptOptions.knowledge",
+      "AskResult.traceId"
+    ],
+    "timing": "recall only after a non-terminal failure, before the repair turn; scope {task, schemaDigest?, reasonCode: failureClass}; empty pack returns undefined and leaves the prompt byte-identical",
+    "isolation": "all callbacks isolated in try/catch; onError(error, operation); zero model or database calls",
+    "guide": "docs/guide/78-microglia-connector.md",
+    "ci": "pinned clone of AgentiX-E/microglia at a5c3e2b63922e3fb14febecfa285829c3b11661d, frozen install + build before tests; step removed after npm release"
+  },
+  "replay": {
+    "command": "tsx eval/bird/microglia-value.ts --artifact /workspace/tmp/bird997/bird-eval.json --data eval/.cache/bird/dev/dev_20240627 --microglia /workspace/repos/microglia/packages/microglia --out /workspace/tmp/microglia-value-431.json",
+    "artifact": "frozen BIRD dev run 49462063252 (generated 2026-12-15T04:24:45.822Z), arm macsql-prompt, 1,532 scored questions",
+    "modelCalls": 0,
+    "database": "execution-error cases re-executed against the split SQLite files; the 3 frozen interrupted/timeout cases reproduced their recorded timeout classification synthetically so no slow query is re-run",
+    "latencySummaryMs": {
+      "observabilityOnly": {
+        "n": 23,
+        "p50Ms": 0.132,
+        "p95Ms": 0.587,
+        "maxMs": 2.002
+      },
+      "hostFeedbackSimulation": {
+        "n": 23,
+        "p50Ms": 0.104,
+        "p95Ms": 0.296,
+        "maxMs": 0.359
+      }
+    }
+  },
+  "census": {
+    "total": 1532,
+    "passed": 997,
+    "failures": 535,
+    "semanticFailures": 512,
+    "semanticByReason": {
+      "values": 437,
+      "column-count": 75
+    },
+    "executionFailures": 23,
+    "observabilityVisibleShare": 0.015013054830287207,
+    "semanticShareOfFailures": 0.9570093457943926
+  },
+  "observabilityOnly": {
+    "questions": 1532,
+    "accepted": 1508,
+    "failed": 24,
+    "failedByClass": {
+      "unknown": 3,
+      "binding": 14,
+      "syntax": 3,
+      "timeout": 3,
+      "guard": 1
+    },
+    "packs": [
+      {
+        "questionId": "1452",
+        "reasonCode": "binding",
+        "chars": 360,
+        "tokens": 90
+      }
+    ],
+    "recallCalls": 23,
+    "recallLatencyMs": [
+      2.0017430000002605,
+      0.15937699999994948,
+      0.20594699999946897,
+      0.19371700000192504,
+      0.12407700000039767,
+      0.2867949999999837,
+      0.1320380000033765,
+      0.1374260000011418,
+      0.4010730000009062,
+      0.4147929999890039,
+      0.1664969999983441,
+      0.11700800000107847,
+      0.09916899999370798,
+      0.11760699999285862,
+      0.09324900001229253,
+      0.06100899999728426,
+      0.06276999998954125,
+      0.1265679999924032,
+      0.07392900000559166,
+      0.04980899998918176,
+      0.040718999996897765,
+      0.6060589999979129,
+      0.16636600000492763
+    ],
+    "ratingsSent": 0,
+    "knowledge": {
+      "total": 5,
+      "active": 1,
+      "activeByStatus": {
+        "candidate": 4,
+        "active": 1
+      },
+      "activeReasonCodes": [
+        "binding"
+      ],
+      "unreachableReasonCodes": []
+    }
+  },
+  "hostFeedbackSimulation": {
+    "questions": 1532,
+    "accepted": 1508,
+    "failed": 24,
+    "failedByClass": {
+      "unknown": 3,
+      "binding": 14,
+      "syntax": 3,
+      "timeout": 3,
+      "guard": 1
+    },
+    "packs": [
+      {
+        "questionId": "1452",
+        "reasonCode": "binding",
+        "chars": 360,
+        "tokens": 90
+      }
+    ],
+    "recallCalls": 23,
+    "recallLatencyMs": [
+      0.11260700001730584,
+      0.09983799999463372,
+      0.1041679999907501,
+      0.17651699998532422,
+      0.12579799999366514,
+      0.10537800000747666,
+      0.30946400001994334,
+      0.11499800000456162,
+      0.10379800002556294,
+      0.1446179999911692,
+      0.1123479999951087,
+      0.1025179999996908,
+      0.10442799999145791,
+      0.09634899999946356,
+      0.11488699994515628,
+      0.04419000004418194,
+      0.034820000000763685,
+      0.09977700002491474,
+      0.0496489999932237,
+      0.03787900001043454,
+      0.03224000002956018,
+      0.3587929999921471,
+      0.16853800002718344
+    ],
+    "ratingsSent": 512,
+    "knowledge": {
+      "total": 7,
+      "active": 3,
+      "activeByStatus": {
+        "active": 3,
+        "candidate": 4
+      },
+      "activeReasonCodes": [
+        "binding",
+        "column-count",
+        "values"
+      ],
+      "unreachableReasonCodes": [
+        "column-count",
+        "values"
+      ]
+    }
+  },
+  "power": {
+    "n": 1532,
+    "barNetWins": 16,
+    "barPp": 1.04,
+    "assumedDiscordantShare": 0.037,
+    "mdePp": 1.38,
+    "casesForBar": 2663,
+    "resolvesBarAt80": false
+  },
+  "verdict": {
+    "connector": "accepted",
+    "accuracyLift": "unproven",
+    "reason": "zero-call replay: callbacks see only stage-reporting failures, the bridge delivers packs only after those failures, and semantic-failure rules activated by host feedback have no pipeline failure class that can recall them; a live paired dispatch is required to price any accuracy delta"
+  },
+  "findings": [
+    "callbacks see only stage-reporting failures: 23 execution failures out of 1,532 questions (1.50%); 512 semantic failures (95.70% of failures; values 437, column-count 75) execute successfully and are invisible without host feedback",
+    "an outcome negative rule activates on the 8th distinct microglia task and a down-rating reason on the 17th under the default policy; one trace is one task so questions corroborate across a run",
+    "the observability-only arm activates binding (5 knowledge items) and delivers one 360-char / 90-token pack after a binding failure; the host-feedback simulation sends 512 ratings, activates values and column-count too (7 items), but those active rules are unreachable from pipeline failures: unreachableReasonCodes=[column-count, values]",
+    "power at n=1,532, 16-net-win bar (+1.04pp), 3.7% discordant assumption gives MDE 1.38pp and needs 2,663 cases for 80% power: the dev split cannot resolve the bar"
+  ],
+  "liveDispatch": {
+    "status": "not dispatched",
+    "reason": "cost approval not granted; at the observed discordance the dev split is underpowered for the pre-registered +1.04pp bar (needs n>=2,663) and a live arm with callback-only recall would still be confounded by the unreachable semantic reasons"
+  },
+  "issues": {
+    "microglia": "https://github.com/AgentiX-E/microglia/issues/1",
+    "microgliaDocs": "https://github.com/AgentiX-E/microglia-docs/issues/1"
+  },
+  "nl2chartsCommit": "3e1737d7a446c0d82a21cb5281693938ea24b236"
+}
