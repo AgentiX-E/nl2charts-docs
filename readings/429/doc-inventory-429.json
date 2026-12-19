@@ -69,7 +69,32 @@
     "urls": [
       "https://github.com/AgentiX-E/nl2charts/actions/runs/50478828462",
       "https://github.com/AgentiX-E/nl2charts/actions/runs/50478828445"
-    ]
+    ],
+    "statuses": {
+      "ci": "success",
+      "Pages": "success",
+      "POC run 50479803537": "success"
+    },
+    "verifiedRuns": {
+      "ci": {
+        "runId": 50478828462,
+        "conclusion": "success",
+        "jobs": [
+          "changes success",
+          "quality gates success",
+          "bird-prompt success",
+          "benchmark success"
+        ]
+      },
+      "Pages": {
+        "runId": 50478828445,
+        "conclusion": "success"
+      },
+      "docsPoc": {
+        "runId": 50479803537,
+        "conclusion": "success"
+      }
+    }
   },
   "remaining": "npm publication remains the only open product action and still waits for the owner's npm token/confirmation; paid SOTA arms remain closed per rounds 421-428; default parameters unchanged; zero paid calls this round."
 }
