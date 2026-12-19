@@ -1,0 +1,92 @@
+{
+  "round": 428,
+  "kind": "deepeye-p1-real-embedding-gate1-attempt1-failure-and-retry",
+  "status": "attempt 1 failed without any DeepSeek call; retry registered after root-cause fix",
+  "parentRegistration": "readings/428/p1-real-embedding-preregistration.json",
+  "attempt1": {
+    "runId": 50451067606,
+    "runUrl": "https://github.com/AgentiX-E/nl2charts/actions/runs/50451067606",
+    "head": "72a4b398d25b3669e75aef12187d043d4a0a0d91",
+    "slice": "gate1-25",
+    "mode": "live",
+    "startedAt": "2026-12-19T05:51:22Z",
+    "failedAt": "2026-12-19T06:58:46Z",
+    "failedStep": "Value retrieval",
+    "failure": "RuntimeError: [value_retrieval] Validation failed: 17/25 items have missing required fields; FileNotFoundError: Local index not found for formula_1: workspace/runs/bird-dev/vector_database/formula_1/local_index (also thrombosis_prediction, financial, superhero, codebase_community, card_games)",
+    "valueIndexBuild": {
+      "step": "Build embedding-3 value index",
+      "startedAt": "2026-12-19T05:53:39Z",
+      "completedAt": "2026-12-19T06:55:51Z",
+      "databasesSucceeded": 5,
+      "databasesFailed": 6,
+      "succeeded": [
+        "european_football_2",
+        "toxicology",
+        "debit_card_specializing",
+        "california_schools",
+        "student_club"
+      ],
+      "failed": [
+        "thrombosis_prediction",
+        "financial",
+        "superhero",
+        "formula_1",
+        "codebase_community",
+        "card_games"
+      ]
+    },
+    "fewShotIndexBuild": {
+      "step": "Build embedding-3 few-shot index without LLM masking",
+      "startedAt": "2026-12-19T06:55:51Z",
+      "completedAt": "2026-12-19T06:58:27Z"
+    },
+    "preLlmGuard": {
+      "step": "Guard embedding-3 token spend",
+      "exitCode": 0,
+      "report": "probe-out/zhipu-usage-pre-llm.json",
+      "requests": 8746,
+      "texts": 549861,
+      "totalTokens": 7313854,
+      "costYuan": 3.6569,
+      "ceilingTokens": 12000000,
+      "over": false
+    },
+    "postGuardUsage": {
+      "note": "25 runtime query embeddings issued by the failed value retrieval step before it aborted",
+      "requests": 25,
+      "texts": 324,
+      "totalTokens": 1844
+    },
+    "totalEmbeddingUsage": {
+      "requests": 8771,
+      "texts": 550185,
+      "promptTokens": 7315698,
+      "totalTokens": 7315698,
+      "listPriceYuan": 3.6578,
+      "funding": "owner's Zhipu embedding-3 token pack"
+    },
+    "deepseekSpendYuan": 0.0,
+    "rootCause": "Zhipu embedding-3 rejects any request whose input array contains an empty string with HTTP 400 code 1210 (API 调用参数有误). The upstream value extraction selects DISTINCT non-null values with LENGTH <= 100, which includes '', and ZhipuEmbeddingFunction forwarded that '' inside a batch; the whole batch failed, make_vector_db deleted the in-progress vector database, and the six affected databases had no local_index. Example rejected batches: ['F', 'M', ''] (Patient.SEX) and ['SIPO', 'UVER', '', 'POJISTNE', 'LEASING'] (order.k_symbol).",
+    "fix": "eval/bird/deepeye-upstream/zhipu-embedding.patch now filters whitespace-only inputs out of each request and returns a zero vector of the requested width for every blank value (cosine distance 1.0, filtered by the value_distance_threshold 0.05), so no empty string is sent and no blank values are billed. Pinned by test/bird-deepeye-probe.test.ts (34/34 passing) and a direct local execution of ZhipuEmbeddingFunction with a stubbed _embed_batch covering mixed, all-blank and unconfigured-width cases."
+  },
+  "retry": {
+    "status": "pre-registered for dispatch under the owner's round-428 instruction to start P1",
+    "unchanged": "workflow, slice gate1-25 and ids, arm (embedding-3 512d batches of 64), decisionRule, DeepSeek ceiling CNY 16.30",
+    "changesFromAttempt1": "zhipu-embedding.patch blank-string handling only",
+    "cost": {
+      "deepseek": {
+        "projectedYuan": 10.86,
+        "ceilingYuan": 16.3
+      },
+      "embedding3": {
+        "perRunTokenCeiling": 12000000,
+        "projectedRunTokens": 10100000,
+        "cumulativeTokensThroughAttempt2Projected": 17313854,
+        "cumulativeListPriceYuanProjected": 8.6569,
+        "funding": "owner's Zhipu embedding-3 token pack (list price recorded for accounting only)",
+        "note": "attempt 1 consumed 7,313,698 tokens (CNY 3.6578) because the six failed databases were deleted and their embedded columns were lost; a fresh runner must rebuild all eleven databases, so the second run is projected to consume up to 10.1M tokens and the two attempts together up to about 17.3M tokens (CNY 8.66) from the owner's pack. The workflow's per-run guard stays at 12,000,000 tokens."
+      }
+    },
+    "decisionRule": "captured >= 16/25 -> continue P1 to the 150-question extension with real embedding under a separate registration and ceiling; captured <= 15/25 -> stop P1"
+  }
+}
