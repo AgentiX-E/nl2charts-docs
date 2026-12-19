@@ -1,0 +1,273 @@
+{
+  "round": 428,
+  "kind": "deepeye-p1-real-embedding-gate1-25-result",
+  "workflow": ".github/workflows/bird-deepeye.yml",
+  "runId": 50467418219,
+  "runUrl": "https://github.com/AgentiX-E/nl2charts/actions/runs/50467418219",
+  "headSha": "5da88696fe5296c0fcea32a13ce3bee8d0ad1dff",
+  "mode": "live",
+  "slice": "gate1-25",
+  "runCreatedAt": "2026-12-19T08:51:09Z",
+  "runUpdatedAt": "2026-12-19T10:23:00Z",
+  "durationMinutes": 92,
+  "preregistration": "readings/428/p1-real-embedding-preregistration.json",
+  "failuresAndAmendments": [
+    "readings/428/p1-real-embedding-gate1-25-attempt1-failure-and-retry-428.json",
+    "readings/428/p1-real-embedding-gate1-25-attempt2-guard-stop-428.json",
+    "readings/428/p1-real-embedding-gate1-25-attempt3-ceiling-approval-428.json"
+  ],
+  "attemptHistory": [
+    {
+      "attempt": 1,
+      "runId": 50451067606,
+      "headSha": "72a4b398d25b3669e75aef12187d043d4a0a0d91",
+      "outcome": "failed in Value retrieval: 6/11 databases failed during the embedding-3 value index build because Zhipu rejects any batch containing an empty string (HTTP 400 code 1210), so their local_index was absent; embedding spend 7,315,698 tokens (CNY 3.6578); DeepSeek spend CNY 0"
+    },
+    {
+      "attempt": 2,
+      "runId": 50457629883,
+      "headSha": "af2101d110c12d7c6e5cf86dddd44831c5e21dcc",
+      "outcome": "blank-string fix landed; all 11 databases indexed successfully; pre-LLM embedding guard stopped the run because 18,865,162 tokens (CNY 9.4326) exceeded the registered 12,000,000-token ceiling; DeepSeek spend CNY 0"
+    },
+    {
+      "attempt": 3,
+      "runId": 50467418219,
+      "headSha": "5da88696fe5296c0fcea32a13ce3bee8d0ad1dff",
+      "outcome": "owner-approved 22,000,000-token embedding ceiling; six stages complete on 25/25 items; captured 12/25; DeepSeek CNY 9.9062; embedding 18,870,272 tokens (CNY 9.4351)"
+    }
+  ],
+  "arm": "pinned upstream DeepEye-SQL@252ab45a with eval/bird/deepeye-upstream/zhipu-embedding.patch (blank values zero-filled, no empty string sent): deviation D1 is the real Zhipu embedding-3 encoder (512 dimensions, batches of 64, L2 normalized) for the 1,076,019-value index, the few-shot index and runtime queries; D2 --skip_mask_llm, D3 deepseek-chat split sampling (temperature 0.6/0.7, max_tokens 4096), D4 parallelism 4, D5 uv.lock mirror rewrite unchanged from readings/424/gate1-amendment-424.json",
+  "embedding": {
+    "model": "embedding-3",
+    "provider": "https://open.bigmodel.cn/api/paas/v4",
+    "dimensions": 512,
+    "funding": "owner's Zhipu embedding-3 token pack (list price recorded for accounting only)",
+    "attempt3PreLlmGuard": {
+      "requests": 17212,
+      "texts": 1089201,
+      "promptTokens": 18865162,
+      "totalTokens": 18865162,
+      "linesWithoutUsage": 0,
+      "costYuan": 9.4326,
+      "ceilingTokens": 22000000,
+      "over": false
+    },
+    "attempt3Final": {
+      "requests": 17262,
+      "texts": 1089570,
+      "promptTokens": 18870272,
+      "totalTokens": 18870272,
+      "linesWithoutUsage": 0,
+      "costYuan": 9.4351
+    },
+    "attempt3RuntimeQueries": {
+      "requests": 50,
+      "texts": 369,
+      "tokens": 5110
+    },
+    "cumulativeRound428": {
+      "attempt1Tokens": 7315698,
+      "attempt2Tokens": 18865162,
+      "attempt3Tokens": 18870272,
+      "totalTokens": 45051132,
+      "totalListPriceYuan": 22.5256,
+      "note": "attempt 1 wasted 7.31M tokens on six deleted databases; attempt 2 hit the old 12M guard after a complete rebuild; attempt 3 completed under the owner-approved 22M ceiling"
+    }
+  },
+  "scoring": {
+    "slice": 25,
+    "captured": 12,
+    "ratePercent": 48.0,
+    "wilson95Percent": [
+      30.0,
+      66.5
+    ],
+    "passAtLeast": 14,
+    "passed": false,
+    "passedIds": [
+      57,
+      98,
+      411,
+      451,
+      736,
+      766,
+      860,
+      1017,
+      1042,
+      1296,
+      1376,
+      1526
+    ],
+    "perDb": {
+      "california_schools": {
+        "captured": 1,
+        "total": 2
+      },
+      "card_games": {
+        "captured": 2,
+        "total": 3
+      },
+      "codebase_community": {
+        "captured": 0,
+        "total": 2
+      },
+      "debit_card_specializing": {
+        "captured": 1,
+        "total": 2
+      },
+      "european_football_2": {
+        "captured": 1,
+        "total": 1
+      },
+      "financial": {
+        "captured": 1,
+        "total": 2
+      },
+      "formula_1": {
+        "captured": 2,
+        "total": 4
+      },
+      "student_club": {
+        "captured": 1,
+        "total": 2
+      },
+      "superhero": {
+        "captured": 2,
+        "total": 2
+      },
+      "thrombosis_prediction": {
+        "captured": 1,
+        "total": 4
+      },
+      "toxicology": {
+        "captured": 0,
+        "total": 1
+      }
+    },
+    "pairedAgainstLexicalArm": {
+      "lexicalArm": "readings/426/gate1-revalidation-result-426.json",
+      "lexicalCaptured": 14,
+      "lexicalRatePercent": 56.0,
+      "lexicalWilson95Percent": [
+        37.1,
+        73.3
+      ],
+      "lexicalPassedIds": [
+        4,
+        57,
+        98,
+        411,
+        451,
+        736,
+        766,
+        860,
+        1017,
+        1042,
+        1235,
+        1296,
+        1376,
+        1526
+      ],
+      "realEmbeddingPassedIds": [
+        57,
+        98,
+        411,
+        451,
+        736,
+        766,
+        860,
+        1017,
+        1042,
+        1296,
+        1376,
+        1526
+      ],
+      "gained": [],
+      "lost": [
+        4,
+        1235
+      ],
+      "deltaCaptured": -2,
+      "deltaPercentagePoints": -8.0,
+      "note": "every real-embedding capture is also a lexical capture; the D1 swap gained no question and lost two, and 12/25 is below the >=14 pass line as well as the <=15 stop line"
+    }
+  },
+  "bill": {
+    "stageGuardsAtApprovedCeiling": [
+      {
+        "stage": "value_retrieval",
+        "promptTokens": 12802,
+        "completionTokens": 939,
+        "costYuan": 0.0331,
+        "over": false
+      },
+      {
+        "stage": "few_shot_preparation",
+        "promptTokens": 1224776,
+        "completionTokens": 107413,
+        "costYuan": 3.3089,
+        "over": false
+      },
+      {
+        "stage": "schema_linking",
+        "promptTokens": 2492404,
+        "completionTokens": 171941,
+        "costYuan": 6.3603,
+        "over": false
+      },
+      {
+        "stage": "sql_generation",
+        "promptTokens": 3041382,
+        "completionTokens": 312176,
+        "costYuan": 8.5802,
+        "over": false
+      },
+      {
+        "stage": "sql_revision",
+        "promptTokens": 3230673,
+        "completionTokens": 426403,
+        "costYuan": 9.8726,
+        "over": false
+      },
+      {
+        "stage": "sql_selection",
+        "promptTokens": 3246988,
+        "completionTokens": 426523,
+        "costYuan": 9.9062,
+        "over": false
+      }
+    ],
+    "hiddenPreliminaryPrompt": 1211974,
+    "hiddenPreliminaryCompletion": 106474,
+    "finalPromptTokens": 3246988,
+    "finalCompletionTokens": 426523,
+    "finalCostYuan": 9.9062,
+    "projectedCostYuan": 10.86,
+    "projectionMissYuan": -0.9538,
+    "perQuestionYuan": 0.396248,
+    "ceilingYuan": 16.3,
+    "marginYuan": 6.3938,
+    "withinApprovedCeiling": true
+  },
+  "guard": {
+    "enforcement": "all six DeepSeek stage guards ran with --expect 25 --ceiling 16.30 --out and wrote over:false; the pre-LLM embedding guard ran with --ceiling-tokens 22000000 and wrote over:false",
+    "snapshots": "six stages each hold 25/25 items; 25/25 predictions non-empty"
+  },
+  "methodAudit": {
+    "goldLeakage": "none; gold_sql only read in schema_linking._eval_schema_linking_recall",
+    "dataSubset": "official BIRD dev zip narrowed to the 25 pre-registered ids; upstream source untouched except zhipu-embedding.patch",
+    "allStagesCompleted": "value_retrieval, few_shot_preparation, schema_linking, sql_generation, sql_revision, sql_selection each 25/25 items; 25/25 predictions present",
+    "model": "deepseek-chat only (split sampling, temperature 0.6/0.7, max_tokens 4096, parallelism 4) plus Zhipu embedding-3 (512d); no LLM masking call (--skip_mask_llm)",
+    "emptyStringFix": "blank values are filtered out of embedding requests and receive zero vectors; attempt 2 and 3 indexed all 11 databases including the six that failed in attempt 1"
+  },
+  "verdict": {
+    "status": "completed-within-approved-ceiling",
+    "decisionRule": "captured >= 16/25 -> continue P1 to the 150-question extension under a separate registration and ceiling; captured <= 15/25 -> stop P1",
+    "decision": "stop P1: captured 12/25 <= 15/25",
+    "reading": "real embedding-3 12/25 = 48.0% (Wilson 30.0-66.5) vs lexical 14/25 = 56.0% (37.1-73.3); strictly worse by 8.0 points, gaining 0 and losing ids 4 and 1235",
+    "interpretation": "swapping only D1 from lexical bag-of-words to real 512-d embedding-3 does not recover the DeepEye gap under deepseek-chat with skipped masking; the DeepEye port arm remains closed and no 150-question extension is dispatched",
+    "next": "no further paid call under round 428; any new arm needs its own preregistration and ceiling"
+  },
+  "spentYuan": 9.9062,
+  "embeddingListPriceYuan": 22.5256
+}
