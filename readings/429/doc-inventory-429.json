@@ -1,0 +1,75 @@
+{
+  "round": 429,
+  "kind": "doc-inventory-consistency-and-gate",
+  "status": "completed, zero model calls",
+  "scope": "user-facing external documentation in AgentiX-E/nl2charts plus doc-inventory gate",
+  "finding": {
+    "workspacePackages": [
+      "@agentix-e/nl2charts-ai",
+      "@agentix-e/nl2charts-chart",
+      "@agentix-e/nl2charts-cli",
+      "@agentix-e/nl2charts-core",
+      "@agentix-e/nl2charts-devkit",
+      "@agentix-e/nl2charts-mcp",
+      "@agentix-e/nl2charts-node",
+      "@agentix-e/nl2charts-openui",
+      "@agentix-e/nl2charts-spec",
+      "@agentix-e/nl2charts-studio"
+    ],
+    "packageCount": 10,
+    "staleClaims": "README status said Nine packages; USAGE intro said nine small packages and its package table omitted cli; OIDC guide 58 title/body said eight packages, listed eight trusted-publisher rows (missing cli and openui) and told a deployer to configure trusted publishing for eight of ten packages; site/index.html meta description, twitter:description, package table and footer advertised eight packages; site/llms.txt said eight npm packages and listed eight; design-contracts.md said Nine packages share one version and eight other manifests; guide 54 said eight packages/eight scoped packages and its PUB table stopped at PUB8 (gate implements PUB1-PUB11); runbook 06 and devkit README said eight packages.",
+    "mismatchesFoundOnLiveTree": 29,
+    "mismatchBreakdown": {
+      "missingPackageRows": 7,
+      "staleCountPhrases": 19,
+      "undocumentedPublicationRules": 3
+    },
+    "documentsRepaired": [
+      "README.md",
+      "docs/USAGE.md",
+      "docs/design-contracts.md",
+      "docs/guide/54-npm-publication-readiness.md",
+      "docs/guide/58-oidc-release.md",
+      "docs/runbooks/06-version-rollback.md",
+      "packages/devkit/README.md",
+      "site/index.html",
+      "site/llms.txt",
+      "docs/architecture.md",
+      "docs/architecture.md"
+    ]
+  },
+  "gate": {
+    "tool": "tools/check-doc-inventory.mjs",
+    "declaration": "tools/check-doc-inventory.d.mts",
+    "tests": "test/doc-inventory.test.ts",
+    "script": "gate:doc-inventory",
+    "checks": [
+      "every package derived from packages/*/package.json appears in README.md, docs/USAGE.md, docs/guide/58-oidc-release.md, site/index.html and site/llms.txt",
+      "every present-tense package-count phrase in current-facing documents matches the real count, with 'other manifests' narrowing to N-1",
+      "every PUB rule implemented by tools/check-npm-publish.mjs (PUB1-PUB11) is documented in the guide 54 rule table"
+    ],
+    "wiring": "package.json gate:doc-inventory added to gate:all; .github/workflows/ci.yml quality job step added; gate parity reports gate:all covers all 31 quality-job check commands",
+    "testsFirst": "test/doc-inventory.test.ts written first: live-tree assertions reported 29 mismatches and failed; after the document repair and PUB0 filtering, 6/6 tests pass; related suites 90 passed | 2 skipped across 7 files; pnpm typecheck clean; check-workflows 26 workflows clean; prepare-pages built 81 files"
+  },
+  "cost": {
+    "llmCalls": 0,
+    "deepseekSpendYuan": 0,
+    "embeddingSpendYuan": 0,
+    "totalSpendYuan": 0,
+    "defaultsChanged": false,
+    "competitorsRerun": false
+  },
+  "commits": {
+    "nl2chartsRemote": "8ab996e20455807064602c6a4349d6fd82dfcd02",
+    "message": "Align the package inventory across user-facing docs and gate against drift"
+  },
+  "ci": {
+    "ciRunId": 50478828462,
+    "pagesRunId": 50478828445,
+    "urls": [
+      "https://github.com/AgentiX-E/nl2charts/actions/runs/50478828462",
+      "https://github.com/AgentiX-E/nl2charts/actions/runs/50478828445"
+    ]
+  },
+  "remaining": "npm publication remains the only open product action and still waits for the owner's npm token/confirmation; paid SOTA arms remain closed per rounds 421-428; default parameters unchanged; zero paid calls this round."
+}
