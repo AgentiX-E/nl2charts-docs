@@ -1,0 +1,23 @@
+{
+  "round": 426,
+  "kind": "deepeye-gate1-revalidation-ceiling-approval",
+  "preregistration": "readings/425/gate1-revalidation-425.json",
+  "approvedCeilingYuan": 15.96,
+  "projectedCostYuan": 10.6361,
+  "approval": {
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-19T10:53:12+08:00",
+    "statement": "批准 ceiling ¥15.96 以派发这次干净复测。继续按上述计划推进。"
+  },
+  "dispatch": {
+    "workflow": ".github/workflows/bird-deepeye.yml",
+    "ref": "master",
+    "headSha": "75b70203c65d0612f85ebcdfcda1cc8de069e382",
+    "mode": "live",
+    "ceilingYuan": 15.96,
+    "guard": "eval/bird/deepeye-probe.ts with hiddenPreliminaryTokens fail-closed and --expect 25 on all six stages",
+    "slice": 25,
+    "passAtLeast": 14
+  },
+  "notes": "Ceiling raised from CNY 8.69 to CNY 15.96 because the corrected guard aborts after sql_generation at CNY 8.9832 and no six-stage reading can complete under 8.69. Spend is expected near CNY 10.64; the guard stops the workflow at CNY 15.96 spend or above."
+}
