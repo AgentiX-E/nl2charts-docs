@@ -1,0 +1,63 @@
+{
+  "round": 428,
+  "kind": "deepeye-p1-real-embedding-gate1-attempt2-guard-stop",
+  "status": "attempt 2 rebuilt every index with the blank-value fix, then the pre-LLM embedding token guard stopped the run before any DeepSeek call; awaiting owner decision on a higher embedding ceiling",
+  "parentRegistration": "readings/428/p1-real-embedding-gate1-25-attempt1-failure-and-retry-428.json",
+  "attempt2": {
+    "runId": 50457629883,
+    "runUrl": "https://github.com/AgentiX-E/nl2charts/actions/runs/50457629883",
+    "head": "af2101d110c12d7c6e5cf86dddd44831c5e21dcc",
+    "slice": "gate1-25",
+    "mode": "live",
+    "startedAt": "2026-12-19T07:03:11Z",
+    "failedAt": "2026-12-19T08:29:05Z",
+    "steps": {
+      "valueIndexBuild": {
+        "startedAt": "2026-12-19T07:06:07Z",
+        "completedAt": "2026-12-19T08:26:46Z",
+        "status": "success",
+        "note": "all 11 databases built with the blank-value zero-vector fix"
+      },
+      "fewShotIndexBuild": {
+        "startedAt": "2026-12-19T08:26:46Z",
+        "completedAt": "2026-12-19T08:29:02Z",
+        "status": "success"
+      },
+      "embeddingTokenGuard": {
+        "startedAt": "2026-12-19T08:29:02Z",
+        "completedAt": "2026-12-19T08:29:03Z",
+        "status": "failure",
+        "exitCode": 3,
+        "over": true,
+        "ceilingTokens": 12000000
+      }
+    },
+    "preLlmGuardReport": {
+      "requests": 17212,
+      "texts": 1089201,
+      "promptTokens": 18865162,
+      "totalTokens": 18865162,
+      "linesWithoutUsage": 0,
+      "costYuan": 9.4326,
+      "ceilingTokens": 12000000,
+      "over": true
+    },
+    "postGuardUsage": "none: the guard stopped the job before value retrieval, few-shot preparation and every DeepSeek stage",
+    "deepseekSpendYuan": 0.0,
+    "whitespace": "no empty string was sent; all 11 databases including the six that failed in attempt 1 succeeded, confirming the code 1210 root cause and fix",
+    "projectionMiss": "the attempt-2 projection was 10,100,000 tokens (CNY 5.05) from 32.7M value characters at about 3.4 characters per token; the vendor billed 18,865,162 tokens (CNY 9.4326), about 17.3 tokens per indexed text, so the 12,000,000-token guard fired at the pre-LLM checkpoint exactly as designed"
+  },
+  "cumulativeEmbeddingUsage": {
+    "attempt1Tokens": 7315698,
+    "attempt2Tokens": 18865162,
+    "totalTokens": 26180860,
+    "totalListPriceYuan": 13.0904,
+    "funding": "owner's Zhipu embedding-3 token pack (list price for accounting only)",
+    "note": "attempt 1 spent 7.31M tokens before six databases were deleted on failure; a fresh runner must rebuild all eleven indexes, so a third run is projected to spend about 18.9M tokens (CNY 9.43) and bring the cumulative pack spend to about 45.1M tokens (CNY 22.52) before any DeepSeek call"
+  },
+  "nextOptions": {
+    "optionA": "owner raises the per-run embedding-3 token ceiling (for example to 22,000,000 tokens) and approves a third live run of the same pre-registered gate1-25 arm; DeepSeek ceiling stays CNY 16.30 (no DeepSeek has been billed yet)",
+    "optionB": "stop P1 at the guard; DeepEye stays closed on the lexical arm (gate1-25 14/25, extension150 89/175 = 50.9%)",
+    "guardNote": "the pre-LLM guard behaved as designed: it prevented a 18.9M-token run from proceeding to paid DeepSeek stages under the 12M-token registration, and no DeepSeek call was made"
+  }
+}
