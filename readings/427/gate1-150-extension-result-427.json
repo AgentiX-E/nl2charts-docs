@@ -1,0 +1,247 @@
+{
+  "round": 427,
+  "kind": "deepeye-gate1-150-extension-result",
+  "workflow": ".github/workflows/bird-deepeye.yml",
+  "runId": 50440050337,
+  "runUrl": "https://github.com/AgentiX-E/nl2charts/actions/runs/50440050337",
+  "headSha": "397b7e3ce14d86971889b8eef05b08ff0b835a9f",
+  "mode": "live",
+  "slice": "extension150",
+  "runCreatedAt": "2026-12-19T03:52:26Z",
+  "runUpdatedAt": "2026-12-19T05:18:33Z",
+  "durationMinutes": 86,
+  "preregistration": "readings/426/gate1-150-extension-preregistration.json",
+  "ceilingApproval": "readings/427/gate1-150-ceiling-approval-427.json",
+  "approvedCeilingYuan": 97.72,
+  "dryRunValidation": {
+    "runId": 50439525975,
+    "result": "success",
+    "subsetLine": "subset (extension150): 150 questions",
+    "env": {
+      "PROBE_SLICE": "extension150",
+      "PROBE_EXPECT": "150",
+      "PROBE_CEILING": "97.72"
+    }
+  },
+  "scoring": {
+    "slice": 150,
+    "captured": 75,
+    "ratePercent": 50.0,
+    "wilson95Percent": [
+      42.1,
+      57.9
+    ],
+    "pooledWithGate1": {
+      "slice": 175,
+      "captured": 89,
+      "ratePercent": 50.9,
+      "wilson95Percent": [
+        43.5,
+        58.2
+      ]
+    },
+    "passedIds": [
+      18,
+      19,
+      22,
+      66,
+      73,
+      76,
+      77,
+      80,
+      86,
+      93,
+      99,
+      111,
+      114,
+      124,
+      163,
+      189,
+      201,
+      245,
+      273,
+      287,
+      308,
+      384,
+      434,
+      435,
+      440,
+      498,
+      525,
+      617,
+      653,
+      671,
+      689,
+      758,
+      765,
+      769,
+      794,
+      802,
+      803,
+      810,
+      829,
+      832,
+      901,
+      913,
+      924,
+      944,
+      954,
+      962,
+      967,
+      987,
+      992,
+      1007,
+      1013,
+      1015,
+      1016,
+      1142,
+      1152,
+      1178,
+      1182,
+      1314,
+      1339,
+      1350,
+      1365,
+      1405,
+      1425,
+      1434,
+      1442,
+      1452,
+      1464,
+      1470,
+      1473,
+      1484,
+      1486,
+      1501,
+      1523,
+      1524,
+      1533
+    ],
+    "perDb": {
+      "california_schools": [
+        9,
+        14
+      ],
+      "card_games": [
+        6,
+        16
+      ],
+      "codebase_community": [
+        4,
+        10
+      ],
+      "debit_card_specializing": [
+        8,
+        12
+      ],
+      "european_football_2": [
+        1,
+        7
+      ],
+      "financial": [
+        7,
+        12
+      ],
+      "formula_1": [
+        13,
+        25
+      ],
+      "student_club": [
+        10,
+        11
+      ],
+      "superhero": [
+        9,
+        10
+      ],
+      "thrombosis_prediction": [
+        3,
+        26
+      ],
+      "toxicology": [
+        5,
+        7
+      ]
+    },
+    "predictions": 150,
+    "nonEmptyPredictions": 150,
+    "devRowsScored": 150
+  },
+  "bill": {
+    "stageGuardsAtApprovedCeiling": [
+      {
+        "stage": "value_retrieval",
+        "promptTokens": 76886,
+        "completionTokens": 5478,
+        "costYuan": 0.1976,
+        "over": false
+      },
+      {
+        "stage": "few_shot_preparation",
+        "promptTokens": 7410859,
+        "completionTokens": 772940,
+        "costYuan": 21.0052,
+        "over": false
+      },
+      {
+        "stage": "schema_linking",
+        "promptTokens": 15132241,
+        "completionTokens": 1194438,
+        "costYuan": 39.82,
+        "over": false
+      },
+      {
+        "stage": "sql_generation",
+        "promptTokens": 20134439,
+        "completionTokens": 2274609,
+        "costYuan": 58.4658,
+        "over": false
+      },
+      {
+        "stage": "sql_revision",
+        "promptTokens": 22755028,
+        "completionTokens": 3238272,
+        "costYuan": 71.4162,
+        "over": false
+      },
+      {
+        "stage": "sql_selection",
+        "promptTokens": 23147913,
+        "completionTokens": 3239475,
+        "costYuan": 72.2116,
+        "over": false
+      }
+    ],
+    "hiddenPreliminaryPrompt": 7333973,
+    "hiddenPreliminaryCompletion": 767462,
+    "finalPromptTokens": 23147913,
+    "finalCompletionTokens": 3239475,
+    "finalCostYuan": 72.2116,
+    "projectedCostYuan": 65.1492,
+    "projectionMissYuan": 7.0624,
+    "projectionMissPercent": 10.8,
+    "perQuestionYuan": 0.481411,
+    "projectedPerQuestionYuan": 0.434328,
+    "ceilingYuan": 97.72,
+    "marginYuan": 25.5084,
+    "withinApprovedCeiling": true
+  },
+  "guard": {
+    "enforcement": "all six guards ran with --expect 150 --ceiling 97.72 --out and wrote over:false; job steps 38/38 success",
+    "snapshots": "six stages each hold 150/150 items"
+  },
+  "methodAudit": {
+    "goldLeakage": "none; gold_sql only read in schema_linking._eval_schema_linking_recall",
+    "dataSubset": "official BIRD dev zip narrowed to the 150 pre-registered ids by deepeye-probe subset (data file only; upstream source untouched except lexical-embedding.patch)",
+    "allStagesCompleted": "value_retrieval, few_shot_preparation, schema_linking, sql_generation, sql_revision, sql_selection each 150/150 items; 150/150 predictions present",
+    "model": "deepseek-chat only (split sampling, temperature 0.6/0.7, max_tokens 4096, parallelism 4); no embedding call (lexical patch), no masking call (--skip_mask_llm)"
+  },
+  "verdict": {
+    "status": "completed-within-approved-ceiling",
+    "reading": "captured 75/150 = 50.0% (Wilson 42.1-57.9); pooled with the 14/25 revalidation 89/175 = 50.9% (43.5-58.2), extrapolating to about 100 of the 197 DeepEye-only questions",
+    "ceilingGap": "144/197 = 73.1% capture is needed to reach the 74.48% line from the frozen 997/1,532 macsql-prompt artifact; even capturing all 22 unmeasured questions would give 111/197 = 56.3%, so the line is unreachable on this arm",
+    "attribution": "the gap to DeepEye's 74.48% is dominated by the declared D1-D3 deviations (deepseek-chat vs Qwen3.6-27B, lexical embedding vs Qwen3-Embedding-0.6B, skipped LLM masking) rather than sampling noise",
+    "next": "no further paid step on this arm: the remaining 22 questions are not dispatched and the 150-question extension is closed; any new DeepEye-style arm needs its own preregistration and ceiling"
+  },
+  "spentYuan": 72.2116
+}
