@@ -1,0 +1,447 @@
+{
+  "round": 422,
+  "kind": "constraint-relaxation-sota-budget-audit",
+  "spentYuan": 0,
+  "modelCalls": 0,
+  "databaseCalls": 0,
+  "priceBasis": {
+    "table": "eval/price.ts, read 2026-11-18",
+    "deepseek_chat": {
+      "input_per_million": 2,
+      "output_per_million": 8,
+      "cached_per_million": 0.04
+    },
+    "deepseek_v4_pro": {
+      "input_per_million": 9,
+      "output_per_million": 27,
+      "cached_per_million": 0.3
+    },
+    "safety_multiple": 1.5,
+    "note": "All projections are arithmetic on committed token counts and this table; no paid call and no new quote was invented."
+  },
+  "reach": {
+    "basis": "Owner budget 100 CNY; ceiling convention is 1.5x projected (eval/prearms/register.ts SAFETY_MULTIPLE). Two columns: max if the 100 is the actual projected spend, and max if the 1.5x ceiling must stay <= 100 (projected <= 66.67).",
+    "text2sql_bird_one_call": {
+      "per_case_yuan": 0.00233,
+      "full_dev_1532_projected_yuan": 3.5702,
+      "ceiling_yuan": 5.36,
+      "max_calls_per_question_spend": 28.01,
+      "max_calls_per_question_ceiling": 18.67,
+      "samples_at_max_ceiling_calls": 18
+    },
+    "text2cypher_three_sample_pass": {
+      "per_sample_yuan_billed_with_cache": 0.001176,
+      "per_sample_yuan_ledger_no_cache": 0.002383,
+      "full_pass_projected_yuan_billed": 8.2851,
+      "full_pass_projected_yuan_ledger": 16.7852,
+      "full_pass_ceiling_billed": 12.43,
+      "full_pass_ceiling_ledger": 25.18,
+      "max_samples_per_question_spend_billed": 36.2,
+      "max_samples_per_question_ceiling_billed": 24.1,
+      "max_samples_per_question_spend_ledger": 17.9,
+      "max_samples_per_question_ceiling_ledger": 11.9,
+      "K_samples_full_corpus": {
+        "3": {
+          "billed_projected": 8.29,
+          "billed_ceiling": 12.43,
+          "ledger_projected": 16.79,
+          "ledger_ceiling": 25.18
+        },
+        "6": {
+          "billed_projected": 16.57,
+          "billed_ceiling": 24.86,
+          "ledger_projected": 33.57,
+          "ledger_ceiling": 50.36
+        },
+        "9": {
+          "billed_projected": 24.86,
+          "billed_ceiling": 37.29,
+          "ledger_projected": 50.36,
+          "ledger_ceiling": 75.54
+        },
+        "12": {
+          "billed_projected": 33.14,
+          "billed_ceiling": 49.72,
+          "ledger_projected": 67.14,
+          "ledger_ceiling": 100.72
+        },
+        "15": {
+          "billed_projected": 41.43,
+          "billed_ceiling": 62.14,
+          "ledger_projected": 83.93,
+          "ledger_ceiling": 125.89
+        },
+        "18": {
+          "billed_projected": 49.71,
+          "billed_ceiling": 74.57,
+          "ledger_projected": 100.71,
+          "ledger_ceiling": 151.07
+        }
+      }
+    },
+    "text2sparql": {
+      "per_call_yuan": 0.001256,
+      "schemaforge_4_18_calls_projected_yuan": 5.43,
+      "ceiling_yuan": 8.15,
+      "max_calls_per_question_spend": 77.0,
+      "max_calls_per_question_ceiling": 51.3
+    },
+    "text2viz": {
+      "per_question_yuan": 0.003768,
+      "full_dev_750_projected_yuan": 2.8264,
+      "ceiling_yuan": 4.24,
+      "max_full_runs_spend": 35.4,
+      "max_full_runs_ceiling": 23.6
+    },
+    "deepeye_class_pipeline": {
+      "per_question_yuan": 0.2317,
+      "full_dev_projected_yuan": 354.96,
+      "ceiling_yuan": 532.45,
+      "questions_affordable_spend": 431.6,
+      "questions_affordable_ceiling": 287.7,
+      "full_cache_hit_prompt_projected_yuan": 285.27,
+      "full_cache_hit_ceiling_yuan": 427.91
+    },
+    "agentar_70_call": {
+      "per_question_yuan": 0.163131,
+      "full_dev_projected_yuan": 249.92,
+      "ceiling_yuan": 374.88,
+      "questions_affordable_spend": 613.0,
+      "questions_affordable_ceiling": 408.7,
+      "note": "70 calls per question is 3.75x the 18.67 calls/question the same 100 yuan ceiling buys on the full dev split at the shipped per-call token count."
+    },
+    "strong_backbone_measured": {
+      "deepseek_v4_pro_bird_dev_measured_yuan": 110.08,
+      "deepseek_v4_pro_accuracy": {
+        "macsql_bird_os": 63.64,
+        "macsql_prompt_frontier_reference": 66.58,
+        "paired_pp": -2.09,
+        "p": 0.341
+      },
+      "deepseek_v4_pro_cypherbench_one_pass_proxy_yuan": 168.71,
+      "note": "Measured BIRD run 45090651019 cost CNY 110.08 for one full pass (39x the shipped route) and lost 2.09pp paired; the Cypher figure is a per-question scaling proxy (x2348/1532), not a measured Cypher run, and already exceeds 100 yuan for one sample."
+    }
+  },
+  "poolAnalysis": {
+    "source": "eval/.cache/cypherbench/real-*.json (frozen shipped arm llm-link-exemplar-mask-resolve-retry-arrow, run 49479122908, three samples per question, 2,348 questions)",
+    "passesDistribution": {
+      "0": 326,
+      "1": 44,
+      "2": 71,
+      "3": 1907
+    },
+    "total": 2348,
+    "majorityAt3_correct": 1978,
+    "majorityAt3Pct": 84.24,
+    "anyPassAt3_oracleSelect": 2022,
+    "anyPassAt3Pct": 86.12,
+    "perGraph": [
+      {
+        "graph": "company",
+        "n": 347,
+        "anyPass": 300,
+        "majority": 295,
+        "exPerSample": [
+          0.8386167146974063,
+          0.8414985590778098,
+          0.8530259365994236
+        ]
+      },
+      {
+        "graph": "fictional_character",
+        "n": 385,
+        "anyPass": 279,
+        "majority": 269,
+        "exPerSample": [
+          0.6961038961038961,
+          0.6987012987012987,
+          0.6831168831168831
+        ]
+      },
+      {
+        "graph": "flight_accident",
+        "n": 189,
+        "anyPass": 181,
+        "majority": 178,
+        "exPerSample": [
+          0.9417989417989417,
+          0.9259259259259259,
+          0.9523809523809523
+        ]
+      },
+      {
+        "graph": "geography",
+        "n": 366,
+        "anyPass": 310,
+        "majority": 304,
+        "exPerSample": [
+          0.8169398907103825,
+          0.8333333333333334,
+          0.825136612021858
+        ]
+      },
+      {
+        "graph": "movie",
+        "n": 401,
+        "anyPass": 355,
+        "majority": 347,
+        "exPerSample": [
+          0.8678304239401496,
+          0.8653366583541147,
+          0.8628428927680798
+        ]
+      },
+      {
+        "graph": "nba",
+        "n": 270,
+        "anyPass": 260,
+        "majority": 259,
+        "exPerSample": [
+          0.9518518518518518,
+          0.9592592592592593,
+          0.9629629629629629
+        ]
+      },
+      {
+        "graph": "politics",
+        "n": 390,
+        "anyPass": 337,
+        "majority": 326,
+        "exPerSample": [
+          0.8358974358974359,
+          0.8256410256410256,
+          0.8307692307692308
+        ]
+      }
+    ],
+    "afterClauseNormaliser": {
+      "correct": 2017,
+      "pct": 85.9,
+      "oracleSelect3_ceiling_questions": 2057,
+      "oracleSelect3_ceiling_pct": 87.61,
+      "target_CypherGuard_88_50_questions": 2078,
+      "shortfall_even_with_perfect_selector_at_K3": 21,
+      "source_of_ceiling": "round-398 replay gained 44 / lost 5 over the pre-clause majority (readings/398/text2cypher-seven-graph-replay-398.json, eval/graph/clause-replay.ts); passes counts joined to that replay to count questions where the shipped 3 samples contain at least one pre-clause pass or the majority became correct after the clause normaliser"
+    },
+    "betaBinomialFit": {
+      "note": "Fitted to the four observed pass counts (0,1,2,3 of 3) by maximum likelihood; assumes per-question pass probability drawn from Beta(a,b) and conditional sample independence. It is an extrapolation, not a measured K-sample reading; the observed failures are systematic (326/2348 never passed) so real gains may be lower.",
+      "alpha": 0.114953,
+      "beta": 0.022338,
+      "predicted_any_pass_at_3": 2023.1,
+      "observed_any_pass_at_3": 2022,
+      "predicted_majority_at_3_pct": 83.8,
+      "observed_majority_at_3_pct": 84.24,
+      "curve": {
+        "3": {
+          "oracle_any_pass_pct_pre_clause_model": 86.16,
+          "oracle_any_pass_questions_pre_clause_model": 2023.1,
+          "majority_vote_pct_model": 83.8
+        },
+        "5": {
+          "oracle_any_pass_pct_pre_clause_model": 87.04,
+          "oracle_any_pass_questions_pre_clause_model": 2043.7,
+          "majority_vote_pct_model": 83.82
+        },
+        "6": {
+          "oracle_any_pass_pct_pre_clause_model": 87.33,
+          "oracle_any_pass_questions_pre_clause_model": 2050.5,
+          "majority_vote_pct_model": 83.26
+        },
+        "9": {
+          "oracle_any_pass_pct_pre_clause_model": 87.94,
+          "oracle_any_pass_questions_pre_clause_model": 2064.8,
+          "majority_vote_pct_model": 83.83
+        },
+        "12": {
+          "oracle_any_pass_pct_pre_clause_model": 88.35,
+          "oracle_any_pass_questions_pre_clause_model": 2074.4,
+          "majority_vote_pct_model": 83.55
+        },
+        "15": {
+          "oracle_any_pass_pct_pre_clause_model": 88.65,
+          "oracle_any_pass_questions_pre_clause_model": 2081.5,
+          "majority_vote_pct_model": 83.84
+        },
+        "20": {
+          "oracle_any_pass_pct_pre_clause_model": 89.03,
+          "oracle_any_pass_questions_pre_clause_model": 2090.4,
+          "majority_vote_pct_model": 83.67
+        }
+      }
+    },
+    "postClauseShiftForPlanning": {
+      "measured_any_pass_shift_at_K3_pp": 1.49,
+      "note": "Applied to the pre-clause model curve only as a planning upper bound; it assumes the deterministic clause normaliser is applied to every candidate sample, which has not been measured."
+    },
+    "goldFreeConversion": {
+      "observed_at_K3": 98.06,
+      "note": "2017 of the 2057 questions where a correct candidate exists in the shipped 3 samples. The selector/historical majority converts 98.05% of its pool; the bar to reach 2078 from a post-clause pool ceiling requires both a ceiling above 88.5 and ~99% conversion."
+    }
+  },
+  "relaxations": {
+    "A_reopen_measured_closed_and_paid_multicall": {
+      "what_it_changes": [
+        "Lift the no-redispatch rule for the 27 entries in eval/baseline/closed-levers.json (measured negative or below-bar mechanisms may be purchased again, including with more calls per question).",
+        "Lift the one-call / per-queue cost bar in eval/bird/spend.ts and eval/prearms/register.ts for candidates that spend multiple calls per question (budget still needs an approved ceiling; a measured basis is required above the probe limit)."
+      ],
+      "what_is_behind_the_door": [
+        "DeepEye-SQL: measured locally 74.48% (1,141/1,532) from released predictions, but 23,210 prompt + 23,160 completion tokens per question = CNY 0.2317 a case, CNY 354.96 projected / 532.45 ceiling for the full dev split; even with 100% input cache credit it is CNY 285.27 projected / 427.91 ceiling. 100 yuan buys 431.6 questions at list (287.7 under the 1.5x ceiling).",
+        "Agentar-Scale-SQL: 70 nominal calls per question (1 task understanding + 17 generation + 1 refinement + 51 selection) = CNY 0.163131 a case, CNY 249.92 projected / 374.88 ceiling; 100 yuan buys 613 questions (408.7 under ceiling). Its largest unreleased gain (reasoning generator, -4.89pp ablation) is GRPO RL training on BIRD train and unreleased models, not an API purchase.",
+        "Stronger backbone: deepseek-v4-pro one full BIRD dev pass measured CNY 110.08 and -2.09pp paired at the frontier prompt (63.64 vs 66.58, p=0.341); scaling by questions the same tokens would cost CNY 168.71 for one CypherBench pass. Already over 100 yuan for one sample.",
+        "Thinking mode: +1.37pp (macsql-prompt, p=0.112) and +0.85pp (macsql-bird-os, p=0.341) for 6.76x a case; not significant and on CypherBench a 3-sample pass at the same multiple is ~CNY 113.",
+        "Candidate pool width: measured Mini-Dev 496 ceilings 57.21 / 64.92 / 68.55 / 69.96 / 71.33% at n=1/3/6/9/12, but the 9-candidate arm scored +0.40pp against a second run of three (15:17, p=0.860) at 2.82x tokens per correct answer because selectors convert 88-95% of ceiling; A/A drift was +4.23pp.",
+        "Closed deterministic rewrites: every class is below its pre-registered bar and most are net negative (SPARQL lowercase-literals 31 wins / 146 losses; BIRD drop-limit 2/140; Cypher post-clause largest closed-form class 7 net wins vs 24-net-win bar)."
+      ],
+      "verdict": "Reopening mostly buys known-negative or below-bar mechanisms. The only live headroom near a bar is additional candidate generation on CypherBench, where budget is sufficient (see B) but majority voting does not convert it."
+    },
+    "B_gold_or_semantic_verifier": {
+      "gold_verifier_definition": "A verifier that reads the gold statement/answer set at inference to select or repair candidates. In this repository this is the oracle ceiling machinery (oracle-gold-* in closed levers); it is inadmissible for a real claim because it reads the answer key, so the resulting number measures candidate recall, not system accuracy.",
+      "gold_verifier_by_domain": {
+        "text2cypher": "Oracle selector over the existing 3 samples (post-clause) tops out at 2,057/2,348 = 87.61% vs target 2,078 (88.50%): 21 net wins short even with a perfect verifier. The beta-binomial extrapolation puts the pre-clause oracle ceiling at 87.33% (K=6), 87.94% (K=9), 88.35% (K=12), 88.65% (K=15); adding the measured +1.49pp any-pass clause shift puts K=6 at ~88.8% before conversion. So a gold verifier would need K>=6 (cost CNY 33.57 projected / 50.36 ceiling ledger basis; 16.57 / 24.86 with cache credit) and even then clears the target by only about 8 questions in expectation.",
+        "text2sql": "Pool ceilings on Mini-Dev 496 at n=12 are 71.33% with a perfect selector; the board dev leader is 78.49% (AskData), test SOTA 83.62%, and training-free paper leader 70.53% (DecoSearch). A 12-sample full-dev run costs CNY 42.80 projected / 64.21 ceiling, but the perfect-selector ceiling is still below the board dev leader and the Mini-Dev pool ceiling does not transfer to the 1,532-question dev split without measurement.",
+        "text2sparql": "Budget allows up to ~51 calls per question across all 1,034 dev questions under the 100 ceiling; with a gold result-set matcher any candidate pool can be filtered. But the test split is unpublished and the only comparable column is dev; this is label leakage on dev and not a SOTA placement.",
+        "text2viz": "The gap is capability (generation), not selection: 36.54 vs GPT-4o prompting 58.96 and trained 81.50. Oracle selection cannot manufacture a correct chart family/data series that the model never generates; repair ceiling on the 100-row probe is +0.70pp."
+      },
+      "semantic_verifier_without_gold": "Execution-result voting, query-equivalence checks or LLM judges without gold. Existing measurements: majority-of-3 is 1,978/2,348 (84.24%) against a 2,022 pool ceiling (conversion 97.8%); at K=3 even a perfect gold-free selector leaves 21 net wins short after clauses; beta-binomial majority stays ~83.8% for K=3..15 because failures are systematic; LLM card selector on BIRD was -5.65pp; selector redesigns plateau at 92-95% of ceiling. No measured gold-free selector closes the Cypher gap at K<=12; reaching 88.50 at the historical 98.05% conversion would need a post-clause pool ceiling of ~90.3%, which the fitted curve only approaches around K~20 (~CNY 55.2 cached bill / 111.9 ledger-basis projected)."
+    },
+    "C_change_benchmark_protocol": {
+      "what_it_could_change": [
+        "Denominator/population: Spider4SPARQL readPercent 67.02 vs 66.63; gold-returns-rows subset 68.92% of 872; BIRD Mini-Dev 496 vs full 1,532 vs board test; CypherBench executable 99.49% or PSJS 0.9032.",
+        "Task contract: SchemaForge 64.18 is a 20-graph, 994-question routable subset with a five-agent pipeline and 4.18 calls/question; CypherBench test is one corpus over seven graphs; nvBench 2.0 F1@3 vs label top-1 on Text2Vis (64.42%).",
+        "Backbone/metric: comparing deepseek-chat numbers against gpt-5.4-mini (CypherGuard 88.50), GPT-4o (58.96 nvBench prompting), or a fine-tuned 7B (81.50 Step-NL2VIS) is cross-backbone or training-dependent."
+      ],
+      "what_it_is_not": "None of these is a comparable SOTA: the official denominators and splits are fixed, the Spider4SPARQL test split is unpublished, and cross-backbone or subset comparisons are explicitly tagged not-comparable in docs/benchmarks.md. A protocol change can move a printed number without a call but cannot make a SOTA claim survive review."
+    }
+  },
+  "sotaTargets": {
+    "text2cypher_cypherbench_test": {
+      "ours": {
+        "correct": 2017,
+        "denominator": 2348,
+        "pct": 85.9,
+        "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses"
+      },
+      "targets": [
+        {
+          "name": "CypherGuard 88.50 EX (gpt-5.4-mini, reported, no code released)",
+          "pct": 88.5,
+          "correct_at_target": 2078,
+          "net_wins_needed": 61
+        }
+      ],
+      "three_sample_run_cost": {
+        "billed_with_cache_projected_yuan": 8.29,
+        "ledger_projected_yuan": 16.79,
+        "ledger_ceiling_yuan": 25.18
+      }
+    },
+    "text2sparql_spider4sparql_dev": {
+      "ours": {
+        "correct": 689,
+        "denominator": 1034,
+        "pct": 66.63,
+        "arm": "product prompt + three corrections"
+      },
+      "targets": [
+        {
+          "name": "SchemaForge 64.18 EA (test, paper-only, 994-question routable subset, 4.18 calls/question)",
+          "comparable": false,
+          "note": "ours is dev and numerically higher; no comparable test split exists in the repository"
+        }
+      ],
+      "shipped_cost": {
+        "calls": 1369,
+        "yuan": 1.72,
+        "calls_per_question": 1.323985
+      }
+    },
+    "text2viz_nvbench2": {
+      "ours": {
+        "best_arm": "reasoner-test (repaired)",
+        "f1_at_3_pct": 36.54,
+        "chat_test_pct": 33.02,
+        "chat_dev_pct": 31.96,
+        "reasoner_dev_pct": 34.92,
+        "denominator": 751
+      },
+      "targets": [
+        {
+          "name": "GPT-4o prompting baseline (not SOTA)",
+          "pct": 58.96,
+          "net_needed_pp": 22.42
+        },
+        {
+          "name": "GPT-4o-Step prompting baseline",
+          "pct": 60.78,
+          "net_needed_pp": 24.24
+        },
+        {
+          "name": "Step-NL2VIS 81.50 F1@3 (trained Qwen2.5-7B + Step-DPO)",
+          "pct": 81.5,
+          "net_needed_pp": 44.96
+        }
+      ],
+      "full_run_cost": {
+        "projected_yuan": 2.8264,
+        "ceiling_yuan": 4.24
+      }
+    },
+    "text2sql_bird_dev": {
+      "ours": {
+        "correct": 1010,
+        "denominator": 1532,
+        "pct": 65.93,
+        "arm": "macsql-prompt",
+        "run": 44991167518
+      },
+      "targets": [
+        {
+          "name": "Text2SQL training-free paper leader (DecoSearch, 70.53 dev on DeepSeek-V3, paper-only)",
+          "pct": 70.53,
+          "net_wins_needed": 71
+        },
+        {
+          "name": "Board dev leader (AskData + GPT-4o, 78.49 dev / 83.40 test)",
+          "pct": 78.49,
+          "net_wins_needed": 193
+        },
+        {
+          "name": "Board test SOTA (SiriusAI-SQL 83.62 test)",
+          "pct": 83.62,
+          "net_wins_needed": 272,
+          "note": "test split; dev denominator is not comparable"
+        }
+      ],
+      "one_call_cost": {
+        "projected_yuan": 3.57,
+        "ceiling_yuan": 5.36
+      }
+    }
+  },
+  "verdict": {
+    "question": "Under the three relaxations (reopen measured-closed and pay for multi-call, allow gold/semantic verifier, or change benchmark protocol), is there a path to SOTA within CNY 100?",
+    "answer": "No legitimate one. Within the standing correctness rules (no gold-reading, no protocol substitution, no training) no domain can reach SOTA for 100 yuan: the closest is Text2Cyper at 2.60pp / 61 net wins, and the measurements rule out both more-samples-majority (flat) and a gold-free selector (needs ~99% conversion of a ceiling that stays below the bar at K<=12). The only way 100 yuan moves a printed number above the published SOTA is a gold verifier on CypherBench at K>=6 (about 8 questions expected margin), which reads the answer key at inference and is not a SOTA claim; protocol substitutions (readPercent 67.02 vs 66.63, gold-returns-rows 68.92% of 872, dev-vs-test, cross-backbone) are not comparable and are already tagged that way in the ledger.",
+    "closest_legitimate_path": {
+      "domain": "text2cypher",
+      "gap": "+2.60pp / 61 net wins",
+      "what_100_yuan_buys": {
+        "samples_per_question_full_corpus_ceiling_conservative": 11.9,
+        "samples_per_question_ceiling_cache_credit": 24.1
+      },
+      "why_it_fails": "Fitted beta-binomial majority stays ~83.8% from K=3 to K=15; post-clause oracle-3 is 87.61% (21 net wins short); a gold-free selector at the observed 98.05% conversion would need a ~90.3% ceiling, only reached around K~20 by the extrapolation; gold verifier at K=6 only just crosses 88.50 in expectation, and is inadmissible."
+    },
+    "if_owner_insists_on_spending": {
+      "candidate": "CypherBench K=6 samples with clause normaliser applied to every candidate, pre-registered vs shipped 85.90% with bar +2.60pp / 61 net wins, exact McNemar p<0.05",
+      "cost": {
+        "ledger_projected_yuan": 33.57,
+        "ledger_ceiling_yuan": 50.36,
+        "billed_projected_yuan": 16.57,
+        "billed_ceiling_yuan": 24.86
+      },
+      "expected_verdict": "Pre-registered rule would reject dispatch as-is if the bar is SOTA: fitted majority does not move, and the perfect-selector ceiling is only ~88.8% with the assumption that the clause shift applies to every candidate; gold-free conversion at 98% maps it to ~87.0%. Only a gold verifier (inadmissible) would cross by a few questions. No dispatch is made this round."
+    },
+    "budget_spent_this_round_yuan": 0,
+    "model_calls": 0,
+    "database_calls": 0
+  }
+}
