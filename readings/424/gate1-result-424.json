@@ -1,0 +1,248 @@
+{
+  "round": 424,
+  "kind": "deepeye-gate1-result",
+  "workflow": ".github/workflows/bird-deepeye.yml",
+  "runId": 50427565223,
+  "runUrl": "https://github.com/AgentiX-E/nl2charts/actions/runs/50427565223",
+  "headSha": "860191fddb7a035d33c79c1397997d4387e33a28",
+  "mode": "live",
+  "runStartedAt": "2026-12-19T01:48:06Z",
+  "runUpdatedAt": "2026-12-19T02:03:35Z",
+  "scoring": {
+    "slice": 25,
+    "captured": 14,
+    "ratePercent": 56.0,
+    "wilson95Percent": [
+      37.1,
+      73.3
+    ],
+    "passAtLeast": 14,
+    "passedByRule": true,
+    "passedIds": [
+      4,
+      57,
+      98,
+      411,
+      451,
+      736,
+      766,
+      860,
+      1017,
+      1042,
+      1235,
+      1296,
+      1376,
+      1526
+    ],
+    "failedIds": [
+      131,
+      214,
+      517,
+      610,
+      711,
+      948,
+      957,
+      1276,
+      1298,
+      1407,
+      1512
+    ],
+    "perDb": {
+      "california_schools": [
+        2,
+        2
+      ],
+      "card_games": [
+        2,
+        3
+      ],
+      "codebase_community": [
+        0,
+        2
+      ],
+      "debit_card_specializing": [
+        1,
+        2
+      ],
+      "european_football_2": [
+        1,
+        1
+      ],
+      "financial": [
+        1,
+        2
+      ],
+      "formula_1": [
+        2,
+        4
+      ],
+      "student_club": [
+        1,
+        2
+      ],
+      "superhero": [
+        2,
+        2
+      ],
+      "thrombosis_prediction": [
+        2,
+        4
+      ],
+      "toxicology": [
+        0,
+        1
+      ]
+    },
+    "perDbOrder": "[captured,total]",
+    "note": "Score computed by eval/bird/deepeye-probe.ts score with the repository oracle over upstream/data/bird/dev/dev_databases; all 25 predictions non-empty; no prediction equals its gold string literally (judged by result-set equality)."
+  },
+  "bill": {
+    "currency": "CNY",
+    "pricesPerMillion": {
+      "prompt": 2,
+      "completion": 8,
+      "source": "eval/price.ts deepseek-chat"
+    },
+    "basis": "list price, no prompt-cache credit; upstream records prompt_tokens only and no cache-hit split",
+    "guardsAsRecordedInRun": [
+      {
+        "stage": "value_retrieval",
+        "promptTokens": 12802,
+        "completionTokens": 987,
+        "costYuan": 0.0335,
+        "over": false
+      },
+      {
+        "stage": "few_shot_preparation",
+        "promptTokens": 12802,
+        "completionTokens": 987,
+        "costYuan": 0.0335,
+        "over": false
+      },
+      {
+        "stage": "schema_linking",
+        "promptTokens": 1294278,
+        "completionTokens": 64920,
+        "costYuan": 3.1079,
+        "over": false
+      },
+      {
+        "stage": "sql_generation",
+        "promptTokens": 2113458,
+        "completionTokens": 196489,
+        "costYuan": 5.7988,
+        "over": false
+      },
+      {
+        "stage": "sql_revision",
+        "promptTokens": 2470303,
+        "completionTokens": 300294,
+        "costYuan": 7.343,
+        "over": false
+      },
+      {
+        "stage": "sql_selection",
+        "promptTokens": 2523863,
+        "completionTokens": 300498,
+        "costYuan": 7.4517,
+        "over": false
+      }
+    ],
+    "hiddenPreliminarySQL": {
+      "promptTokens": 1198316,
+      "completionTokens": 98473,
+      "source": "input.few_shot_preparation_metadata.preliminary_sql.token_usage in every snapshot from few_shot_preparation onward; never folded into pipeline_artifacts.metrics.total_llm_cost"
+    },
+    "correctedAfterFix": [
+      {
+        "stage": "value_retrieval",
+        "promptTokens": 12802,
+        "completionTokens": 987,
+        "costYuan": 0.0335,
+        "over": false
+      },
+      {
+        "stage": "few_shot_preparation",
+        "promptTokens": 1211118,
+        "completionTokens": 99460,
+        "costYuan": 3.2179,
+        "over": false
+      },
+      {
+        "stage": "schema_linking",
+        "promptTokens": 2492594,
+        "completionTokens": 163393,
+        "costYuan": 6.2923,
+        "over": false
+      },
+      {
+        "stage": "sql_generation",
+        "promptTokens": 3311774,
+        "completionTokens": 294962,
+        "costYuan": 8.9832,
+        "over": true
+      },
+      {
+        "stage": "sql_revision",
+        "promptTokens": 3668619,
+        "completionTokens": 398767,
+        "costYuan": 10.5274,
+        "over": true
+      },
+      {
+        "stage": "sql_selection",
+        "promptTokens": 3722179,
+        "completionTokens": 398971,
+        "costYuan": 10.6361,
+        "over": true
+      }
+    ],
+    "finalPromptTokens": 3722179,
+    "finalCompletionTokens": 398971,
+    "finalCostYuan": 10.6361,
+    "ceilingYuan": 8.69,
+    "ceilingBreachYuan": 1.9461,
+    "firstStageOverCeiling": "sql_generation (CNY 8.9832)",
+    "ceilingCompliance": "BREACHED under corrected accounting: guard v1 read only metrics.total_llm_cost and did not see the preliminary SQL tokens, so the run passed the ceiling between sql_generation and sql_selection. A corrected guard exits 3 at sql_generation."
+  },
+  "accountingDefect": {
+    "upstream": "runner/run_few_shot_preparation.py apply_result stores preliminary_result.token_usage only in few_shot_preparation_metadata and never adds it to data_item.total_llm_cost",
+    "probeV1": "eval/bird/deepeye-probe.ts itemTokens read only pipeline_artifacts.metrics.total_llm_cost",
+    "fix": "itemTokens now adds hiddenPreliminaryTokens(record); sumSnapshotTokens adds them into totals for every snapshot from few_shot_preparation onward; guard output carries hiddenPreliminaryPrompt/Completion",
+    "probeV2Sha256": "e1e07a66d2338a84ba0bb24013a344d376f9fae4fc24f739eb17ea7d92d69816",
+    "testSha256": "c4bbff8bc31f94c6511809a4ad7ce2f8122efefb13c3fc4d5bc96503b71ba601",
+    "tests": 22,
+    "probeCoverage": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 97.41
+    }
+  },
+  "methodAudit": {
+    "goldLeakage": "none found: upstream reads gold_sql only in schema_linking._eval_schema_linking_recall (post-hoc recall metrics); no prompt, retriever, checker or selector reads it",
+    "dataSubset": "official BIRD dev zip narrowed to the 25 pre-registered question_ids by eval/bird/deepeye-probe.ts subset; upstream source unmodified apart from lexical-embedding.patch",
+    "allStagesCompleted": "value_retrieval, few_shot_preparation, schema_linking, sql_generation, sql_revision, sql_selection all produced 25/25 items; 25/25 final_selected_sql present; 12 candidates per item in generation/revision"
+  },
+  "verdict": {
+    "ruleOutcome": "captured 14/25 >= 14 passes the registered Gate 1 threshold",
+    "compliance": "the run is not a clean preregistered pass because the CNY 8.69 ceiling was crossed (CNY 10.6361) before the guard bug was found; recorded as an exploratory reading",
+    "nextStep": "no 150-question expansion dispatched; expansion needs a separate pre-registration with ceiling approval and the corrected fail-closed guard; owner decision required before any further paid call"
+  },
+  "changedFiles": {
+    "nl2charts": [
+      "eval/bird/deepeye-probe.ts",
+      "test/bird-deepeye-probe.test.ts",
+      "eval/coverage-ledger.json",
+      "docs/benchmarks.md"
+    ],
+    "nl2charts-docs": [
+      "readings/424/gate1-result-424.json",
+      "产品白皮书.md",
+      "审计报告.md",
+      "技术设计方案.md",
+      "进度追踪报告.md",
+      "项目推进计划.md"
+    ]
+  }
+}
