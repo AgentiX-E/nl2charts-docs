@@ -1,0 +1,98 @@
+{
+  "round": 424,
+  "kind": "deepeye-gate1-execution-amendment",
+  "writtenBeforeDispatch": true,
+  "spentYuanSoFar": 0,
+  "modelCallsSoFar": 0,
+  "databaseCallsSoFar": 0,
+  "preregisteredRound": 423,
+  "upstream": {
+    "repository": "HKUSTDial/DeepEye-SQL",
+    "commit": "252ab45a7adf9f88fb93d1ff27ca019d20f0449a",
+    "license": "MIT",
+    "patch": "eval/bird/deepeye-upstream/lexical-embedding.patch",
+    "patchSha256": "9829780d07432dd3c06c9231ef34091e2cb5a89f997e05ae7624246b04bf5826",
+    "configTemplate": "eval/bird/deepeye-upstream/config-bird-dev.toml",
+    "configSha256": "2666c8c9982204900c62dd9b2b85530719d6cafc63b7f518ad326e6d2ca2f095",
+    "probeModule": "eval/bird/deepeye-probe.ts",
+    "probeSha256": "f3d731bd910ffd27caed1e2744bf302882d914c6c5ce4a555c435aa3ac7e0e0c",
+    "workflow": ".github/workflows/bird-deepeye.yml",
+    "workflowSha256": "2d6fdb8638d88664b6c58bf38d1ccc3328e0f6d6645a73c14e0579de1cafbd9d"
+  },
+  "gate0FollowUp": {
+    "valueIndex": {
+      "population": "every distinct non-numeric, non-UUID text value of length <= 100 characters, per text column, across the 11 BIRD dev databases (the set make_vector_db indexes when it runs over the dev split)",
+      "textColumnsIndexed": 293,
+      "indexedValues": 1076019,
+      "largestColumnValues": 160581,
+      "distinctTextValuesAllLengths": 2666050,
+      "textColumnsAllLengths": 329,
+      "distinctTextValuesAtMost100Chars": 1957796,
+      "conclusion": "Indexing 1,076,019 values needs a local GPU encoder (upstream config sets cuda:0); a hosted CPU runner cannot load Qwen3-Embedding-0.6B at usable speed and an API embedding of that table is neither free nor reliably available (the Zhipu embedding key has been rate-limited). The probe therefore replaces the encoder with a deterministic lexical embedding (D1)."
+    },
+    "trainMasking": {
+      "examples": 6601,
+      "maskUserPromptTemplateChars": 2055,
+      "avgPromptChars": 2362.8,
+      "approxPromptTokensTotal": 3899290,
+      "projectedYuanUncached": {
+        "output80Tokens": 12.02,
+        "output120Tokens": 14.14,
+        "output150Tokens": 15.72
+      },
+      "projectedYuanWith600TokenCachedPrefix": {
+        "output80Tokens": 4.26,
+        "output120Tokens": 6.37,
+        "output150Tokens": 7.96
+      },
+      "decision": "The uncached projection (CNY 12.02-15.72) exceeds the CNY 8.69 ceiling and the cached-prefix projection depends on provider cache hits that are not guaranteed; LLM masking is skipped with --skip_mask_llm for both the train index and target preparation (D2)."
+    },
+    "localDryRun": {
+      "where": "sandbox copy, zero model calls",
+      "preprocess25": "25 items, 3s",
+      "valueIndex": "11/11 databases built, 1.1 GB local_index, 77s wall clock on 4 vCPU",
+      "fewShotIndex": "6,601 examples, 21 MB, 5.5s wall clock",
+      "countsMatchPrereg": true
+    }
+  },
+  "amendment": {
+    "ceilingYuan": 8.69,
+    "passRule": "captured >= 14/25; <= 13/25 stops",
+    "slice": "unchanged: the 25 question ids pre-registered in round 423",
+    "execution": "GitHub workflow bird-deepeye.yml: pinned upstream commit, patch applied, official dev.json narrowed to the 25 ids (data file only), config rendered with DEEPSEEK_API_KEY at dispatch time (never committed), live stages run with a snapshot bill guard after every stage",
+    "deviations": [
+      {
+        "id": "D1",
+        "what": "embedding substitute: deterministic 256-dim hashed bag-of-words (blake2b token hashes, L2 normalised) replaces Qwen3-Embedding-0.6B for value index, few-shot index and query embeddings",
+        "why": "no GPU on the hosted runner; value index holds 1,076,019 values; an API embedding is not budgeted and the Zhipu endpoint has been rate-limited",
+        "effect": "retrieval becomes token-overlap cosine rather than dense semantic similarity; weakens value and few-shot retrieval and biases the probe toward failing"
+      },
+      {
+        "id": "D2",
+        "what": "--skip_mask_llm for the train index (6,601 examples) and target preparation",
+        "why": "LLM masking projected CNY 12.02-15.72 uncached, above the ceiling",
+        "effect": "raw question/SQL vectors instead of LLM-masked abstract keys"
+      },
+      {
+        "id": "D3",
+        "what": "LLM config: deepseek-chat for both profiles, temperature 0.6/0.7 as template, n_call_strategy=split with max_request_n=1, max_tokens=4096, extra_body={}",
+        "why": "DeepSeek endpoint compatibility; split keeps the per-question sample budget identical while sending one request per sample",
+        "effect": "provider-specific tokenisation and truncation behaviour differs from Qwen3.6-27B"
+      },
+      {
+        "id": "D4",
+        "what": "run.parallelism 16 -> 4",
+        "why": "bounds peak memory while the value index is built locally",
+        "effect": "throughput only; worker count does not change sampling decisions"
+      },
+      {
+        "id": "D5",
+        "what": "uv.lock wheel URLs rewritten to files.pythonhosted.org and installed with uv sync --frozen",
+        "why": "the locked PyPI mirror answers 403 for pillow and chromadb",
+        "effect": "infrastructure only; versions and hashes unchanged"
+      }
+    ],
+    "whatThisIsNot": "Not a replication of DeepEye's 74.48%: the upstream pipeline runs on deepseek-chat with lexical retrieval. A pass is evidence that the DeepEye stage architecture plus DeepSeek captures DeepEye-only wins; a stop is an upper-bound kill for this configuration and prompts a separate pre-registration before any retry."
+  },
+  "status": "amended-before-dispatch"
+}
