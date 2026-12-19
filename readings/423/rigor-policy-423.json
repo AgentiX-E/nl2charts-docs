@@ -1,0 +1,35 @@
+{
+  "round": 423,
+  "kind": "scientific-rigor-policy",
+  "spentYuan": 0,
+  "modelCalls": 0,
+  "databaseCalls": 0,
+  "goldVerifier": {
+    "admissible": "diagnostic-only oracle upper bound computed offline on frozen candidate pools; never executes inside inference, never changes the reported system output, and is always labelled oracle ceiling rather than accuracy",
+    "inadmissible": "reading the gold answer at inference to select or repair candidates; this is test-time label leakage and cannot be a SOTA claim regardless of how the result is labelled",
+    "currentCeilings": {
+      "text2cypher": "post-clause oracle over 3 samples 2057/2348 = 87.61% vs 2078 needed (88.50), 21 net wins short",
+      "text2sql": "12-sample perfect-selector pool ceiling on Mini-Dev 496 is 71.33% below board dev 78.49",
+      "text2sparql": "gold result-set filtering on dev is label leakage and test split is unpublished"
+    }
+  },
+  "semanticVerifier": {
+    "admissible": "gold-free selector fixed and pre-registered before the run; reads only question, schema, candidate statements and execution results; identical across arms; paired exact test on a fixed split; reports conversion of pool ceiling and cost per case; any tuning uses a separate held-out fold",
+    "inadmissible": "using any gold answer or gold result set in the prompt, loop or feature; tuning thresholds or prompts on the evaluation split; post-hoc selection of the subset where the verifier agrees",
+    "existingEvidence": {
+      "text2cypherMajorityOf3": 84.24,
+      "text2cypherSelectorRange": "92-95% of pool ceiling",
+      "text2sqlLlmCardSelector": -5.65,
+      "conclusion": "no existing gold-free selector closes the gap; a new one must be registered and tested as a new arm"
+    }
+  },
+  "protocolChange": {
+    "admissible": "a pre-registered alternate protocol with fixed denominator, split, metric and rationale declared before outcomes; both baseline and candidate evaluated under the same protocol; reported as a separately named protocol with an explicit not-comparable flag; a different official benchmark is admissible under its own official split and metric",
+    "inadmissible": "post-hoc subsetting or denominator changes; choosing the metric after seeing results; mixing dev and test; cross-backbone comparison presented as a SOTA claim; calling an alternate protocol or subset SOTA without re-running the leaderboard entries under that protocol",
+    "examplesLoggedAsDiagnosticOnly": {
+      "spider4sparqlReadPercent": "67.02 vs 66.63",
+      "birdGoldReturnsRowsSubset": "68.92% on 872 questions",
+      "schemaforge": "64.18 on 994 questions over 20 graphs, 4.18 calls/question, no released code"
+    }
+  }
+}

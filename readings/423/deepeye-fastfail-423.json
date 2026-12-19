@@ -1,0 +1,134 @@
+{
+  "round": 423,
+  "kind": "deepeye-fastfail-preregistration",
+  "spentYuan": 0,
+  "modelCalls": 0,
+  "databaseCalls": 0,
+  "gate0": {
+    "status": "complete",
+    "upstream": {
+      "repository": "HKUSTDial/DeepEye-SQL",
+      "commit": "252ab45a7adf9f88fb93d1ff27ca019d20f0449a",
+      "license": "MIT",
+      "configTemplate": "config/template/Qwen3.6-27B/config-bird-dev.toml",
+      "backboneReported": "Qwen3.6-27B",
+      "documentedDevEx": 74.48,
+      "releasedPredictionsLocalScore": "1141/1532"
+    },
+    "callStructure": {
+      "fewShotPreliminaryDc": 4,
+      "fewShotPreliminarySkeleton": 4,
+      "schemaLinkingDirect": 4,
+      "schemaLinkingReversed": 4,
+      "sqlGenerationDc": 4,
+      "sqlGenerationSkeleton": 4,
+      "sqlGenerationIcl": 4,
+      "sqlRevisionChecker": 5,
+      "sqlSelectionEvaluator": 5,
+      "nominalSamplingBudgetSumPerQuestion": 38,
+      "reportedAverageTokensPerQuery": {
+        "prompt": 23210,
+        "completion": 23160
+      },
+      "note": "Sampling budgets are per-question maxima; conditional checkers and selection may spend fewer. Value retrieval and few-shot masking use additional embedding/LLM calls outside these budgets."
+    },
+    "dependencies": {
+      "llmEndpoint": "OpenAI-compatible chat completions; replaceable with deepseek-chat base https://api.deepseek.com/v1",
+      "embeddingEndpoint": "OpenAI-compatible embeddings with Qwen3-Embedding-0.6B (required for value retrieval and few-shot index)",
+      "embeddingDeviation": "DeepSeek has no embedding endpoint; a faithful probe needs a declared substitute (local Qwen3-Embedding-0.6B on CPU or ZHIPU embedding-3), recorded as a deviation rather than silently swapped.",
+      "trainIndex": "Dynamic few-shot retrieval indexes BIRD train (bird23-train-filtered) and builds local Chroma/value indexes; no train labels are read at inference."
+    }
+  },
+  "gate1": {
+    "status": "pre-registered-not-dispatched",
+    "question": "On deepseek-chat, does a faithful DeepEye pipeline port capture DeepEye-only wins?",
+    "slice": {
+      "population": "DeepEye-only questions against the frozen macsql-prompt artifact (ours wrong, DeepEye right)",
+      "populationCount": 197,
+      "sampleCount": 25,
+      "stratification": "Proportional by db_id with largest-remainder allocation; within each db ordered by sha256('r423-deepeye-fastfail:'+question_id)",
+      "perDbPopulation": {
+        "california_schools": 18,
+        "card_games": 21,
+        "codebase_community": 13,
+        "debit_card_specializing": 16,
+        "european_football_2": 9,
+        "financial": 16,
+        "formula_1": 33,
+        "student_club": 15,
+        "superhero": 13,
+        "thrombosis_prediction": 34,
+        "toxicology": 9
+      },
+      "perDbAllocation": {
+        "california_schools": 2,
+        "card_games": 3,
+        "codebase_community": 2,
+        "debit_card_specializing": 2,
+        "european_football_2": 1,
+        "financial": 2,
+        "formula_1": 4,
+        "student_club": 2,
+        "superhero": 2,
+        "thrombosis_prediction": 4,
+        "toxicology": 1
+      },
+      "questionIds": [
+        "4",
+        "57",
+        "98",
+        "131",
+        "214",
+        "411",
+        "451",
+        "517",
+        "610",
+        "711",
+        "736",
+        "766",
+        "860",
+        "948",
+        "957",
+        "1017",
+        "1042",
+        "1235",
+        "1276",
+        "1296",
+        "1298",
+        "1376",
+        "1407",
+        "1512",
+        "1526"
+      ],
+      "baselineOnSlice": {
+        "ours": 0,
+        "deepEye": 25
+      }
+    },
+    "cost": {
+      "perCaseYuan": 0.2317,
+      "cases": 25,
+      "projectedYuan": 5.7925,
+      "safetyMultiple": 1.5,
+      "ceilingYuan": 8.69,
+      "budgetLineYuan": 10,
+      "withinBudgetWithoutException": true,
+      "basis": "DeepEye Table 11 per-query averages (23,210 prompt + 23,160 completion) at deepseek-chat 2/8/0.04 per million tokens, no cache credit"
+    },
+    "decisionRule": {
+      "passAtLeast": 14,
+      "stopAtMost": 13,
+      "rationale": "To reach 74.48% from the frozen 997/1,532 the port must capture 144/197=73.1% of DeepEye-only wins if no loss. With true capture 73%, P(pass)=98.0%; with true capture 24%, P(pass)=0.06%.",
+      "binomialPValues": {
+        "passGivenTrue073": 0.9801,
+        "passGivenTrue024": 0.0006
+      }
+    },
+    "hardStops": [
+      "Abort before dispatch if projected or ceiling changes above the recorded figures",
+      "Abort the run if cumulative provider spend reaches the ceiling",
+      "No expansion beyond 25 questions without a separate pre-registration and ceiling approval"
+    ],
+    "statusDetail": "Pre-registered. Dispatch is blocked on the faithful upstream executor (Python environment, embedding substitute, BIRD train few-shot index) not yet wired into this repository's workflow; no paid call was made this round."
+  }
+}
