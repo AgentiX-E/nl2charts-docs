@@ -1,0 +1,115 @@
+{
+ "round": 434,
+ "kind": "microglia-host-semantic-feedback-p1",
+ "scope": "Host-side semantic feedback path (recallForReason + oracle verifier + host-owned repair) and P1 confirmatory live dispatch on the 512-question semantic-failure stratum",
+ "implementation": {
+  "harness": "eval/bird/microglia-live.ts (--slice semantic)",
+  "bridgeFixture": "test/fixtures/microglia/bridge.ts (recallForReason)",
+  "tests": [
+   "test/bird-microglia-live.test.ts (30 tests)",
+   "test/fixtures/microglia/connector.test.ts (13 tests)"
+  ],
+  "moduleCoverage": {
+   "statements": 99.77,
+   "branches": 98.82,
+   "functions": 97.91,
+   "lines": 99.77
+  },
+  "slice": "SEMANTIC_FAILURE_IDS (512 frozen macsql-prompt semantic failures: values 437, column-count 75, run 49462063252)",
+  "protocol": "Both arms get the same oracle verdict, the same verifier sentence and one host-owned repair turn; only the memory arm appends the recalled pack after the sentence. Recall is keyed by the host reason (values / column-count) through recallForReason, and --distill-every 16 lets the 17-trace activation happen inside the stratum.",
+  "workflow": ".github/workflows/microglia-live.yml (slice=semantic, default ceiling 5.40, distill-every 16)",
+  "noProductCoupling": "No product package changed; product side keeps generic hooks and the connector stays in the host fixture/eval."
+ },
+ "p1": {
+  "target": "confirmatory semantic-feedback paired dispatch (host-side extension)",
+  "run": "50559985521",
+  "head": "1e5d2a2",
+  "durationSeconds": 390,
+  "total": 512,
+  "excluded": 0,
+  "ceilingYuan": 5.4,
+  "arms": {
+   "control": {
+    "correct": 95,
+    "total": 512,
+    "calls": 990,
+    "promptTokens": 3778133,
+    "completionTokens": 201587,
+    "cachedTokens": 3585055,
+    "repairs": 478,
+    "packs": 0
+   },
+   "memory": {
+    "correct": 95,
+    "total": 512,
+    "calls": 990,
+    "promptTokens": 3815834,
+    "completionTokens": 183158,
+    "cachedTokens": 3614489,
+    "repairs": 478,
+    "packs": 430
+   }
+  },
+  "paired": {
+   "onlyControl": 27,
+   "onlyMemory": 27,
+   "netWins": 0,
+   "deltaPp": 0,
+   "p": 1
+  },
+  "bar": {
+   "netWins": 20,
+   "alpha": 0.05,
+   "reached": false
+  },
+  "semanticFirstFailures": {
+   "values": 406,
+   "column-count": 72
+  },
+  "firstPassBoth": 25,
+  "repairBothPass": 43,
+  "repairMemoryOnly": 27,
+  "repairControlOnly": 27,
+  "bothFail": 390,
+  "packsDelivered": 430,
+  "memoryPassedAmongPack": 54,
+  "billYuan": 4.15478776,
+  "verdict": "confirmatory bar not reached (netWins 0 < 20, p = 1.0); recalled packs changed individual outcomes symmetrically without changing the count; accuracyLift remains unproven; default parameters unchanged"
+ },
+ "chart": "charts/r434_text2sql_accuracy_cost.png (adds P0 train-warmed pair and P1 annotation to the BIRD dev accuracy-cost comparison)",
+ "gates": {
+  "typecheck": "clean",
+  "fullUnitSuite": {
+   "files": 491,
+   "passed": 12833,
+   "skipped": 38,
+   "failed": 0,
+   "statements": 99.51,
+   "branches": 97.82,
+   "functions": 99.72,
+   "lines": 99.51
+  },
+  "evalCoverage": {
+   "filesAtOrAbove95": 283,
+   "totalFiles": 283,
+   "lines": 99.72,
+   "statements": 99.72,
+   "functions": 99.97,
+   "branches": 98.81
+  },
+  "workflows": 27,
+  "secrets": "1264 tracked files, 0 findings",
+  "ci": "run 50559981113 (head 1e5d2a2) success; Pages 50559981176 success; microglia-live 50559985521 success",
+  "docsPoc": "recorded with round 434 docs commit"
+ },
+ "cost": {
+  "round434PaidYuan": 4.15478776,
+  "priorRounds": {
+   "p2": 0.1619596,
+   "p3": 7.21031048,
+   "p0": 32.07944024
+  },
+  "llmJudgeCalls": 0
+ },
+ "remaining": "Only npm publish remains (owner token/confirmation); no open PR; issues #1/#2 are the intentional bench readback channel; paid arms stay closed pending a fresh preregistration"
+}
