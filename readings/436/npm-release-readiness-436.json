@@ -1,0 +1,93 @@
+{
+ "round": 436,
+ "kind": "npm-release-readiness-oidc-preparation",
+ "costYuan": 0,
+ "published": false,
+ "placeholders": {
+  "createdOn": "2026-12-20",
+  "newToday": [
+   "@agentix-e/nl2charts-cli",
+   "@agentix-e/nl2charts-openui"
+  ],
+  "alreadyPresent": [
+   "@agentix-e/nl2charts-spec",
+   "@agentix-e/nl2charts-core",
+   "@agentix-e/nl2charts-ai",
+   "@agentix-e/nl2charts-node",
+   "@agentix-e/nl2charts-chart",
+   "@agentix-e/nl2charts-studio",
+   "@agentix-e/nl2charts-mcp",
+   "@agentix-e/nl2charts-devkit"
+  ],
+  "state": "all ten packages exist on registry.npmjs.org at 0.0.0 (latest=0.0.0); npm also keeps its automatic 0.0.0-stage first-publish placeholder; target release version 1.0.0",
+  "method": "setup-npm-trusted-publish@2.3.1 placeholder publish with NPM_TOKEN passed through the environment only; token never written to any tracked file"
+ },
+ "workflowAudit": {
+  "file": ".github/workflows/release.yml",
+  "defects": [
+   "quality job did not link the pinned pre-release microglia sibling clone (ci.yml does) — the connector tests load ../microglia, so a tag release would fail on a fresh runner while CI stayed green",
+   "quality job did not install pandas, but gate:all runs eval/nvbench2/metadata.py --self-test which imports pandas (confirmed by dry run 50598842203 failure); pinned pandas==2.2.3",
+   "top-level permissions granted id-token: write to quality and verify-tarballs jobs; narrowed to the publish-npm job only",
+   "publish summary enumerated nine package directories and omitted cli; now derived from packages/*",
+   "no post-publish check that the registry resolves all ten packages; added a 36x10s propagation loop over packages/*",
+   "dry run packed the private root workspace as nl2charts-0.0.0.tgz; scoped to ./packages/* and now asserts exactly ten tarballs, README/LICENSE/package.json, shared version, repository url and no workspace: range",
+   "expected version read from root package.json (0.0.0) instead of the shared package version (1.0.0); shared version now derived from packages/*",
+   "no tag guard; a tag that does not equal v<shared version> is refused on tag runs",
+   "guide 58 lacked the Allowed actions requirement (new trusted publishers after 2026-09-03 default to npm stage publish only) and the two-day configuration expiry"
+  ],
+  "tests": "test/npm-publish.test.ts 6 -> 10 tests (workflow readiness block: microglia link parity and pandas, id-token scope, summary/verification derived from packages/*, dry-run guard tokens); test/docs-sync.test.ts and test/doc-inventory.test.ts green",
+  "gates": {
+   "typecheck": "clean",
+   "npmPublish": "10 packages ready, 11 rules passed; self-test 11 rules both branches",
+   "workflows": "27 workflows ok; 24/24 self-checks",
+   "docInventory": "10 packages, every inventory document agrees",
+   "unitTests": "test/npm-publish.test.ts 10 passed"
+  },
+  "commits": [
+   "4ada3af -> f6793a8",
+   "dbe3c7d -> dbe3c7d",
+   "90741c2 -> 90741c2"
+  ]
+ },
+ "dryRun": {
+  "failed": {
+   "run": 50598842203,
+   "head": "f6793a8",
+   "job": "quality gates",
+   "cause": "ModuleNotFoundError: No module named 'pandas' in gate:all (nvbench2 metadata self-test)"
+  },
+  "success": {
+   "run": 50599383912,
+   "head": "dbe3c7d",
+   "jobs": {
+    "quality gates": "success",
+    "verify tarballs (dry run)": "success",
+    "publish to npm (OIDC)": "skipped (dry_run)"
+   },
+   "verifyOutput": "verified 10 tarballs (README, LICENSE, shared version, repository, no workspace ranges)"
+  }
+ },
+ "oidcSetupRequired": {
+  "perPackage": [
+   "@agentix-e/nl2charts-spec",
+   "@agentix-e/nl2charts-core",
+   "@agentix-e/nl2charts-ai",
+   "@agentix-e/nl2charts-node",
+   "@agentix-e/nl2charts-chart",
+   "@agentix-e/nl2charts-studio",
+   "@agentix-e/nl2charts-mcp",
+   "@agentix-e/nl2charts-devkit",
+   "@agentix-e/nl2charts-cli",
+   "@agentix-e/nl2charts-openui"
+  ],
+  "fields": {
+   "organization": "AgentiX-E",
+   "repository": "nl2charts",
+   "workflowFilename": "release.yml",
+   "environment": "(empty)",
+   "allowedActions": "enable npm publish (defaults to npm stage publish only for configs created after 2026-09-03)"
+  },
+  "expiry": "new trusted publisher config must complete its first successful publish within 2 days or it expires and must be recreated"
+ },
+ "next": "wait for owner to configure OIDC trusted publishers, then trigger release (tag v1.0.0 or dispatch release.yml with dry_run=false)"
+}
