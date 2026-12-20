@@ -1,0 +1,104 @@
+{
+ "round": 437,
+ "kind": "npm-1.0.0-release",
+ "published": true,
+ "tag": "v1.0.0",
+ "tagTargetSha": "90741c21a38bd61382910dbd8adfe718d70e348c",
+ "releaseRun": {
+  "id": 50613080083,
+  "event": "push",
+  "tag": "v1.0.0",
+  "status": "completed",
+  "conclusion": "success",
+  "duration": "11m23s",
+  "jobs": {
+   "quality gates": "success",
+   "publish to npm (OIDC)": "success",
+   "verify tarballs (dry run)": "skipped"
+  }
+ },
+ "packages": [
+  {
+   "name": "@agentix-e/nl2charts-spec",
+   "version": "1.0.0",
+   "latest": "1.0.0",
+   "provenance": true
+  },
+  {
+   "name": "@agentix-e/nl2charts-core",
+   "version": "1.0.0",
+   "latest": "1.0.0",
+   "provenance": true
+  },
+  {
+   "name": "@agentix-e/nl2charts-ai",
+   "version": "1.0.0",
+   "latest": "1.0.0",
+   "provenance": true
+  },
+  {
+   "name": "@agentix-e/nl2charts-node",
+   "version": "1.0.0",
+   "latest": "1.0.0",
+   "provenance": true
+  },
+  {
+   "name": "@agentix-e/nl2charts-chart",
+   "version": "1.0.0",
+   "latest": "1.0.0",
+   "provenance": true
+  },
+  {
+   "name": "@agentix-e/nl2charts-studio",
+   "version": "1.0.0",
+   "latest": "1.0.0",
+   "provenance": true
+  },
+  {
+   "name": "@agentix-e/nl2charts-mcp",
+   "version": "1.0.0",
+   "latest": "1.0.0",
+   "provenance": true
+  },
+  {
+   "name": "@agentix-e/nl2charts-devkit",
+   "version": "1.0.0",
+   "latest": "1.0.0",
+   "provenance": true
+  },
+  {
+   "name": "@agentix-e/nl2charts-cli",
+   "version": "1.0.0",
+   "latest": "1.0.0",
+   "provenance": true
+  },
+  {
+   "name": "@agentix-e/nl2charts-openui",
+   "version": "1.0.0",
+   "latest": "1.0.0",
+   "provenance": true
+  }
+ ],
+ "registryVerification": "all 10 packages resolve at 1.0.0 (36x10s loop ended on attempt 13)",
+ "docsSync": {
+  "repo": "AgentiX-E/nl2charts",
+  "commit": "8d97d33 -> aaec279",
+  "changes": [
+   "README.md published-state sentence",
+   "docs/USAGE.md published statement",
+   "docs/guide/02-installation.md added From npm section",
+   "docs/guide/54-npm-publication-readiness.md published banner",
+   "docs/guide/58-oidc-release.md recorded v1.0.0 release",
+   "test/docs-sync.test.ts new published-state test (6 tests total)"
+  ]
+ },
+ "gates": {
+  "typecheck": "clean",
+  "docsSync": "6 passed",
+  "docInventory": "10 packages",
+  "commands": "349 commands in 98 docs",
+  "secrets": "1265 tracked files, 0 findings"
+ },
+ "costYuan": 0,
+ "remaining": "No remaining engineering steps; future versions repeat tag release."
+}
