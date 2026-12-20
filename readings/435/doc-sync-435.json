@@ -1,0 +1,30 @@
+{
+ "round": 435,
+ "kind": "external-doc-sync-audit",
+ "findings": [
+  "docs/USAGE.md required Node.js >=22 while package.json engines.node is >=20.19 and README/guide 02 said 20.19+",
+  "docs/USAGE.md said the ten packages are published with public access while npm publication is still pending",
+  "docs/USAGE.md had no server/CLI entry point; now documents npx @agentix-e/nl2charts-cli mcp --db and links guides 75/77/78",
+  "docs/guide/02-installation.md quoted a stale pnpm verify receipt (9 packages, 896 symbols, 11,000+ tests) vs actual 10 packages, 1036 symbols across 9 packages",
+  "unscoped subpath spellings (nl2charts-node/...) in USAGE, installation guide and node README",
+  "packages/ai/README.md omitted /graph, packages/node/README.md omitted /cache, packages/spec/README.md omitted /present",
+  "round 434 P1 edits to docs/benchmarks.md and docs/guide/78-microglia-connector.md were uncommitted in the external repo"
+ ],
+ "fixes": "USAGE/guide 02/package READMEs corrected; new test/docs-sync.test.ts (5 tests) gates subpath completeness, Node floor, verify receipt, server entry point and scoped subpath syntax",
+ "commit": "03f3746 -> remote ba8d68a",
+ "gates": {
+  "typecheck": "clean",
+  "docsSyncTests": 5,
+  "docTests": "46 passed | 2 skipped",
+  "checkCommands": "348 commands in 98 documents",
+  "docInventory": "10 packages",
+  "config": "17 levers, 9 mutations refused",
+  "knowledge": "4 pages, 22 marks, 15 rules, 15 codes",
+  "secrets": "1264 tracked files, 0 findings",
+  "npmPublish": "10 packages, 11 rules passed",
+  "ci": "50596107935 success",
+  "pages": "50596107861 success"
+ },
+ "costYuan": 0,
+ "remaining": "Only npm publish remains (owner token/confirmation)."
+}
