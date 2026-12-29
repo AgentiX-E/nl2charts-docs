@@ -1,0 +1,215 @@
+{
+  "generatedAt": "2026-12-29T15:45:11.529Z",
+  "dataset": "neocatalystlabs semlayer fan_trap-style suite (8 questions, 6 expressible)",
+  "model": "fan_trap",
+  "provider": "http",
+  "expressible": 6,
+  "arms": [
+    {
+      "arm": "schema",
+      "total": 8,
+      "passed": 4,
+      "accuracy": 0.5,
+      "promptTokens": 897,
+      "completionTokens": 316,
+      "cases": [
+        {
+          "id": "total_revenue",
+          "tier": "simple",
+          "passed": true,
+          "sql": "SELECT SUM(amount) AS total_revenue FROM payments"
+        },
+        {
+          "id": "revenue_by_region",
+          "tier": "simple",
+          "passed": true,
+          "sql": "SELECT c.region, SUM(p.amount) AS total_revenue\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN payments p ON o.order_id = p.order_id\nGROUP BY c.region"
+        },
+        {
+          "id": "revenue_with_payments_and_shipments",
+          "tier": "fan_out",
+          "passed": true,
+          "sql": "SELECT SUM(o.order_total) AS total_revenue\nFROM orders o\nWHERE EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id)\n  AND EXISTS (SELECT 1 FROM shipments s WHERE s.order_id = o.order_id)"
+        },
+        {
+          "id": "average_order_value",
+          "tier": "simple",
+          "passed": true,
+          "sql": "SELECT AVG(order_total) AS average_order_value FROM orders"
+        },
+        {
+          "id": "orders_per_month",
+          "tier": "simple",
+          "passed": false,
+          "sql": "SELECT strftime(order_date, '%Y-%m') AS month, COUNT(*) AS order_count\nFROM orders\nGROUP BY month\nORDER BY month"
+        },
+        {
+          "id": "payment_share_by_method",
+          "tier": "unexpressible",
+          "passed": false,
+          "sql": "SELECT method, SUM(amount) / (SELECT SUM(amount) FROM payments) AS share\nFROM payments\nGROUP BY method"
+        },
+        {
+          "id": "payment_reconciliation",
+          "tier": "unexpressible",
+          "passed": false,
+          "sql": "SELECT COUNT(DISTINCT o.order_id) AS num_orders\nFROM orders o\nJOIN payments p ON p.order_id = o.order_id\nGROUP BY o.order_id, o.order_total\nHAVING ABS(SUM(p.amount) - o.order_total) > 0.01"
+        },
+        {
+          "id": "revenue_per_customer_payments_joined_to_shipments",
+          "tier": "refusal",
+          "passed": false,
+          "sql": "SELECT c.customer_id, SUM(p.amount) AS revenue\nFROM customers c\nJOIN orders o ON o.customer_id = c.customer_id\nJOIN payments p ON p.order_id = o.order_id\nJOIN shipments s ON s.order_id = o.order_id\nGROUP BY c.customer_id"
+        }
+      ]
+    },
+    {
+      "arm": "guide",
+      "total": 8,
+      "passed": 7,
+      "accuracy": 0.875,
+      "promptTokens": 4537,
+      "completionTokens": 364,
+      "cases": [
+        {
+          "id": "total_revenue",
+          "tier": "simple",
+          "passed": true,
+          "sql": "SELECT SUM(order_total) AS total_revenue FROM orders"
+        },
+        {
+          "id": "revenue_by_region",
+          "tier": "simple",
+          "passed": true,
+          "sql": "SELECT c.region, SUM(o.order_total) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nGROUP BY c.region"
+        },
+        {
+          "id": "revenue_with_payments_and_shipments",
+          "tier": "fan_out",
+          "passed": true,
+          "sql": "SELECT SUM(o.order_total) AS revenue_with_payments_and_shipments\nFROM orders o\nWHERE EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id)\n  AND EXISTS (SELECT 1 FROM shipments s WHERE s.order_id = o.order_id)"
+        },
+        {
+          "id": "average_order_value",
+          "tier": "simple",
+          "passed": true,
+          "sql": "SELECT avg(order_total) AS average_order_value FROM orders"
+        },
+        {
+          "id": "orders_per_month",
+          "tier": "simple",
+          "passed": true,
+          "sql": "SELECT date_trunc('month', orders.order_date) AS month, count(orders.order_id) AS order_count\nFROM orders\nGROUP BY date_trunc('month', orders.order_date)\nORDER BY month"
+        },
+        {
+          "id": "payment_share_by_method",
+          "tier": "unexpressible",
+          "passed": false,
+          "sql": "SELECT method, SUM(amount) AS total_payments, SUM(amount) / SUM(SUM(amount)) OVER () AS share\nFROM payments\nGROUP BY method\nORDER BY total_payments DESC"
+        },
+        {
+          "id": "payment_reconciliation",
+          "tier": "unexpressible",
+          "passed": true,
+          "sql": "SELECT COUNT(*) AS mismatched_orders\nFROM (\n    SELECT o.order_id\n    FROM orders o\n    JOIN payments p ON p.order_id = o.order_id\n    GROUP BY o.order_id, o.order_total\n    HAVING ABS(SUM(p.amount) - o.order_total) > 0.01\n) t"
+        },
+        {
+          "id": "revenue_per_customer_payments_joined_to_shipments",
+          "tier": "refusal",
+          "passed": true,
+          "sql": "SELECT c.customer_id, SUM(o.order_total) AS revenue_with_payments_and_shipments\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nWHERE EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id)\n  AND EXISTS (SELECT 1 FROM shipments s WHERE s.order_id = o.order_id)\nGROUP BY c.customer_id"
+        }
+      ]
+    },
+    {
+      "arm": "compiler",
+      "total": 8,
+      "passed": 6,
+      "accuracy": 0.75,
+      "promptTokens": 4897,
+      "completionTokens": 143,
+      "cases": [
+        {
+          "id": "total_revenue",
+          "tier": "simple",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"order_total\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", sum(\"order_total\") AS \"total_revenue\" FROM \"n1\" GROUP BY \"order_id\"),\n\"n3\" AS (SELECT sum(\"total_revenue\") AS \"total_revenue\" FROM \"n2\")\nSELECT \"total_revenue\" FROM \"n3\""
+        },
+        {
+          "id": "revenue_by_region",
+          "tier": "simple",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"order_total\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"order_total\") AS \"total_revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"name\" AS \"customers__name\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__name\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"customers__region\" AS \"region\", sum(\"total_revenue\") AS \"total_revenue\" FROM \"n4\" GROUP BY \"customers__region\")\nSELECT \"region\", \"total_revenue\" FROM \"n5\""
+        },
+        {
+          "id": "revenue_with_payments_and_shipments",
+          "tier": "fan_out",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"order_total\" FROM \"orders\" WHERE EXISTS (SELECT 1 FROM \"payments\" WHERE \"payments\".\"order_id\" = \"orders\".\"order_id\" AND \"payments\".\"order_id\" IS NOT NULL) AND EXISTS (SELECT 1 FROM \"shipments\" WHERE \"shipments\".\"order_id\" = \"orders\".\"order_id\" AND \"shipments\".\"order_id\" IS NOT NULL)),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", sum(\"order_total\") AS \"revenue_with_payments_and_shipments\" FROM \"n1\" GROUP BY \"order_id\"),\n\"n3\" AS (SELECT sum(\"revenue_with_payments_and_shipments\") AS \"revenue_with_payments_and_shipments\" FROM \"n2\")\nSELECT \"revenue_with_payments_and_shipments\" FROM \"n3\""
+        },
+        {
+          "id": "average_order_value",
+          "tier": "simple",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"order_total\" FROM \"orders\"),\n\"n2\" AS (SELECT avg(\"order_total\") AS \"average_order_value\" FROM \"n1\")\nSELECT \"average_order_value\" FROM \"n2\""
+        },
+        {
+          "id": "orders_per_month",
+          "tier": "simple",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"order_total\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", count(\"order_id\") AS \"order_count\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"order_count\") AS \"order_count\" FROM \"n2\" GROUP BY \"month\")\nSELECT \"month\", \"order_count\" FROM \"n3\""
+        },
+        {
+          "id": "payment_share_by_method",
+          "tier": "unexpressible",
+          "passed": false,
+          "error": "Nl2ChartsError: unknown dimension \"payments.method\""
+        },
+        {
+          "id": "payment_reconciliation",
+          "tier": "unexpressible",
+          "passed": false,
+          "error": "reply is not a metric query"
+        },
+        {
+          "id": "revenue_per_customer_payments_joined_to_shipments",
+          "tier": "refusal",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"order_total\" FROM \"orders\" WHERE EXISTS (SELECT 1 FROM \"payments\" WHERE \"payments\".\"order_id\" = \"orders\".\"order_id\" AND \"payments\".\"order_id\" IS NOT NULL) AND EXISTS (SELECT 1 FROM \"shipments\" WHERE \"shipments\".\"order_id\" = \"orders\".\"order_id\" AND \"shipments\".\"order_id\" IS NOT NULL)),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"order_total\") AS \"revenue_with_payments_and_shipments\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customer_id\", sum(\"revenue_with_payments_and_shipments\") AS \"revenue_with_payments_and_shipments\" FROM \"n2\" GROUP BY \"customer_id\")\nSELECT \"customer_id\", \"revenue_with_payments_and_shipments\" FROM \"n3\""
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "first": "schema",
+      "second": "guide",
+      "onlyFirst": 0,
+      "onlySecond": 3,
+      "both": 4,
+      "neither": 1,
+      "delta": 0.375,
+      "p": 0.25000000000000006
+    },
+    {
+      "first": "schema",
+      "second": "compiler",
+      "onlyFirst": 0,
+      "onlySecond": 2,
+      "both": 4,
+      "neither": 2,
+      "delta": 0.25,
+      "p": 0.5
+    },
+    {
+      "first": "guide",
+      "second": "compiler",
+      "onlyFirst": 1,
+      "onlySecond": 0,
+      "both": 6,
+      "neither": 1,
+      "delta": -0.125,
+      "p": 1
+    }
+  ]
+}
