@@ -1,0 +1,268 @@
+{
+  "generatedAt": "2026-12-29T14:36:14.658Z",
+  "dataset": "dbt-labs ACME Insurance (11 questions)",
+  "model": "acme_insurance",
+  "provider": "http",
+  "arms": [
+    {
+      "arm": "schema",
+      "total": 11,
+      "passed": 8,
+      "accuracy": 0.7272727272727273,
+      "promptTokens": 11288,
+      "completionTokens": 651,
+      "cases": [
+        {
+          "id": "policies_per_policy_holder",
+          "tier": "dbt",
+          "passed": false,
+          "sql": "SELECT party_identifier AS policy_holder_id, COUNT(DISTINCT agreement_identifier) AS policy_count\nFROM agreement_party_role\nGROUP BY party_identifier"
+        },
+        {
+          "id": "total_policies",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT COUNT(*) FROM policy"
+        },
+        {
+          "id": "total_claims",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT COUNT(*) AS claim_count FROM claim"
+        },
+        {
+          "id": "claims_by_policy_number",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT p.policy_number, COUNT(DISTINCT c.claim_identifier) AS claim_count\nFROM policy p\nJOIN policy_coverage_detail pcd ON pcd.policy_identifier = p.policy_identifier\nJOIN claim_coverage cc ON cc.policy_coverage_detail_identifier = pcd.policy_coverage_detail_identifier\nJOIN claim c ON c.claim_identifier = cc.claim_identifier\nGROUP BY p.policy_number"
+        },
+        {
+          "id": "policies_per_agent",
+          "tier": "dbt",
+          "passed": false,
+          "sql": "SELECT COUNT(DISTINCT apr.agreement_identifier) AS policy_count\nFROM agreement_party_role apr\nJOIN party_role pr ON apr.party_role_code = pr.party_role_code\nWHERE LOWER(pr.party_role_name) LIKE '%agent%'"
+        },
+        {
+          "id": "premiums_by_policy_number_for_holder",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT p.policy_number, SUM(pa.policy_amount) AS total_premium_paid\nFROM policy p\nJOIN policy_amount pa ON p.policy_identifier = pa.policy_identifier\nJOIN premium pr ON pa.policy_amount_identifier = pr.policy_amount_identifier\nGROUP BY p.policy_number"
+        },
+        {
+          "id": "average_policy_size",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT CAST(SUM(pa.policy_amount) AS DOUBLE) / COUNT(DISTINCT pa.policy_identifier) AS average_policy_size\nFROM policy_amount pa\nJOIN premium p ON pa.policy_amount_identifier = p.policy_amount_identifier"
+        },
+        {
+          "id": "premiums_by_policy_holder",
+          "tier": "dbt",
+          "passed": false,
+          "sql": "SELECT SUM(pa.policy_amount) AS total_premiums_paid\nFROM policy_amount pa\nJOIN premium p ON pa.policy_amount_identifier = p.policy_amount_identifier"
+        },
+        {
+          "id": "total_loss_by_claim",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT c.company_claim_number, SUM(ca.claim_amount) AS total_loss_amount\nFROM claim c\nJOIN claim_amount ca ON c.claim_identifier = ca.claim_identifier\nWHERE ca.claim_amount_identifier IN (\n    SELECT claim_amount_identifier FROM loss_payment\n    UNION\n    SELECT claim_amount_identifier FROM loss_reserve\n)\nGROUP BY c.company_claim_number"
+        },
+        {
+          "id": "average_time_to_settle",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT\n    p.policy_number,\n    AVG(date_diff('day', c.claim_open_date, c.claim_close_date)) AS avg_days_to_settle\nFROM claim c\nJOIN claim_coverage cc ON c.claim_identifier = cc.claim_identifier\nJOIN policy_coverage_detail pcd ON cc.policy_coverage_detail_identifier = pcd.policy_coverage_detail_identifier\nJOIN policy p ON pcd.policy_identifier = p.policy_identifier\nWHERE c.claim_open_date IS NOT NULL\n  AND c.claim_close_date IS NOT NULL\nGROUP BY p.policy_number"
+        },
+        {
+          "id": "premiums_by_policy_number",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT p.policy_number, SUM(pa.policy_amount) AS total_premium\nFROM policy p\nJOIN policy_amount pa ON p.policy_identifier = pa.policy_identifier\nJOIN premium pr ON pa.policy_amount_identifier = pr.policy_amount_identifier\nGROUP BY p.policy_number"
+        }
+      ]
+    },
+    {
+      "arm": "guide",
+      "total": 11,
+      "passed": 9,
+      "accuracy": 0.8181818181818182,
+      "promptTokens": 31275,
+      "completionTokens": 822,
+      "cases": [
+        {
+          "id": "policies_per_policy_holder",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT agreement_party_role.party_identifier AS party_identifier, COUNT(*) AS policies\nFROM policy\nJOIN agreement_party_role ON agreement_party_role.agreement_identifier = policy.policy_identifier\nWHERE agreement_party_role.party_role_code = 'PH'\nGROUP BY agreement_party_role.party_identifier\nORDER BY agreement_party_role.party_identifier"
+        },
+        {
+          "id": "total_policies",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT COUNT(*) AS policies FROM policy"
+        },
+        {
+          "id": "total_claims",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT COUNT(*) AS claims FROM claim"
+        },
+        {
+          "id": "claims_by_policy_number",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT policy.policy_number, COUNT(*) AS claims\nFROM claim\nJOIN claim_coverage ON claim.claim_identifier = claim_coverage.claim_identifier\nJOIN policy_coverage_detail ON claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier\nJOIN policy ON policy_coverage_detail.policy_identifier = policy.policy_identifier\nGROUP BY policy.policy_number\nORDER BY claims DESC"
+        },
+        {
+          "id": "policies_per_agent",
+          "tier": "dbt",
+          "passed": false,
+          "sql": "SELECT COUNT(DISTINCT policy.policy_identifier) AS policies\nFROM policy\nJOIN agreement_party_role\n  ON agreement_party_role.agreement_identifier = policy.policy_identifier\nWHERE agreement_party_role.party_role_code = 'AG'"
+        },
+        {
+          "id": "premiums_by_policy_number_for_holder",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT p.policy_number, SUM(pa.policy_amount) AS premiums\nFROM policy p\nJOIN policy_amount pa ON pa.policy_identifier = p.policy_identifier\nJOIN premium pr ON pr.policy_amount_identifier = pa.policy_amount_identifier\nJOIN agreement_party_role apr ON apr.agreement_identifier = p.policy_identifier\nWHERE apr.party_role_code = 'PH'\nGROUP BY p.policy_number"
+        },
+        {
+          "id": "average_policy_size",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT SUM(pa.policy_amount) FILTER (WHERE pr.policy_amount_identifier IS NOT NULL) / COUNT(DISTINCT p.policy_number) AS average_policy_size\nFROM policy p\nLEFT JOIN policy_amount pa ON pa.policy_identifier = p.policy_identifier\nLEFT JOIN premium pr ON pr.policy_amount_identifier = pa.policy_amount_identifier"
+        },
+        {
+          "id": "premiums_by_policy_holder",
+          "tier": "dbt",
+          "passed": false,
+          "sql": "SELECT SUM(pa.policy_amount) AS premiums\nFROM policy_amount pa\nJOIN premium pr ON pa.policy_amount_identifier = pr.policy_amount_identifier\nJOIN agreement_party_role apr ON apr.agreement_identifier = pa.policy_identifier\nWHERE apr.party_role_code = 'PH'"
+        },
+        {
+          "id": "total_loss_by_claim",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT\n  c.company_claim_number AS claim_number,\n  SUM(CASE WHEN lp.claim_amount_identifier IS NOT NULL THEN ca.claim_amount ELSE 0 END)\n  + SUM(CASE WHEN lr.claim_amount_identifier IS NOT NULL THEN ca.claim_amount ELSE 0 END) AS total_loss_amount\nFROM claim c\nJOIN claim_amount ca ON ca.claim_identifier = c.claim_identifier\nLEFT JOIN loss_payment lp ON lp.claim_amount_identifier = ca.claim_amount_identifier\nLEFT JOIN loss_reserve lr ON lr.claim_amount_identifier = ca.claim_amount_identifier\nGROUP BY c.company_claim_number"
+        },
+        {
+          "id": "average_time_to_settle",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT\n  policy.policy_number,\n  AVG(date_diff('day', claim.claim_open_date, claim.claim_close_date)) AS average_time_to_settle_days\nFROM claim\nJOIN claim_coverage ON claim.claim_identifier = claim_coverage.claim_identifier\nJOIN policy_coverage_detail ON claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier\nJOIN policy ON policy_coverage_detail.policy_identifier = policy.policy_identifier\nGROUP BY policy.policy_number"
+        },
+        {
+          "id": "premiums_by_policy_number",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "SELECT policy.policy_number, SUM(policy_amount.policy_amount) AS premiums\nFROM policy_amount\nJOIN premium ON policy_amount.policy_amount_identifier = premium.policy_amount_identifier\nJOIN policy ON policy_amount.policy_identifier = policy.policy_identifier\nGROUP BY policy.policy_number\nORDER BY policy.policy_number"
+        }
+      ]
+    },
+    {
+      "arm": "compiler",
+      "total": 11,
+      "passed": 10,
+      "accuracy": 0.9090909090909091,
+      "promptTokens": 21837,
+      "completionTokens": 190,
+      "cases": [
+        {
+          "id": "policies_per_policy_holder",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"policy_identifier\", \"effective_date\", \"expiration_date\", \"policy_number\", \"status_code\", \"geographic_location_identifier\" FROM \"policy\"),\n\"n2\" AS (SELECT \"policy_identifier\" AS \"policy_identifier\", count(*) AS \"policies\" FROM \"n1\" GROUP BY \"policy_identifier\"),\n\"n3\" AS (SELECT \"agreement_identifier\" AS \"agreement_party_role__agreement_identifier\", \"party_identifier\" AS \"agreement_party_role__party_identifier\", \"party_role_code\" AS \"agreement_party_role__party_role_code\", \"effective_date\" AS \"agreement_party_role__effective_date\", \"expiration_date\" AS \"agreement_party_role__expiration_date\" FROM \"agreement_party_role\" WHERE \"party_role_code\" = 'PH'),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"agreement_party_role__agreement_identifier\", \"n3\".\"agreement_party_role__party_identifier\", \"n3\".\"agreement_party_role__party_role_code\", \"n3\".\"agreement_party_role__effective_date\", \"n3\".\"agreement_party_role__expiration_date\" FROM \"n2\" INNER JOIN \"n3\" ON \"n2\".\"policy_identifier\" = \"n3\".\"agreement_party_role__agreement_identifier\"),\n\"n5\" AS (SELECT \"agreement_party_role__party_identifier\" AS \"party_identifier\", sum(\"policies\") AS \"policies\" FROM \"n4\" GROUP BY \"agreement_party_role__party_identifier\")\nSELECT \"party_identifier\", \"policies\" FROM \"n5\""
+        },
+        {
+          "id": "total_policies",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"policy_identifier\", \"effective_date\", \"expiration_date\", \"policy_number\", \"status_code\", \"geographic_location_identifier\" FROM \"policy\"),\n\"n2\" AS (SELECT \"policy_identifier\" AS \"policy_identifier\", count(*) AS \"policies\" FROM \"n1\" GROUP BY \"policy_identifier\"),\n\"n3\" AS (SELECT sum(\"policies\") AS \"policies\" FROM \"n2\")\nSELECT \"policies\" FROM \"n3\""
+        },
+        {
+          "id": "total_claims",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"claim_identifier\", \"catastrophe_identifier\", \"claim_description\", \"claims_made_date\", \"company_claim_number\", \"company_subclaim_number\", \"insurable_object_identifier\", \"occurrence_identifier\", \"entry_into_claims_made_program_date\", \"claim_open_date\", \"claim_close_date\", \"claim_reopen_date\", \"claim_status_code\", \"claim_reported_date\" FROM \"claim\"),\n\"n2\" AS (SELECT \"claim_identifier\" AS \"claim_identifier\", count(*) AS \"claims\" FROM \"n1\" GROUP BY \"claim_identifier\"),\n\"n3\" AS (SELECT sum(\"claims\") AS \"claims\" FROM \"n2\")\nSELECT \"claims\" FROM \"n3\""
+        },
+        {
+          "id": "claims_by_policy_number",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"claim_identifier\", \"catastrophe_identifier\", \"claim_description\", \"claims_made_date\", \"company_claim_number\", \"company_subclaim_number\", \"insurable_object_identifier\", \"occurrence_identifier\", \"entry_into_claims_made_program_date\", \"claim_open_date\", \"claim_close_date\", \"claim_reopen_date\", \"claim_status_code\", \"claim_reported_date\" FROM \"claim\"),\n\"n2\" AS (SELECT \"claim_identifier\" AS \"claim_identifier\", count(*) AS \"claims\" FROM \"n1\" GROUP BY \"claim_identifier\"),\n\"n3\" AS (SELECT \"claim_identifier\" AS \"claim_coverage__claim_identifier\", \"effective_date\" AS \"claim_coverage__effective_date\", \"policy_coverage_detail_identifier\" AS \"claim_coverage__policy_coverage_detail_identifier\" FROM \"claim_coverage\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"claim_coverage__claim_identifier\", \"n3\".\"claim_coverage__effective_date\", \"n3\".\"claim_coverage__policy_coverage_detail_identifier\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"claim_identifier\" = \"n3\".\"claim_coverage__claim_identifier\"),\n\"n5\" AS (SELECT \"effective_date\" AS \"policy_coverage_detail__effective_date\", \"policy_coverage_detail_identifier\" AS \"policy_coverage_detail__policy_coverage_detail_identifier\", \"coverage_identifier\" AS \"policy_coverage_detail__coverage_identifier\", \"insurable_object_identifier\" AS \"policy_coverage_detail__insurable_object_identifier\", \"policy_identifier\" AS \"policy_coverage_detail__policy_identifier\", \"coverage_part_code\" AS \"policy_coverage_detail__coverage_part_code\", \"coverage_description\" AS \"policy_coverage_detail__coverage_description\", \"expiration_date\" AS \"policy_coverage_detail__expiration_date\", \"coverage_inclusion_exclusion_code\" AS \"policy_coverage_detail__coverage_inclusion_exclusion_code\" FROM \"policy_coverage_detail\"),\n\"n6\" AS (SELECT \"n4\".*, \"n5\".\"policy_coverage_detail__effective_date\", \"n5\".\"policy_coverage_detail__policy_coverage_detail_identifier\", \"n5\".\"policy_coverage_detail__coverage_identifier\", \"n5\".\"policy_coverage_detail__insurable_object_identifier\", \"n5\".\"policy_coverage_detail__policy_identifier\", \"n5\".\"policy_coverage_detail__coverage_part_code\", \"n5\".\"policy_coverage_detail__coverage_description\", \"n5\".\"policy_coverage_detail__expiration_date\", \"n5\".\"policy_coverage_detail__coverage_inclusion_exclusion_code\" FROM \"n4\" LEFT JOIN \"n5\" ON \"n4\".\"claim_coverage__policy_coverage_detail_identifier\" = \"n5\".\"policy_coverage_detail__policy_coverage_detail_identifier\"),\n\"n7\" AS (SELECT \"policy_identifier\" AS \"policy__policy_identifier\", \"effective_date\" AS \"policy__effective_date\", \"expiration_date\" AS \"policy__expiration_date\", \"policy_number\" AS \"policy__policy_number\", \"status_code\" AS \"policy__status_code\", \"geographic_location_identifier\" AS \"policy__geographic_location_identifier\" FROM \"policy\"),\n\"n8\" AS (SELECT \"n6\".*, \"n7\".\"policy__policy_identifier\", \"n7\".\"policy__effective_date\", \"n7\".\"policy__expiration_date\", \"n7\".\"policy__policy_number\", \"n7\".\"policy__status_code\", \"n7\".\"policy__geographic_location_identifier\" FROM \"n6\" LEFT JOIN \"n7\" ON \"n6\".\"policy_coverage_detail__policy_identifier\" = \"n7\".\"policy__policy_identifier\"),\n\"n9\" AS (SELECT \"policy__policy_number\" AS \"policy_number\", sum(\"claims\") AS \"claims\" FROM \"n8\" GROUP BY \"policy__policy_number\")\nSELECT \"policy_number\", \"claims\" FROM \"n9\""
+        },
+        {
+          "id": "policies_per_agent",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"policy_identifier\", \"effective_date\", \"expiration_date\", \"policy_number\", \"status_code\", \"geographic_location_identifier\" FROM \"policy\"),\n\"n2\" AS (SELECT \"policy_identifier\" AS \"policy_identifier\", count(*) AS \"policies\" FROM \"n1\" GROUP BY \"policy_identifier\"),\n\"n3\" AS (SELECT \"agreement_identifier\" AS \"agreement_party_role__agreement_identifier\", \"party_identifier\" AS \"agreement_party_role__party_identifier\", \"party_role_code\" AS \"agreement_party_role__party_role_code\", \"effective_date\" AS \"agreement_party_role__effective_date\", \"expiration_date\" AS \"agreement_party_role__expiration_date\" FROM \"agreement_party_role\" WHERE \"party_role_code\" = 'AG'),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"agreement_party_role__agreement_identifier\", \"n3\".\"agreement_party_role__party_identifier\", \"n3\".\"agreement_party_role__party_role_code\", \"n3\".\"agreement_party_role__effective_date\", \"n3\".\"agreement_party_role__expiration_date\" FROM \"n2\" INNER JOIN \"n3\" ON \"n2\".\"policy_identifier\" = \"n3\".\"agreement_party_role__agreement_identifier\"),\n\"n5\" AS (SELECT \"agreement_party_role__party_identifier\" AS \"party_identifier\", sum(\"policies\") AS \"policies\" FROM \"n4\" GROUP BY \"agreement_party_role__party_identifier\")\nSELECT \"party_identifier\", \"policies\" FROM \"n5\""
+        },
+        {
+          "id": "premiums_by_policy_number_for_holder",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"policy_amount_identifier\", \"geographic_location_identifier\", \"policy_identifier\", \"effective_date\", \"amount_type_code\", \"earning_begin_date\", \"earning_end_date\", \"policy_coverage_detail_identifier\", \"policy_amount\", \"insurable_object_identifier\", \"insurance_type_code\" FROM \"policy_amount\"),\n\"n2\" AS (SELECT \"policy_amount_identifier\" AS \"premium__policy_amount_identifier\" FROM \"premium\" WHERE \"policy_amount_identifier\" IS NOT NULL),\n\"n3\" AS (SELECT \"n1\".*, \"n2\".\"premium__policy_amount_identifier\" FROM \"n1\" INNER JOIN \"n2\" ON \"n1\".\"policy_amount_identifier\" = \"n2\".\"premium__policy_amount_identifier\"),\n\"n4\" AS (SELECT \"policy_amount_identifier\" AS \"policy_amount_identifier\", \"policy_identifier\" AS \"policy_identifier\", sum(\"policy_amount\") AS \"premiums\" FROM \"n3\" GROUP BY \"policy_amount_identifier\", \"policy_identifier\"),\n\"n5\" AS (SELECT \"policy_identifier\" AS \"policy__policy_identifier\", \"effective_date\" AS \"policy__effective_date\", \"expiration_date\" AS \"policy__expiration_date\", \"policy_number\" AS \"policy__policy_number\", \"status_code\" AS \"policy__status_code\", \"geographic_location_identifier\" AS \"policy__geographic_location_identifier\" FROM \"policy\"),\n\"n6\" AS (SELECT \"n4\".*, \"n5\".\"policy__policy_identifier\", \"n5\".\"policy__effective_date\", \"n5\".\"policy__expiration_date\", \"n5\".\"policy__policy_number\", \"n5\".\"policy__status_code\", \"n5\".\"policy__geographic_location_identifier\" FROM \"n4\" LEFT JOIN \"n5\" ON \"n4\".\"policy_identifier\" = \"n5\".\"policy__policy_identifier\"),\n\"n7\" AS (SELECT \"agreement_identifier\" AS \"agreement_party_role__agreement_identifier\", \"party_identifier\" AS \"agreement_party_role__party_identifier\", \"party_role_code\" AS \"agreement_party_role__party_role_code\", \"effective_date\" AS \"agreement_party_role__effective_date\", \"expiration_date\" AS \"agreement_party_role__expiration_date\" FROM \"agreement_party_role\" WHERE \"party_role_code\" = 'PH'),\n\"n8\" AS (SELECT \"n6\".*, \"n7\".\"agreement_party_role__agreement_identifier\", \"n7\".\"agreement_party_role__party_identifier\", \"n7\".\"agreement_party_role__party_role_code\", \"n7\".\"agreement_party_role__effective_date\", \"n7\".\"agreement_party_role__expiration_date\" FROM \"n6\" INNER JOIN \"n7\" ON \"n6\".\"policy__policy_identifier\" = \"n7\".\"agreement_party_role__agreement_identifier\"),\n\"n9\" AS (SELECT \"policy__policy_number\" AS \"policy_number\", sum(\"premiums\") AS \"premiums\" FROM \"n8\" GROUP BY \"policy__policy_number\")\nSELECT \"policy_number\", \"premiums\" FROM \"n9\""
+        },
+        {
+          "id": "average_policy_size",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"policy_amount_identifier\", \"geographic_location_identifier\", \"policy_identifier\", \"effective_date\", \"amount_type_code\", \"earning_begin_date\", \"earning_end_date\", \"policy_coverage_detail_identifier\", \"policy_amount\", \"insurable_object_identifier\", \"insurance_type_code\" FROM \"policy_amount\"),\n\"n2\" AS (SELECT \"policy_amount_identifier\" AS \"premium__policy_amount_identifier\" FROM \"premium\" WHERE \"policy_amount_identifier\" IS NOT NULL),\n\"n3\" AS (SELECT \"n1\".*, \"n2\".\"premium__policy_amount_identifier\" FROM \"n1\" INNER JOIN \"n2\" ON \"n1\".\"policy_amount_identifier\" = \"n2\".\"premium__policy_amount_identifier\"),\n\"n4\" AS (SELECT \"policy_amount_identifier\" AS \"policy_amount_identifier\", sum(\"policy_amount\") AS \"average_policy_size__n\" FROM \"n3\" GROUP BY \"policy_amount_identifier\"),\n\"n5\" AS (SELECT sum(\"average_policy_size__n\") AS \"average_policy_size__n\" FROM \"n4\"),\n\"n7\" AS (SELECT \"policy_identifier\", \"effective_date\", \"expiration_date\", \"policy_number\", \"status_code\", \"geographic_location_identifier\" FROM \"policy\"),\n\"n8\" AS (SELECT \"policy_identifier\" AS \"policy_identifier\", count(distinct \"policy_number\") AS \"average_policy_size__d\" FROM \"n7\" GROUP BY \"policy_identifier\"),\n\"n9\" AS (SELECT sum(\"average_policy_size__d\") AS \"average_policy_size__d\" FROM \"n8\"),\n\"n11\" AS (SELECT \"n5\".*, \"n9\".\"average_policy_size__d\" FROM \"n5\" CROSS JOIN \"n9\"),\n\"n12\" AS (SELECT *, (\"average_policy_size__n\" / nullif(\"average_policy_size__d\", 0)) AS \"average_policy_size\" FROM \"n11\"),\n\"n14\" AS (SELECT \"average_policy_size\" AS \"average_policy_size\" FROM \"n12\")\nSELECT \"average_policy_size\" FROM \"n14\""
+        },
+        {
+          "id": "premiums_by_policy_holder",
+          "tier": "dbt",
+          "passed": false,
+          "sql": "WITH\n\"n1\" AS (SELECT \"policy_amount_identifier\", \"geographic_location_identifier\", \"policy_identifier\", \"effective_date\", \"amount_type_code\", \"earning_begin_date\", \"earning_end_date\", \"policy_coverage_detail_identifier\", \"policy_amount\", \"insurable_object_identifier\", \"insurance_type_code\" FROM \"policy_amount\"),\n\"n2\" AS (SELECT \"policy_amount_identifier\" AS \"premium__policy_amount_identifier\" FROM \"premium\" WHERE \"policy_amount_identifier\" IS NOT NULL),\n\"n3\" AS (SELECT \"n1\".*, \"n2\".\"premium__policy_amount_identifier\" FROM \"n1\" INNER JOIN \"n2\" ON \"n1\".\"policy_amount_identifier\" = \"n2\".\"premium__policy_amount_identifier\"),\n\"n4\" AS (SELECT \"policy_amount_identifier\" AS \"policy_amount_identifier\", \"policy_identifier\" AS \"policy_identifier\", sum(\"policy_amount\") AS \"premiums\" FROM \"n3\" GROUP BY \"policy_amount_identifier\", \"policy_identifier\"),\n\"n5\" AS (SELECT \"policy_identifier\" AS \"policy__policy_identifier\", \"effective_date\" AS \"policy__effective_date\", \"expiration_date\" AS \"policy__expiration_date\", \"policy_number\" AS \"policy__policy_number\", \"status_code\" AS \"policy__status_code\", \"geographic_location_identifier\" AS \"policy__geographic_location_identifier\" FROM \"policy\"),\n\"n6\" AS (SELECT \"n4\".*, \"n5\".\"policy__policy_identifier\", \"n5\".\"policy__effective_date\", \"n5\".\"policy__expiration_date\", \"n5\".\"policy__policy_number\", \"n5\".\"policy__status_code\", \"n5\".\"policy__geographic_location_identifier\" FROM \"n4\" LEFT JOIN \"n5\" ON \"n4\".\"policy_identifier\" = \"n5\".\"policy__policy_identifier\"),\n\"n7\" AS (SELECT \"agreement_identifier\" AS \"agreement_party_role__agreement_identifier\", \"party_identifier\" AS \"agreement_party_role__party_identifier\", \"party_role_code\" AS \"agreement_party_role__party_role_code\", \"effective_date\" AS \"agreement_party_role__effective_date\", \"expiration_date\" AS \"agreement_party_role__expiration_date\" FROM \"agreement_party_role\" WHERE \"party_role_code\" = 'PH'),\n\"n8\" AS (SELECT \"n6\".*, \"n7\".\"agreement_party_role__agreement_identifier\", \"n7\".\"agreement_party_role__party_identifier\", \"n7\".\"agreement_party_role__party_role_code\", \"n7\".\"agreement_party_role__effective_date\", \"n7\".\"agreement_party_role__expiration_date\" FROM \"n6\" INNER JOIN \"n7\" ON \"n6\".\"policy__policy_identifier\" = \"n7\".\"agreement_party_role__agreement_identifier\"),\n\"n9\" AS (SELECT sum(\"premiums\") AS \"premiums\" FROM \"n8\")\nSELECT \"premiums\" FROM \"n9\""
+        },
+        {
+          "id": "total_loss_by_claim",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"claim_amount_identifier\", \"claim_identifier\", \"claim_offer_identifier\", \"amount_type_code\", \"event_date\", \"claim_amount\", \"insurance_type_code\" FROM \"claim_amount\"),\n\"n2\" AS (SELECT \"claim_amount_identifier\" AS \"loss_payment__claim_amount_identifier\" FROM \"loss_payment\" WHERE \"claim_amount_identifier\" IS NOT NULL),\n\"n3\" AS (SELECT \"n1\".*, \"n2\".\"loss_payment__claim_amount_identifier\" FROM \"n1\" INNER JOIN \"n2\" ON \"n1\".\"claim_amount_identifier\" = \"n2\".\"loss_payment__claim_amount_identifier\"),\n\"n4\" AS (SELECT \"claim_amount_identifier\" AS \"claim_amount_identifier\", \"claim_identifier\" AS \"claim_identifier\", sum(\"claim_amount\") AS \"__c0\" FROM \"n3\" GROUP BY \"claim_amount_identifier\", \"claim_identifier\"),\n\"n5\" AS (SELECT \"claim_identifier\" AS \"claim__claim_identifier\", \"catastrophe_identifier\" AS \"claim__catastrophe_identifier\", \"claim_description\" AS \"claim__claim_description\", \"claims_made_date\" AS \"claim__claims_made_date\", \"company_claim_number\" AS \"claim__company_claim_number\", \"company_subclaim_number\" AS \"claim__company_subclaim_number\", \"insurable_object_identifier\" AS \"claim__insurable_object_identifier\", \"occurrence_identifier\" AS \"claim__occurrence_identifier\", \"entry_into_claims_made_program_date\" AS \"claim__entry_into_claims_made_program_date\", \"claim_open_date\" AS \"claim__claim_open_date\", \"claim_close_date\" AS \"claim__claim_close_date\", \"claim_reopen_date\" AS \"claim__claim_reopen_date\", \"claim_status_code\" AS \"claim__claim_status_code\", \"claim_reported_date\" AS \"claim__claim_reported_date\" FROM \"claim\"),\n\"n6\" AS (SELECT \"n4\".*, \"n5\".\"claim__claim_identifier\", \"n5\".\"claim__catastrophe_identifier\", \"n5\".\"claim__claim_description\", \"n5\".\"claim__claims_made_date\", \"n5\".\"claim__company_claim_number\", \"n5\".\"claim__company_subclaim_number\", \"n5\".\"claim__insurable_object_identifier\", \"n5\".\"claim__occurrence_identifier\", \"n5\".\"claim__entry_into_claims_made_program_date\", \"n5\".\"claim__claim_open_date\", \"n5\".\"claim__claim_close_date\", \"n5\".\"claim__claim_reopen_date\", \"n5\".\"claim__claim_status_code\", \"n5\".\"claim__claim_reported_date\" FROM \"n4\" LEFT JOIN \"n5\" ON \"n4\".\"claim_identifier\" = \"n5\".\"claim__claim_identifier\"),\n\"n7\" AS (SELECT \"claim__company_claim_number\" AS \"claim_number\", sum(\"__c0\") AS \"__c0\" FROM \"n6\" GROUP BY \"claim__company_claim_number\"),\n\"n10\" AS (SELECT \"claim_amount_identifier\" AS \"loss_reserve__claim_amount_identifier\" FROM \"loss_reserve\" WHERE \"claim_amount_identifier\" IS NOT NULL),\n\"n11\" AS (SELECT \"n1\".*, \"n10\".\"loss_reserve__claim_amount_identifier\" FROM \"n1\" INNER JOIN \"n10\" ON \"n1\".\"claim_amount_identifier\" = \"n10\".\"loss_reserve__claim_amount_identifier\"),\n\"n12\" AS (SELECT \"claim_amount_identifier\" AS \"claim_amount_identifier\", \"claim_identifier\" AS \"claim_identifier\", sum(\"claim_amount\") AS \"__c1\" FROM \"n11\" GROUP BY \"claim_amount_identifier\", \"claim_identifier\"),\n\"n14\" AS (SELECT \"n12\".*, \"n5\".\"claim__claim_identifier\", \"n5\".\"claim__catastrophe_identifier\", \"n5\".\"claim__claim_description\", \"n5\".\"claim__claims_made_date\", \"n5\".\"claim__company_claim_number\", \"n5\".\"claim__company_subclaim_number\", \"n5\".\"claim__insurable_object_identifier\", \"n5\".\"claim__occurrence_identifier\", \"n5\".\"claim__entry_into_claims_made_program_date\", \"n5\".\"claim__claim_open_date\", \"n5\".\"claim__claim_close_date\", \"n5\".\"claim__claim_reopen_date\", \"n5\".\"claim__claim_status_code\", \"n5\".\"claim__claim_reported_date\" FROM \"n12\" LEFT JOIN \"n5\" ON \"n12\".\"claim_identifier\" = \"n5\".\"claim__claim_identifier\"),\n\"n15\" AS (SELECT \"claim__company_claim_number\" AS \"claim_number\", sum(\"__c1\") AS \"__c1\" FROM \"n14\" GROUP BY \"claim__company_claim_number\"),\n\"n17\" AS (SELECT \"n7\".*, \"n15\".\"__c1\" FROM \"n7\" LEFT JOIN \"n15\" ON \"n7\".\"claim_number\" = \"n15\".\"claim_number\"),\n\"n18\" AS (SELECT *, (\"__c0\" + \"__c1\") AS \"total_loss_amount\" FROM \"n17\"),\n\"n20\" AS (SELECT \"claim_number\" AS \"claim_number\", \"total_loss_amount\" AS \"total_loss_amount\" FROM \"n18\")\nSELECT \"claim_number\", \"total_loss_amount\" FROM \"n20\""
+        },
+        {
+          "id": "average_time_to_settle",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"claim_identifier\", \"catastrophe_identifier\", \"claim_description\", \"claims_made_date\", \"company_claim_number\", \"company_subclaim_number\", \"insurable_object_identifier\", \"occurrence_identifier\", \"entry_into_claims_made_program_date\", \"claim_open_date\", \"claim_close_date\", \"claim_reopen_date\", \"claim_status_code\", \"claim_reported_date\" FROM \"claim\"),\n\"n2\" AS (SELECT \"claim_identifier\" AS \"claim_coverage__claim_identifier\", \"effective_date\" AS \"claim_coverage__effective_date\", \"policy_coverage_detail_identifier\" AS \"claim_coverage__policy_coverage_detail_identifier\" FROM \"claim_coverage\"),\n\"n3\" AS (SELECT \"n1\".*, \"n2\".\"claim_coverage__claim_identifier\", \"n2\".\"claim_coverage__effective_date\", \"n2\".\"claim_coverage__policy_coverage_detail_identifier\" FROM \"n1\" LEFT JOIN \"n2\" ON \"n1\".\"claim_identifier\" = \"n2\".\"claim_coverage__claim_identifier\"),\n\"n4\" AS (SELECT \"effective_date\" AS \"policy_coverage_detail__effective_date\", \"policy_coverage_detail_identifier\" AS \"policy_coverage_detail__policy_coverage_detail_identifier\", \"coverage_identifier\" AS \"policy_coverage_detail__coverage_identifier\", \"insurable_object_identifier\" AS \"policy_coverage_detail__insurable_object_identifier\", \"policy_identifier\" AS \"policy_coverage_detail__policy_identifier\", \"coverage_part_code\" AS \"policy_coverage_detail__coverage_part_code\", \"coverage_description\" AS \"policy_coverage_detail__coverage_description\", \"expiration_date\" AS \"policy_coverage_detail__expiration_date\", \"coverage_inclusion_exclusion_code\" AS \"policy_coverage_detail__coverage_inclusion_exclusion_code\" FROM \"policy_coverage_detail\"),\n\"n5\" AS (SELECT \"n3\".*, \"n4\".\"policy_coverage_detail__effective_date\", \"n4\".\"policy_coverage_detail__policy_coverage_detail_identifier\", \"n4\".\"policy_coverage_detail__coverage_identifier\", \"n4\".\"policy_coverage_detail__insurable_object_identifier\", \"n4\".\"policy_coverage_detail__policy_identifier\", \"n4\".\"policy_coverage_detail__coverage_part_code\", \"n4\".\"policy_coverage_detail__coverage_description\", \"n4\".\"policy_coverage_detail__expiration_date\", \"n4\".\"policy_coverage_detail__coverage_inclusion_exclusion_code\" FROM \"n3\" LEFT JOIN \"n4\" ON \"n3\".\"claim_coverage__policy_coverage_detail_identifier\" = \"n4\".\"policy_coverage_detail__policy_coverage_detail_identifier\"),\n\"n6\" AS (SELECT \"policy_identifier\" AS \"policy__policy_identifier\", \"effective_date\" AS \"policy__effective_date\", \"expiration_date\" AS \"policy__expiration_date\", \"policy_number\" AS \"policy__policy_number\", \"status_code\" AS \"policy__status_code\", \"geographic_location_identifier\" AS \"policy__geographic_location_identifier\" FROM \"policy\"),\n\"n7\" AS (SELECT \"n5\".*, \"n6\".\"policy__policy_identifier\", \"n6\".\"policy__effective_date\", \"n6\".\"policy__expiration_date\", \"n6\".\"policy__policy_number\", \"n6\".\"policy__status_code\", \"n6\".\"policy__geographic_location_identifier\" FROM \"n5\" LEFT JOIN \"n6\" ON \"n5\".\"policy_coverage_detail__policy_identifier\" = \"n6\".\"policy__policy_identifier\"),\n\"n8\" AS (SELECT \"policy__policy_number\" AS \"policy_number\", avg(date_diff('day', \"claim_open_date\", \"claim_close_date\")) AS \"average_time_to_settle_days\" FROM \"n7\" GROUP BY \"policy__policy_number\")\nSELECT \"policy_number\", \"average_time_to_settle_days\" FROM \"n8\""
+        },
+        {
+          "id": "premiums_by_policy_number",
+          "tier": "dbt",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"policy_amount_identifier\", \"geographic_location_identifier\", \"policy_identifier\", \"effective_date\", \"amount_type_code\", \"earning_begin_date\", \"earning_end_date\", \"policy_coverage_detail_identifier\", \"policy_amount\", \"insurable_object_identifier\", \"insurance_type_code\" FROM \"policy_amount\"),\n\"n2\" AS (SELECT \"policy_amount_identifier\" AS \"premium__policy_amount_identifier\" FROM \"premium\" WHERE \"policy_amount_identifier\" IS NOT NULL),\n\"n3\" AS (SELECT \"n1\".*, \"n2\".\"premium__policy_amount_identifier\" FROM \"n1\" INNER JOIN \"n2\" ON \"n1\".\"policy_amount_identifier\" = \"n2\".\"premium__policy_amount_identifier\"),\n\"n4\" AS (SELECT \"policy_amount_identifier\" AS \"policy_amount_identifier\", \"policy_identifier\" AS \"policy_identifier\", sum(\"policy_amount\") AS \"premiums\" FROM \"n3\" GROUP BY \"policy_amount_identifier\", \"policy_identifier\"),\n\"n5\" AS (SELECT \"policy_identifier\" AS \"policy__policy_identifier\", \"effective_date\" AS \"policy__effective_date\", \"expiration_date\" AS \"policy__expiration_date\", \"policy_number\" AS \"policy__policy_number\", \"status_code\" AS \"policy__status_code\", \"geographic_location_identifier\" AS \"policy__geographic_location_identifier\" FROM \"policy\"),\n\"n6\" AS (SELECT \"n4\".*, \"n5\".\"policy__policy_identifier\", \"n5\".\"policy__effective_date\", \"n5\".\"policy__expiration_date\", \"n5\".\"policy__policy_number\", \"n5\".\"policy__status_code\", \"n5\".\"policy__geographic_location_identifier\" FROM \"n4\" LEFT JOIN \"n5\" ON \"n4\".\"policy_identifier\" = \"n5\".\"policy__policy_identifier\"),\n\"n7\" AS (SELECT \"policy__policy_number\" AS \"policy_number\", sum(\"premiums\") AS \"premiums\" FROM \"n6\" GROUP BY \"policy__policy_number\")\nSELECT \"policy_number\", \"premiums\" FROM \"n7\""
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "first": "schema",
+      "second": "guide",
+      "onlyFirst": 0,
+      "onlySecond": 1,
+      "both": 8,
+      "neither": 2,
+      "delta": 0.09090909090909094,
+      "p": 1
+    },
+    {
+      "first": "schema",
+      "second": "compiler",
+      "onlyFirst": 0,
+      "onlySecond": 2,
+      "both": 8,
+      "neither": 1,
+      "delta": 0.18181818181818177,
+      "p": 0.5
+    },
+    {
+      "first": "guide",
+      "second": "compiler",
+      "onlyFirst": 0,
+      "onlySecond": 1,
+      "both": 9,
+      "neither": 1,
+      "delta": 0.09090909090909083,
+      "p": 1
+    }
+  ]
+}
