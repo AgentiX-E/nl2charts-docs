@@ -1,0 +1,1407 @@
+{
+  "generatedAt": "2026-12-29T17:11:19.344Z",
+  "dataset": "eval/fixtures/semantic.sql",
+  "model": "sales",
+  "provider": "http",
+  "arms": [
+    {
+      "arm": "schema",
+      "total": 45,
+      "passed": 9,
+      "accuracy": 0.2,
+      "promptTokens": 7292,
+      "completionTokens": 16282,
+      "byTier": {
+        "simple": {
+          "total": 4,
+          "passed": 2
+        },
+        "ratio": {
+          "total": 3,
+          "passed": 1
+        },
+        "derived": {
+          "total": 2,
+          "passed": 0
+        },
+        "join": {
+          "total": 3,
+          "passed": 0
+        },
+        "filter": {
+          "total": 1,
+          "passed": 1
+        },
+        "window": {
+          "total": 2,
+          "passed": 0
+        },
+        "complex": {
+          "total": 9,
+          "passed": 0
+        },
+        "temporal": {
+          "total": 4,
+          "passed": 0
+        },
+        "segment": {
+          "total": 4,
+          "passed": 2
+        },
+        "snapshot": {
+          "total": 4,
+          "passed": 3
+        },
+        "nested": {
+          "total": 4,
+          "passed": 0
+        },
+        "offset": {
+          "total": 3,
+          "passed": 0
+        },
+        "week": {
+          "total": 2,
+          "passed": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "total_revenue",
+          "tier": "simple",
+          "passed": true,
+          "sql": "SELECT SUM(amount) AS total_revenue\nFROM orders\nWHERE LOWER(status) = 'completed'"
+        },
+        {
+          "id": "order_count",
+          "tier": "simple",
+          "passed": true,
+          "sql": "SELECT COUNT(*) AS total_orders FROM orders"
+        },
+        {
+          "id": "revenue_by_region",
+          "tier": "simple",
+          "passed": false,
+          "sql": "SELECT region AS order_region, SUM(amount) AS revenue\nFROM orders\nGROUP BY region\nORDER BY revenue DESC"
+        },
+        {
+          "id": "aov_by_region",
+          "tier": "ratio",
+          "passed": false,
+          "sql": "SELECT region, AVG(amount) AS average_order_value\nFROM orders\nGROUP BY region"
+        },
+        {
+          "id": "net_revenue_by_channel",
+          "tier": "derived",
+          "passed": false,
+          "sql": "SELECT channel, SUM(amount - tax) AS net_revenue\nFROM orders\nGROUP BY channel"
+        },
+        {
+          "id": "revenue_and_orders_by_month",
+          "tier": "simple",
+          "passed": false,
+          "sql": "SELECT strftime(order_date, '%Y-%m') AS month,\n       SUM(amount) AS revenue,\n       COUNT(DISTINCT order_id) AS order_count\nFROM orders\nGROUP BY 1\nORDER BY 1"
+        },
+        {
+          "id": "revenue_by_segment",
+          "tier": "join",
+          "passed": false,
+          "sql": "SELECT c.segment AS customer_segment,\n       SUM(o.amount) AS revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nGROUP BY c.segment\nORDER BY revenue DESC"
+        },
+        {
+          "id": "revenue_by_customer_region",
+          "tier": "join",
+          "passed": false,
+          "sql": "SELECT c.region, SUM(o.amount) AS revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nGROUP BY c.region"
+        },
+        {
+          "id": "revenue_by_zone",
+          "tier": "join",
+          "passed": false,
+          "sql": "SELECT r.zone, SUM(o.amount) AS revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nJOIN regions r ON c.region = r.region_name\nGROUP BY r.zone\nORDER BY r.zone"
+        },
+        {
+          "id": "north_revenue_by_channel",
+          "tier": "filter",
+          "passed": true,
+          "sql": "SELECT channel, SUM(amount) AS revenue\nFROM orders\nWHERE region = 'north'\nGROUP BY channel"
+        },
+        {
+          "id": "paid_rate_by_region",
+          "tier": "ratio",
+          "passed": true,
+          "sql": "SELECT region,\n       COUNT(*) FILTER (WHERE status = 'completed') * 1.0 / COUNT(*) AS paid_rate\nFROM orders\nGROUP BY region"
+        },
+        {
+          "id": "ytd_revenue_by_month",
+          "tier": "window",
+          "passed": false,
+          "sql": "WITH monthly_revenue AS (\n    SELECT\n        date_trunc('month', order_date) AS month,\n        SUM(amount) AS revenue\n    FROM orders\n    WHERE order_date >= date_trunc('year', current_date)\n      AND order_date < date_trunc('year', current_date) + INTERVAL 1 YEAR\n    GROUP BY 1\n)\nSELECT\n    strftime(month, '%Y-%m') AS month,\n    SUM(revenue) OVER (ORDER BY month) AS ytd_revenue\nFROM monthly_revenue\nORDER BY month"
+        },
+        {
+          "id": "rolling_revenue_by_month",
+          "tier": "window",
+          "passed": false,
+          "sql": "WITH monthly AS (\n    SELECT DATE_TRUNC('month', order_date)::DATE AS month,\n           SUM(amount) AS revenue\n    FROM orders\n    GROUP BY 1\n)\nSELECT month,\n       SUM(revenue) OVER (\n           ORDER BY month\n           ROWS BETWEEN 2 PRECEDING AND CURRENT ROW\n       ) AS rolling_3_month_revenue\nFROM monthly\nORDER BY month"
+        },
+        {
+          "id": "aov_plus_tax_by_region",
+          "tier": "derived",
+          "passed": false,
+          "sql": "SELECT region, AVG(amount + tax) AS avg_order_value_plus_tax\nFROM orders\nGROUP BY region"
+        },
+        {
+          "id": "tax_share_by_region",
+          "tier": "ratio",
+          "passed": false,
+          "sql": "SELECT\n  region,\n  SUM(tax) / NULLIF(SUM(amount), 0) AS tax_share_of_revenue\nFROM orders\nGROUP BY region\nORDER BY region"
+        },
+        {
+          "id": "top_channels_by_net_revenue",
+          "tier": "complex",
+          "passed": false,
+          "sql": "SELECT channel, SUM(amount - tax) AS net_revenue\nFROM orders\nGROUP BY channel\nORDER BY net_revenue DESC\nLIMIT 2"
+        },
+        {
+          "id": "top_zone_by_revenue",
+          "tier": "complex",
+          "passed": false,
+          "sql": "SELECT r.zone, SUM(o.amount) AS revenue\nFROM orders o\nJOIN regions r ON o.region = r.region_name\nGROUP BY r.zone\nORDER BY revenue DESC\nLIMIT 1"
+        },
+        {
+          "id": "high_aov_segments",
+          "tier": "complex",
+          "passed": false,
+          "sql": "SELECT c.segment, AVG(o.amount) AS aov\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nGROUP BY c.segment\nHAVING AVG(o.amount) > 7\nORDER BY aov DESC"
+        },
+        {
+          "id": "top_regions_by_aov",
+          "tier": "complex",
+          "passed": false,
+          "sql": "SELECT region, AVG(amount) AS aov\nFROM orders\nGROUP BY region\nORDER BY aov DESC\nLIMIT 2"
+        },
+        {
+          "id": "rolling_revenue_latest_first",
+          "tier": "complex",
+          "passed": false,
+          "sql": "WITH monthly AS (\n    SELECT\n        date_trunc('month', order_date) AS month,\n        SUM(amount) AS revenue\n    FROM orders\n    GROUP BY 1\n)\nSELECT\n    month,\n    SUM(revenue) OVER (\n        ORDER BY month\n        ROWS BETWEEN 2 PRECEDING AND CURRENT ROW\n    ) AS rolling_3_month_revenue\nFROM monthly\nORDER BY month DESC"
+        },
+        {
+          "id": "quarterly_revenue",
+          "tier": "temporal",
+          "passed": false,
+          "sql": "SELECT date_trunc('quarter', order_date) AS quarter,\n       SUM(amount) AS revenue\nFROM orders\nGROUP BY 1\nORDER BY 1"
+        },
+        {
+          "id": "yearly_revenue",
+          "tier": "temporal",
+          "passed": false,
+          "sql": "SELECT EXTRACT(YEAR FROM order_date) AS year, SUM(amount) AS revenue\nFROM orders\nGROUP BY year\nORDER BY year"
+        },
+        {
+          "id": "quarterly_revenue_and_orders",
+          "tier": "temporal",
+          "passed": false,
+          "sql": "SELECT date_trunc('quarter', order_date) AS quarter,\n       SUM(amount) AS revenue,\n       COUNT(DISTINCT order_id) AS order_count\nFROM orders\nGROUP BY 1\nORDER BY 1"
+        },
+        {
+          "id": "quarterly_ytd_revenue",
+          "tier": "temporal",
+          "passed": false,
+          "sql": "WITH quarterly AS (\n    SELECT\n        year(order_date) AS year,\n        quarter(order_date) AS quarter,\n        SUM(amount) AS revenue\n    FROM orders\n    GROUP BY 1, 2\n)\nSELECT\n    year,\n    quarter,\n    SUM(revenue) OVER (\n        PARTITION BY year\n        ORDER BY quarter\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS ytd_revenue\nFROM quarterly\nORDER BY year, quarter"
+        },
+        {
+          "id": "web_revenue_by_region",
+          "tier": "segment",
+          "passed": true,
+          "sql": "SELECT region, SUM(amount) AS revenue\nFROM orders\nWHERE channel = 'web'\nGROUP BY region\nORDER BY region"
+        },
+        {
+          "id": "enterprise_revenue",
+          "tier": "segment",
+          "passed": false,
+          "sql": "SELECT SUM(o.amount) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nWHERE LOWER(c.segment) = 'enterprise'"
+        },
+        {
+          "id": "web_north_revenue_by_channel",
+          "tier": "segment",
+          "passed": true,
+          "sql": "SELECT channel, SUM(amount) AS revenue\nFROM orders\nWHERE lower(region) = 'north'\n  AND lower(channel) = 'web'\nGROUP BY channel"
+        },
+        {
+          "id": "enterprise_aov_by_region",
+          "tier": "segment",
+          "passed": false,
+          "sql": "SELECT o.region, AVG(o.amount) AS avg_order_value\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nWHERE c.segment = 'enterprise'\nGROUP BY o.region"
+        },
+        {
+          "id": "balance_by_month",
+          "tier": "snapshot",
+          "passed": false,
+          "sql": "SELECT date_trunc('month', snapshot_date) AS month,\n       SUM(balance) AS account_balance\nFROM balances\nGROUP BY 1\nORDER BY 1"
+        },
+        {
+          "id": "balance_by_region",
+          "tier": "snapshot",
+          "passed": true,
+          "sql": "WITH latest_account_balances AS (\n    SELECT\n        account_id,\n        region,\n        balance,\n        ROW_NUMBER() OVER (\n            PARTITION BY account_id\n            ORDER BY snapshot_date DESC\n        ) AS rn\n    FROM balances\n)\nSELECT\n    region,\n    SUM(balance) AS latest_balance\nFROM latest_account_balances\nWHERE rn = 1\nGROUP BY region\nORDER BY region"
+        },
+        {
+          "id": "balance_total",
+          "tier": "snapshot",
+          "passed": true,
+          "sql": "SELECT SUM(balance) AS latest_total_balance\nFROM balances\nWHERE snapshot_date = (SELECT MAX(snapshot_date) FROM balances)"
+        },
+        {
+          "id": "top_balance_region",
+          "tier": "snapshot",
+          "passed": true,
+          "sql": "WITH latest AS (\n    SELECT\n        account_id,\n        region,\n        balance,\n        ROW_NUMBER() OVER (\n            PARTITION BY account_id\n            ORDER BY snapshot_date DESC\n        ) AS rn\n    FROM balances\n)\nSELECT\n    region,\n    SUM(balance) AS balance\nFROM latest\nWHERE rn = 1\nGROUP BY region\nORDER BY balance DESC\nLIMIT 1"
+        },
+        {
+          "id": "net_revenue_by_month",
+          "tier": "nested",
+          "passed": false,
+          "sql": "SELECT date_trunc('month', order_date) AS month,\n       SUM(amount - tax) AS net_revenue\nFROM orders\nGROUP BY 1\nORDER BY 1"
+        },
+        {
+          "id": "quarterly_net_revenue",
+          "tier": "nested",
+          "passed": false,
+          "sql": "SELECT date_trunc('quarter', order_date) AS quarter,\n       SUM(amount - tax) AS net_revenue\nFROM orders\nGROUP BY 1\nORDER BY 1"
+        },
+        {
+          "id": "aov_plus_tax_top_segments",
+          "tier": "nested",
+          "passed": false,
+          "sql": "SELECT c.segment, AVG(o.amount + o.tax) AS aov_plus_tax\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nGROUP BY c.segment\nORDER BY aov_plus_tax DESC\nLIMIT 2"
+        },
+        {
+          "id": "revenue_by_zone_and_channel",
+          "tier": "nested",
+          "passed": false,
+          "sql": "SELECT r.zone AS customer_zone,\n       o.channel,\n       SUM(o.amount) AS revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nJOIN regions r ON c.region = r.region_name\nGROUP BY r.zone, o.channel\nORDER BY r.zone, o.channel"
+        },
+        {
+          "id": "top_segments_by_revenue",
+          "tier": "complex",
+          "passed": false,
+          "sql": "SELECT c.segment, SUM(o.amount) AS revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nGROUP BY c.segment\nORDER BY revenue DESC\nLIMIT 3"
+        },
+        {
+          "id": "high_net_revenue_regions",
+          "tier": "complex",
+          "passed": false,
+          "sql": "SELECT region, SUM(amount - tax) AS net_revenue\nFROM orders\nGROUP BY region\nHAVING SUM(amount - tax) > 80\nORDER BY net_revenue DESC"
+        },
+        {
+          "id": "top_channels_by_aov",
+          "tier": "complex",
+          "passed": false,
+          "sql": "SELECT channel, AVG(amount) AS aov\nFROM orders\nGROUP BY channel\nORDER BY aov DESC\nLIMIT 2"
+        },
+        {
+          "id": "web_top_zone_by_revenue",
+          "tier": "complex",
+          "passed": false,
+          "sql": "SELECT r.zone, SUM(o.amount) AS revenue\nFROM orders o\nJOIN regions r ON o.region = r.region_name\nWHERE o.channel = 'web'\nGROUP BY r.zone\nORDER BY revenue DESC\nLIMIT 1"
+        },
+        {
+          "id": "revenue_change_by_month",
+          "tier": "offset",
+          "passed": false,
+          "sql": "WITH monthly_revenue AS (\n    SELECT\n        date_trunc('month', order_date) AS month,\n        SUM(amount) AS revenue\n    FROM orders\n    GROUP BY 1\n)\nSELECT\n    month,\n    revenue - LAG(revenue) OVER (ORDER BY month) AS revenue_change\nFROM monthly_revenue\nORDER BY month"
+        },
+        {
+          "id": "revenue_growth_by_month",
+          "tier": "offset",
+          "passed": false,
+          "sql": "WITH monthly_revenue AS (\n    SELECT\n        date_trunc('month', order_date) AS month,\n        SUM(amount) AS revenue\n    FROM orders\n    GROUP BY 1\n)\nSELECT\n    month,\n    revenue,\n    (revenue - LAG(revenue) OVER (ORDER BY month))\n        / NULLIF(LAG(revenue) OVER (ORDER BY month), 0) AS mom_growth_rate\nFROM monthly_revenue\nORDER BY month"
+        },
+        {
+          "id": "revenue_growth_by_channel",
+          "tier": "offset",
+          "passed": false,
+          "sql": "WITH monthly AS (\n    SELECT\n        channel,\n        date_trunc('month', order_date) AS month,\n        SUM(amount) AS revenue\n    FROM orders\n    GROUP BY channel, date_trunc('month', order_date)\n),\nwith_previous AS (\n    SELECT\n        channel,\n        month,\n        revenue,\n        LAG(revenue) OVER (PARTITION BY channel ORDER BY month) AS previous_revenue\n    FROM monthly\n)\nSELECT\n    channel,\n    month,\n    revenue,\n    (revenue - previous_revenue) / NULLIF(previous_revenue, 0) AS mom_revenue_growth_rate\nFROM with_previous\nORDER BY channel, month"
+        },
+        {
+          "id": "revenue_by_week",
+          "tier": "week",
+          "passed": false,
+          "sql": "SELECT date_trunc('week', order_date) AS week, SUM(amount) AS revenue\nFROM orders\nGROUP BY 1\nORDER BY 1"
+        },
+        {
+          "id": "revenue_wow_by_week",
+          "tier": "week",
+          "passed": false,
+          "sql": "WITH weekly AS (\n    SELECT\n        date_trunc('week', order_date) AS week,\n        SUM(amount) AS revenue\n    FROM orders\n    GROUP BY 1\n)\nSELECT\n    week,\n    revenue,\n    LAG(revenue) OVER (ORDER BY week) AS previous_week_revenue,\n    (revenue - LAG(revenue) OVER (ORDER BY week))\n        / NULLIF(LAG(revenue) OVER (ORDER BY week), 0) AS week_over_week_growth_rate\nFROM weekly\nORDER BY week"
+        }
+      ]
+    },
+    {
+      "arm": "guide",
+      "total": 45,
+      "passed": 43,
+      "accuracy": 0.9555555555555556,
+      "promptTokens": 44552,
+      "completionTokens": 31724,
+      "byTier": {
+        "simple": {
+          "total": 4,
+          "passed": 4
+        },
+        "ratio": {
+          "total": 3,
+          "passed": 3
+        },
+        "derived": {
+          "total": 2,
+          "passed": 2
+        },
+        "join": {
+          "total": 3,
+          "passed": 3
+        },
+        "filter": {
+          "total": 1,
+          "passed": 1
+        },
+        "window": {
+          "total": 2,
+          "passed": 2
+        },
+        "complex": {
+          "total": 9,
+          "passed": 9
+        },
+        "temporal": {
+          "total": 4,
+          "passed": 4
+        },
+        "segment": {
+          "total": 4,
+          "passed": 4
+        },
+        "snapshot": {
+          "total": 4,
+          "passed": 2
+        },
+        "nested": {
+          "total": 4,
+          "passed": 4
+        },
+        "offset": {
+          "total": 3,
+          "passed": 3
+        },
+        "week": {
+          "total": 2,
+          "passed": 2
+        }
+      },
+      "cases": [
+        {
+          "id": "total_revenue",
+          "tier": "simple",
+          "passed": true,
+          "sql": "SELECT SUM(amount) FILTER (WHERE status = 'completed') AS revenue\nFROM orders"
+        },
+        {
+          "id": "order_count",
+          "tier": "simple",
+          "passed": true,
+          "sql": "SELECT COUNT(order_id) AS orders\nFROM orders"
+        },
+        {
+          "id": "revenue_by_region",
+          "tier": "simple",
+          "passed": true,
+          "sql": "SELECT region, SUM(amount) FILTER (WHERE status = 'completed') AS revenue\nFROM orders\nGROUP BY region\nORDER BY region"
+        },
+        {
+          "id": "aov_by_region",
+          "tier": "ratio",
+          "passed": true,
+          "sql": "SELECT\n  region,\n  SUM(amount) FILTER (WHERE status = 'completed') / COUNT(order_id) AS aov\nFROM orders\nGROUP BY region"
+        },
+        {
+          "id": "net_revenue_by_channel",
+          "tier": "derived",
+          "passed": true,
+          "sql": "SELECT\n  channel,\n  SUM(amount) FILTER (WHERE status = 'completed')\n    - SUM(tax) FILTER (WHERE status = 'completed') AS net_revenue\nFROM orders\nGROUP BY channel"
+        },
+        {
+          "id": "revenue_and_orders_by_month",
+          "tier": "simple",
+          "passed": true,
+          "sql": "SELECT\n  date_trunc('month', order_date) AS month,\n  sum(amount) FILTER (WHERE status = 'completed') AS revenue,\n  count(order_id) AS orders\nFROM orders\nGROUP BY 1\nORDER BY 1"
+        },
+        {
+          "id": "revenue_by_segment",
+          "tier": "join",
+          "passed": true,
+          "sql": "SELECT\n    customers.segment AS segment,\n    SUM(orders.amount) FILTER (WHERE orders.status = 'completed') AS revenue\nFROM orders\nJOIN customers\n    ON orders.customer_id = customers.customer_id\nGROUP BY customers.segment"
+        },
+        {
+          "id": "revenue_by_customer_region",
+          "tier": "join",
+          "passed": true,
+          "sql": "SELECT c.region AS customer_region,\n       SUM(o.amount) FILTER (WHERE o.status = 'completed') AS revenue\nFROM orders AS o\nJOIN customers AS c\n  ON o.customer_id = c.customer_id\nGROUP BY c.region\nORDER BY c.region"
+        },
+        {
+          "id": "revenue_by_zone",
+          "tier": "join",
+          "passed": true,
+          "sql": "SELECT\n  regions.zone AS zone,\n  SUM(orders.amount) FILTER (WHERE orders.status = 'completed') AS revenue\nFROM orders\nJOIN customers\n  ON orders.customer_id = customers.customer_id\nJOIN regions\n  ON customers.region = regions.region_name\nGROUP BY regions.zone\nORDER BY regions.zone"
+        },
+        {
+          "id": "north_revenue_by_channel",
+          "tier": "filter",
+          "passed": true,
+          "sql": "SELECT channel, SUM(amount) FILTER (WHERE status = 'completed') AS revenue\nFROM orders\nWHERE region = 'north'\nGROUP BY channel"
+        },
+        {
+          "id": "paid_rate_by_region",
+          "tier": "ratio",
+          "passed": true,
+          "sql": "SELECT\n  region,\n  COUNT(order_id) FILTER (WHERE status = 'completed') * 1.0\n    / NULLIF(COUNT(order_id), 0) AS paid_rate\nFROM orders\nGROUP BY region"
+        },
+        {
+          "id": "ytd_revenue_by_month",
+          "tier": "window",
+          "passed": true,
+          "sql": "WITH monthly_revenue AS (\n    SELECT\n        date_trunc('month', order_date) AS month,\n        SUM(amount) FILTER (WHERE status = 'completed') AS revenue\n    FROM orders\n    GROUP BY 1\n)\nSELECT\n    month,\n    SUM(revenue) OVER (\n        ORDER BY month\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS ytd_revenue\nFROM monthly_revenue\nORDER BY month"
+        },
+        {
+          "id": "rolling_revenue_by_month",
+          "tier": "window",
+          "passed": true,
+          "sql": "WITH monthly_revenue AS (\n    SELECT\n        date_trunc('month', orders.order_date) AS month,\n        SUM(orders.amount) FILTER (WHERE orders.status = 'completed') AS revenue\n    FROM orders\n    GROUP BY date_trunc('month', orders.order_date)\n)\nSELECT\n    month,\n    SUM(revenue) OVER (\n        ORDER BY month\n        RANGE BETWEEN INTERVAL '2 months' PRECEDING AND CURRENT ROW\n    ) AS rolling_revenue\nFROM monthly_revenue\nORDER BY month"
+        },
+        {
+          "id": "aov_plus_tax_by_region",
+          "tier": "derived",
+          "passed": true,
+          "sql": "SELECT\n  region,\n  SUM(CASE WHEN status = 'completed' THEN amount END) / COUNT(order_id)\n    + SUM(CASE WHEN status = 'completed' THEN tax END) AS aov_plus_tax\nFROM orders\nGROUP BY region"
+        },
+        {
+          "id": "tax_share_by_region",
+          "tier": "ratio",
+          "passed": true,
+          "sql": "SELECT\n  o.region,\n  SUM(o.tax) FILTER (WHERE o.status = 'completed')\n    / NULLIF(SUM(o.amount) FILTER (WHERE o.status = 'completed'), 0) AS tax_share\nFROM orders AS o\nGROUP BY o.region\nORDER BY o.region"
+        },
+        {
+          "id": "top_channels_by_net_revenue",
+          "tier": "complex",
+          "passed": true,
+          "sql": "SELECT\n  channel,\n  SUM(amount) FILTER (WHERE status = 'completed')\n    - SUM(tax) FILTER (WHERE status = 'completed') AS net_revenue\nFROM orders\nGROUP BY channel\nORDER BY net_revenue DESC\nLIMIT 2"
+        },
+        {
+          "id": "top_zone_by_revenue",
+          "tier": "complex",
+          "passed": true,
+          "sql": "SELECT r.zone, SUM(o.amount) FILTER (WHERE o.status = 'completed') AS revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nJOIN regions r ON c.region = r.region_name\nGROUP BY r.zone\nORDER BY revenue DESC\nLIMIT 1"
+        },
+        {
+          "id": "high_aov_segments",
+          "tier": "complex",
+          "passed": true,
+          "sql": "SELECT\n  customers.segment AS segment,\n  SUM(orders.amount) FILTER (WHERE orders.status = 'completed') / COUNT(orders.order_id) AS aov\nFROM orders\nJOIN customers\n  ON orders.customer_id = customers.customer_id\nGROUP BY customers.segment\nHAVING SUM(orders.amount) FILTER (WHERE orders.status = 'completed') / COUNT(orders.order_id) > 7\nORDER BY aov DESC"
+        },
+        {
+          "id": "top_regions_by_aov",
+          "tier": "complex",
+          "passed": true,
+          "sql": "SELECT\n  region,\n  SUM(amount) FILTER (WHERE status = 'completed') / COUNT(order_id) AS aov\nFROM orders\nGROUP BY region\nORDER BY aov DESC\nLIMIT 2"
+        },
+        {
+          "id": "rolling_revenue_latest_first",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH monthly_revenue AS (\n    SELECT\n        date_trunc('month', order_date) AS month,\n        SUM(amount) FILTER (WHERE status = 'completed') AS revenue\n    FROM orders\n    GROUP BY date_trunc('month', order_date)\n)\nSELECT\n    month,\n    SUM(revenue) OVER (\n        ORDER BY month\n        ROWS BETWEEN 2 PRECEDING AND CURRENT ROW\n    ) AS rolling_revenue\nFROM monthly_revenue\nORDER BY month DESC"
+        },
+        {
+          "id": "quarterly_revenue",
+          "tier": "temporal",
+          "passed": true,
+          "sql": "SELECT date_trunc('quarter', order_date) AS quarter,\n       SUM(amount) FILTER (WHERE status = 'completed') AS revenue\nFROM orders\nGROUP BY 1\nORDER BY 1"
+        },
+        {
+          "id": "yearly_revenue",
+          "tier": "temporal",
+          "passed": true,
+          "sql": "SELECT date_trunc('year', order_date) AS \"year\",\n       SUM(amount) FILTER (WHERE status = 'completed') AS revenue\nFROM orders\nGROUP BY 1\nORDER BY 1"
+        },
+        {
+          "id": "quarterly_revenue_and_orders",
+          "tier": "temporal",
+          "passed": true,
+          "sql": "SELECT\n  date_trunc('quarter', order_date) AS quarter,\n  SUM(amount) FILTER (WHERE status = 'completed') AS revenue,\n  COUNT(order_id) AS order_count\nFROM orders\nGROUP BY 1\nORDER BY 1"
+        },
+        {
+          "id": "quarterly_ytd_revenue",
+          "tier": "temporal",
+          "passed": true,
+          "sql": "SELECT\n  date_trunc('quarter', order_date) AS quarter,\n  SUM(SUM(amount) FILTER (WHERE status = 'completed')) OVER (\n    PARTITION BY date_trunc('year', order_date)\n    ORDER BY date_trunc('quarter', order_date)\n    ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n  ) AS ytd_revenue\nFROM orders\nGROUP BY\n  date_trunc('quarter', order_date),\n  date_trunc('year', order_date)\nORDER BY quarter"
+        },
+        {
+          "id": "web_revenue_by_region",
+          "tier": "segment",
+          "passed": true,
+          "sql": "SELECT\n  region,\n  SUM(amount) FILTER (WHERE status = 'completed') AS revenue\nFROM orders\nWHERE channel = 'web'\nGROUP BY region\nORDER BY region"
+        },
+        {
+          "id": "enterprise_revenue",
+          "tier": "segment",
+          "passed": true,
+          "sql": "SELECT SUM(o.amount) FILTER (WHERE o.status = 'completed') AS revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nWHERE c.segment = 'enterprise'"
+        },
+        {
+          "id": "web_north_revenue_by_channel",
+          "tier": "segment",
+          "passed": true,
+          "sql": "SELECT channel, SUM(amount) FILTER (WHERE status = 'completed') AS revenue\nFROM orders\nWHERE channel = 'web'\n  AND region = 'north'\nGROUP BY channel"
+        },
+        {
+          "id": "enterprise_aov_by_region",
+          "tier": "segment",
+          "passed": true,
+          "sql": "SELECT\n  o.region AS region,\n  SUM(o.amount) FILTER (WHERE o.status = 'completed') / NULLIF(COUNT(o.order_id), 0) AS aov\nFROM orders AS o\nJOIN customers AS c\n  ON o.customer_id = c.customer_id\nWHERE c.segment = 'enterprise'\nGROUP BY o.region"
+        },
+        {
+          "id": "balance_by_month",
+          "tier": "snapshot",
+          "passed": true,
+          "sql": "WITH latest_account_balance AS (\n    SELECT\n        account_id,\n        date_trunc('month', snapshot_date) AS snapshot_month,\n        balance\n    FROM balances\n    QUALIFY row_number() OVER (\n        PARTITION BY account_id, date_trunc('month', snapshot_date)\n        ORDER BY snapshot_date DESC\n    ) = 1\n)\nSELECT\n    snapshot_month,\n    SUM(balance) AS balance\nFROM latest_account_balance\nGROUP BY snapshot_month\nORDER BY snapshot_month"
+        },
+        {
+          "id": "balance_by_region",
+          "tier": "snapshot",
+          "passed": false,
+          "sql": "WITH monthly_balances AS (\n    SELECT\n        region AS balance_region,\n        date_trunc('month', snapshot_date) AS snapshot_month,\n        SUM(balance) AS balance\n    FROM balances\n    GROUP BY 1, 2\n),\nlatest_balances AS (\n    SELECT\n        balance_region,\n        balance,\n        MAX(snapshot_month) OVER (PARTITION BY balance_region) AS latest_month\n    FROM monthly_balances\n)\nSELECT\n    balance_region,\n    balance\nFROM latest_balances\nWHERE snapshot_month = latest_month",
+          "error": "engine failed"
+        },
+        {
+          "id": "balance_total",
+          "tier": "snapshot",
+          "passed": true,
+          "sql": "WITH latest AS (\n  SELECT MAX(snapshot_date) AS snapshot_date\n  FROM balances\n)\nSELECT SUM(b.balance) AS balance\nFROM balances b\nJOIN latest l\n  ON b.snapshot_date = l.snapshot_date"
+        },
+        {
+          "id": "top_balance_region",
+          "tier": "snapshot",
+          "passed": false,
+          "sql": "SELECT region, SUM(balance) AS balance\nFROM balances\nWHERE date_trunc('month', snapshot_date) = (\n  SELECT MAX(date_trunc('month', snapshot_date))\n  FROM balances\n)\nGROUP BY region\nORDER BY balance DESC\nLIMIT 1"
+        },
+        {
+          "id": "net_revenue_by_month",
+          "tier": "nested",
+          "passed": true,
+          "sql": "SELECT\n  date_trunc('month', order_date) AS month,\n  SUM(amount) FILTER (WHERE status = 'completed')\n    - SUM(tax) FILTER (WHERE status = 'completed') AS net_revenue\nFROM orders\nGROUP BY date_trunc('month', order_date)\nORDER BY month"
+        },
+        {
+          "id": "quarterly_net_revenue",
+          "tier": "nested",
+          "passed": true,
+          "sql": "SELECT date_trunc('quarter', order_date) AS quarter,\n       SUM(amount) FILTER (WHERE status = 'completed')\n         - SUM(tax) FILTER (WHERE status = 'completed') AS net_revenue\nFROM orders\nGROUP BY 1\nORDER BY 1"
+        },
+        {
+          "id": "aov_plus_tax_top_segments",
+          "tier": "nested",
+          "passed": true,
+          "sql": "WITH segment_metrics AS (\n    SELECT\n        c.segment AS segment,\n        SUM(o.amount) FILTER (WHERE o.status = 'completed') AS revenue,\n        COUNT(o.order_id) AS order_count,\n        SUM(o.tax) FILTER (WHERE o.status = 'completed') AS tax\n    FROM orders o\n    JOIN customers c ON o.customer_id = c.customer_id\n    GROUP BY c.segment\n),\naov_metrics AS (\n    SELECT\n        segment,\n        revenue / order_count AS aov,\n        tax\n    FROM segment_metrics\n)\nSELECT\n    segment,\n    aov + tax AS aov_plus_tax\nFROM aov_metrics\nORDER BY aov_plus_tax DESC\nLIMIT 2"
+        },
+        {
+          "id": "revenue_by_zone_and_channel",
+          "tier": "nested",
+          "passed": true,
+          "sql": "SELECT\n  regions.zone AS zone,\n  orders.channel AS channel,\n  SUM(orders.amount) FILTER (WHERE orders.status = 'completed') AS revenue\nFROM orders\nJOIN customers\n  ON orders.customer_id = customers.customer_id\nJOIN regions\n  ON customers.region = regions.region_name\nGROUP BY regions.zone, orders.channel"
+        },
+        {
+          "id": "top_segments_by_revenue",
+          "tier": "complex",
+          "passed": true,
+          "sql": "SELECT c.segment AS segment,\n       SUM(o.amount) FILTER (WHERE o.status = 'completed') AS revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nGROUP BY c.segment\nORDER BY revenue DESC\nLIMIT 3"
+        },
+        {
+          "id": "high_net_revenue_regions",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH region_net AS (\n  SELECT\n    region,\n    SUM(amount) FILTER (WHERE status = 'completed')\n      - SUM(tax) FILTER (WHERE status = 'completed') AS net_revenue\n  FROM orders\n  GROUP BY region\n)\nSELECT region, net_revenue\nFROM region_net\nWHERE net_revenue > 80\nORDER BY net_revenue DESC"
+        },
+        {
+          "id": "top_channels_by_aov",
+          "tier": "complex",
+          "passed": true,
+          "sql": "SELECT\n  channel,\n  SUM(amount) FILTER (WHERE status = 'completed') / COUNT(order_id) AS aov\nFROM orders\nGROUP BY channel\nORDER BY aov DESC\nLIMIT 2"
+        },
+        {
+          "id": "web_top_zone_by_revenue",
+          "tier": "complex",
+          "passed": true,
+          "sql": "SELECT r.zone AS zone,\n       SUM(o.amount) FILTER (WHERE o.status = 'completed') AS revenue\nFROM orders AS o\nJOIN customers AS c ON o.customer_id = c.customer_id\nJOIN regions AS r ON c.region = r.region_name\nWHERE o.channel = 'web'\nGROUP BY r.zone\nORDER BY revenue DESC\nLIMIT 1"
+        },
+        {
+          "id": "revenue_change_by_month",
+          "tier": "offset",
+          "passed": true,
+          "sql": "WITH monthly AS (\n  SELECT\n    date_trunc('month', order_date) AS month,\n    SUM(amount) FILTER (WHERE status = 'completed') AS revenue\n  FROM orders\n  GROUP BY 1\n)\nSELECT\n  month,\n  revenue - LAG(revenue) OVER (ORDER BY month) AS revenue_change\nFROM monthly\nORDER BY month"
+        },
+        {
+          "id": "revenue_growth_by_month",
+          "tier": "offset",
+          "passed": true,
+          "sql": "WITH monthly_revenue AS (\n    SELECT\n        date_trunc('month', order_date) AS month,\n        SUM(amount) FILTER (WHERE status = 'completed') AS revenue\n    FROM orders\n    GROUP BY 1\n),\nmonthly_growth AS (\n    SELECT\n        month,\n        revenue,\n        LAG(revenue) OVER (ORDER BY month) AS revenue_prev\n    FROM monthly_revenue\n)\nSELECT\n    month,\n    (revenue - revenue_prev) / NULLIF(revenue_prev, 0) AS revenue_growth\nFROM monthly_growth\nORDER BY month"
+        },
+        {
+          "id": "revenue_growth_by_channel",
+          "tier": "offset",
+          "passed": true,
+          "sql": "WITH monthly_revenue AS (\n    SELECT\n        channel,\n        date_trunc('month', order_date) AS month,\n        SUM(amount) FILTER (WHERE status = 'completed') AS revenue\n    FROM orders\n    GROUP BY channel, date_trunc('month', order_date)\n),\nrevenue_with_previous AS (\n    SELECT\n        channel,\n        month,\n        revenue,\n        LAG(revenue) OVER (\n            PARTITION BY channel\n            ORDER BY month\n        ) AS revenue_prev\n    FROM monthly_revenue\n)\nSELECT\n    channel,\n    month,\n    (revenue - revenue_prev) / revenue_prev AS revenue_growth\nFROM revenue_with_previous\nORDER BY channel, month"
+        },
+        {
+          "id": "revenue_by_week",
+          "tier": "week",
+          "passed": true,
+          "sql": "SELECT date_trunc('week', order_date) AS week,\n       sum(amount) FILTER (WHERE status = 'completed') AS revenue\nFROM orders\nGROUP BY date_trunc('week', order_date)\nORDER BY week"
+        },
+        {
+          "id": "revenue_wow_by_week",
+          "tier": "week",
+          "passed": true,
+          "sql": "WITH weekly_revenue AS (\n    SELECT\n        date_trunc('week', order_date) AS week,\n        SUM(amount) FILTER (WHERE status = 'completed') AS revenue\n    FROM orders\n    GROUP BY 1\n),\nwith_previous AS (\n    SELECT\n        week,\n        revenue,\n        LAG(revenue) OVER (ORDER BY week) AS revenue_prev_week\n    FROM weekly_revenue\n)\nSELECT\n    week,\n    (revenue - revenue_prev_week) / NULLIF(revenue_prev_week, 0) AS revenue_wow\nFROM with_previous\nORDER BY week"
+        }
+      ]
+    },
+    {
+      "arm": "compiler",
+      "total": 45,
+      "passed": 45,
+      "accuracy": 1,
+      "promptTokens": 49592,
+      "completionTokens": 4617,
+      "byTier": {
+        "simple": {
+          "total": 4,
+          "passed": 4
+        },
+        "ratio": {
+          "total": 3,
+          "passed": 3
+        },
+        "derived": {
+          "total": 2,
+          "passed": 2
+        },
+        "join": {
+          "total": 3,
+          "passed": 3
+        },
+        "filter": {
+          "total": 1,
+          "passed": 1
+        },
+        "window": {
+          "total": 2,
+          "passed": 2
+        },
+        "complex": {
+          "total": 9,
+          "passed": 9
+        },
+        "temporal": {
+          "total": 4,
+          "passed": 4
+        },
+        "segment": {
+          "total": 4,
+          "passed": 4
+        },
+        "snapshot": {
+          "total": 4,
+          "passed": 4
+        },
+        "nested": {
+          "total": 4,
+          "passed": 4
+        },
+        "offset": {
+          "total": 3,
+          "passed": 3
+        },
+        "week": {
+          "total": 2,
+          "passed": 2
+        }
+      },
+      "cases": [
+        {
+          "id": "total_revenue",
+          "tier": "simple",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\"),\n\"n3\" AS (SELECT sum(\"revenue\") AS \"revenue\" FROM \"n2\")\nSELECT \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "order_count",
+          "tier": "simple",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", count(\"order_id\") AS \"orders\" FROM \"n1\" GROUP BY \"order_id\"),\n\"n3\" AS (SELECT sum(\"orders\") AS \"orders\" FROM \"n2\")\nSELECT \"orders\" FROM \"n3\""
+        },
+        {
+          "id": "revenue_by_region",
+          "tier": "simple",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"region\")\nSELECT \"region\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "aov_by_region",
+          "tier": "ratio",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"aov__n\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"aov__n\") AS \"aov__n\" FROM \"n2\" GROUP BY \"region\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", count(\"order_id\") AS \"aov__d\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n7\" AS (SELECT \"region\" AS \"region\", sum(\"aov__d\") AS \"aov__d\" FROM \"n6\" GROUP BY \"region\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"aov__d\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"region\" = \"n7\".\"region\"),\n\"n10\" AS (SELECT *, (\"aov__n\" / nullif(\"aov__d\", 0)) AS \"aov\" FROM \"n9\"),\n\"n12\" AS (SELECT \"region\" AS \"region\", \"aov\" AS \"aov\" FROM \"n10\")\nSELECT \"region\", \"aov\" FROM \"n12\""
+        },
+        {
+          "id": "net_revenue_by_channel",
+          "tier": "derived",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n3\" AS (SELECT \"channel\" AS \"channel\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"channel\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n7\" AS (SELECT \"channel\" AS \"channel\", sum(\"__c1\") AS \"__c1\" FROM \"n6\" GROUP BY \"channel\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"__c1\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"channel\" = \"n7\".\"channel\"),\n\"n10\" AS (SELECT *, (\"__c0\" - \"__c1\") AS \"net_revenue\" FROM \"n9\"),\n\"n12\" AS (SELECT \"channel\" AS \"channel\", \"net_revenue\" AS \"net_revenue\" FROM \"n10\")\nSELECT \"channel\", \"net_revenue\" FROM \"n12\""
+        },
+        {
+          "id": "revenue_and_orders_by_month",
+          "tier": "simple",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", count(\"order_id\") AS \"orders\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n7\" AS (SELECT \"month\" AS \"month\", sum(\"orders\") AS \"orders\" FROM \"n6\" GROUP BY \"month\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"orders\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"month\" = \"n7\".\"month\")\nSELECT \"month\", \"revenue\", \"orders\" FROM \"n9\""
+        },
+        {
+          "id": "revenue_by_segment",
+          "tier": "join",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"revenue\") AS \"revenue\" FROM \"n4\" GROUP BY \"customers__segment\")\nSELECT \"segment\", \"revenue\" FROM \"n5\""
+        },
+        {
+          "id": "revenue_by_customer_region",
+          "tier": "join",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"customers__region\" AS \"customer_region\", sum(\"revenue\") AS \"revenue\" FROM \"n4\" GROUP BY \"customers__region\")\nSELECT \"customer_region\", \"revenue\" FROM \"n5\""
+        },
+        {
+          "id": "revenue_by_zone",
+          "tier": "join",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"region_name\" AS \"regions__region_name\", \"zone\" AS \"regions__zone\" FROM \"regions\"),\n\"n6\" AS (SELECT \"n4\".*, \"n5\".\"regions__region_name\", \"n5\".\"regions__zone\" FROM \"n4\" LEFT JOIN \"n5\" ON \"n4\".\"customers__region\" = \"n5\".\"regions__region_name\"),\n\"n7\" AS (SELECT \"regions__zone\" AS \"zone\", sum(\"revenue\") AS \"revenue\" FROM \"n6\" GROUP BY \"regions__zone\")\nSELECT \"zone\", \"revenue\" FROM \"n7\""
+        },
+        {
+          "id": "north_revenue_by_channel",
+          "tier": "filter",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\" WHERE \"region\" = 'north'),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n3\" AS (SELECT \"channel\" AS \"channel\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"channel\")\nSELECT \"channel\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "paid_rate_by_region",
+          "tier": "ratio",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"region\" AS \"region\", count(*) FILTER (WHERE \"status\" = 'completed') AS \"paid_rate__n\", count(*) FILTER (WHERE \"order_id\" IS NOT NULL) AS \"paid_rate__d\" FROM \"n1\" GROUP BY \"region\"),\n\"n3\" AS (SELECT *, (\"paid_rate__n\" / nullif(\"paid_rate__d\", 0)) AS \"paid_rate\" FROM \"n2\"),\n\"n5\" AS (SELECT \"region\" AS \"region\", \"paid_rate\" AS \"paid_rate\" FROM \"n3\")\nSELECT \"region\", \"paid_rate\" FROM \"n5\""
+        },
+        {
+          "id": "ytd_revenue_by_month",
+          "tier": "window",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"ytd_revenue__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"ytd_revenue__in\") AS \"ytd_revenue__in\" FROM \"n2\" GROUP BY \"month\"),\n\"n5\" AS (SELECT *, sum(\"ytd_revenue__in\") over (order by \"month\" rows between unbounded preceding and current row) AS \"ytd_revenue\" FROM \"n3\"),\n\"n7\" AS (SELECT \"month\" AS \"month\", \"ytd_revenue\" AS \"ytd_revenue\" FROM \"n5\")\nSELECT \"month\", \"ytd_revenue\" FROM \"n7\""
+        },
+        {
+          "id": "rolling_revenue_by_month",
+          "tier": "window",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"rolling_revenue__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"rolling_revenue__in\") AS \"rolling_revenue__in\" FROM \"n2\" GROUP BY \"month\"),\n\"n5\" AS (SELECT *, sum(\"rolling_revenue__in\") over (order by \"month\" rows between 2 preceding and current row) AS \"rolling_revenue\" FROM \"n3\"),\n\"n7\" AS (SELECT \"month\" AS \"month\", \"rolling_revenue\" AS \"rolling_revenue\" FROM \"n5\")\nSELECT \"month\", \"rolling_revenue\" FROM \"n7\""
+        },
+        {
+          "id": "aov_plus_tax_by_region",
+          "tier": "derived",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0__n\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"__c0__n\") AS \"__c0__n\" FROM \"n2\" GROUP BY \"region\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", count(\"order_id\") AS \"__c0__d\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n7\" AS (SELECT \"region\" AS \"region\", sum(\"__c0__d\") AS \"__c0__d\" FROM \"n6\" GROUP BY \"region\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"__c0__d\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"region\" = \"n7\".\"region\"),\n\"n10\" AS (SELECT *, (\"__c0__n\" / nullif(\"__c0__d\", 0)) AS \"__c0\" FROM \"n9\"),\n\"n11\" AS (SELECT \"region\" AS \"region\", \"__c0\" AS \"__c0\" FROM \"n10\"),\n\"n13\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n14\" AS (SELECT \"region\" AS \"region\", sum(\"__c1\") AS \"__c1\" FROM \"n13\" GROUP BY \"region\"),\n\"n16\" AS (SELECT \"n11\".*, \"n14\".\"__c1\" FROM \"n11\" LEFT JOIN \"n14\" ON \"n11\".\"region\" = \"n14\".\"region\"),\n\"n17\" AS (SELECT *, (\"__c0\" + \"__c1\") AS \"aov_plus_tax\" FROM \"n16\"),\n\"n19\" AS (SELECT \"region\" AS \"region\", \"aov_plus_tax\" AS \"aov_plus_tax\" FROM \"n17\")\nSELECT \"region\", \"aov_plus_tax\" FROM \"n19\""
+        },
+        {
+          "id": "tax_share_by_region",
+          "tier": "ratio",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"tax_share__n\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"tax_share__n\") AS \"tax_share__n\" FROM \"n2\" GROUP BY \"region\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"tax_share__d\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n7\" AS (SELECT \"region\" AS \"region\", sum(\"tax_share__d\") AS \"tax_share__d\" FROM \"n6\" GROUP BY \"region\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"tax_share__d\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"region\" = \"n7\".\"region\"),\n\"n10\" AS (SELECT *, (\"tax_share__n\" / nullif(\"tax_share__d\", 0)) AS \"tax_share\" FROM \"n9\"),\n\"n12\" AS (SELECT \"region\" AS \"region\", \"tax_share\" AS \"tax_share\" FROM \"n10\")\nSELECT \"region\", \"tax_share\" FROM \"n12\""
+        },
+        {
+          "id": "top_channels_by_net_revenue",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n3\" AS (SELECT \"channel\" AS \"channel\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"channel\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n7\" AS (SELECT \"channel\" AS \"channel\", sum(\"__c1\") AS \"__c1\" FROM \"n6\" GROUP BY \"channel\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"__c1\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"channel\" = \"n7\".\"channel\"),\n\"n10\" AS (SELECT *, (\"__c0\" - \"__c1\") AS \"net_revenue\" FROM \"n9\"),\n\"n12\" AS (SELECT \"channel\" AS \"channel\", \"net_revenue\" AS \"net_revenue\" FROM \"n10\"),\n\"n13\" AS (SELECT * FROM \"n12\" ORDER BY \"net_revenue\" DESC),\n\"n14\" AS (SELECT * FROM \"n13\" LIMIT 2)\nSELECT \"channel\", \"net_revenue\" FROM \"n14\""
+        },
+        {
+          "id": "top_zone_by_revenue",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"region_name\" AS \"regions__region_name\", \"zone\" AS \"regions__zone\" FROM \"regions\"),\n\"n6\" AS (SELECT \"n4\".*, \"n5\".\"regions__region_name\", \"n5\".\"regions__zone\" FROM \"n4\" LEFT JOIN \"n5\" ON \"n4\".\"customers__region\" = \"n5\".\"regions__region_name\"),\n\"n7\" AS (SELECT \"regions__zone\" AS \"zone\", sum(\"revenue\") AS \"revenue\" FROM \"n6\" GROUP BY \"regions__zone\"),\n\"n10\" AS (SELECT * FROM \"n7\" ORDER BY \"revenue\" DESC),\n\"n11\" AS (SELECT * FROM \"n10\" LIMIT 1)\nSELECT \"zone\", \"revenue\" FROM \"n11\""
+        },
+        {
+          "id": "high_aov_segments",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"aov__n\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"aov__n\") AS \"aov__n\" FROM \"n4\" GROUP BY \"customers__segment\"),\n\"n8\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", count(\"order_id\") AS \"aov__d\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n10\" AS (SELECT \"n8\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n8\" LEFT JOIN \"n3\" ON \"n8\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n11\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"aov__d\") AS \"aov__d\" FROM \"n10\" GROUP BY \"customers__segment\"),\n\"n13\" AS (SELECT \"n5\".*, \"n11\".\"aov__d\" FROM \"n5\" LEFT JOIN \"n11\" ON \"n5\".\"segment\" = \"n11\".\"segment\"),\n\"n14\" AS (SELECT *, (\"aov__n\" / nullif(\"aov__d\", 0)) AS \"aov\" FROM \"n13\"),\n\"n16\" AS (SELECT \"segment\" AS \"segment\", \"aov\" AS \"aov\" FROM \"n14\"),\n\"n17\" AS (SELECT * FROM \"n16\" WHERE \"aov\" > 7),\n\"n18\" AS (SELECT * FROM \"n17\" ORDER BY \"aov\" DESC)\nSELECT \"segment\", \"aov\" FROM \"n18\""
+        },
+        {
+          "id": "top_regions_by_aov",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"aov__n\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"aov__n\") AS \"aov__n\" FROM \"n2\" GROUP BY \"region\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", count(\"order_id\") AS \"aov__d\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n7\" AS (SELECT \"region\" AS \"region\", sum(\"aov__d\") AS \"aov__d\" FROM \"n6\" GROUP BY \"region\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"aov__d\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"region\" = \"n7\".\"region\"),\n\"n10\" AS (SELECT *, (\"aov__n\" / nullif(\"aov__d\", 0)) AS \"aov\" FROM \"n9\"),\n\"n12\" AS (SELECT \"region\" AS \"region\", \"aov\" AS \"aov\" FROM \"n10\"),\n\"n13\" AS (SELECT * FROM \"n12\" ORDER BY \"aov\" DESC),\n\"n14\" AS (SELECT * FROM \"n13\" LIMIT 2)\nSELECT \"region\", \"aov\" FROM \"n14\""
+        },
+        {
+          "id": "rolling_revenue_latest_first",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"rolling_revenue__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"rolling_revenue__in\") AS \"rolling_revenue__in\" FROM \"n2\" GROUP BY \"month\"),\n\"n5\" AS (SELECT *, sum(\"rolling_revenue__in\") over (order by \"month\" rows between 2 preceding and current row) AS \"rolling_revenue\" FROM \"n3\"),\n\"n7\" AS (SELECT \"month\" AS \"month\", \"rolling_revenue\" AS \"rolling_revenue\" FROM \"n5\"),\n\"n8\" AS (SELECT * FROM \"n7\" ORDER BY \"month\" DESC)\nSELECT \"month\", \"rolling_revenue\" FROM \"n8\""
+        },
+        {
+          "id": "quarterly_revenue",
+          "tier": "temporal",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('quarter', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('quarter', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"month\")\nSELECT \"month\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "yearly_revenue",
+          "tier": "temporal",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('year', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('year', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"month\")\nSELECT \"month\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "quarterly_revenue_and_orders",
+          "tier": "temporal",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('quarter', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('quarter', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('quarter', \"order_date\") AS \"month\", count(\"order_id\") AS \"orders\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('quarter', \"order_date\")),\n\"n7\" AS (SELECT \"month\" AS \"month\", sum(\"orders\") AS \"orders\" FROM \"n6\" GROUP BY \"month\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"orders\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"month\" = \"n7\".\"month\")\nSELECT \"month\", \"revenue\", \"orders\" FROM \"n9\""
+        },
+        {
+          "id": "quarterly_ytd_revenue",
+          "tier": "temporal",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('quarter', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"ytd_revenue__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('quarter', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"ytd_revenue__in\") AS \"ytd_revenue__in\" FROM \"n2\" GROUP BY \"month\"),\n\"n5\" AS (SELECT *, sum(\"ytd_revenue__in\") over (order by \"month\" rows between unbounded preceding and current row) AS \"ytd_revenue\" FROM \"n3\"),\n\"n7\" AS (SELECT \"month\" AS \"month\", \"ytd_revenue\" AS \"ytd_revenue\" FROM \"n5\")\nSELECT \"month\", \"ytd_revenue\" FROM \"n7\""
+        },
+        {
+          "id": "web_revenue_by_region",
+          "tier": "segment",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\" WHERE \"channel\" = 'web'),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"region\")\nSELECT \"region\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "enterprise_revenue",
+          "tier": "segment",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\" WHERE \"segment\" = 'enterprise'),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" INNER JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT sum(\"revenue\") AS \"revenue\" FROM \"n4\")\nSELECT \"revenue\" FROM \"n5\""
+        },
+        {
+          "id": "web_north_revenue_by_channel",
+          "tier": "segment",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\" WHERE \"region\" = 'north' AND \"channel\" = 'web'),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n3\" AS (SELECT \"channel\" AS \"channel\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"channel\")\nSELECT \"channel\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "enterprise_aov_by_region",
+          "tier": "segment",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"aov__n\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\", \"region\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\" WHERE \"segment\" = 'enterprise'),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" INNER JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"region\" AS \"region\", sum(\"aov__n\") AS \"aov__n\" FROM \"n4\" GROUP BY \"region\"),\n\"n8\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", \"region\" AS \"region\", count(\"order_id\") AS \"aov__d\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\", \"region\"),\n\"n10\" AS (SELECT \"n8\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n8\" INNER JOIN \"n3\" ON \"n8\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n11\" AS (SELECT \"region\" AS \"region\", sum(\"aov__d\") AS \"aov__d\" FROM \"n10\" GROUP BY \"region\"),\n\"n13\" AS (SELECT \"n5\".*, \"n11\".\"aov__d\" FROM \"n5\" LEFT JOIN \"n11\" ON \"n5\".\"region\" = \"n11\".\"region\"),\n\"n14\" AS (SELECT *, (\"aov__n\" / nullif(\"aov__d\", 0)) AS \"aov\" FROM \"n13\"),\n\"n16\" AS (SELECT \"region\" AS \"region\", \"aov\" AS \"aov\" FROM \"n14\")\nSELECT \"region\", \"aov\" FROM \"n16\""
+        },
+        {
+          "id": "balance_by_month",
+          "tier": "snapshot",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"account_id\", \"snapshot_date\", \"balance\", \"region\" FROM \"balances\"),\n\"n2\" AS (SELECT \"snapshot_date\" AS \"__semi_time\", date_trunc('month', \"snapshot_date\") AS \"snapshot_month\", sum(\"balance\") AS \"balance__period\" FROM \"n1\" GROUP BY \"snapshot_date\", date_trunc('month', \"snapshot_date\")),\n\"n3\" AS (SELECT *, last_value(\"balance__period\") over (partition by \"snapshot_month\" order by \"__semi_time\" rows between unbounded preceding and unbounded following) AS \"balance__snapshot\" FROM \"n2\"),\n\"n4\" AS (SELECT \"snapshot_month\" AS \"snapshot_month\", max(\"balance__snapshot\") AS \"balance\" FROM \"n3\" GROUP BY \"snapshot_month\")\nSELECT \"snapshot_month\", \"balance\" FROM \"n4\""
+        },
+        {
+          "id": "balance_by_region",
+          "tier": "snapshot",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"account_id\", \"snapshot_date\", \"balance\", \"region\" FROM \"balances\"),\n\"n2\" AS (SELECT \"snapshot_date\" AS \"__semi_time\", \"region\" AS \"balance_region\", sum(\"balance\") AS \"balance__period\" FROM \"n1\" GROUP BY \"snapshot_date\", \"region\"),\n\"n3\" AS (SELECT *, last_value(\"balance__period\") over (partition by \"balance_region\" order by \"__semi_time\" rows between unbounded preceding and unbounded following) AS \"balance__snapshot\" FROM \"n2\"),\n\"n4\" AS (SELECT \"balance_region\" AS \"balance_region\", max(\"balance__snapshot\") AS \"balance\" FROM \"n3\" GROUP BY \"balance_region\")\nSELECT \"balance_region\", \"balance\" FROM \"n4\""
+        },
+        {
+          "id": "balance_total",
+          "tier": "snapshot",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"account_id\", \"snapshot_date\", \"balance\", \"region\" FROM \"balances\"),\n\"n2\" AS (SELECT \"snapshot_date\" AS \"__semi_time\", sum(\"balance\") AS \"balance__period\" FROM \"n1\" GROUP BY \"snapshot_date\"),\n\"n3\" AS (SELECT *, last_value(\"balance__period\") over (order by \"__semi_time\" rows between unbounded preceding and unbounded following) AS \"balance__snapshot\" FROM \"n2\"),\n\"n4\" AS (SELECT max(\"balance__snapshot\") AS \"balance\" FROM \"n3\")\nSELECT \"balance\" FROM \"n4\""
+        },
+        {
+          "id": "top_balance_region",
+          "tier": "snapshot",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"account_id\", \"snapshot_date\", \"balance\", \"region\" FROM \"balances\"),\n\"n2\" AS (SELECT \"snapshot_date\" AS \"__semi_time\", \"region\" AS \"balance_region\", sum(\"balance\") AS \"balance__period\" FROM \"n1\" GROUP BY \"snapshot_date\", \"region\"),\n\"n3\" AS (SELECT *, last_value(\"balance__period\") over (partition by \"balance_region\" order by \"__semi_time\" rows between unbounded preceding and unbounded following) AS \"balance__snapshot\" FROM \"n2\"),\n\"n4\" AS (SELECT \"balance_region\" AS \"balance_region\", max(\"balance__snapshot\") AS \"balance\" FROM \"n3\" GROUP BY \"balance_region\"),\n\"n7\" AS (SELECT * FROM \"n4\" ORDER BY \"balance\" DESC),\n\"n8\" AS (SELECT * FROM \"n7\" LIMIT 1)\nSELECT \"balance_region\", \"balance\" FROM \"n8\""
+        },
+        {
+          "id": "net_revenue_by_month",
+          "tier": "nested",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n7\" AS (SELECT \"month\" AS \"month\", sum(\"__c1\") AS \"__c1\" FROM \"n6\" GROUP BY \"month\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"__c1\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"month\" = \"n7\".\"month\"),\n\"n10\" AS (SELECT *, (\"__c0\" - \"__c1\") AS \"net_revenue\" FROM \"n9\"),\n\"n12\" AS (SELECT \"month\" AS \"month\", \"net_revenue\" AS \"net_revenue\" FROM \"n10\")\nSELECT \"month\", \"net_revenue\" FROM \"n12\""
+        },
+        {
+          "id": "quarterly_net_revenue",
+          "tier": "nested",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('quarter', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('quarter', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('quarter', \"order_date\") AS \"month\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('quarter', \"order_date\")),\n\"n7\" AS (SELECT \"month\" AS \"month\", sum(\"__c1\") AS \"__c1\" FROM \"n6\" GROUP BY \"month\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"__c1\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"month\" = \"n7\".\"month\"),\n\"n10\" AS (SELECT *, (\"__c0\" - \"__c1\") AS \"net_revenue\" FROM \"n9\"),\n\"n12\" AS (SELECT \"month\" AS \"month\", \"net_revenue\" AS \"net_revenue\" FROM \"n10\")\nSELECT \"month\", \"net_revenue\" FROM \"n12\""
+        },
+        {
+          "id": "aov_plus_tax_top_segments",
+          "tier": "nested",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0__n\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"__c0__n\") AS \"__c0__n\" FROM \"n4\" GROUP BY \"customers__segment\"),\n\"n8\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", count(\"order_id\") AS \"__c0__d\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n10\" AS (SELECT \"n8\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n8\" LEFT JOIN \"n3\" ON \"n8\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n11\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"__c0__d\") AS \"__c0__d\" FROM \"n10\" GROUP BY \"customers__segment\"),\n\"n13\" AS (SELECT \"n5\".*, \"n11\".\"__c0__d\" FROM \"n5\" LEFT JOIN \"n11\" ON \"n5\".\"segment\" = \"n11\".\"segment\"),\n\"n14\" AS (SELECT *, (\"__c0__n\" / nullif(\"__c0__d\", 0)) AS \"__c0\" FROM \"n13\"),\n\"n15\" AS (SELECT \"segment\" AS \"segment\", \"__c0\" AS \"__c0\" FROM \"n14\"),\n\"n17\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n19\" AS (SELECT \"n17\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n17\" LEFT JOIN \"n3\" ON \"n17\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n20\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"__c1\") AS \"__c1\" FROM \"n19\" GROUP BY \"customers__segment\"),\n\"n22\" AS (SELECT \"n15\".*, \"n20\".\"__c1\" FROM \"n15\" LEFT JOIN \"n20\" ON \"n15\".\"segment\" = \"n20\".\"segment\"),\n\"n23\" AS (SELECT *, (\"__c0\" + \"__c1\") AS \"aov_plus_tax\" FROM \"n22\"),\n\"n25\" AS (SELECT \"segment\" AS \"segment\", \"aov_plus_tax\" AS \"aov_plus_tax\" FROM \"n23\"),\n\"n26\" AS (SELECT * FROM \"n25\" ORDER BY \"aov_plus_tax\" DESC),\n\"n27\" AS (SELECT * FROM \"n26\" LIMIT 2)\nSELECT \"segment\", \"aov_plus_tax\" FROM \"n27\""
+        },
+        {
+          "id": "revenue_by_zone_and_channel",
+          "tier": "nested",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", \"channel\" AS \"channel\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\", \"channel\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"region_name\" AS \"regions__region_name\", \"zone\" AS \"regions__zone\" FROM \"regions\"),\n\"n6\" AS (SELECT \"n4\".*, \"n5\".\"regions__region_name\", \"n5\".\"regions__zone\" FROM \"n4\" LEFT JOIN \"n5\" ON \"n4\".\"customers__region\" = \"n5\".\"regions__region_name\"),\n\"n7\" AS (SELECT \"regions__zone\" AS \"zone\", \"channel\" AS \"channel\", sum(\"revenue\") AS \"revenue\" FROM \"n6\" GROUP BY \"regions__zone\", \"channel\")\nSELECT \"zone\", \"channel\", \"revenue\" FROM \"n7\""
+        },
+        {
+          "id": "top_segments_by_revenue",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"revenue\") AS \"revenue\" FROM \"n4\" GROUP BY \"customers__segment\"),\n\"n8\" AS (SELECT * FROM \"n5\" ORDER BY \"revenue\" DESC),\n\"n9\" AS (SELECT * FROM \"n8\" LIMIT 3)\nSELECT \"segment\", \"revenue\" FROM \"n9\""
+        },
+        {
+          "id": "high_net_revenue_regions",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"region\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n7\" AS (SELECT \"region\" AS \"region\", sum(\"__c1\") AS \"__c1\" FROM \"n6\" GROUP BY \"region\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"__c1\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"region\" = \"n7\".\"region\"),\n\"n10\" AS (SELECT *, (\"__c0\" - \"__c1\") AS \"net_revenue\" FROM \"n9\"),\n\"n12\" AS (SELECT \"region\" AS \"region\", \"net_revenue\" AS \"net_revenue\" FROM \"n10\"),\n\"n13\" AS (SELECT * FROM \"n12\" WHERE \"net_revenue\" > 80),\n\"n14\" AS (SELECT * FROM \"n13\" ORDER BY \"net_revenue\" DESC)\nSELECT \"region\", \"net_revenue\" FROM \"n14\""
+        },
+        {
+          "id": "top_channels_by_aov",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"aov__n\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n3\" AS (SELECT \"channel\" AS \"channel\", sum(\"aov__n\") AS \"aov__n\" FROM \"n2\" GROUP BY \"channel\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", count(\"order_id\") AS \"aov__d\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n7\" AS (SELECT \"channel\" AS \"channel\", sum(\"aov__d\") AS \"aov__d\" FROM \"n6\" GROUP BY \"channel\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"aov__d\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"channel\" = \"n7\".\"channel\"),\n\"n10\" AS (SELECT *, (\"aov__n\" / nullif(\"aov__d\", 0)) AS \"aov\" FROM \"n9\"),\n\"n12\" AS (SELECT \"channel\" AS \"channel\", \"aov\" AS \"aov\" FROM \"n10\"),\n\"n13\" AS (SELECT * FROM \"n12\" ORDER BY \"aov\" DESC),\n\"n14\" AS (SELECT * FROM \"n13\" LIMIT 2)\nSELECT \"channel\", \"aov\" FROM \"n14\""
+        },
+        {
+          "id": "web_top_zone_by_revenue",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\" WHERE \"channel\" = 'web'),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"region_name\" AS \"regions__region_name\", \"zone\" AS \"regions__zone\" FROM \"regions\"),\n\"n6\" AS (SELECT \"n4\".*, \"n5\".\"regions__region_name\", \"n5\".\"regions__zone\" FROM \"n4\" LEFT JOIN \"n5\" ON \"n4\".\"customers__region\" = \"n5\".\"regions__region_name\"),\n\"n7\" AS (SELECT \"regions__zone\" AS \"zone\", sum(\"revenue\") AS \"revenue\" FROM \"n6\" GROUP BY \"regions__zone\"),\n\"n10\" AS (SELECT * FROM \"n7\" ORDER BY \"revenue\" DESC),\n\"n11\" AS (SELECT * FROM \"n10\" LIMIT 1)\nSELECT \"zone\", \"revenue\" FROM \"n11\""
+        },
+        {
+          "id": "revenue_change_by_month",
+          "tier": "offset",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c1__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n7\" AS (SELECT \"month\" AS \"month\", sum(\"__c1__in\") AS \"__c1__in\" FROM \"n6\" GROUP BY \"month\"),\n\"n9\" AS (SELECT *, lag(\"__c1__in\", 1) over (order by \"month\") AS \"__c1\" FROM \"n7\"),\n\"n10\" AS (SELECT \"month\" AS \"month\", \"__c1\" AS \"__c1\" FROM \"n9\"),\n\"n11\" AS (SELECT \"n3\".*, \"n10\".\"__c1\" FROM \"n3\" LEFT JOIN \"n10\" ON \"n3\".\"month\" = \"n10\".\"month\"),\n\"n12\" AS (SELECT *, (\"__c0\" - \"__c1\") AS \"revenue_change\" FROM \"n11\"),\n\"n14\" AS (SELECT \"month\" AS \"month\", \"revenue_change\" AS \"revenue_change\" FROM \"n12\")\nSELECT \"month\", \"revenue_change\" FROM \"n14\""
+        },
+        {
+          "id": "revenue_growth_by_month",
+          "tier": "offset",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c1__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n7\" AS (SELECT \"month\" AS \"month\", sum(\"__c1__in\") AS \"__c1__in\" FROM \"n6\" GROUP BY \"month\"),\n\"n9\" AS (SELECT *, lag(\"__c1__in\", 1) over (order by \"month\") AS \"__c1\" FROM \"n7\"),\n\"n10\" AS (SELECT \"month\" AS \"month\", \"__c1\" AS \"__c1\" FROM \"n9\"),\n\"n11\" AS (SELECT \"n3\".*, \"n10\".\"__c1\" FROM \"n3\" LEFT JOIN \"n10\" ON \"n3\".\"month\" = \"n10\".\"month\"),\n\"n12\" AS (SELECT *, ((\"__c0\" - \"__c1\") / nullif(\"__c1\", 0)) AS \"revenue_growth\" FROM \"n11\"),\n\"n14\" AS (SELECT \"month\" AS \"month\", \"revenue_growth\" AS \"revenue_growth\" FROM \"n12\")\nSELECT \"month\", \"revenue_growth\" FROM \"n14\""
+        },
+        {
+          "id": "revenue_growth_by_channel",
+          "tier": "offset",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", \"channel\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"channel\" AS \"channel\", \"month\" AS \"month\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"channel\", \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c1__in\" FROM \"n1\" GROUP BY \"order_id\", \"channel\", date_trunc('month', \"order_date\")),\n\"n7\" AS (SELECT \"channel\" AS \"channel\", \"month\" AS \"month\", sum(\"__c1__in\") AS \"__c1__in\" FROM \"n6\" GROUP BY \"channel\", \"month\"),\n\"n9\" AS (SELECT *, lag(\"__c1__in\", 1) over (partition by \"channel\" order by \"month\") AS \"__c1\" FROM \"n7\"),\n\"n10\" AS (SELECT \"channel\" AS \"channel\", \"month\" AS \"month\", \"__c1\" AS \"__c1\" FROM \"n9\"),\n\"n11\" AS (SELECT \"n3\".*, \"n10\".\"__c1\" FROM \"n3\" LEFT JOIN \"n10\" ON \"n3\".\"channel\" = \"n10\".\"channel\" AND \"n3\".\"month\" = \"n10\".\"month\"),\n\"n12\" AS (SELECT *, ((\"__c0\" - \"__c1\") / nullif(\"__c1\", 0)) AS \"revenue_growth\" FROM \"n11\"),\n\"n14\" AS (SELECT \"channel\" AS \"channel\", \"month\" AS \"month\", \"revenue_growth\" AS \"revenue_growth\" FROM \"n12\")\nSELECT \"channel\", \"month\", \"revenue_growth\" FROM \"n14\""
+        },
+        {
+          "id": "revenue_by_week",
+          "tier": "week",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('week', \"order_date\") AS \"week\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('week', \"order_date\")),\n\"n3\" AS (SELECT \"week\" AS \"week\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"week\")\nSELECT \"week\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "revenue_wow_by_week",
+          "tier": "week",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('week', \"order_date\") AS \"week\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('week', \"order_date\")),\n\"n3\" AS (SELECT \"week\" AS \"week\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"week\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('week', \"order_date\") AS \"week\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c1__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('week', \"order_date\")),\n\"n7\" AS (SELECT \"week\" AS \"week\", sum(\"__c1__in\") AS \"__c1__in\" FROM \"n6\" GROUP BY \"week\"),\n\"n9\" AS (SELECT *, lag(\"__c1__in\", 1) over (order by \"week\") AS \"__c1\" FROM \"n7\"),\n\"n10\" AS (SELECT \"week\" AS \"week\", \"__c1\" AS \"__c1\" FROM \"n9\"),\n\"n11\" AS (SELECT \"n3\".*, \"n10\".\"__c1\" FROM \"n3\" LEFT JOIN \"n10\" ON \"n3\".\"week\" = \"n10\".\"week\"),\n\"n12\" AS (SELECT *, ((\"__c0\" - \"__c1\") / nullif(\"__c1\", 0)) AS \"revenue_wow\" FROM \"n11\"),\n\"n14\" AS (SELECT \"week\" AS \"week\", \"revenue_wow\" AS \"revenue_wow\" FROM \"n12\")\nSELECT \"week\", \"revenue_wow\" FROM \"n14\""
+        }
+      ]
+    },
+    {
+      "arm": "compiler-compact",
+      "total": 45,
+      "passed": 45,
+      "accuracy": 1,
+      "promptTokens": 43472,
+      "completionTokens": 5323,
+      "byTier": {
+        "simple": {
+          "total": 4,
+          "passed": 4
+        },
+        "ratio": {
+          "total": 3,
+          "passed": 3
+        },
+        "derived": {
+          "total": 2,
+          "passed": 2
+        },
+        "join": {
+          "total": 3,
+          "passed": 3
+        },
+        "filter": {
+          "total": 1,
+          "passed": 1
+        },
+        "window": {
+          "total": 2,
+          "passed": 2
+        },
+        "complex": {
+          "total": 9,
+          "passed": 9
+        },
+        "temporal": {
+          "total": 4,
+          "passed": 4
+        },
+        "segment": {
+          "total": 4,
+          "passed": 4
+        },
+        "snapshot": {
+          "total": 4,
+          "passed": 4
+        },
+        "nested": {
+          "total": 4,
+          "passed": 4
+        },
+        "offset": {
+          "total": 3,
+          "passed": 3
+        },
+        "week": {
+          "total": 2,
+          "passed": 2
+        }
+      },
+      "cases": [
+        {
+          "id": "total_revenue",
+          "tier": "simple",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\"),\n\"n3\" AS (SELECT sum(\"revenue\") AS \"revenue\" FROM \"n2\")\nSELECT \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "order_count",
+          "tier": "simple",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", count(\"order_id\") AS \"orders\" FROM \"n1\" GROUP BY \"order_id\"),\n\"n3\" AS (SELECT sum(\"orders\") AS \"orders\" FROM \"n2\")\nSELECT \"orders\" FROM \"n3\""
+        },
+        {
+          "id": "revenue_by_region",
+          "tier": "simple",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"region\")\nSELECT \"region\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "aov_by_region",
+          "tier": "ratio",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"aov__n\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"aov__n\") AS \"aov__n\" FROM \"n2\" GROUP BY \"region\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", count(\"order_id\") AS \"aov__d\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n7\" AS (SELECT \"region\" AS \"region\", sum(\"aov__d\") AS \"aov__d\" FROM \"n6\" GROUP BY \"region\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"aov__d\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"region\" = \"n7\".\"region\"),\n\"n10\" AS (SELECT *, (\"aov__n\" / nullif(\"aov__d\", 0)) AS \"aov\" FROM \"n9\"),\n\"n12\" AS (SELECT \"region\" AS \"region\", \"aov\" AS \"aov\" FROM \"n10\")\nSELECT \"region\", \"aov\" FROM \"n12\""
+        },
+        {
+          "id": "net_revenue_by_channel",
+          "tier": "derived",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n3\" AS (SELECT \"channel\" AS \"channel\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"channel\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n7\" AS (SELECT \"channel\" AS \"channel\", sum(\"__c1\") AS \"__c1\" FROM \"n6\" GROUP BY \"channel\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"__c1\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"channel\" = \"n7\".\"channel\"),\n\"n10\" AS (SELECT *, (\"__c0\" - \"__c1\") AS \"net_revenue\" FROM \"n9\"),\n\"n12\" AS (SELECT \"channel\" AS \"channel\", \"net_revenue\" AS \"net_revenue\" FROM \"n10\")\nSELECT \"channel\", \"net_revenue\" FROM \"n12\""
+        },
+        {
+          "id": "revenue_and_orders_by_month",
+          "tier": "simple",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", count(\"order_id\") AS \"orders\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n7\" AS (SELECT \"month\" AS \"month\", sum(\"orders\") AS \"orders\" FROM \"n6\" GROUP BY \"month\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"orders\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"month\" = \"n7\".\"month\")\nSELECT \"month\", \"revenue\", \"orders\" FROM \"n9\""
+        },
+        {
+          "id": "revenue_by_segment",
+          "tier": "join",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"revenue\") AS \"revenue\" FROM \"n4\" GROUP BY \"customers__segment\")\nSELECT \"segment\", \"revenue\" FROM \"n5\""
+        },
+        {
+          "id": "revenue_by_customer_region",
+          "tier": "join",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"customers__region\" AS \"customer_region\", sum(\"revenue\") AS \"revenue\" FROM \"n4\" GROUP BY \"customers__region\")\nSELECT \"customer_region\", \"revenue\" FROM \"n5\""
+        },
+        {
+          "id": "revenue_by_zone",
+          "tier": "join",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"region_name\" AS \"regions__region_name\", \"zone\" AS \"regions__zone\" FROM \"regions\"),\n\"n6\" AS (SELECT \"n4\".*, \"n5\".\"regions__region_name\", \"n5\".\"regions__zone\" FROM \"n4\" LEFT JOIN \"n5\" ON \"n4\".\"customers__region\" = \"n5\".\"regions__region_name\"),\n\"n7\" AS (SELECT \"regions__zone\" AS \"zone\", sum(\"revenue\") AS \"revenue\" FROM \"n6\" GROUP BY \"regions__zone\")\nSELECT \"zone\", \"revenue\" FROM \"n7\""
+        },
+        {
+          "id": "north_revenue_by_channel",
+          "tier": "filter",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\" WHERE \"region\" = 'north'),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n3\" AS (SELECT \"channel\" AS \"channel\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"channel\")\nSELECT \"channel\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "paid_rate_by_region",
+          "tier": "ratio",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"region\" AS \"region\", count(*) FILTER (WHERE \"status\" = 'completed') AS \"paid_rate__n\", count(*) FILTER (WHERE \"order_id\" IS NOT NULL) AS \"paid_rate__d\" FROM \"n1\" GROUP BY \"region\"),\n\"n3\" AS (SELECT *, (\"paid_rate__n\" / nullif(\"paid_rate__d\", 0)) AS \"paid_rate\" FROM \"n2\"),\n\"n5\" AS (SELECT \"region\" AS \"region\", \"paid_rate\" AS \"paid_rate\" FROM \"n3\")\nSELECT \"region\", \"paid_rate\" FROM \"n5\""
+        },
+        {
+          "id": "ytd_revenue_by_month",
+          "tier": "window",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"ytd_revenue__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"ytd_revenue__in\") AS \"ytd_revenue__in\" FROM \"n2\" GROUP BY \"month\"),\n\"n5\" AS (SELECT *, sum(\"ytd_revenue__in\") over (order by \"month\" rows between unbounded preceding and current row) AS \"ytd_revenue\" FROM \"n3\"),\n\"n7\" AS (SELECT \"month\" AS \"month\", \"ytd_revenue\" AS \"ytd_revenue\" FROM \"n5\")\nSELECT \"month\", \"ytd_revenue\" FROM \"n7\""
+        },
+        {
+          "id": "rolling_revenue_by_month",
+          "tier": "window",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"rolling_revenue__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"rolling_revenue__in\") AS \"rolling_revenue__in\" FROM \"n2\" GROUP BY \"month\"),\n\"n5\" AS (SELECT *, sum(\"rolling_revenue__in\") over (order by \"month\" rows between 2 preceding and current row) AS \"rolling_revenue\" FROM \"n3\"),\n\"n7\" AS (SELECT \"month\" AS \"month\", \"rolling_revenue\" AS \"rolling_revenue\" FROM \"n5\")\nSELECT \"month\", \"rolling_revenue\" FROM \"n7\""
+        },
+        {
+          "id": "aov_plus_tax_by_region",
+          "tier": "derived",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0__n\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"__c0__n\") AS \"__c0__n\" FROM \"n2\" GROUP BY \"region\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", count(\"order_id\") AS \"__c0__d\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n7\" AS (SELECT \"region\" AS \"region\", sum(\"__c0__d\") AS \"__c0__d\" FROM \"n6\" GROUP BY \"region\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"__c0__d\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"region\" = \"n7\".\"region\"),\n\"n10\" AS (SELECT *, (\"__c0__n\" / nullif(\"__c0__d\", 0)) AS \"__c0\" FROM \"n9\"),\n\"n11\" AS (SELECT \"region\" AS \"region\", \"__c0\" AS \"__c0\" FROM \"n10\"),\n\"n13\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n14\" AS (SELECT \"region\" AS \"region\", sum(\"__c1\") AS \"__c1\" FROM \"n13\" GROUP BY \"region\"),\n\"n16\" AS (SELECT \"n11\".*, \"n14\".\"__c1\" FROM \"n11\" LEFT JOIN \"n14\" ON \"n11\".\"region\" = \"n14\".\"region\"),\n\"n17\" AS (SELECT *, (\"__c0\" + \"__c1\") AS \"aov_plus_tax\" FROM \"n16\"),\n\"n19\" AS (SELECT \"region\" AS \"region\", \"aov_plus_tax\" AS \"aov_plus_tax\" FROM \"n17\")\nSELECT \"region\", \"aov_plus_tax\" FROM \"n19\""
+        },
+        {
+          "id": "tax_share_by_region",
+          "tier": "ratio",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"tax_share__n\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"tax_share__n\") AS \"tax_share__n\" FROM \"n2\" GROUP BY \"region\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"tax_share__d\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n7\" AS (SELECT \"region\" AS \"region\", sum(\"tax_share__d\") AS \"tax_share__d\" FROM \"n6\" GROUP BY \"region\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"tax_share__d\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"region\" = \"n7\".\"region\"),\n\"n10\" AS (SELECT *, (\"tax_share__n\" / nullif(\"tax_share__d\", 0)) AS \"tax_share\" FROM \"n9\"),\n\"n12\" AS (SELECT \"region\" AS \"region\", \"tax_share\" AS \"tax_share\" FROM \"n10\")\nSELECT \"region\", \"tax_share\" FROM \"n12\""
+        },
+        {
+          "id": "top_channels_by_net_revenue",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n3\" AS (SELECT \"channel\" AS \"channel\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"channel\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n7\" AS (SELECT \"channel\" AS \"channel\", sum(\"__c1\") AS \"__c1\" FROM \"n6\" GROUP BY \"channel\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"__c1\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"channel\" = \"n7\".\"channel\"),\n\"n10\" AS (SELECT *, (\"__c0\" - \"__c1\") AS \"net_revenue\" FROM \"n9\"),\n\"n12\" AS (SELECT \"channel\" AS \"channel\", \"net_revenue\" AS \"net_revenue\" FROM \"n10\"),\n\"n13\" AS (SELECT * FROM \"n12\" ORDER BY \"net_revenue\" DESC),\n\"n14\" AS (SELECT * FROM \"n13\" LIMIT 2)\nSELECT \"channel\", \"net_revenue\" FROM \"n14\""
+        },
+        {
+          "id": "top_zone_by_revenue",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"region_name\" AS \"regions__region_name\", \"zone\" AS \"regions__zone\" FROM \"regions\"),\n\"n6\" AS (SELECT \"n4\".*, \"n5\".\"regions__region_name\", \"n5\".\"regions__zone\" FROM \"n4\" LEFT JOIN \"n5\" ON \"n4\".\"customers__region\" = \"n5\".\"regions__region_name\"),\n\"n7\" AS (SELECT \"regions__zone\" AS \"zone\", sum(\"revenue\") AS \"revenue\" FROM \"n6\" GROUP BY \"regions__zone\"),\n\"n10\" AS (SELECT * FROM \"n7\" ORDER BY \"revenue\" DESC),\n\"n11\" AS (SELECT * FROM \"n10\" LIMIT 1)\nSELECT \"zone\", \"revenue\" FROM \"n11\""
+        },
+        {
+          "id": "high_aov_segments",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"aov__n\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"aov__n\") AS \"aov__n\" FROM \"n4\" GROUP BY \"customers__segment\"),\n\"n8\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", count(\"order_id\") AS \"aov__d\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n10\" AS (SELECT \"n8\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n8\" LEFT JOIN \"n3\" ON \"n8\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n11\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"aov__d\") AS \"aov__d\" FROM \"n10\" GROUP BY \"customers__segment\"),\n\"n13\" AS (SELECT \"n5\".*, \"n11\".\"aov__d\" FROM \"n5\" LEFT JOIN \"n11\" ON \"n5\".\"segment\" = \"n11\".\"segment\"),\n\"n14\" AS (SELECT *, (\"aov__n\" / nullif(\"aov__d\", 0)) AS \"aov\" FROM \"n13\"),\n\"n16\" AS (SELECT \"segment\" AS \"segment\", \"aov\" AS \"aov\" FROM \"n14\"),\n\"n17\" AS (SELECT * FROM \"n16\" WHERE \"aov\" > 7),\n\"n18\" AS (SELECT * FROM \"n17\" ORDER BY \"aov\" DESC)\nSELECT \"segment\", \"aov\" FROM \"n18\""
+        },
+        {
+          "id": "top_regions_by_aov",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"aov__n\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"aov__n\") AS \"aov__n\" FROM \"n2\" GROUP BY \"region\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", count(\"order_id\") AS \"aov__d\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n7\" AS (SELECT \"region\" AS \"region\", sum(\"aov__d\") AS \"aov__d\" FROM \"n6\" GROUP BY \"region\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"aov__d\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"region\" = \"n7\".\"region\"),\n\"n10\" AS (SELECT *, (\"aov__n\" / nullif(\"aov__d\", 0)) AS \"aov\" FROM \"n9\"),\n\"n12\" AS (SELECT \"region\" AS \"region\", \"aov\" AS \"aov\" FROM \"n10\"),\n\"n13\" AS (SELECT * FROM \"n12\" ORDER BY \"aov\" DESC),\n\"n14\" AS (SELECT * FROM \"n13\" LIMIT 2)\nSELECT \"region\", \"aov\" FROM \"n14\""
+        },
+        {
+          "id": "rolling_revenue_latest_first",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"rolling_revenue__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"rolling_revenue__in\") AS \"rolling_revenue__in\" FROM \"n2\" GROUP BY \"month\"),\n\"n5\" AS (SELECT *, sum(\"rolling_revenue__in\") over (order by \"month\" rows between 2 preceding and current row) AS \"rolling_revenue\" FROM \"n3\"),\n\"n7\" AS (SELECT \"month\" AS \"month\", \"rolling_revenue\" AS \"rolling_revenue\" FROM \"n5\"),\n\"n8\" AS (SELECT * FROM \"n7\" ORDER BY \"month\" DESC)\nSELECT \"month\", \"rolling_revenue\" FROM \"n8\""
+        },
+        {
+          "id": "quarterly_revenue",
+          "tier": "temporal",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('quarter', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('quarter', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"month\")\nSELECT \"month\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "yearly_revenue",
+          "tier": "temporal",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('year', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('year', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"month\")\nSELECT \"month\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "quarterly_revenue_and_orders",
+          "tier": "temporal",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('quarter', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('quarter', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('quarter', \"order_date\") AS \"month\", count(\"order_id\") AS \"orders\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('quarter', \"order_date\")),\n\"n7\" AS (SELECT \"month\" AS \"month\", sum(\"orders\") AS \"orders\" FROM \"n6\" GROUP BY \"month\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"orders\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"month\" = \"n7\".\"month\")\nSELECT \"month\", \"revenue\", \"orders\" FROM \"n9\""
+        },
+        {
+          "id": "quarterly_ytd_revenue",
+          "tier": "temporal",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('quarter', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"ytd_revenue__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('quarter', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"ytd_revenue__in\") AS \"ytd_revenue__in\" FROM \"n2\" GROUP BY \"month\"),\n\"n5\" AS (SELECT *, sum(\"ytd_revenue__in\") over (order by \"month\" rows between unbounded preceding and current row) AS \"ytd_revenue\" FROM \"n3\"),\n\"n7\" AS (SELECT \"month\" AS \"month\", \"ytd_revenue\" AS \"ytd_revenue\" FROM \"n5\")\nSELECT \"month\", \"ytd_revenue\" FROM \"n7\""
+        },
+        {
+          "id": "web_revenue_by_region",
+          "tier": "segment",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\" WHERE \"channel\" = 'web'),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"region\")\nSELECT \"region\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "enterprise_revenue",
+          "tier": "segment",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\" WHERE \"segment\" = 'enterprise'),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" INNER JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT sum(\"revenue\") AS \"revenue\" FROM \"n4\")\nSELECT \"revenue\" FROM \"n5\""
+        },
+        {
+          "id": "web_north_revenue_by_channel",
+          "tier": "segment",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\" WHERE \"region\" = 'north' AND \"channel\" = 'web'),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n3\" AS (SELECT \"channel\" AS \"channel\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"channel\")\nSELECT \"channel\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "enterprise_aov_by_region",
+          "tier": "segment",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"aov__n\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\", \"region\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\" WHERE \"segment\" = 'enterprise'),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" INNER JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"region\" AS \"region\", sum(\"aov__n\") AS \"aov__n\" FROM \"n4\" GROUP BY \"region\"),\n\"n8\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", \"region\" AS \"region\", count(\"order_id\") AS \"aov__d\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\", \"region\"),\n\"n10\" AS (SELECT \"n8\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n8\" INNER JOIN \"n3\" ON \"n8\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n11\" AS (SELECT \"region\" AS \"region\", sum(\"aov__d\") AS \"aov__d\" FROM \"n10\" GROUP BY \"region\"),\n\"n13\" AS (SELECT \"n5\".*, \"n11\".\"aov__d\" FROM \"n5\" LEFT JOIN \"n11\" ON \"n5\".\"region\" = \"n11\".\"region\"),\n\"n14\" AS (SELECT *, (\"aov__n\" / nullif(\"aov__d\", 0)) AS \"aov\" FROM \"n13\"),\n\"n16\" AS (SELECT \"region\" AS \"region\", \"aov\" AS \"aov\" FROM \"n14\")\nSELECT \"region\", \"aov\" FROM \"n16\""
+        },
+        {
+          "id": "balance_by_month",
+          "tier": "snapshot",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"account_id\", \"snapshot_date\", \"balance\", \"region\" FROM \"balances\"),\n\"n2\" AS (SELECT \"snapshot_date\" AS \"__semi_time\", date_trunc('month', \"snapshot_date\") AS \"snapshot_month\", sum(\"balance\") AS \"balance__period\" FROM \"n1\" GROUP BY \"snapshot_date\", date_trunc('month', \"snapshot_date\")),\n\"n3\" AS (SELECT *, last_value(\"balance__period\") over (partition by \"snapshot_month\" order by \"__semi_time\" rows between unbounded preceding and unbounded following) AS \"balance__snapshot\" FROM \"n2\"),\n\"n4\" AS (SELECT \"snapshot_month\" AS \"snapshot_month\", max(\"balance__snapshot\") AS \"balance\" FROM \"n3\" GROUP BY \"snapshot_month\")\nSELECT \"snapshot_month\", \"balance\" FROM \"n4\""
+        },
+        {
+          "id": "balance_by_region",
+          "tier": "snapshot",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"account_id\", \"snapshot_date\", \"balance\", \"region\" FROM \"balances\"),\n\"n2\" AS (SELECT \"snapshot_date\" AS \"__semi_time\", \"region\" AS \"balance_region\", sum(\"balance\") AS \"balance__period\" FROM \"n1\" GROUP BY \"snapshot_date\", \"region\"),\n\"n3\" AS (SELECT *, last_value(\"balance__period\") over (partition by \"balance_region\" order by \"__semi_time\" rows between unbounded preceding and unbounded following) AS \"balance__snapshot\" FROM \"n2\"),\n\"n4\" AS (SELECT \"balance_region\" AS \"balance_region\", max(\"balance__snapshot\") AS \"balance\" FROM \"n3\" GROUP BY \"balance_region\")\nSELECT \"balance_region\", \"balance\" FROM \"n4\""
+        },
+        {
+          "id": "balance_total",
+          "tier": "snapshot",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"account_id\", \"snapshot_date\", \"balance\", \"region\" FROM \"balances\"),\n\"n2\" AS (SELECT \"snapshot_date\" AS \"__semi_time\", sum(\"balance\") AS \"balance__period\" FROM \"n1\" GROUP BY \"snapshot_date\"),\n\"n3\" AS (SELECT *, last_value(\"balance__period\") over (order by \"__semi_time\" rows between unbounded preceding and unbounded following) AS \"balance__snapshot\" FROM \"n2\"),\n\"n4\" AS (SELECT max(\"balance__snapshot\") AS \"balance\" FROM \"n3\")\nSELECT \"balance\" FROM \"n4\""
+        },
+        {
+          "id": "top_balance_region",
+          "tier": "snapshot",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"account_id\", \"snapshot_date\", \"balance\", \"region\" FROM \"balances\"),\n\"n2\" AS (SELECT \"snapshot_date\" AS \"__semi_time\", \"region\" AS \"balance_region\", sum(\"balance\") AS \"balance__period\" FROM \"n1\" GROUP BY \"snapshot_date\", \"region\"),\n\"n3\" AS (SELECT *, last_value(\"balance__period\") over (partition by \"balance_region\" order by \"__semi_time\" rows between unbounded preceding and unbounded following) AS \"balance__snapshot\" FROM \"n2\"),\n\"n4\" AS (SELECT \"balance_region\" AS \"balance_region\", max(\"balance__snapshot\") AS \"balance\" FROM \"n3\" GROUP BY \"balance_region\"),\n\"n7\" AS (SELECT * FROM \"n4\" ORDER BY \"balance\" DESC),\n\"n8\" AS (SELECT * FROM \"n7\" LIMIT 1)\nSELECT \"balance_region\", \"balance\" FROM \"n8\""
+        },
+        {
+          "id": "net_revenue_by_month",
+          "tier": "nested",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n7\" AS (SELECT \"month\" AS \"month\", sum(\"__c1\") AS \"__c1\" FROM \"n6\" GROUP BY \"month\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"__c1\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"month\" = \"n7\".\"month\"),\n\"n10\" AS (SELECT *, (\"__c0\" - \"__c1\") AS \"net_revenue\" FROM \"n9\"),\n\"n12\" AS (SELECT \"month\" AS \"month\", \"net_revenue\" AS \"net_revenue\" FROM \"n10\")\nSELECT \"month\", \"net_revenue\" FROM \"n12\""
+        },
+        {
+          "id": "quarterly_net_revenue",
+          "tier": "nested",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('quarter', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('quarter', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('quarter', \"order_date\") AS \"month\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('quarter', \"order_date\")),\n\"n7\" AS (SELECT \"month\" AS \"month\", sum(\"__c1\") AS \"__c1\" FROM \"n6\" GROUP BY \"month\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"__c1\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"month\" = \"n7\".\"month\"),\n\"n10\" AS (SELECT *, (\"__c0\" - \"__c1\") AS \"net_revenue\" FROM \"n9\"),\n\"n12\" AS (SELECT \"month\" AS \"month\", \"net_revenue\" AS \"net_revenue\" FROM \"n10\")\nSELECT \"month\", \"net_revenue\" FROM \"n12\""
+        },
+        {
+          "id": "aov_plus_tax_top_segments",
+          "tier": "nested",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0__n\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"__c0__n\") AS \"__c0__n\" FROM \"n4\" GROUP BY \"customers__segment\"),\n\"n8\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", count(\"order_id\") AS \"__c0__d\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n10\" AS (SELECT \"n8\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n8\" LEFT JOIN \"n3\" ON \"n8\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n11\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"__c0__d\") AS \"__c0__d\" FROM \"n10\" GROUP BY \"customers__segment\"),\n\"n13\" AS (SELECT \"n5\".*, \"n11\".\"__c0__d\" FROM \"n5\" LEFT JOIN \"n11\" ON \"n5\".\"segment\" = \"n11\".\"segment\"),\n\"n14\" AS (SELECT *, (\"__c0__n\" / nullif(\"__c0__d\", 0)) AS \"__c0\" FROM \"n13\"),\n\"n15\" AS (SELECT \"segment\" AS \"segment\", \"__c0\" AS \"__c0\" FROM \"n14\"),\n\"n17\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n19\" AS (SELECT \"n17\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n17\" LEFT JOIN \"n3\" ON \"n17\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n20\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"__c1\") AS \"__c1\" FROM \"n19\" GROUP BY \"customers__segment\"),\n\"n22\" AS (SELECT \"n15\".*, \"n20\".\"__c1\" FROM \"n15\" LEFT JOIN \"n20\" ON \"n15\".\"segment\" = \"n20\".\"segment\"),\n\"n23\" AS (SELECT *, (\"__c0\" + \"__c1\") AS \"aov_plus_tax\" FROM \"n22\"),\n\"n25\" AS (SELECT \"segment\" AS \"segment\", \"aov_plus_tax\" AS \"aov_plus_tax\" FROM \"n23\"),\n\"n26\" AS (SELECT * FROM \"n25\" ORDER BY \"aov_plus_tax\" DESC),\n\"n27\" AS (SELECT * FROM \"n26\" LIMIT 2)\nSELECT \"segment\", \"aov_plus_tax\" FROM \"n27\""
+        },
+        {
+          "id": "revenue_by_zone_and_channel",
+          "tier": "nested",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", \"channel\" AS \"channel\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\", \"channel\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"region_name\" AS \"regions__region_name\", \"zone\" AS \"regions__zone\" FROM \"regions\"),\n\"n6\" AS (SELECT \"n4\".*, \"n5\".\"regions__region_name\", \"n5\".\"regions__zone\" FROM \"n4\" LEFT JOIN \"n5\" ON \"n4\".\"customers__region\" = \"n5\".\"regions__region_name\"),\n\"n7\" AS (SELECT \"regions__zone\" AS \"zone\", \"channel\" AS \"channel\", sum(\"revenue\") AS \"revenue\" FROM \"n6\" GROUP BY \"regions__zone\", \"channel\")\nSELECT \"zone\", \"channel\", \"revenue\" FROM \"n7\""
+        },
+        {
+          "id": "top_segments_by_revenue",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"customers__segment\" AS \"segment\", sum(\"revenue\") AS \"revenue\" FROM \"n4\" GROUP BY \"customers__segment\"),\n\"n8\" AS (SELECT * FROM \"n5\" ORDER BY \"revenue\" DESC),\n\"n9\" AS (SELECT * FROM \"n8\" LIMIT 3)\nSELECT \"segment\", \"revenue\" FROM \"n9\""
+        },
+        {
+          "id": "high_net_revenue_regions",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n3\" AS (SELECT \"region\" AS \"region\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"region\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"region\" AS \"region\", sum(\"tax\") FILTER (WHERE \"status\" = 'completed') AS \"__c1\" FROM \"n1\" GROUP BY \"order_id\", \"region\"),\n\"n7\" AS (SELECT \"region\" AS \"region\", sum(\"__c1\") AS \"__c1\" FROM \"n6\" GROUP BY \"region\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"__c1\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"region\" = \"n7\".\"region\"),\n\"n10\" AS (SELECT *, (\"__c0\" - \"__c1\") AS \"net_revenue\" FROM \"n9\"),\n\"n12\" AS (SELECT \"region\" AS \"region\", \"net_revenue\" AS \"net_revenue\" FROM \"n10\"),\n\"n13\" AS (SELECT * FROM \"n12\" WHERE \"net_revenue\" > 80),\n\"n14\" AS (SELECT * FROM \"n13\" ORDER BY \"net_revenue\" DESC)\nSELECT \"region\", \"net_revenue\" FROM \"n14\""
+        },
+        {
+          "id": "top_channels_by_aov",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"aov__n\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n3\" AS (SELECT \"channel\" AS \"channel\", sum(\"aov__n\") AS \"aov__n\" FROM \"n2\" GROUP BY \"channel\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", count(\"order_id\") AS \"aov__d\" FROM \"n1\" GROUP BY \"order_id\", \"channel\"),\n\"n7\" AS (SELECT \"channel\" AS \"channel\", sum(\"aov__d\") AS \"aov__d\" FROM \"n6\" GROUP BY \"channel\"),\n\"n9\" AS (SELECT \"n3\".*, \"n7\".\"aov__d\" FROM \"n3\" LEFT JOIN \"n7\" ON \"n3\".\"channel\" = \"n7\".\"channel\"),\n\"n10\" AS (SELECT *, (\"aov__n\" / nullif(\"aov__d\", 0)) AS \"aov\" FROM \"n9\"),\n\"n12\" AS (SELECT \"channel\" AS \"channel\", \"aov\" AS \"aov\" FROM \"n10\"),\n\"n13\" AS (SELECT * FROM \"n12\" ORDER BY \"aov\" DESC),\n\"n14\" AS (SELECT * FROM \"n13\" LIMIT 2)\nSELECT \"channel\", \"aov\" FROM \"n14\""
+        },
+        {
+          "id": "web_top_zone_by_revenue",
+          "tier": "complex",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\" WHERE \"channel\" = 'web'),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"customer_id\" AS \"customer_id\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", \"customer_id\"),\n\"n3\" AS (SELECT \"customer_id\" AS \"customers__customer_id\", \"segment\" AS \"customers__segment\", \"region\" AS \"customers__region\" FROM \"customers\"),\n\"n4\" AS (SELECT \"n2\".*, \"n3\".\"customers__customer_id\", \"n3\".\"customers__segment\", \"n3\".\"customers__region\" FROM \"n2\" LEFT JOIN \"n3\" ON \"n2\".\"customer_id\" = \"n3\".\"customers__customer_id\"),\n\"n5\" AS (SELECT \"region_name\" AS \"regions__region_name\", \"zone\" AS \"regions__zone\" FROM \"regions\"),\n\"n6\" AS (SELECT \"n4\".*, \"n5\".\"regions__region_name\", \"n5\".\"regions__zone\" FROM \"n4\" LEFT JOIN \"n5\" ON \"n4\".\"customers__region\" = \"n5\".\"regions__region_name\"),\n\"n7\" AS (SELECT \"regions__zone\" AS \"zone\", sum(\"revenue\") AS \"revenue\" FROM \"n6\" GROUP BY \"regions__zone\"),\n\"n10\" AS (SELECT * FROM \"n7\" ORDER BY \"revenue\" DESC),\n\"n11\" AS (SELECT * FROM \"n10\" LIMIT 1)\nSELECT \"zone\", \"revenue\" FROM \"n11\""
+        },
+        {
+          "id": "revenue_change_by_month",
+          "tier": "offset",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c1__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n7\" AS (SELECT \"month\" AS \"month\", sum(\"__c1__in\") AS \"__c1__in\" FROM \"n6\" GROUP BY \"month\"),\n\"n9\" AS (SELECT *, lag(\"__c1__in\", 1) over (order by \"month\") AS \"__c1\" FROM \"n7\"),\n\"n10\" AS (SELECT \"month\" AS \"month\", \"__c1\" AS \"__c1\" FROM \"n9\"),\n\"n11\" AS (SELECT \"n3\".*, \"n10\".\"__c1\" FROM \"n3\" LEFT JOIN \"n10\" ON \"n3\".\"month\" = \"n10\".\"month\"),\n\"n12\" AS (SELECT *, (\"__c0\" - \"__c1\") AS \"revenue_change\" FROM \"n11\"),\n\"n14\" AS (SELECT \"month\" AS \"month\", \"revenue_change\" AS \"revenue_change\" FROM \"n12\")\nSELECT \"month\", \"revenue_change\" FROM \"n14\""
+        },
+        {
+          "id": "revenue_growth_by_month",
+          "tier": "offset",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"month\" AS \"month\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c1__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('month', \"order_date\")),\n\"n7\" AS (SELECT \"month\" AS \"month\", sum(\"__c1__in\") AS \"__c1__in\" FROM \"n6\" GROUP BY \"month\"),\n\"n9\" AS (SELECT *, lag(\"__c1__in\", 1) over (order by \"month\") AS \"__c1\" FROM \"n7\"),\n\"n10\" AS (SELECT \"month\" AS \"month\", \"__c1\" AS \"__c1\" FROM \"n9\"),\n\"n11\" AS (SELECT \"n3\".*, \"n10\".\"__c1\" FROM \"n3\" LEFT JOIN \"n10\" ON \"n3\".\"month\" = \"n10\".\"month\"),\n\"n12\" AS (SELECT *, ((\"__c0\" - \"__c1\") / nullif(\"__c1\", 0)) AS \"revenue_growth\" FROM \"n11\"),\n\"n14\" AS (SELECT \"month\" AS \"month\", \"revenue_growth\" AS \"revenue_growth\" FROM \"n12\")\nSELECT \"month\", \"revenue_growth\" FROM \"n14\""
+        },
+        {
+          "id": "revenue_growth_by_channel",
+          "tier": "offset",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", \"channel\", date_trunc('month', \"order_date\")),\n\"n3\" AS (SELECT \"channel\" AS \"channel\", \"month\" AS \"month\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"channel\", \"month\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", \"channel\" AS \"channel\", date_trunc('month', \"order_date\") AS \"month\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c1__in\" FROM \"n1\" GROUP BY \"order_id\", \"channel\", date_trunc('month', \"order_date\")),\n\"n7\" AS (SELECT \"channel\" AS \"channel\", \"month\" AS \"month\", sum(\"__c1__in\") AS \"__c1__in\" FROM \"n6\" GROUP BY \"channel\", \"month\"),\n\"n9\" AS (SELECT *, lag(\"__c1__in\", 1) over (partition by \"channel\" order by \"month\") AS \"__c1\" FROM \"n7\"),\n\"n10\" AS (SELECT \"channel\" AS \"channel\", \"month\" AS \"month\", \"__c1\" AS \"__c1\" FROM \"n9\"),\n\"n11\" AS (SELECT \"n3\".*, \"n10\".\"__c1\" FROM \"n3\" LEFT JOIN \"n10\" ON \"n3\".\"channel\" = \"n10\".\"channel\" AND \"n3\".\"month\" = \"n10\".\"month\"),\n\"n12\" AS (SELECT *, ((\"__c0\" - \"__c1\") / nullif(\"__c1\", 0)) AS \"revenue_growth\" FROM \"n11\"),\n\"n14\" AS (SELECT \"channel\" AS \"channel\", \"month\" AS \"month\", \"revenue_growth\" AS \"revenue_growth\" FROM \"n12\")\nSELECT \"channel\", \"month\", \"revenue_growth\" FROM \"n14\""
+        },
+        {
+          "id": "revenue_by_week",
+          "tier": "week",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('week', \"order_date\") AS \"week\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"revenue\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('week', \"order_date\")),\n\"n3\" AS (SELECT \"week\" AS \"week\", sum(\"revenue\") AS \"revenue\" FROM \"n2\" GROUP BY \"week\")\nSELECT \"week\", \"revenue\" FROM \"n3\""
+        },
+        {
+          "id": "revenue_wow_by_week",
+          "tier": "week",
+          "passed": true,
+          "sql": "WITH\n\"n1\" AS (SELECT \"order_id\", \"customer_id\", \"order_date\", \"region\", \"channel\", \"amount\", \"tax\", \"status\" FROM \"orders\"),\n\"n2\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('week', \"order_date\") AS \"week\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c0\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('week', \"order_date\")),\n\"n3\" AS (SELECT \"week\" AS \"week\", sum(\"__c0\") AS \"__c0\" FROM \"n2\" GROUP BY \"week\"),\n\"n6\" AS (SELECT \"order_id\" AS \"order_id\", date_trunc('week', \"order_date\") AS \"week\", sum(\"amount\") FILTER (WHERE \"status\" = 'completed') AS \"__c1__in\" FROM \"n1\" GROUP BY \"order_id\", date_trunc('week', \"order_date\")),\n\"n7\" AS (SELECT \"week\" AS \"week\", sum(\"__c1__in\") AS \"__c1__in\" FROM \"n6\" GROUP BY \"week\"),\n\"n9\" AS (SELECT *, lag(\"__c1__in\", 1) over (order by \"week\") AS \"__c1\" FROM \"n7\"),\n\"n10\" AS (SELECT \"week\" AS \"week\", \"__c1\" AS \"__c1\" FROM \"n9\"),\n\"n11\" AS (SELECT \"n3\".*, \"n10\".\"__c1\" FROM \"n3\" LEFT JOIN \"n10\" ON \"n3\".\"week\" = \"n10\".\"week\"),\n\"n12\" AS (SELECT *, ((\"__c0\" - \"__c1\") / nullif(\"__c1\", 0)) AS \"revenue_wow\" FROM \"n11\"),\n\"n14\" AS (SELECT \"week\" AS \"week\", \"revenue_wow\" AS \"revenue_wow\" FROM \"n12\")\nSELECT \"week\", \"revenue_wow\" FROM \"n14\""
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "first": "schema",
+      "second": "guide",
+      "onlyFirst": 2,
+      "onlySecond": 36,
+      "both": 7,
+      "neither": 0,
+      "delta": 0.7555555555555555,
+      "p": 5.3987605497240805e-9
+    },
+    {
+      "first": "schema",
+      "second": "compiler",
+      "onlyFirst": 0,
+      "onlySecond": 36,
+      "both": 9,
+      "neither": 0,
+      "delta": 0.8,
+      "p": 2.9103830456733717e-11
+    },
+    {
+      "first": "schema",
+      "second": "compiler-compact",
+      "onlyFirst": 0,
+      "onlySecond": 36,
+      "both": 9,
+      "neither": 0,
+      "delta": 0.8,
+      "p": 2.9103830456733717e-11
+    },
+    {
+      "first": "guide",
+      "second": "compiler",
+      "onlyFirst": 0,
+      "onlySecond": 2,
+      "both": 43,
+      "neither": 0,
+      "delta": 0.0444444444444444,
+      "p": 0.5
+    },
+    {
+      "first": "guide",
+      "second": "compiler-compact",
+      "onlyFirst": 0,
+      "onlySecond": 2,
+      "both": 43,
+      "neither": 0,
+      "delta": 0.0444444444444444,
+      "p": 0.5
+    },
+    {
+      "first": "compiler",
+      "second": "compiler-compact",
+      "onlyFirst": 0,
+      "onlySecond": 0,
+      "both": 45,
+      "neither": 0,
+      "delta": 0,
+      "p": 1
+    }
+  ]
+}
