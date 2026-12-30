@@ -1,0 +1,89 @@
+{
+  "round": 461,
+  "kind": "implementation",
+  "lane": "A3",
+  "costCny": 0,
+  "modelCalls": 0,
+  "productSourceChanged": true,
+  "added": {
+    "modules": [
+      "packages/mcp/src/session.ts",
+      "packages/cli/src/journal.ts",
+      "packages/cli/test/ask-command.test.ts",
+      "packages/mcp/test/session.test.ts",
+      "test/fixtures/cortex/adapter.ts",
+      "test/fixtures/microglia/recall.ts",
+      "test/fixtures/host-seams-ceiling.ts",
+      "docs/guide/79-sessions-and-host-memory.md"
+    ],
+    "modified": [
+      "packages/mcp/src/ask.ts (sessionId on ask_question, assembled recipe for dialogue rewrite)",
+      "packages/mcp/src/graph-tools.ts (sessionId on ask_sparql/ask_cypher, scope check, card)",
+      "packages/mcp/src/semantic.ts (sessionId on query_metric, model digest)",
+      "packages/mcp/src/server.ts (McpServerOptions.conversation)",
+      "packages/mcp/src/index.ts (session exports)",
+      "packages/ai/src/conversation.ts (DialogueContextPort, createDialogueContextPort)",
+      "packages/cli/src/main.ts (ask --session / --clear-session / --session list)",
+      "packages/cli/test/main.test.ts (unknown command names mcp and ask)"
+    ],
+    "exports": 1196,
+    "mcpExports": ["SESSION_ID_PROPERTY", "failureOf", "graphScopeDigest", "notConfigured", "sessionIdOf", "SessionOptions"],
+    "aiExports": ["createDialogueContextPort", "DialogueContextPort", "DialogueContextRequest"],
+    "detailCodes": ["SESSION_NOT_CONFIGURED", "SESSION_SCOPE_CHANGED", "AMBIGUOUS_FOLLOWUP", "EDIT_NOT_APPLICABLE", "UNRESOLVED_FOLLOWUP"]
+  },
+  "tests": {
+    "files": [
+      "packages/mcp/test/session.test.ts",
+      "packages/cli/test/ask-command.test.ts",
+      "test/semantic-conversation.test.ts",
+      "test/fixtures/cortex/compat.test.ts",
+      "test/fixtures/microglia/recall.test.ts",
+      "test/host-seams-ceiling.test.ts"
+    ],
+    "newTests": 41,
+    "unitBreakdown": {
+      "session": 15,
+      "cli": 8,
+      "dialogueContextPort": 3,
+      "cortexFixture": 7,
+      "microgliaFixture": 5,
+      "ceiling": 3
+    },
+    "fullSuite": "515 files, 13364 passed | 45 skipped",
+    "globalCoverage": "99.59/98.17/99.78/99.59",
+    "packageCoverage": {
+      "mcp": "100/96.79/100/100",
+      "cli": "100/96.52/100/100",
+      "ai": "99.98/97.39/100/99.98"
+    }
+  },
+  "ceilings": {
+    "semantic-authoring": {
+      "population": 18,
+      "frozenFailures": 0,
+      "reachableUpperBound": 15,
+      "requiredBar": 16,
+      "verdict": "closed-in-writing"
+    },
+    "conversation-feedback": {
+      "population": 21,
+      "frozenFailures": 19,
+      "reachableUpperBound": 2,
+      "requiredBar": 16,
+      "verdict": "closed-in-writing"
+    },
+    "paidArmsDispatched": 0
+  },
+  "gates": {
+    "exports": "1196 symbols",
+    "budgets": "10 packages within budget (mcp 20975/21500, cli 9852/10000)",
+    "coverageGate": "10 packages all dimensions >= 95%",
+    "layering": "0 forbidden edges",
+    "platform": "PLT1-PLT7 clean",
+    "commands": "362 commands in 106 documents",
+    "changelog": "268 entries, record at round 462",
+    "secrets": "1373 tracked files, 0 hits",
+    "evalCoverage": "ledger updated for eval/semantic-targets.ts (99.12 lines / 69.09 branches)"
+  },
+  "published": false
+}
