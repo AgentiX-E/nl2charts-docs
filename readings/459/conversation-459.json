@@ -1,0 +1,64 @@
+{
+  "round": 459,
+  "kind": "implementation",
+  "lane": "A2",
+  "costCny": 0,
+  "modelCalls": 0,
+  "productSourceChanged": true,
+  "added": {
+    "modules": [
+      "packages/core/src/conversation/edit.ts",
+      "packages/core/src/conversation/classify.ts",
+      "packages/core/src/conversation/card.ts",
+      "packages/ai/src/conversation.ts",
+      "eval/semantic-conversation.ts"
+    ],
+    "modified": [
+      "packages/core/src/conversation/types.ts (FollowUpInput schema/dialogue)",
+      "packages/core/src/conversation/index.ts (exports)",
+      "packages/ai/src/pipeline.ts (PromptOptions.dialogue, AskRequest/AskMessagesInput dialogue)",
+      "packages/ai/src/template.ts (TEMPLATE_CONFLICTS dialogue)",
+      "packages/ai/src/provider.ts (CallPurpose resolve)",
+      "packages/ai/src/graph-ask.ts / graph-llm.ts (dialogue pass-through)",
+      "packages/ai/src/index.ts (conversation exports)",
+      "package.json (bench:semantic-conversation)"
+    ],
+    "exports": 1180,
+    "editKinds": [
+      "setMetric", "addMetric", "removeMetric", "groupBy", "addDimension", "removeDimension",
+      "filter", "removeFilter", "timeGrain", "orderBy", "limit"
+    ],
+    "refusalCodes": ["SESSION_SCOPE_CHANGED", "AMBIGUOUS_FOLLOWUP", "EDIT_NOT_APPLICABLE", "UNRESOLVED_FOLLOWUP"],
+    "llmError": "NL2C_E_LLM_INVALID_RESPONSE"
+  },
+  "tests": {
+    "files": ["test/semantic-conversation.test.ts", "test/semantic-targets-sparql.test.ts"],
+    "newTests": 51,
+    "newModuleCoverage": {
+      "packages/core/src/conversation/card.ts": { "statements": 100, "branches": 100, "functions": 100, "lines": 100 },
+      "packages/core/src/conversation/classify.ts": { "statements": 100, "branches": 100, "functions": 100, "lines": 100 },
+      "packages/core/src/conversation/edit.ts": { "statements": 100, "branches": 98.96, "functions": 100, "lines": 100 },
+      "packages/ai/src/conversation.ts": { "statements": 100, "branches": 100, "functions": 100, "lines": 100 }
+    },
+    "fullSuite": "509 files, 13293 passed | 45 skipped",
+    "globalCoverage": "99.57/98.22/99.77/99.57",
+    "packageCoverage": { "core": "99.87/99.33/100/99.87", "ai": "99.98/97.36/100/99.98" }
+  },
+  "benchmark": {
+    "command": "pnpm bench:semantic-conversation",
+    "ruleTurnsExact": "19/19",
+    "rowMatches": "19/19",
+    "refusalsMatched": "2/2",
+    "verdict": "ok",
+    "engines": ["deterministic classifier + edit algebra", "DuckDB", "built-in memory store"]
+  },
+  "gates": {
+    "exports": "1180 symbols",
+    "budgets": "10 packages within budget (core 111303/111500, ai 203204/204000, devkit 16510/16600)",
+    "coverageGate": "10 packages all dimensions >= 95%",
+    "layering": "0 forbidden edges",
+    "platform": "PLT1-PLT7 clean",
+    "evalCoverage": "ledger updated for eval/semantic-conversation.ts"
+  },
+  "published": false
+}

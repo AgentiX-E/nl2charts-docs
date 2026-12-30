@@ -1,0 +1,54 @@
+{
+  "round": 460,
+  "kind": "implementation",
+  "lane": "B2",
+  "costCny": 0,
+  "modelCalls": 0,
+  "productSourceChanged": true,
+  "added": {
+    "modules": [
+      "packages/core/src/semantic/targets/sparql.ts",
+      "packages/devkit/src/graph-rows.ts",
+      "eval/semantic-targets.ts"
+    ],
+    "modified": [
+      "packages/core/src/semantic/compile.ts (SPARQL render path, mapping in result)",
+      "packages/core/src/semantic/targets/capabilities.ts (aggregatePredicates)",
+      "packages/core/src/semantic/targets/assert.ts (medianAggregate, window for semi-additive, aggregatePredicate)",
+      "packages/core/src/semantic/index.ts / targets/index.ts / types.ts",
+      "packages/devkit/src/index.ts (rowsToTriples, rowIriOf)",
+      "package.json (bench:semantic-targets)"
+    ],
+    "sparqlExports": ["XSD_NAMESPACE", "RDF_TYPE_IRI", "sparqlLiteral", "escapeLiteral"],
+    "devkitExports": ["rowsToTriples", "rowIriOf"],
+    "refusals": ["medianAggregate", "window (semi-additive)", "aggregatePredicate"]
+  },
+  "tests": {
+    "files": ["test/semantic-targets-sparql.test.ts", "test/semantic-targets.test.ts"],
+    "newTests": 24,
+    "newModuleCoverage": {
+      "packages/core/src/semantic/targets/sparql.ts": { "statements": 100, "branches": 100, "functions": 100, "lines": 100 },
+      "packages/devkit/src/graph-rows.ts": { "statements": 100, "branches": 100, "functions": 100, "lines": 100 },
+      "packages/core/src/semantic/targets/assert.ts": { "statements": 96.02, "branches": 98.77, "functions": 100, "lines": 96.02 }
+    },
+    "fullSuite": "509 files, 13293 passed | 45 skipped",
+    "globalCoverage": "99.57/98.22/99.77/99.57"
+  },
+  "benchmark": {
+    "command": "pnpm bench:semantic-targets",
+    "inProfileMatched": "27/27",
+    "outOfProfileRefused": "9/9",
+    "verdict": "ok",
+    "engines": ["DuckDB", "Oxigraph"],
+    "sqlByteIdentical": true
+  },
+  "gates": {
+    "exports": "1180 symbols",
+    "budgets": "10 packages within budget (core 111303/111500, devkit 16510/16600)",
+    "coverageGate": "10 packages all dimensions >= 95%",
+    "layering": "0 forbidden edges",
+    "platform": "PLT1-PLT7 clean",
+    "evalCoverage": "ledger updated for eval/semantic-targets.ts (94.6 lines / 65.9 branches, harness CLI paths)"
+  },
+  "published": false
+}
