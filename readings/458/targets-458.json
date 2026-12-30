@@ -1,0 +1,52 @@
+{
+  "round": 458,
+  "kind": "implementation",
+  "lane": "B1",
+  "costCny": 0,
+  "modelCalls": 0,
+  "productSourceChanged": true,
+  "added": {
+    "modules": [
+      "packages/core/src/semantic/targets/types.ts",
+      "packages/core/src/semantic/targets/capabilities.ts",
+      "packages/core/src/semantic/targets/mapping.ts",
+      "packages/core/src/semantic/targets/assert.ts",
+      "packages/core/src/semantic/targets/index.ts"
+    ],
+    "modified": [
+      "packages/core/src/semantic/model.ts (TableDef.key optional)",
+      "packages/core/src/semantic/compile.ts (CompiledQuery union, target/statement, overloads)",
+      "packages/core/src/semantic/index.ts"
+    ],
+    "detailCodes": [
+      "TARGET_UNSUPPORTED_METRIC",
+      "TARGET_UNSUPPORTED_FEATURE",
+      "MISSING_GRAPH_KEY",
+      "TARGET_NOT_IMPLEMENTED",
+      "UNKNOWN_TARGET",
+      "UNKNOWN_RELATIONSHIP",
+      "DUPLICATE_RELATIONSHIP",
+      "MISSING_IRI_BASE"
+    ],
+    "profiles": {
+      "sql": "10 kinds, all features",
+      "sparql": "5 kinds, day/month/year, union only, no window/expressions/filteredAggregate/innerGrain",
+      "cypher": "same as sparql"
+    }
+  },
+  "tests": {
+    "files": ["test/semantic-targets.test.ts"],
+    "newTests": 23,
+    "newModuleCoverage": { "statements": 100, "branches": 100, "functions": 100, "lines": 100 },
+    "fullSuite": "507 files, 13218 passed | 45 skipped",
+    "packageCoverage": { "core": "100/99.27/100/100" }
+  },
+  "gates": {
+    "exports": "1147 symbols",
+    "budgets": "10 packages within budget (core 83230/85000)",
+    "sqlByteIdentical": true,
+    "layering": "0 forbidden edges",
+    "platform": "PLT1-PLT7 clean"
+  },
+  "published": false
+}

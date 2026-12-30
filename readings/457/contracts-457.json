@@ -1,0 +1,45 @@
+{
+  "round": 457,
+  "kind": "implementation",
+  "lane": "A1",
+  "costCny": 0,
+  "modelCalls": 0,
+  "productSourceChanged": true,
+  "added": {
+    "subpath": "@agentix-e/nl2charts-core/conversation",
+    "modules": [
+      "packages/core/src/conversation/types.ts",
+      "packages/core/src/conversation/codes.ts",
+      "packages/core/src/conversation/store.ts",
+      "packages/core/src/conversation/fold.ts",
+      "packages/core/src/conversation/digest.ts",
+      "packages/core/src/conversation/sha256.ts",
+      "packages/core/src/conversation/index.ts",
+      "packages/spec/src/recall.ts"
+    ],
+    "detailCodes": [
+      "SESSION_NOT_CONFIGURED",
+      "SESSION_SCOPE_CHANGED",
+      "AMBIGUOUS_FOLLOWUP",
+      "EDIT_NOT_APPLICABLE",
+      "UNRESOLVED_FOLLOWUP"
+    ],
+    "recallSeams": ["repair-failure", "semantic-authoring", "before-answer"]
+  },
+  "tests": {
+    "files": ["test/conversation-contracts.test.ts", "test/recall-contracts.test.ts"],
+    "newTests": 25,
+    "newModuleCoverage": { "statements": 100, "branches": 100, "functions": 100, "lines": 100 },
+    "fullSuite": "507 files, 13218 passed | 45 skipped",
+    "packageCoverage": { "core": "100/99.27/100/100", "spec": "100/98.88/100/100" }
+  },
+  "gates": {
+    "exports": "1147 symbols",
+    "budgets": { "core": "83230/85000", "spec": "20937/21000" },
+    "commands": "358 commands in 105 documents",
+    "docInventory": "10 packages",
+    "checkSecrets": "1334 tracked files, 0 hits",
+    "docsSync": "6 tests passed"
+  },
+  "published": false
+}
