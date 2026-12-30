@@ -1,0 +1,69 @@
+{
+  "round": 456,
+  "kind": "roadmap",
+  "costCny": 0,
+  "modelCalls": 0,
+  "productSourceChanged": false,
+  "documents": [
+    "docs/design/sota-roadmap.md",
+    "docs/design/semantic-conversation.md",
+    "docs/design/semantic-layer-targets.md",
+    "docs/design/host-memory-contracts.md"
+  ],
+  "literatureAsOf": "2026-12-30",
+  "references": {
+    "multiTurnSql": {
+      "MTSQL-R1 (ACL 2026)": "CoSQL EX 79.9 / SParC EX 79.0 (Qwen3-4B long-horizon); prompt-only GPT-4.1 60.9/61.8",
+      "Rose-SQL (ACL 2026)": "gpt-oss-20b SParC QM-EX 80.25; Qwen3-8B IM-EX 41.94 -> 62.56"
+    },
+    "multiTurnCypher": {
+      "CypherTurn (2026)": "721 sessions, 5927 turns; best guided EX 64.7%; session-level < 5%; CER median 0.77"
+    },
+    "textToSparql": {
+      "TEXT2SPARQL 2026": "SPARQL-LLM first of 8, up to +59% over runner-up",
+      "QRAKEN CK25": "strict F1 0.652 (GPT-5.4), TTQL +0.31 over shape-only",
+      "Build2SPARQL": "30680 questions; 3-shot retrieval 56-65% vs 0.2-20% zero-shot"
+    },
+    "textToCypher": {
+      "CYQUARK": "4B 76.21%, 0.8B 73.30%; Claude Opus 4.7 78.58%, GPT-5.5 78.52%",
+      "KG2Cypher": "95.2% EM in-domain",
+      "PIPE-Cypher": "zero-shot execution accuracy < 20%, few-shot 90%+"
+    },
+    "semanticLayer": {
+      "Apache Ossie": "accepted into Apache Incubator July 2026",
+      "Cube 2026": "4 KB semantic document +17-23 pp",
+      "dbt Labs 2026": "100% in-scope vs 51-63% text-to-SQL"
+    }
+  },
+  "position": {
+    "birdDevFrozenSlice": "65.93% (1010/1532) vs AskData 83.40 / GrainSQL 82.95 / DataGallery 82.39; DeepEye-SQL 74.48",
+    "verdict": "not SOTA on any accuracy axis; differentiator is governance (compiled targets, named refusals)"
+  },
+  "schedule": {
+    "rounds": "456-469 (14 rounds: 11 deterministic at CNY 0 + 3 gated paid arms <= CNY 10 each)",
+    "parallelWaves": [
+      "Wave1: 457 || 458",
+      "Wave2: 459 || 460",
+      "Wave3: 461 || 462",
+      "Wave4: 463 || 464",
+      "Wave5-6: 465 || 466 || 467 || 468"
+    ],
+    "wallClockHoursTotal": 12,
+    "wallClockHoursToProductCompletion": 8.25,
+    "costCnyProductPath": 0,
+    "costCnyCapPaidArms": 30
+  },
+  "corrections": [
+    "round numbering shifts by one (456 = this refresh)",
+    "Cypher equivalence engine is lbug (LadybugDB 0.14.3; Kuzu archived Oct 2025, injectable); DuckDB and Oxigraph already dependencies of packages/node",
+    "multi-turn orientation is MTSQL-R1 (trained), not Track-SQL; session-level correctness required in round 464 protocol",
+    "three round-455 design phasing tables renumbered to the unified schedule"
+  ],
+  "gates": {
+    "gateChangelog": "262 entries, record at round 456, every round from 245 covered",
+    "gateCommands": "358 commands in 105 documents",
+    "gateDocInventory": "10 packages",
+    "checkSecrets": "1333 tracked files, 0 hits"
+  },
+  "published": false
+}
