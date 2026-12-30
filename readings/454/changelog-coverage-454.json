@@ -1,0 +1,62 @@
+{
+  "round": 454,
+  "costCny": 0,
+  "modelCalls": 0,
+  "baseCommit": "a810c4f",
+  "changelog": {
+    "entriesBefore": 161,
+    "entriesAfter": 260,
+    "entriesAdded": 99,
+    "linesBefore": 10160,
+    "linesAfter": 10892,
+    "diffStat": "780 insertions(+), 50 deletions(-)",
+    "backfilledRange": [
+      358,
+      453
+    ],
+    "restoredRounds": [
+      284,
+      285
+    ],
+    "rangeHeader": "rounds 331-332",
+    "movedIntoOrder": 291,
+    "coverage": {
+      "from": 245,
+      "to": 454,
+      "missing": []
+    }
+  },
+  "gate": {
+    "tool": "tools/check-changelog.mjs",
+    "script": "gate:changelog",
+    "rules": [
+      "CHG1",
+      "CHG2",
+      "CHG3",
+      "CHG4",
+      "CHG5"
+    ],
+    "selfTest": true,
+    "ciStep": true,
+    "inGateAll": true
+  },
+  "tests": {
+    "newFile": "test/changelog-coverage.test.ts",
+    "newTests": 13,
+    "suite": {
+      "files": 504,
+      "passed": 13170,
+      "skipped": 45
+    }
+  },
+  "checks": {
+    "typecheck": "clean",
+    "checkWorkflows": "33 workflows, 24/24 self-checks",
+    "gateParity": "32 quality-job commands covered by gate:all",
+    "checkCommands": "358 commands in 101 documents",
+    "checkDocInventory": "10 packages",
+    "checkSecrets": "1327 tracked files, 0 hits",
+    "gateChangelog": "260 entries, record at round 454, every round from 245 covered"
+  },
+  "published": false
+}
