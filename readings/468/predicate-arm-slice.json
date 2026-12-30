@@ -1,0 +1,1160 @@
+{
+  "generatedAt": "2026-12-30T12:02:13.116Z",
+  "mechanism": "evidence-predicate-recovery",
+  "stage": "slice",
+  "model": "deepseek-chat",
+  "provider": "http",
+  "protocol": {
+    "arms": "baseline schema prompt vs identical prompt plus deterministic evidence-grounded predicate block; one call per arm, temperature 0, no repair",
+    "temperature": 0,
+    "callsPerQuestion": 1,
+    "blockMaxChars": 600,
+    "blockTokensPerQuestion": 150,
+    "sliceMinDeltaPp": 5,
+    "fullMinDeltaPp": 1,
+    "alpha": 0.05,
+    "minDiscordantNetWins": 6
+  },
+  "slice": {
+    "digest": "2f0843cacf0704c7",
+    "corpusDigest": "db9e8a1aba23ddd9",
+    "sliceN": 60,
+    "fullDevN": 1532,
+    "questionIds": [
+      343,
+      393,
+      395,
+      422,
+      439,
+      448,
+      450,
+      454,
+      456,
+      463,
+      468,
+      474,
+      475,
+      478,
+      494,
+      501,
+      503,
+      508,
+      517,
+      519,
+      853,
+      859,
+      878,
+      879,
+      884,
+      904,
+      906,
+      907,
+      913,
+      915,
+      919,
+      920,
+      924,
+      925,
+      930,
+      984,
+      992,
+      995,
+      999,
+      1001,
+      1027,
+      1040,
+      1041,
+      1044,
+      1049,
+      1052,
+      1059,
+      1062,
+      1065,
+      1066,
+      1074,
+      1076,
+      1087,
+      1096,
+      1100,
+      1101,
+      1104,
+      1110,
+      1111,
+      1132
+    ]
+  },
+  "gate": {
+    "stage": "slice",
+    "questions": 60,
+    "projectedCny": 0.1134,
+    "safetyProjectedCny": 0.1701,
+    "capCny": 1,
+    "spentCny": 0,
+    "allowed": true
+  },
+  "metrics": {
+    "questions": 60,
+    "judged": 60,
+    "unjudgeable": 0,
+    "baselinePassed": 39,
+    "treatmentPassed": 40,
+    "baselineExPct": 65,
+    "treatmentExPct": 66.67,
+    "deltaPp": 1.67,
+    "onlyBaseline": 2,
+    "onlyTreatment": 3,
+    "bothCorrect": 37,
+    "bothWrong": 18,
+    "netWins": 1,
+    "p": 1,
+    "blocks": 35,
+    "emptyBlocks": 25
+  },
+  "verdict": "not-supported",
+  "reasons": [
+    "delta 1.67pp is below +5pp",
+    "exact McNemar p=1 is not below 0.05"
+  ],
+  "tokens": {
+    "baseline": {
+      "promptTokens": 149723,
+      "completionTokens": 2593,
+      "cachedPromptTokens": 139122
+    },
+    "treatment": {
+      "promptTokens": 151238,
+      "completionTokens": 2677,
+      "cachedPromptTokens": 137469
+    }
+  },
+  "cost": {
+    "baselineCny": 0.0475,
+    "treatmentCny": 0.0545,
+    "totalCny": 0.102,
+    "spentCny": 0,
+    "cumulativeCny": 0.102
+  },
+  "unjudgeable": [],
+  "cases": [
+    {
+      "id": 343,
+      "db": "card_games",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.frameVersion = '2015'",
+      "blockChars": 94,
+      "a": {
+        "sql": "SELECT name FROM cards WHERE frameVersion = '2015' AND edhrecRank < 100",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT name FROM cards WHERE frameVersion = '2015' AND edhrecRank < 100",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 393,
+      "db": "card_games",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT COUNT(*) FROM cards WHERE artist = 'John Avon' AND (cardKingdomId IS NULL OR cardKingdomFoilId IS NULL)",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT COUNT(*) FROM cards WHERE artist = 'John Avon' AND (cardKingdomId IS NULL OR cardKingdomFoilId IS NULL)",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 395,
+      "db": "card_games",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.availability = 'mtgo'\n- cards.hand = '-1'",
+      "blockChars": 114,
+      "a": {
+        "sql": "SELECT COUNT(*) FROM cards WHERE artist = 'UDON' AND availability = 'mtgo' AND hand = '-1'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT COUNT(*) FROM cards WHERE artist = 'UDON' AND availability = 'mtgo' AND hand = '-1'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 422,
+      "db": "card_games",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.multiverseId, foreign_data.multiverseid = '149934'",
+      "blockChars": 123,
+      "a": {
+        "sql": "SELECT language FROM foreign_data WHERE multiverseid = 149934",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT language FROM foreign_data WHERE multiverseid = 149934",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 439,
+      "db": "card_games",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT name FROM sets WHERE code = 'ALL'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT name FROM sets WHERE code = 'ALL'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 448,
+      "db": "card_games",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT fd.name, c.type\nFROM cards c\nJOIN foreign_data fd ON fd.uuid = c.uuid\nWHERE c.watermark = 'abzan'",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT fd.name, c.type\nFROM cards c\nJOIN foreign_data fd ON fd.uuid = c.uuid\nWHERE c.watermark = 'abzan'",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 450,
+      "db": "card_games",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.artist = 'Aaron Miller'\n- cards.cardKingdomFoilId IS NOT NULL AND cards.cardKingdomId IS NOT NULL",
+      "blockChars": 170,
+      "a": {
+        "sql": "SELECT COUNT(*) FROM cards WHERE artist = 'Aaron Miller' AND cardKingdomFoilId IS NOT NULL AND cardKingdomId IS NOT NULL",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT COUNT(*) FROM cards WHERE artist = 'Aaron Miller' AND cardKingdomFoilId IS NOT NULL AND cardKingdomId IS NOT NULL",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 454,
+      "db": "card_games",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.power = '*' AND cards.power IS NULL",
+      "blockChars": 108,
+      "a": {
+        "sql": "SELECT COUNT(*) FROM cards WHERE borderColor = 'white' AND (power = '*' OR power IS NULL)",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT COUNT(*) FROM cards WHERE borderColor = 'white' AND (power = '*' OR power IS NULL)",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 456,
+      "db": "card_games",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.name, foreign_data.name, sets.name = 'Molimo, Maro-Sorcerer' | 'Molimo, Maro-Hexer' | 'Molimo, maro-sorcier'",
+      "blockChars": 181,
+      "a": {
+        "sql": "SELECT subtypes, supertypes FROM cards WHERE name = 'Molimo, Maro-Sorcerer'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT subtypes, supertypes FROM cards WHERE name = 'Molimo, Maro-Sorcerer'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 463,
+      "db": "card_games",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.name, foreign_data.name, sets.name = 'Angel of Mercy' | 'Arcangelo' | 'Changelieu'",
+      "blockChars": 155,
+      "a": {
+        "sql": "SELECT COUNT(*) FROM set_translations WHERE setCode IN (SELECT setCode FROM cards WHERE name = 'Angel of Mercy')",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT COUNT(*) FROM set_translations WHERE setCode IN (SELECT setCode FROM cards WHERE name = 'Angel of Mercy')",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 468,
+      "db": "card_games",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.name, foreign_data.name, sets.name = 'Expedition Map' | 'Expedition Envoy' | 'Expedition Healer'\n- foreign_data.language, set_translations.language = 'Chinese Simplified'",
+      "blockChars": 243,
+      "a": {
+        "sql": "SELECT st.translation\nFROM sets s\nJOIN set_translations st ON st.setCode = s.code\nWHERE s.name = 'Eighth Edition'\n  AND st.language = 'Chinese Simplified'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT st.translation FROM set_translations st JOIN sets s ON st.setCode = s.code WHERE s.name = 'Eighth Edition' AND st.language = 'Chinese Simplified'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 474,
+      "db": "card_games",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- foreign_data.language, set_translations.language = 'Italian'\n- set_translations.translation IS NOT NULL\n- sets.baseSetSize (numeric) < 10",
+      "blockChars": 204,
+      "a": {
+        "sql": "SELECT COUNT(DISTINCT s.code) FROM sets s JOIN set_translations st ON s.code = st.setCode WHERE st.language = 'Italian' AND st.translation IS NOT NULL AND s.baseSetSize < 100",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT COUNT(DISTINCT s.code) FROM sets s JOIN set_translations st ON s.code = st.setCode WHERE st.language = 'Italian' AND st.translation IS NOT NULL AND s.baseSetSize < 10",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 475,
+      "db": "card_games",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.name, foreign_data.name, sets.name = 'Coldsnap'\n- cards.borderColor = 'black'",
+      "blockChars": 150,
+      "a": {
+        "sql": "SELECT COUNT(*) FROM cards WHERE setCode = (SELECT code FROM sets WHERE name = 'Coldsnap') AND borderColor = 'black'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT COUNT(*) FROM cards JOIN sets ON cards.setCode = sets.code WHERE sets.name = 'Coldsnap' AND cards.borderColor = 'black'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 478,
+      "db": "card_games",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.name, foreign_data.name, sets.name = 'Coldsnap'\n- cards.number = '4'",
+      "blockChars": 141,
+      "a": {
+        "sql": "SELECT cards.name FROM cards JOIN sets ON cards.setCode = sets.code WHERE sets.name = 'Coldsnap' AND cards.number = '4'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT cards.name FROM cards JOIN sets ON cards.setCode = sets.code WHERE sets.name = 'Coldsnap' AND cards.number = '4'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 494,
+      "db": "card_games",
+      "difficulty": "challenging",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.artist = 'Jim Pavelec'\n- cards.hasContentWarning (numeric) = 1",
+      "blockChars": 135,
+      "a": {
+        "sql": "SELECT cards.name, rulings.text, cards.hasContentWarning\nFROM cards\nJOIN rulings ON cards.uuid = rulings.uuid\nWHERE cards.artist = 'Jim Pavelec'",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT c.name, r.text AS ruling_text, c.hasContentWarning\nFROM cards c\nLEFT JOIN rulings r ON r.uuid = c.uuid\nWHERE c.artist = 'Jim Pavelec'",
+        "ok": false,
+        "reason": "column-count"
+      }
+    },
+    {
+      "id": 501,
+      "db": "card_games",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.name, foreign_data.name, sets.name = 'Apathy' | 'Warpath' | 'Nyxathid'",
+      "blockChars": 143,
+      "a": {
+        "sql": "SELECT c.name\nFROM cards c\nJOIN sets s ON c.setCode = s.code\nWHERE s.name = 'Journey into Nyx Hero''s Path'\nORDER BY c.convertedManaCost DESC\nLIMIT 1",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT c.name\nFROM cards c\nJOIN sets s ON c.setCode = s.code\nWHERE s.name = 'Journey into Nyx Hero''s Path'\nORDER BY c.convertedManaCost DESC\nLIMIT 1",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 503,
+      "db": "card_games",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.name, foreign_data.name, sets.name = 'Samite Pilgrim'",
+      "blockChars": 126,
+      "a": {
+        "sql": "SELECT sets.type FROM cards JOIN sets ON cards.setCode = sets.code WHERE cards.name = 'Samite Pilgrim'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT sets.type FROM cards JOIN sets ON cards.setCode = sets.code WHERE cards.name = 'Samite Pilgrim'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 508,
+      "db": "card_games",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.artist = 'Aleksi Briclot'\n- cards.isTextless (numeric) = 1",
+      "blockChars": 131,
+      "a": {
+        "sql": "SELECT availability FROM cards WHERE artist = 'Aleksi Briclot' AND isTextless = 1",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT availability FROM cards WHERE artist = 'Aleksi Briclot' AND isTextless = 1",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 517,
+      "db": "card_games",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.rarity = 'rare'\n- cards.types = 'Enchantment'\n- cards.name, foreign_data.name, sets.name = 'Abundance'\n- legalities.status = 'Legal'",
+      "blockChars": 205,
+      "a": {
+        "sql": "SELECT COUNT(*) FROM cards c WHERE c.rarity = 'rare' AND c.types = 'Enchantment' AND c.name = 'Abundance' AND NOT EXISTS (SELECT 1 FROM legalities l WHERE l.uuid = c.uuid AND l.status <> 'Legal')",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT COUNT(DISTINCT cards.id)\nFROM cards\nJOIN legalities ON legalities.uuid = cards.uuid\nWHERE cards.rarity = 'rare'\n  AND cards.types = 'Enchantment'\n  AND cards.name = 'Abundance'\n  AND legalities.status = 'Legal'",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 519,
+      "db": "card_games",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- cards.name, foreign_data.name, sets.name = 'Battlebond'",
+      "blockChars": 122,
+      "a": {
+        "sql": "SELECT st.language FROM set_translations st JOIN sets s ON st.setCode = s.code WHERE s.name = 'Battlebond'",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT st.language FROM set_translations st JOIN sets s ON st.setCode = s.code WHERE s.name = 'Battlebond'",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 853,
+      "db": "formula_1",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT races.name FROM races JOIN circuits ON races.circuitId = circuits.circuitId WHERE circuits.country = 'Spain'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT races.name FROM races JOIN circuits ON races.circuitId = circuits.circuitId WHERE circuits.country = 'Spain'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 859,
+      "db": "formula_1",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT q.q1\nFROM qualifying q\nJOIN drivers d ON q.driverId = d.driverId\nWHERE q.raceId = 354\n  AND d.forename = 'Bruno'\n  AND d.surname = 'Senna'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT q.q1\nFROM qualifying q\nJOIN drivers d ON q.driverId = d.driverId\nWHERE q.raceId = 354\n  AND d.forename = 'Bruno'\n  AND d.surname = 'Senna'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 878,
+      "db": "formula_1",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT d.forename || ' ' || d.surname AS full_name\nFROM lapTimes lt\nJOIN drivers d ON lt.driverId = d.driverId\nWHERE lt.raceId = 348\nORDER BY lt.time ASC\nLIMIT 1",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT d.forename || ' ' || d.surname AS full_name\nFROM lapTimes lt\nJOIN drivers d ON lt.driverId = d.driverId\nWHERE lt.raceId = 348\nORDER BY lt.time ASC\nLIMIT 1",
+        "ok": false,
+        "reason": "column-count"
+      }
+    },
+    {
+      "id": 879,
+      "db": "formula_1",
+      "difficulty": "moderate",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT d.nationality FROM results r JOIN drivers d ON r.driverId = d.driverId ORDER BY CAST(r.fastestLapSpeed AS REAL) DESC LIMIT 1",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT d.nationality FROM results r JOIN drivers d ON r.driverId = d.driverId ORDER BY CAST(r.fastestLapSpeed AS REAL) DESC LIMIT 1",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 884,
+      "db": "formula_1",
+      "difficulty": "moderate",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT name FROM races WHERE strftime('%Y-%m', date) = (SELECT strftime('%Y-%m', MIN(date)) FROM races)",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT name FROM races WHERE strftime('%Y-%m', date) = (SELECT strftime('%Y-%m', MIN(date)) FROM races)",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 904,
+      "db": "formula_1",
+      "difficulty": "moderate",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT r.name, r.year\nFROM results res\nJOIN drivers d ON res.driverId = d.driverId\nJOIN races r ON res.raceId = r.raceId\nWHERE d.forename = 'Michael' AND d.surname = 'Schumacher'\n  AND res.milliseconds IS NOT NULL\nORDER BY res.milliseconds ASC\nLIMIT 1",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT r.name, r.year\nFROM results res\nJOIN races r ON res.raceId = r.raceId\nJOIN drivers d ON res.driverId = d.driverId\nWHERE d.forename = 'Michael' AND d.surname = 'Schumacher'\n  AND res.milliseconds = (\n    SELECT MIN(res2.milliseconds)\n    FROM results res2\n    JOIN drivers d2 ON res2.driverId = d2.driverId\n    WHERE d2.forename = 'Michael' AND d2.surname = 'Schumacher'\n  )",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 906,
+      "db": "formula_1",
+      "difficulty": "moderate",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT r.year, r.name AS race_name, res.points\nFROM results res\nJOIN drivers d ON res.driverId = d.driverId\nJOIN races r ON res.raceId = r.raceId\nWHERE d.forename = 'Lewis' AND d.surname = 'Hamilton'\nORDER BY r.year ASC, r.round ASC\nLIMIT 1",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT r.name AS race_name, res.points\nFROM results res\nJOIN drivers d ON res.driverId = d.driverId\nJOIN races r ON res.raceId = r.raceId\nWHERE d.forename = 'Lewis' AND d.surname = 'Hamilton'\nORDER BY r.year ASC, r.round ASC\nLIMIT 1",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 907,
+      "db": "formula_1",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT r.name, c.country\nFROM races r\nJOIN circuits c ON r.circuitId = c.circuitId\nWHERE r.year = 2017\nORDER BY r.date",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT r.name, c.country\nFROM races r\nJOIN circuits c ON r.circuitId = c.circuitId\nWHERE r.year = 2017\nORDER BY r.date",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 913,
+      "db": "formula_1",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT country FROM circuits ORDER BY alt DESC LIMIT 1",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT country FROM circuits ORDER BY alt DESC LIMIT 1",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 915,
+      "db": "formula_1",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT nationality FROM drivers ORDER BY dob ASC LIMIT 1",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT nationality FROM drivers ORDER BY dob ASC LIMIT 1",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 919,
+      "db": "formula_1",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT c.name FROM circuits c JOIN races r ON r.circuitId = c.circuitId WHERE r.year = 2009 AND r.name = 'Spanish Grand Prix'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT c.name FROM circuits c JOIN races r ON r.circuitId = c.circuitId WHERE r.year = 2009 AND r.name = 'Spanish Grand Prix'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 920,
+      "db": "formula_1",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT DISTINCT races.year FROM races JOIN circuits ON races.circuitId = circuits.circuitId WHERE circuits.name = 'Silverstone Circuit'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT DISTINCT races.year FROM races JOIN circuits ON races.circuitId = circuits.circuitId WHERE circuits.name = 'Silverstone Circuit'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 924,
+      "db": "formula_1",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT races.date FROM races JOIN circuits ON races.circuitId = circuits.circuitId WHERE circuits.name = 'Barcelona-Catalunya'",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT r.date FROM races r JOIN circuits c ON r.circuitId = c.circuitId WHERE c.name = 'Barcelona-Catalunya'",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 925,
+      "db": "formula_1",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT circuits.url FROM circuits JOIN races ON circuits.circuitId = races.circuitId WHERE races.name = 'Spanish Grand Prix' AND races.year = 2009",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT circuits.url FROM circuits JOIN races ON circuits.circuitId = races.circuitId WHERE races.name = 'Spanish Grand Prix' AND races.year = 2009",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 930,
+      "db": "formula_1",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT r.name\nFROM results res\nJOIN drivers d ON res.driverId = d.driverId\nJOIN races r ON res.raceId = r.raceId\nWHERE d.forename = 'Lewis' AND d.surname = 'Hamilton'\nORDER BY res.rank ASC\nLIMIT 1",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT r.name\nFROM results res\nJOIN drivers d ON res.driverId = d.driverId\nJOIN races r ON res.raceId = r.raceId\nWHERE d.forename = 'Lewis' AND d.surname = 'Hamilton'\nORDER BY res.rank ASC\nLIMIT 1",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 984,
+      "db": "formula_1",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT url FROM constructors ORDER BY constructorId IN (SELECT constructorId FROM constructorStandings GROUP BY constructorId ORDER BY SUM(wins) DESC LIMIT 1) DESC LIMIT 1",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT url FROM constructors ORDER BY constructorId IN (SELECT constructorId FROM constructorStandings GROUP BY constructorId ORDER BY SUM(wins) DESC LIMIT 1) DESC LIMIT 1",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 992,
+      "db": "formula_1",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- drivers.dob BETWEEN '1971-01-18' | '1971-01-25' | '1971-02-24' AND '1985-01-07' | '1985-01-11' | '1985-03-09'",
+      "blockChars": 176,
+      "a": {
+        "sql": "SELECT forename || ' ' || surname AS full_name, url, dob\nFROM drivers\nWHERE nationality = 'German'\n  AND strftime('%Y', dob) BETWEEN '1971' AND '1985'\nORDER BY dob DESC",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT forename || ' ' || surname AS full_name, url, dob\nFROM drivers\nWHERE nationality = 'German'\n  AND dob BETWEEN '1971-01-01' AND '1985-12-31'\nORDER BY dob DESC",
+        "ok": false,
+        "reason": "column-count"
+      }
+    },
+    {
+      "id": 995,
+      "db": "formula_1",
+      "difficulty": "moderate",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT AVG(results.points) FROM results JOIN drivers ON results.driverId = drivers.driverId JOIN races ON results.raceId = races.raceId WHERE drivers.forename = 'Lewis' AND drivers.surname = 'Hamilton' AND races.name = 'Turkish Grand Prix'",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT AVG(results.points) FROM results JOIN drivers ON results.driverId = drivers.driverId JOIN races ON results.raceId = races.raceId WHERE drivers.forename = 'Lewis' AND drivers.surname = 'Hamilton' AND races.name = 'Turkish Grand Prix'",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 999,
+      "db": "formula_1",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT r.name\nFROM results res\nJOIN races r ON res.raceId = r.raceId\nORDER BY CAST(res.fastestLapTime AS REAL) ASC\nLIMIT 1",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT r.name\nFROM results res\nJOIN races r ON res.raceId = r.raceId\nWHERE res.fastestLapTime IS NOT NULL\nORDER BY res.fastestLapTime ASC\nLIMIT 1",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1001,
+      "db": "formula_1",
+      "difficulty": "challenging",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT drivers.forename, drivers.surname\nFROM qualifying\nJOIN races ON qualifying.raceId = races.raceId\nJOIN circuits ON races.circuitId = circuits.circuitId\nJOIN drivers ON qualifying.driverId = drivers.driverId\nWHERE circuits.name = 'Marina Bay Street Circuit'\n  AND races.year = 2008\n  AND qualifying.q3 IS NOT NULL\nORDER BY qualifying.q3 ASC\nLIMIT 1",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT d.forename || ' ' || d.surname AS full_name\nFROM qualifying q\nJOIN races r ON q.raceId = r.raceId\nJOIN circuits c ON r.circuitId = c.circuitId\nJOIN drivers d ON q.driverId = d.driverId\nWHERE c.name = 'Marina Bay Street Circuit'\n  AND r.year = 2008\n  AND q.q3 IS NOT NULL\nORDER BY q.q3 ASC\nLIMIT 1",
+        "ok": false,
+        "reason": "column-count"
+      }
+    },
+    {
+      "id": 1027,
+      "db": "european_football_2",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT p.player_name\nFROM Player p\nJOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id\nORDER BY pa.penalties DESC\nLIMIT 10",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT player_name\nFROM Player\nJOIN Player_Attributes ON Player.player_api_id = Player_Attributes.player_api_id\nORDER BY penalties DESC\nLIMIT 10",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 1040,
+      "db": "european_football_2",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Player.height (numeric) > 180",
+      "blockChars": 96,
+      "a": {
+        "sql": "SELECT p.player_name\nFROM Player p\nJOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id\nWHERE p.height > 180\nGROUP BY p.player_name\nORDER BY AVG(pa.heading_accuracy) DESC\nLIMIT 10",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT p.player_name\nFROM Player p\nJOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id\nWHERE p.height > 180\nGROUP BY p.player_api_id, p.player_name\nORDER BY SUM(pa.heading_accuracy) * 1.0 / COUNT(pa.player_fifa_api_id) DESC\nLIMIT 10",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1041,
+      "db": "european_football_2",
+      "difficulty": "challenging",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Team_Attributes.buildUpPlayDribblingClass = 'Normal'\n- Player_Attributes.date, Team_Attributes.date, Match.date >= '2007-02-22 00:00:00' | '2007-08-30 00:00:00' | '2008-02-22 00:00:00' AND Player_Attributes.date, Team_Attributes.date, Match.date <= '2014-01-31 00:00:00' | '2010-02-22 00:00:00' | '2011-02-22 00:00:00'",
+      "blockChars": 385,
+      "a": {
+        "sql": "SELECT T.team_long_name\nFROM Team_Attributes TA\nJOIN Team T ON TA.team_api_id = T.team_api_id\nWHERE TA.buildUpPlayDribblingClass = 'Normal'\n  AND TA.date >= '2014-01-01 00:00:00'\n  AND TA.date <= '2014-01-31 00:00:00'\n  AND TA.chanceCreationPassing < (\n      SELECT AVG(chanceCreationPassing)\n      FROM Team_Attributes\n      WHERE buildUpPlayDribblingClass = 'Normal'\n        AND date >= '2014-01-01 00:00:00'\n        AND date <= '2014-01-31 00:00:00'\n  )\nORDER BY TA.chanceCreationPassing DESC",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT t.team_long_name\nFROM Team_Attributes ta\nJOIN Team t ON ta.team_api_id = t.team_api_id\nWHERE ta.buildUpPlayDribblingClass = 'Normal'\n  AND ta.date >= '2014-01-01 00:00:00'\n  AND ta.date <= '2014-01-31 00:00:00'\n  AND ta.chanceCreationPassing < (\n      SELECT AVG(chanceCreationPassing)\n      FROM Team_Attributes\n      WHERE buildUpPlayDribblingClass = 'Normal'\n        AND date >= '2014-01-01 00:00:00'\n        AND date <= '2014-01-31 00:00:00'\n  )\nORDER BY ta.chanceCreationPassing DESC",
+        "ok": false,
+        "reason": "values"
+      }
+    },
+    {
+      "id": 1044,
+      "db": "european_football_2",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT player_name FROM Player WHERE substr(birthday, 1, 4) = '1970' AND substr(birthday, 6, 2) = '10'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT player_name FROM Player WHERE substr(birthday, 1, 4) = '1970' AND substr(birthday, 6, 2) = '10'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1049,
+      "db": "european_football_2",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- League.name = 'Scotland Premier League'",
+      "blockChars": 106,
+      "a": {
+        "sql": "SELECT COUNT(*) FROM Match JOIN League ON Match.league_id = League.id WHERE Match.season = '2015/2016' AND League.name = 'Scotland Premier League'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT COUNT(*) FROM Match m JOIN League l ON m.league_id = l.id WHERE l.name = 'Scotland Premier League' AND m.season = '2015/2016'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1052,
+      "db": "european_football_2",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Player.weight (numeric) < 130\n- Player_Attributes.preferred_foot = 'left'",
+      "blockChars": 140,
+      "a": {
+        "sql": "SELECT COUNT(DISTINCT p.player_api_id) FROM Player p JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id WHERE p.weight < 130 AND pa.preferred_foot = 'left'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT COUNT(DISTINCT p.player_api_id) FROM Player p JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id WHERE p.weight < 130 AND pa.preferred_foot = 'left'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1059,
+      "db": "european_football_2",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Player.height (numeric) > 180",
+      "blockChars": 96,
+      "a": {
+        "sql": "SELECT player_name FROM Player WHERE height > 180",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT player_name FROM Player WHERE height > 180",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1062,
+      "db": "european_football_2",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Player_Attributes.overall_rating (numeric) > 80\n- Player_Attributes.date, Team_Attributes.date, Match.date BETWEEN '2008-02-22 00:00:00' | '2008-08-30 00:00:00' | '2008-07-18 00:00:00' AND '2010-02-22 00:00:00' | '2010-08-30 00:00:00' | '2010-01-02 00:00:00'",
+      "blockChars": 325,
+      "a": {
+        "sql": "SELECT DISTINCT p.player_name\nFROM Player p\nJOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id\nWHERE pa.overall_rating > 80\n  AND strftime('%Y', pa.date) BETWEEN '2008' AND '2010'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT DISTINCT p.player_name\nFROM Player p\nJOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id\nWHERE pa.overall_rating > 80\n  AND strftime('%Y', pa.date) BETWEEN '2008' AND '2010'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1065,
+      "db": "european_football_2",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Team_Attributes.buildUpPlaySpeedClass = 'Fast'",
+      "blockChars": 113,
+      "a": {
+        "sql": "SELECT DISTINCT T.team_long_name\nFROM Team T\nJOIN Team_Attributes TA ON T.team_api_id = TA.team_api_id\nWHERE TA.buildUpPlaySpeedClass = 'Fast'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT DISTINCT Team.team_long_name\nFROM Team\nJOIN Team_Attributes ON Team.team_api_id = Team_Attributes.team_api_id\nWHERE Team_Attributes.buildUpPlaySpeedClass = 'Fast'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1066,
+      "db": "european_football_2",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Team.team_short_name = 'CLB'",
+      "blockChars": 95,
+      "a": {
+        "sql": "SELECT Team_Attributes.buildUpPlayPassingClass FROM Team_Attributes JOIN Team ON Team_Attributes.team_api_id = Team.team_api_id WHERE Team.team_short_name = 'CLB'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT Team_Attributes.buildUpPlayPassingClass FROM Team_Attributes JOIN Team ON Team_Attributes.team_api_id = Team.team_api_id WHERE Team.team_short_name = 'CLB'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1074,
+      "db": "european_football_2",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Match.home_team_goal (numeric) = 10",
+      "blockChars": 102,
+      "a": {
+        "sql": "SELECT T.team_short_name FROM Match AS M JOIN Team AS T ON M.home_team_api_id = T.team_api_id WHERE M.home_team_goal = 10",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT DISTINCT Team.team_short_name\nFROM Match\nJOIN Team ON Match.home_team_api_id = Team.team_api_id\nWHERE Match.home_team_goal = 10",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1076,
+      "db": "european_football_2",
+      "difficulty": "challenging",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Player.player_name = 'Abdou Diallo' AND Player.player_name = 'Aaron Appindangoye'\n- Player.player_name = 'XX XX' AND Player.player_name = 'XX XX' AND Player.player_name = 'XX XX'",
+      "blockChars": 245,
+      "a": {
+        "sql": "SELECT \n  (SELECT AVG(pa.ball_control) \n   FROM Player_Attributes pa \n   JOIN Player p ON pa.player_api_id = p.player_api_id \n   WHERE p.player_name = 'Abdou Diallo') \n  - \n  (SELECT AVG(pa.ball_control) \n   FROM Player_Attributes pa \n   JOIN Player p ON pa.player_api_id = p.player_api_id \n   WHERE p.player_name = 'Aaron Appindangoye') AS difference",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT AVG(CASE WHEN p.player_name = 'Abdou Diallo' THEN pa.ball_control END) - AVG(CASE WHEN p.player_name = 'Aaron Appindangoye' THEN pa.ball_control END) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name IN ('Abdou Diallo', 'Aaron Appindangoye')",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1087,
+      "db": "european_football_2",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Player.height (numeric) > 180\n- Player_Attributes.volleys (numeric) > 70",
+      "blockChars": 139,
+      "a": {
+        "sql": "SELECT COUNT(DISTINCT p.player_api_id) FROM Player p JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id WHERE p.height > 180 AND pa.volleys > 70",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT COUNT(DISTINCT p.player_api_id)\nFROM Player p\nJOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id\nWHERE p.height > 180\n  AND pa.volleys > 70",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1096,
+      "db": "european_football_2",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Player.player_name = 'Pietro Marino'",
+      "blockChars": 103,
+      "a": {
+        "sql": "SELECT AVG(pa.overall_rating) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Pietro Marino'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT AVG(pa.overall_rating) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Pietro Marino'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1100,
+      "db": "european_football_2",
+      "difficulty": "simple",
+      "block": "",
+      "blockChars": 0,
+      "a": {
+        "sql": "SELECT MAX(pa.overall_rating) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Dorlan Pabon'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT MAX(pa.overall_rating) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Dorlan Pabon'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1101,
+      "db": "european_football_2",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Team.team_long_name = 'Parma'",
+      "blockChars": 96,
+      "a": {
+        "sql": "SELECT AVG(m.away_team_goal) FROM Match m JOIN Team t ON m.away_team_api_id = t.team_api_id JOIN Country c ON m.country_id = c.id WHERE t.team_long_name = 'Parma' AND c.name = 'Italy'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT AVG(m.away_team_goal)\nFROM Match m\nJOIN Team t ON m.away_team_api_id = t.team_api_id\nJOIN Country c ON m.country_id = c.id\nWHERE t.team_long_name = 'Parma'\n  AND c.name = 'Italy'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1104,
+      "db": "european_football_2",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Player.player_name = 'Francesco Parravicini'\n- Player_Attributes.date, Team_Attributes.date, Match.date = '2010-08-30 00:00:00' | '2010-02-22 00:00:00' | '2011-02-22 00:00:00'",
+      "blockChars": 242,
+      "a": {
+        "sql": "SELECT pa.potential FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Francesco Parravicini' AND pa.date = '2010-08-30 00:00:00'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT pa.potential FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Francesco Parravicini' AND pa.date = '2010-08-30 00:00:00'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1110,
+      "db": "european_football_2",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Team.team_long_name = 'FC Lorient'\n- Player_Attributes.date, Team_Attributes.date, Match.date LIKE '2010-02-22 00:00:00'",
+      "blockChars": 187,
+      "a": {
+        "sql": "SELECT Team_Attributes.buildUpPlayPassingClass FROM Team_Attributes JOIN Team ON Team_Attributes.team_api_id = Team.team_api_id WHERE Team.team_long_name = 'FC Lorient' AND Team_Attributes.date LIKE '2010-02-22%'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT Team_Attributes.buildUpPlayPassingClass\nFROM Team_Attributes\nJOIN Team ON Team_Attributes.team_api_id = Team.team_api_id\nWHERE Team.team_long_name = 'FC Lorient'\n  AND Team_Attributes.date LIKE '2010-02-22%'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1111,
+      "db": "european_football_2",
+      "difficulty": "moderate",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Team.team_long_name = 'PEC Zwolle'\n- Player_Attributes.date, Team_Attributes.date, Match.date = '2013-09-20 00:00:00'",
+      "blockChars": 184,
+      "a": {
+        "sql": "SELECT T.chanceCreationPassingClass\nFROM Team_Attributes AS T\nJOIN Team AS TM ON T.team_api_id = TM.team_api_id\nWHERE TM.team_long_name = 'PEC Zwolle'\n  AND T.date = '2013-09-20 00:00:00'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT Team_Attributes.chanceCreationPassingClass\nFROM Team_Attributes\nJOIN Team ON Team_Attributes.team_api_id = Team.team_api_id\nWHERE Team.team_long_name = 'PEC Zwolle'\n  AND Team_Attributes.date = '2013-09-20 00:00:00'",
+        "ok": true,
+        "reason": "match"
+      }
+    },
+    {
+      "id": 1132,
+      "db": "european_football_2",
+      "difficulty": "simple",
+      "block": "Evidence-grounded predicates (values as stored in the database):\n- Player.height (numeric) > 180",
+      "blockChars": 96,
+      "a": {
+        "sql": "SELECT player_name\nFROM Player\nWHERE height > 180\nORDER BY player_name ASC\nLIMIT 3",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT player_name FROM Player WHERE height > 180 ORDER BY player_name ASC LIMIT 3",
+        "ok": true,
+        "reason": "match"
+      }
+    }
+  ]
+}
