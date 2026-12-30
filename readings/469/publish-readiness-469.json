@@ -1,0 +1,239 @@
+{
+  "round": 469,
+  "kind": "publish-readiness-audit",
+  "generatedAt": "2026-12-30T12:16:33Z",
+  "spentYuan": 0,
+  "modelCalls": 0,
+  "databaseCalls": 0,
+  "published": false,
+  "staticGate": {
+    "command": "pnpm gate:npm-publish",
+    "packages": 10,
+    "rules": 11,
+    "passed": true,
+    "note": "PUB1-PUB11 pass over the tree after rounds 465-468: shared version 1.0.0, public access, README/LICENSE, declared targets, repository.directory, release workflow coverage and pnpm pack."
+  },
+  "tarballCheck": {
+    "method": "pnpm -r --filter \"./packages/*\" pack --pack-destination /tmp/nl2charts-packs-469 (real pnpm pack, nothing published)",
+    "tarballs": 10,
+    "totalBytes": 952951,
+    "allVersionsShared": true,
+    "allWorkspaceRefsResolved": true,
+    "allReadmeLicenseDistPresent": true,
+    "allDeclaredTargetsPresent": true,
+    "credentialHits": 0,
+    "suspiciousPaths": 0,
+    "packages": [
+      {
+        "name": "@agentix-e/nl2charts-ai",
+        "version": "1.0.0",
+        "tarball": "agentix-e-nl2charts-ai-1.0.0.tgz",
+        "tarballBytes": 406016,
+        "entries": 26,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 6,
+        "declaredTargets": 12,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-core@1.0.0",
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": []
+      },
+      {
+        "name": "@agentix-e/nl2charts-chart",
+        "version": "1.0.0",
+        "tarball": "agentix-e-nl2charts-chart-1.0.0.tgz",
+        "tarballBytes": 98458,
+        "entries": 7,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 1,
+        "declaredTargets": 3,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": []
+      },
+      {
+        "name": "@agentix-e/nl2charts-cli",
+        "version": "1.0.0",
+        "tarball": "agentix-e-nl2charts-cli-1.0.0.tgz",
+        "tarballBytes": 13027,
+        "entries": 7,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 1,
+        "declaredTargets": 3,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-ai@1.0.0",
+          "@agentix-e/nl2charts-chart@1.0.0",
+          "@agentix-e/nl2charts-core@1.0.0",
+          "@agentix-e/nl2charts-mcp@1.0.0",
+          "@agentix-e/nl2charts-node@1.0.0",
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": []
+      },
+      {
+        "name": "@agentix-e/nl2charts-core",
+        "version": "1.0.0",
+        "tarball": "agentix-e-nl2charts-core-1.0.0.tgz",
+        "tarballBytes": 158957,
+        "entries": 33,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 7,
+        "declaredTargets": 18,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": []
+      },
+      {
+        "name": "@agentix-e/nl2charts-devkit",
+        "version": "1.0.0",
+        "tarball": "agentix-e-nl2charts-devkit-1.0.0.tgz",
+        "tarballBytes": 39300,
+        "entries": 7,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 1,
+        "declaredTargets": 3,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-ai@1.0.0",
+          "@agentix-e/nl2charts-core@1.0.0",
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": []
+      },
+      {
+        "name": "@agentix-e/nl2charts-mcp",
+        "version": "1.0.0",
+        "tarball": "agentix-e-nl2charts-mcp-1.0.0.tgz",
+        "tarballBytes": 39853,
+        "entries": 7,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 1,
+        "declaredTargets": 3,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-ai@1.0.0",
+          "@agentix-e/nl2charts-core@1.0.0",
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": []
+      },
+      {
+        "name": "@agentix-e/nl2charts-node",
+        "version": "1.0.0",
+        "tarball": "agentix-e-nl2charts-node-1.0.0.tgz",
+        "tarballBytes": 77050,
+        "entries": 33,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 6,
+        "declaredTargets": 18,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-core@1.0.0",
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": []
+      },
+      {
+        "name": "@agentix-e/nl2charts-openui",
+        "version": "1.0.0",
+        "tarball": "agentix-e-nl2charts-openui-1.0.0.tgz",
+        "tarballBytes": 50326,
+        "entries": 19,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 4,
+        "declaredTargets": 9,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-chart@1.0.0",
+          "@agentix-e/nl2charts-core@1.0.0",
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": []
+      },
+      {
+        "name": "@agentix-e/nl2charts-spec",
+        "version": "1.0.0",
+        "tarball": "agentix-e-nl2charts-spec-1.0.0.tgz",
+        "tarballBytes": 59160,
+        "entries": 14,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 3,
+        "declaredTargets": 6,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [],
+        "credentialHits": 0,
+        "suspiciousPaths": []
+      },
+      {
+        "name": "@agentix-e/nl2charts-studio",
+        "version": "1.0.0",
+        "tarball": "agentix-e-nl2charts-studio-1.0.0.tgz",
+        "tarballBytes": 10804,
+        "entries": 7,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 1,
+        "declaredTargets": 3,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": []
+      }
+    ]
+  },
+  "changelog": {
+    "newestEntryRound": 469,
+    "roundsBehind": 0,
+    "note": "CHANGELOG.md ## Unreleased covers every round from 245 to 469 (check-changelog passes); no release-note gap."
+  },
+  "publishSignal": {
+    "state": "ready-to-publish",
+    "note": "10 packages at 1.0.0, PUB1-PUB11 green, every packed tarball verified, all gates green and CI green on the pushed heads; npm publication and the git tag deliberately left to the owner as the final step."
+  }
+}
