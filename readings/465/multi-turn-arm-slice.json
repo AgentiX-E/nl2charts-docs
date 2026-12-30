@@ -1,0 +1,1430 @@
+{
+  "generatedAt": "2026-12-30T10:57:28.374Z",
+  "stage": "slice",
+  "model": "deepseek-chat",
+  "provider": "http",
+  "protocol": {
+    "arms": "A stateless vs B bounded dialogue card, same assembled SQL recipe, one call per turn, temperature 0",
+    "card": {
+      "maxTurns": 4,
+      "maxChars": 1200
+    },
+    "barDeltaPp": 5,
+    "barAlpha": 0.05,
+    "temperature": 0
+  },
+  "gate": {
+    "stage": "slice",
+    "turns": 63,
+    "projectedCny": 0.2246,
+    "safetyProjectedCny": 0.3369,
+    "capCny": 1,
+    "spentCny": 0,
+    "allowed": true
+  },
+  "datasets": {
+    "sparc": {
+      "dataset": "sparc",
+      "turns": 30,
+      "judged": 30,
+      "unjudged": 0,
+      "aCorrect": 10,
+      "bCorrect": 17,
+      "aQexPct": 33.33,
+      "bQexPct": 56.67,
+      "deltaPp": 23.33,
+      "onlyA": 1,
+      "onlyB": 8,
+      "bothCorrect": 9,
+      "bothWrong": 12,
+      "p": 0.03906250000000003,
+      "dialogues": 10,
+      "aIex": 0,
+      "bIex": 2
+    },
+    "cosql": {
+      "dataset": "cosql",
+      "turns": 33,
+      "judged": 33,
+      "unjudged": 0,
+      "aCorrect": 15,
+      "bCorrect": 18,
+      "aQexPct": 45.45,
+      "bQexPct": 54.55,
+      "deltaPp": 9.09,
+      "onlyA": 0,
+      "onlyB": 3,
+      "bothCorrect": 15,
+      "bothWrong": 15,
+      "p": 0.25000000000000006,
+      "dialogues": 7,
+      "aIex": 2,
+      "bIex": 2
+    }
+  },
+  "pooled": {
+    "dataset": "pooled",
+    "turns": 63,
+    "judged": 63,
+    "unjudged": 0,
+    "aCorrect": 25,
+    "bCorrect": 35,
+    "aQexPct": 39.68,
+    "bQexPct": 55.56,
+    "deltaPp": 15.87,
+    "onlyA": 1,
+    "onlyB": 11,
+    "bothCorrect": 24,
+    "bothWrong": 27,
+    "p": 0.006347656250000012,
+    "dialogues": 17,
+    "aIex": 2,
+    "bIex": 4
+  },
+  "verdict": "supported",
+  "reasons": [],
+  "tokens": {
+    "A": {
+      "promptTokens": 17146,
+      "completionTokens": 1672,
+      "cachedPromptTokens": 3963
+    },
+    "B": {
+      "promptTokens": 21586,
+      "completionTokens": 1671,
+      "cachedPromptTokens": 7552
+    }
+  },
+  "cost": {
+    "aCny": 0.0399,
+    "bCny": 0.0417,
+    "totalCny": 0.0816,
+    "spentCny": 0,
+    "cumulativeCny": 0.0816
+  },
+  "cases": [
+    {
+      "dataset": "cosql",
+      "dialogue": 14,
+      "turn": 0,
+      "db": "employee_hire_evaluation",
+      "utterance": "How many shops do we have data for?",
+      "gold": "SELECT count ( * )  FROM shop",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT COUNT(*) AS shop_count FROM shop",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT COUNT(*) AS shop_count FROM shop",
+        "ok": true,
+        "reason": "match",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 14,
+      "turn": 1,
+      "db": "employee_hire_evaluation",
+      "utterance": "Can you give me their names?",
+      "gold": "SELECT * FROM shop",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Name FROM employee",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT Name FROM shop",
+        "ok": false,
+        "reason": "column-count",
+        "card": "- turn 1: How many shops do we have data for? -> sql: SELECT COUNT(*) AS shop_count FROM shop [columns=[shop_count] rows=1]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 14,
+      "turn": 2,
+      "db": "employee_hire_evaluation",
+      "utterance": "And how many employees were hired by each shop?",
+      "gold": "SELECT count ( * )  FROM hiring AS t1 JOIN shop AS t2 ON t1.shop_id   =   t2.shop_id GROUP BY t2.name",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT shop.Name, COUNT(hiring.Employee_ID) AS employee_count FROM shop JOIN hiring ON shop.Shop_ID = hiring.Shop_ID GROUP BY shop.Shop_ID, shop.Name",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT s.Name, COUNT(h.Employee_ID) AS employee_count FROM shop s LEFT JOIN hiring h ON s.Shop_ID = h.Shop_ID GROUP BY s.Shop_ID, s.Name",
+        "ok": false,
+        "reason": "column-count",
+        "card": "- turn 1: How many shops do we have data for? -> sql [columns=[shop_count] rows=1]\n- turn 2: Can you give me their names? -> sql: SELECT Name FROM shop [columns=[Name] rows=9]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 59,
+      "turn": 0,
+      "db": "car_1",
+      "utterance": "list the makers who designed more than 3 car models",
+      "gold": "SELECT * FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id   =   T2.Maker GROUP BY T1.Id HAVING count ( * )   >  3",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT cm.Maker\nFROM car_makers cm\nJOIN model_list ml ON ml.Maker = cm.Id\nGROUP BY cm.Id, cm.Maker\nHAVING COUNT(ml.ModelId) > 3",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT cm.Maker\nFROM car_makers cm\nJOIN model_list ml ON ml.Maker = cm.Id\nGROUP BY cm.Id, cm.Maker\nHAVING COUNT(ml.ModelId) > 3",
+        "ok": false,
+        "reason": "column-count",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 59,
+      "turn": 1,
+      "db": "car_1",
+      "utterance": "what is the id of these makers",
+      "gold": "SELECT T1.id FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id   =   T2.Maker GROUP BY T1.Id HAVING count ( * )   >  3",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Id FROM car_makers",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT cm.Id\nFROM car_makers cm\nJOIN model_list ml ON ml.Maker = cm.Id\nGROUP BY cm.Id\nHAVING COUNT(ml.ModelId) > 3",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: list the makers who designed more than 3 car models -> sql: SELECT cm.Maker\nFROM car_makers cm\nJOIN model_list ml ON ml.Maker = cm.Id\nGROUP BY cm.Id, cm.Maker\nHAVING COUNT(ml.ModelId) > 3 [columns=[Maker] rows=2]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 59,
+      "turn": 2,
+      "db": "car_1",
+      "utterance": "make a list so that the full name and id of the makers who designed more than 3 car models appear in the same table",
+      "gold": "SELECT T1.FullName ,  T1.Id FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id   =   T2.Maker GROUP BY T1.Id HAVING count ( * )   >  3",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT cm.Id, cm.FullName\nFROM car_makers cm\nJOIN model_list ml ON ml.Maker = cm.Id\nGROUP BY cm.Id, cm.FullName\nHAVING COUNT(ml.ModelId) > 3",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT cm.Id, cm.FullName\nFROM car_makers cm\nJOIN model_list ml ON ml.Maker = cm.Id\nGROUP BY cm.Id, cm.FullName\nHAVING COUNT(ml.ModelId) > 3",
+        "ok": false,
+        "reason": "values",
+        "card": "- turn 1: list the makers who designed more than 3 car models -> sql [columns=[Maker] rows=2]\n- turn 2: what is the id of these makers -> sql: SELECT cm.Id\nFROM car_makers cm\nJOIN model_list ml ON ml.Maker = cm.Id\nGROUP BY cm.Id\nHAVING COUNT(ml.ModelId) > 3 [columns=[Id] rows=2]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 90,
+      "turn": 0,
+      "db": "student_transcripts_tracking",
+      "utterance": "How many times at most can a course enrollment result show in different transcripts?",
+      "gold": "SELECT count ( * )   FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT MAX(transcript_count) AS max_transcripts_per_enrollment FROM (SELECT student_course_id, COUNT(DISTINCT transcript_id) AS transcript_count FROM Transcript_Contents GROUP BY student_course_id)",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT MAX(transcript_count) AS max_transcripts_per_course_enrollment FROM (SELECT student_course_id, COUNT(DISTINCT transcript_id) AS transcript_count FROM Transcript_Contents GROUP BY student_course_id)",
+        "ok": true,
+        "reason": "match",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 90,
+      "turn": 1,
+      "db": "student_transcripts_tracking",
+      "utterance": "What are the course enrollment ids for those, please?",
+      "gold": "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT student_course_id FROM Student_Enrolment_Courses",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT student_course_id\nFROM Transcript_Contents\nGROUP BY student_course_id\nHAVING COUNT(DISTINCT transcript_id) = (\n    SELECT MAX(transcript_count)\n    FROM (\n        SELECT COUNT(DISTINCT transcript_id) AS transcript_count\n        FROM Transcript_Contents\n        GROUP BY student_course_id\n    )\n)",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: How many times at most can a course enrollment result show in different transcripts? -> sql: SELECT MAX(transcript_count) AS max_transcripts_per_course_enrollment FROM (SELECT student_course_id, COUNT(DISTINCT transcript_id) AS transcript_count FROM Transcript_Contents GROUP BY student_course_id) [columns=[max_transcripts_per_course_enrollment] rows=1]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 90,
+      "turn": 2,
+      "db": "student_transcripts_tracking",
+      "utterance": "What is the least number of times of a course enrollment result shows in different transcripts?",
+      "gold": "SELECT count ( * )  FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  LIMIT 1",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT MIN(transcript_count) AS least_transcript_count\nFROM (\n    SELECT tc.student_course_id, COUNT(DISTINCT tc.transcript_id) AS transcript_count\n    FROM Transcript_Contents tc\n    GROUP BY tc.student_course_id\n)",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT MIN(transcript_count) AS min_transcripts_per_course_enrollment\nFROM (\n    SELECT COUNT(DISTINCT transcript_id) AS transcript_count\n    FROM Transcript_Contents\n    GROUP BY student_course_id\n)",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: How many times at most can a course enrollment result show in different transcripts? -> sql [columns=[max_transcripts_per_course_enrollment] rows=1]\n- turn 2: What are the course enrollment ids for those, please? -> sql: SELECT student_course_id\nFROM Transcript_Contents\nGROUP BY student_course_id\nHAVING COUNT(DISTINCT transcript_id) = (\n    SELECT MAX(transcript_count)\n    FROM (\n        SELECT COUNT(DISTINCT transcript_id) AS transcript_count\n        FROM Transcript_Contents\n        GROUP BY student_course_id\n    )\n) [columns=[student_course_id] rows=1]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 90,
+      "turn": 3,
+      "db": "student_transcripts_tracking",
+      "utterance": "What are the course enrollment ids for those, please?",
+      "gold": "SELECT  student_course_id FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  LIMIT 1",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT student_course_id FROM Student_Enrolment_Courses",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT student_course_id\nFROM Transcript_Contents\nGROUP BY student_course_id\nHAVING COUNT(DISTINCT transcript_id) = (\n    SELECT MIN(transcript_count)\n    FROM (\n        SELECT COUNT(DISTINCT transcript_id) AS transcript_count\n        FROM Transcript_Contents\n        GROUP BY student_course_id\n    )\n)",
+        "ok": false,
+        "reason": "values",
+        "card": "- turn 1: How many times at most can a course enrollment result show in different transcripts? -> sql [columns=[max_transcripts_per_course_enrollment] rows=1]\n- turn 2: What are the course enrollment ids for those, please? -> sql [columns=[student_course_id] rows=1]\n- turn 3: What is the least number of times of a course enrollment result shows in different transcripts? -> sql: SELECT MIN(transcript_count) AS min_transcripts_per_course_enrollment\nFROM (\n    SELECT COUNT(DISTINCT transcript_id) AS transcript_count\n    FROM Transcript_Contents\n    GROUP BY student_course_id\n) [columns=[min_transcripts_per_course_enrollment] rows=1]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 90,
+      "turn": 4,
+      "db": "student_transcripts_tracking",
+      "utterance": "What is the average student course id?",
+      "gold": "SELECT avg ( student_course_id )  FROM Transcript_Contents",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT AVG(student_course_id) AS average_student_course_id FROM Student_Enrolment_Courses",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT AVG(student_course_id) AS average_student_course_id FROM Student_Enrolment_Courses",
+        "ok": false,
+        "reason": "values",
+        "card": "- turn 1: How many times at most can a course enrollment result show in different transcripts? -> sql [columns=[max_transcripts_per_course_enrollment] rows=1]\n- turn 2: What are the course enrollment ids for those, please? -> sql [columns=[student_course_id] rows=1]\n- turn 3: What is the least number of times of a course enrollment result shows in different transcripts? -> sql [columns=[min_transcripts_per_course_enrollment] rows=1]\n- turn 4: What are the course enrollment ids for those, please? -> sql: SELECT student_course_id\nFROM Transcript_Contents\nGROUP BY student_course_id\nHAVING COUNT(DISTINCT transcript_id) = (\n    SELECT MIN(transcript_count)\n    FROM (\n        SELECT COUNT(DISTINCT transcript_id) AS transcript_count\n        FROM Transcript_Contents\n        GROUP BY student_course_id\n    )\n) [columns=[student_course_id] rows=6]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 124,
+      "turn": 0,
+      "db": "student_transcripts_tracking",
+      "utterance": "Hi there! How many different semesters does this list have? | Do  you  mean  the type of  semester name？ | Yes!  My apologies for being unclear.  How many different semester name types are on this list?",
+      "gold": "SELECT distinct semester_name FROM Semesters",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT COUNT(DISTINCT semester_name) AS distinct_semester_name_types FROM Semesters",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT COUNT(DISTINCT semester_name) AS different_semester_name_types FROM Semesters",
+        "ok": false,
+        "reason": "values",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 124,
+      "turn": 1,
+      "db": "student_transcripts_tracking",
+      "utterance": "Awesome!  Much appreciated!  Can you filter this list to show just the semester names which do not have any \nstudent enrolment ids associated, or in other words semesters which do not have any students enrolled?",
+      "gold": "SELECT semester_name FROM Semesters WHERE semester_id NOT IN (  SELECT semester_id FROM Student_Enrolment  ) ",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT semester_name\nFROM Semesters\nWHERE semester_id NOT IN (\n    SELECT semester_id\n    FROM Student_Enrolment\n    WHERE semester_id IS NOT NULL\n)",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT semester_name FROM Semesters WHERE semester_id NOT IN (SELECT semester_id FROM Student_Enrolment)",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: Hi there! How many different semesters does this list have? | Do you mean the type of semester name？ | Yes! My apologies for being unclear. How many different semester name types are on this list? -> sql: SELECT COUNT(DISTINCT semester_name) AS different_semester_name_types FROM Semesters [columns=[different_semester_name_types] rows=1]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 124,
+      "turn": 2,
+      "db": "student_transcripts_tracking",
+      "utterance": "Thank you!  Can you update this list to show the associated semester IDs and semester descriptions?",
+      "gold": "SELECT semester_id,semester_name,semester_description FROM Semesters WHERE semester_id NOT IN (  SELECT semester_id FROM Student_Enrolment  ) ",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT se.student_enrolment_id, se.student_id, se.degree_program_id, se.semester_id, s.semester_name, s.semester_description\nFROM Student_Enrolment se\nJOIN Semesters s ON se.semester_id = s.semester_id",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT semester_id, semester_name, semester_description FROM Semesters WHERE semester_id NOT IN (SELECT semester_id FROM Student_Enrolment)",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: Hi there! How many different semesters does this list have? | Do you mean the type of semester name？ | Yes! My apologies for being unclear. How many different semester name types are on this list? -> sql [columns=[different_semester_name_types] rows=1]\n- turn 2: Awesome! Much appreciated! Can you filter this list to show just the semester names which do not have any student enrolment ids associated, or in other words semesters which do not have any students enrolled? -> sql: SELECT semester_name FROM Semesters WHERE semester_id NOT IN (SELECT semester_id FROM Student_Enrolment) [columns=[semester_name] rows=6]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 257,
+      "turn": 0,
+      "db": "poker_player",
+      "utterance": "To which nationality does the people_id 1 belongs to ?",
+      "gold": "SELECT Nationality FROM people where People_ID = 1",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Nationality FROM people WHERE People_ID = 1",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT Nationality FROM people WHERE People_ID = 1",
+        "ok": true,
+        "reason": "match",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 257,
+      "turn": 1,
+      "db": "poker_player",
+      "utterance": "Tell me the birthday date of Teodor Salparov ?",
+      "gold": "SELECT Birth_Date FROM people where Name = \"Teodor Salparov\"",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Birth_Date FROM people WHERE Name = 'Teodor Salparov'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT Birth_Date FROM people WHERE Name = 'Teodor Salparov'",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: To which nationality does the people_id 1 belongs to ? -> sql: SELECT Nationality FROM people WHERE People_ID = 1 [columns=[Nationality] rows=1]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 257,
+      "turn": 2,
+      "db": "poker_player",
+      "utterance": "Tell me the earnings of the people id 5?",
+      "gold": "SELECT Earnings FROM poker_player where People_ID   =   5",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Earnings FROM poker_player WHERE People_ID = 5",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT Earnings FROM poker_player WHERE People_ID = 5",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: To which nationality does the people_id 1 belongs to ? -> sql [columns=[Nationality] rows=1]\n- turn 2: Tell me the birthday date of Teodor Salparov ? -> sql: SELECT Birth_Date FROM people WHERE Name = 'Teodor Salparov' [columns=[Birth_Date] rows=1]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 257,
+      "turn": 3,
+      "db": "poker_player",
+      "utterance": "What is the money rank of the tallest poker player ?",
+      "gold": "SELECT T2.Money_Rank FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID ORDER BY T1.Height DESC LIMIT 1",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT p.Money_Rank\nFROM poker_player p\nJOIN people pe ON p.People_ID = pe.People_ID\nORDER BY pe.Height DESC\nLIMIT 1",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT p.Money_Rank FROM poker_player p JOIN people pe ON p.People_ID = pe.People_ID ORDER BY pe.Height DESC LIMIT 1",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: To which nationality does the people_id 1 belongs to ? -> sql [columns=[Nationality] rows=1]\n- turn 2: Tell me the birthday date of Teodor Salparov ? -> sql [columns=[Birth_Date] rows=1]\n- turn 3: Tell me the earnings of the people id 5? -> sql: SELECT Earnings FROM poker_player WHERE People_ID = 5 [columns=[Earnings] rows=1]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 273,
+      "turn": 0,
+      "db": "singer",
+      "utterance": "which singers were born before 1945?",
+      "gold": "SELECT * FROM singer WHERE Birth_Year  <  1945",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Name FROM singer WHERE Birth_Year < 1945",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT Name FROM singer WHERE Birth_Year < 1945",
+        "ok": false,
+        "reason": "column-count",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 273,
+      "turn": 1,
+      "db": "singer",
+      "utterance": "how about after 1955?",
+      "gold": "SELECT * FROM singer WHERE Birth_Year  >  1955",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT COUNT(*) AS Singer_Count FROM singer WHERE Birth_Year > 1955",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT Name FROM singer WHERE Birth_Year > 1955",
+        "ok": false,
+        "reason": "column-count",
+        "card": "- turn 1: which singers were born before 1945? -> sql: SELECT Name FROM singer WHERE Birth_Year < 1945 [columns=[Name] rows=3]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 273,
+      "turn": 2,
+      "db": "singer",
+      "utterance": "which singers born before 1945 and after 1955 have the same citizenship? | Did you mean the singers born before 1945 OR after 1955? | what is the citizenship of the singers born before 1945?",
+      "gold": "SELECT Citizenship FROM singer WHERE Birth_Year  <  1945",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Citizenship FROM singer WHERE Birth_Year < 1945",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT Citizenship FROM singer WHERE Birth_Year < 1945",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: which singers were born before 1945? -> sql [columns=[Name] rows=3]\n- turn 2: how about after 1955? -> sql: SELECT Name FROM singer WHERE Birth_Year > 1955 [columns=[Name] rows=2]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 273,
+      "turn": 3,
+      "db": "singer",
+      "utterance": "and after 1955?",
+      "gold": "SELECT Citizenship FROM singer WHERE Birth_Year  <  1945 or Birth_Year  >  1955",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT s.Name, s.Birth_Year FROM singer s WHERE s.Birth_Year > 1955",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT Citizenship FROM singer WHERE Birth_Year > 1955",
+        "ok": false,
+        "reason": "values",
+        "card": "- turn 1: which singers were born before 1945? -> sql [columns=[Name] rows=3]\n- turn 2: how about after 1955? -> sql [columns=[Name] rows=2]\n- turn 3: which singers born before 1945 and after 1955 have the same citizenship? | Did you mean the singers born before 1945 OR after 1955? | what is the citizenship of the singers born before 1945? -> sql: SELECT Citizenship FROM singer WHERE Birth_Year < 1945 [columns=[Citizenship] rows=3]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 273,
+      "turn": 4,
+      "db": "singer",
+      "utterance": "Which singers with a citizenship of United States were born before 1945?",
+      "gold": "SELECT * FROM singer WHERE Birth_Year  <  1945 and Citizenship  =  'United States'",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Name FROM singer WHERE Citizenship = 'United States' AND Birth_Year < 1945",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT Name FROM singer WHERE Citizenship = 'United States' AND Birth_Year < 1945",
+        "ok": false,
+        "reason": "column-count",
+        "card": "- turn 1: which singers were born before 1945? -> sql [columns=[Name] rows=3]\n- turn 2: how about after 1955? -> sql [columns=[Name] rows=2]\n- turn 3: which singers born before 1945 and after 1955 have the same citizenship? | Did you mean the singers born before 1945 OR after 1955? | what is the citizenship of the singers born before 1945? -> sql [columns=[Citizenship] rows=3]\n- turn 4: and after 1955? -> sql: SELECT Citizenship FROM singer WHERE Birth_Year > 1955 [columns=[Citizenship] rows=2]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 273,
+      "turn": 5,
+      "db": "singer",
+      "utterance": "and after 1955",
+      "gold": "SELECT * FROM singer WHERE Birth_Year  <  1945 and Citizenship  =  'United States' UNION SELECT * FROM singer WHERE Birth_Year  >  1955 and Citizenship  =  'United States'",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT * FROM singer WHERE Birth_Year > 1955",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT Name FROM singer WHERE Citizenship = 'United States' AND Birth_Year > 1955",
+        "ok": false,
+        "reason": "column-count",
+        "card": "(1 earlier turn omitted)\n- turn 2: how about after 1955? -> sql [columns=[Name] rows=2]\n- turn 3: which singers born before 1945 and after 1955 have the same citizenship? | Did you mean the singers born before 1945 OR after 1955? | what is the citizenship of the singers born before 1945? -> sql [columns=[Citizenship] rows=3]\n- turn 4: and after 1955? -> sql [columns=[Citizenship] rows=2]\n- turn 5: Which singers with a citizenship of United States were born before 1945? -> sql: SELECT Name FROM singer WHERE Citizenship = 'United States' AND Birth_Year < 1945 [columns=[Name] rows=1]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 273,
+      "turn": 6,
+      "db": "singer",
+      "utterance": "Which singers with a citizenship of France were born before 1945?",
+      "gold": "SELECT * FROM singer WHERE Birth_Year  <  1945 and Citizenship  =  'France'",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Name FROM singer WHERE Citizenship = 'France' AND Birth_Year < 1945",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT Name FROM singer WHERE Citizenship = 'France' AND Birth_Year < 1945",
+        "ok": false,
+        "reason": "column-count",
+        "card": "(2 earlier turns omitted)\n- turn 3: which singers born before 1945 and after 1955 have the same citizenship? | Did you mean the singers born before 1945 OR after 1955? | what is the citizenship of the singers born before 1945? -> sql [columns=[Citizenship] rows=3]\n- turn 4: and after 1955? -> sql [columns=[Citizenship] rows=2]\n- turn 5: Which singers with a citizenship of United States were born before 1945? -> sql [columns=[Name] rows=1]\n- turn 6: and after 1955 -> sql: SELECT Name FROM singer WHERE Citizenship = 'United States' AND Birth_Year > 1955 [columns=[Name] rows=1]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 273,
+      "turn": 7,
+      "db": "singer",
+      "utterance": "and after 1955?",
+      "gold": "SELECT * FROM singer WHERE Birth_Year  <  1945 and Citizenship  =  'France' UNION SELECT * FROM singer WHERE Birth_Year  >  1955 and Citizenship  =  'France'",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT s.Name, s.Birth_Year FROM singer s WHERE s.Birth_Year > 1955",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT Name FROM singer WHERE Citizenship = 'France' AND Birth_Year > 1955",
+        "ok": false,
+        "reason": "values",
+        "card": "(3 earlier turns omitted)\n- turn 4: and after 1955? -> sql [columns=[Citizenship] rows=2]\n- turn 5: Which singers with a citizenship of United States were born before 1945? -> sql [columns=[Name] rows=1]\n- turn 6: and after 1955 -> sql [columns=[Name] rows=1]\n- turn 7: Which singers with a citizenship of France were born before 1945? -> sql: SELECT Name FROM singer WHERE Citizenship = 'France' AND Birth_Year < 1945 [columns=[Name] rows=1]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 273,
+      "turn": 8,
+      "db": "singer",
+      "utterance": "Which singers with a citizenship of Chile were born before 1945 or after 1955?",
+      "gold": "SELECT * FROM singer WHERE Birth_Year  <  1945 and Citizenship  =  'Chile' UNION SELECT * FROM singer WHERE Birth_Year  >  1955 and Citizenship  =  'Chile'",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Name FROM singer WHERE Citizenship = 'Chile' AND (Birth_Year < 1945 OR Birth_Year > 1955)",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT Name FROM singer WHERE Citizenship = 'Chile' AND (Birth_Year < 1945 OR Birth_Year > 1955)",
+        "ok": false,
+        "reason": "column-count",
+        "card": "(4 earlier turns omitted)\n- turn 5: Which singers with a citizenship of United States were born before 1945? -> sql [columns=[Name] rows=1]\n- turn 6: and after 1955 -> sql [columns=[Name] rows=1]\n- turn 7: Which singers with a citizenship of France were born before 1945? -> sql [columns=[Name] rows=1]\n- turn 8: and after 1955? -> sql: SELECT Name FROM singer WHERE Citizenship = 'France' AND Birth_Year > 1955 [columns=[Name] rows=0]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 288,
+      "turn": 0,
+      "db": "battle_death",
+      "utterance": "Show the names of all the battles.",
+      "gold": "SELECT name  FROM battle",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT name FROM battle",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT name FROM battle",
+        "ok": true,
+        "reason": "match",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 288,
+      "turn": 1,
+      "db": "battle_death",
+      "utterance": "Show the names of all the battles and their Bulgarian commanders.",
+      "gold": "SELECT name, bulgarian_commander FROM battle",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT name, bulgarian_commander FROM battle",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT name, bulgarian_commander FROM battle",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: Show the names of all the battles. -> sql: SELECT name FROM battle [columns=[name] rows=8]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 288,
+      "turn": 2,
+      "db": "battle_death",
+      "utterance": "Show the names of all the battles with no ships lost in the English Channel.",
+      "gold": "SELECT name  FROM battle EXCEPT SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id  =  T2.lost_in_battle WHERE T2.location  =  'English Channel'",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT b.name\nFROM battle b\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM ship s\n  WHERE s.lost_in_battle = b.id\n    AND s.location = 'English Channel'\n)",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT name FROM battle WHERE id NOT IN (SELECT lost_in_battle FROM ship WHERE location = 'English Channel' AND lost_in_battle IS NOT NULL)",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: Show the names of all the battles. -> sql [columns=[name] rows=8]\n- turn 2: Show the names of all the battles and their Bulgarian commanders. -> sql: SELECT name, bulgarian_commander FROM battle [columns=[name, bulgarian_commander] rows=8]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 288,
+      "turn": 3,
+      "db": "battle_death",
+      "utterance": "Show the names and results of all battles with no ships lost in the English channel.",
+      "gold": "SELECT name , RESULT FROM battle EXCEPT SELECT T1.name , T1.result  FROM battle AS T1 JOIN ship AS T2 ON T1.id  =  T2.lost_in_battle WHERE T2.location  =  'English Channel'",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT b.name, b.result\nFROM battle b\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM ship s\n  WHERE s.lost_in_battle = b.id\n    AND s.location = 'English Channel'\n)",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT name, result FROM battle WHERE id NOT IN (SELECT lost_in_battle FROM ship WHERE location = 'English Channel' AND lost_in_battle IS NOT NULL)",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: Show the names of all the battles. -> sql [columns=[name] rows=8]\n- turn 2: Show the names of all the battles and their Bulgarian commanders. -> sql [columns=[name, bulgarian_commander] rows=8]\n- turn 3: Show the names of all the battles with no ships lost in the English Channel. -> sql: SELECT name FROM battle WHERE id NOT IN (SELECT lost_in_battle FROM ship WHERE location = 'English Channel' AND lost_in_battle IS NOT NULL) [columns=[name] rows=3]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 288,
+      "turn": 4,
+      "db": "battle_death",
+      "utterance": "Show the names,results, and Bulgarian commanders of all battles with no ships lost in the English channel.",
+      "gold": "SELECT name , RESULT , bulgarian_commander FROM battle EXCEPT SELECT T1.name , T1.result , T1.bulgarian_commander FROM battle AS T1 JOIN ship AS T2 ON T1.id  =  T2.lost_in_battle WHERE T2.location  =  'English Channel'",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT b.name, b.result, b.bulgarian_commander\nFROM battle b\nWHERE NOT EXISTS (\n  SELECT 1 FROM ship s\n  WHERE s.lost_in_battle = b.id\n    AND s.location = 'English Channel'\n)",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT name, result, bulgarian_commander FROM battle WHERE id NOT IN (SELECT lost_in_battle FROM ship WHERE location = 'English Channel' AND lost_in_battle IS NOT NULL)",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: Show the names of all the battles. -> sql [columns=[name] rows=8]\n- turn 2: Show the names of all the battles and their Bulgarian commanders. -> sql [columns=[name, bulgarian_commander] rows=8]\n- turn 3: Show the names of all the battles with no ships lost in the English Channel. -> sql [columns=[name] rows=3]\n- turn 4: Show the names and results of all battles with no ships lost in the English channel. -> sql: SELECT name, result FROM battle WHERE id NOT IN (SELECT lost_in_battle FROM ship WHERE location = 'English Channel' AND lost_in_battle IS NOT NULL) [columns=[name, result] rows=3]"
+      }
+    },
+    {
+      "dataset": "cosql",
+      "dialogue": 288,
+      "turn": 5,
+      "db": "battle_death",
+      "utterance": "What are the dates of all the battles with the result of Bulgarian victory.",
+      "gold": "SELECT date FROM battle WHERE result  =  \"Bulgarian victory\"",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT date FROM battle WHERE result = 'Bulgarian victory'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT date FROM battle WHERE result = 'Bulgarian victory'",
+        "ok": true,
+        "reason": "match",
+        "card": "(1 earlier turn omitted)\n- turn 2: Show the names of all the battles and their Bulgarian commanders. -> sql [columns=[name, bulgarian_commander] rows=8]\n- turn 3: Show the names of all the battles with no ships lost in the English Channel. -> sql [columns=[name] rows=3]\n- turn 4: Show the names and results of all battles with no ships lost in the English channel. -> sql [columns=[name, result] rows=3]\n- turn 5: Show the names,results, and Bulgarian commanders of all battles with no ships lost in the English channel. -> sql: SELECT name, result, bulgarian_commander FROM battle WHERE id NOT IN (SELECT lost_in_battle FROM ship WHERE location = 'English Channel' AND lost_in_battle IS NOT NULL) [columns=[name, result, bulgarian_commander] rows=3]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 17,
+      "turn": 0,
+      "db": "flight_2",
+      "utterance": "What are all the flights on Jetblue Airways?",
+      "gold": "SELECT * FROM FLIGHTS AS T1 JOIN AIRLINES AS T2 ON T1.Airline  =  T2.uid WHERE T2.Airline = \"JetBlue Airways\"",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT f.FlightNo, f.SourceAirport, f.DestAirport\nFROM flights f\nJOIN airlines a ON f.Airline = a.uid\nWHERE a.Airline = 'Jetblue Airways'",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT f.FlightNo, f.SourceAirport, f.DestAirport\nFROM flights f\nJOIN airlines a ON f.Airline = a.uid\nWHERE a.Airline = 'Jetblue Airways'",
+        "ok": false,
+        "reason": "values",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 17,
+      "turn": 1,
+      "db": "flight_2",
+      "utterance": "How many are there?",
+      "gold": "SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRLINES AS T2 ON T1.Airline  =  T2.uid WHERE T2.Airline = \"JetBlue Airways\"",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT COUNT(*) FROM airlines",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT COUNT(*) FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE a.Airline = 'Jetblue Airways'",
+        "ok": false,
+        "reason": "values",
+        "card": "- turn 1: What are all the flights on Jetblue Airways? -> sql: SELECT f.FlightNo, f.SourceAirport, f.DestAirport\nFROM flights f\nJOIN airlines a ON f.Airline = a.uid\nWHERE a.Airline = 'Jetblue Airways' [columns=[FlightNo, SourceAirport, DestAirport] rows=0]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 73,
+      "turn": 0,
+      "db": "world_1",
+      "utterance": "What are the countries in the continents of Asia or Europe?",
+      "gold": "SELECT * FROM country WHERE Continent  =  \"Asia\" OR Continent  =  \"Europe\"",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Name FROM country WHERE Continent IN ('Asia', 'Europe')",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT Name FROM country WHERE Continent IN ('Asia', 'Europe')",
+        "ok": false,
+        "reason": "column-count",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 73,
+      "turn": 1,
+      "db": "world_1",
+      "utterance": "What is the surface area of each country?",
+      "gold": "SELECT SurfaceArea FROM country WHERE Continent  =  \"Asia\" OR Continent  =  \"Europe\"",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Name, SurfaceArea FROM country",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT Name, SurfaceArea FROM country",
+        "ok": false,
+        "reason": "column-count",
+        "card": "- turn 1: What are the countries in the continents of Asia or Europe? -> sql: SELECT Name FROM country WHERE Continent IN ('Asia', 'Europe') [columns=[Name] rows=97]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 73,
+      "turn": 2,
+      "db": "world_1",
+      "utterance": "What is the total surface area summed up?",
+      "gold": "SELECT sum(SurfaceArea) FROM country WHERE Continent  =  \"Asia\" OR Continent  =  \"Europe\"",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT SUM(SurfaceArea) AS TotalSurfaceArea FROM country",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT SUM(SurfaceArea) FROM country",
+        "ok": false,
+        "reason": "values",
+        "card": "- turn 1: What are the countries in the continents of Asia or Europe? -> sql [columns=[Name] rows=97]\n- turn 2: What is the surface area of each country? -> sql: SELECT Name, SurfaceArea FROM country [columns=[Name, SurfaceArea] rows=239]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 74,
+      "turn": 0,
+      "db": "world_1",
+      "utterance": "What are the populations of each city in the district of Gelderland?",
+      "gold": "SELECT Population FROM city WHERE District  =  \"Gelderland\"",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Population FROM city WHERE District = 'Gelderland'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT Name, Population FROM city WHERE District = 'Gelderland'",
+        "ok": false,
+        "reason": "column-count",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 74,
+      "turn": 1,
+      "db": "world_1",
+      "utterance": "What is the total population in that district?",
+      "gold": "SELECT sum(Population) FROM city WHERE District  =  \"Gelderland\"",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT SUM(Population) AS TotalPopulation FROM city WHERE District = 'District'",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT SUM(Population) FROM city WHERE District = 'Gelderland'",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: What are the populations of each city in the district of Gelderland? -> sql: SELECT Name, Population FROM city WHERE District = 'Gelderland' [columns=[Name, Population] rows=4]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 206,
+      "turn": 0,
+      "db": "wta_1",
+      "utterance": "Give the name of the loser who has the highest rank points.",
+      "gold": "SELECT loser_name FROM matches ORDER BY loser_rank_points DESC LIMIT 1",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT loser_name FROM matches ORDER BY loser_rank_points DESC LIMIT 1",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT loser_name FROM matches ORDER BY loser_rank_points DESC LIMIT 1",
+        "ok": true,
+        "reason": "match",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 206,
+      "turn": 1,
+      "db": "wta_1",
+      "utterance": "Do the same but for the Australian Open tourney.",
+      "gold": "SELECT loser_name FROM matches WHERE tourney_name = 'Australian Open' ORDER BY loser_rank_points DESC LIMIT 1",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT * FROM matches WHERE tourney_name = 'Australian Open'",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT loser_name FROM matches WHERE tourney_name = 'Australian Open' ORDER BY loser_rank_points DESC LIMIT 1",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: Give the name of the loser who has the highest rank points. -> sql: SELECT loser_name FROM matches ORDER BY loser_rank_points DESC LIMIT 1 [columns=[loser_name] rows=1]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 206,
+      "turn": 2,
+      "db": "wta_1",
+      "utterance": "Give the winner name instead.",
+      "gold": "SELECT winner_name FROM matches WHERE tourney_name  =  'Australian Open' ORDER BY winner_rank_points DESC LIMIT 1",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT winner_name FROM matches",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT winner_name FROM matches WHERE tourney_name = 'Australian Open' ORDER BY loser_rank_points DESC LIMIT 1",
+        "ok": false,
+        "reason": "values",
+        "card": "- turn 1: Give the name of the loser who has the highest rank points. -> sql [columns=[loser_name] rows=1]\n- turn 2: Do the same but for the Australian Open tourney. -> sql: SELECT loser_name FROM matches WHERE tourney_name = 'Australian Open' ORDER BY loser_rank_points DESC LIMIT 1 [columns=[loser_name] rows=1]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 241,
+      "turn": 0,
+      "db": "cre_Doc_Template_Mgt",
+      "utterance": "Show template ids used by some document.",
+      "gold": "SELECT template_id FROM Documents",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT DISTINCT Template_ID FROM Documents WHERE Template_ID IS NOT NULL",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT DISTINCT Template_ID FROM Documents WHERE Template_ID IS NOT NULL",
+        "ok": true,
+        "reason": "match",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 241,
+      "turn": 1,
+      "db": "cre_Doc_Template_Mgt",
+      "utterance": "Show all template ids.",
+      "gold": "SELECT template_id FROM Templates",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Template_ID FROM Templates",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT Template_ID FROM Templates",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: Show template ids used by some document. -> sql: SELECT DISTINCT Template_ID FROM Documents WHERE Template_ID IS NOT NULL [columns=[Template_ID] rows=12]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 241,
+      "turn": 2,
+      "db": "cre_Doc_Template_Mgt",
+      "utterance": "Which of them are not used by any document?",
+      "gold": "SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Document_ID, Document_Name, Document_Description\nFROM Documents\nWHERE Document_ID NOT IN (SELECT Document_ID FROM Paragraphs)",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT Template_ID FROM Templates WHERE Template_ID NOT IN (SELECT Template_ID FROM Documents WHERE Template_ID IS NOT NULL)",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: Show template ids used by some document. -> sql [columns=[Template_ID] rows=12]\n- turn 2: Show all template ids. -> sql: SELECT Template_ID FROM Templates [columns=[Template_ID] rows=20]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 327,
+      "turn": 0,
+      "db": "network_1",
+      "utterance": "How many highschoolers are there in total?",
+      "gold": "SELECT count(*) FROM Highschooler",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT COUNT(*) FROM Highschooler",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT COUNT(*) FROM Highschooler",
+        "ok": true,
+        "reason": "match",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 327,
+      "turn": 1,
+      "db": "network_1",
+      "utterance": "How many per grade?",
+      "gold": "SELECT grade, count(*) FROM Highschooler GROUP BY grade",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT grade, COUNT(*) AS count FROM Highschooler GROUP BY grade",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT grade, COUNT(*) FROM Highschooler GROUP BY grade",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: How many highschoolers are there in total? -> sql: SELECT COUNT(*) FROM Highschooler [columns=[COUNT(*)] rows=1]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 327,
+      "turn": 2,
+      "db": "network_1",
+      "utterance": "What grades have at least 10 students?",
+      "gold": "SELECT grade FROM Highschooler GROUP BY grade HAVING count(*)  >=  10",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT grade FROM Highschooler GROUP BY grade HAVING COUNT(*) >= 10",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT grade FROM Highschooler GROUP BY grade HAVING COUNT(*) >= 10",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: How many highschoolers are there in total? -> sql [columns=[COUNT(*)] rows=1]\n- turn 2: How many per grade? -> sql: SELECT grade, COUNT(*) FROM Highschooler GROUP BY grade [columns=[grade, COUNT(*)] rows=4]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 327,
+      "turn": 3,
+      "db": "network_1",
+      "utterance": "How about at least 4?",
+      "gold": "SELECT grade FROM Highschooler GROUP BY grade HAVING count(*)  >=  4",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT h.name, COUNT(l.liked_id) AS like_count\nFROM Highschooler h\nJOIN Likes l ON h.ID = l.student_id\nGROUP BY h.ID, h.name\nHAVING COUNT(l.liked_id) >= 4",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT grade FROM Highschooler GROUP BY grade HAVING COUNT(*) >= 4",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: How many highschoolers are there in total? -> sql [columns=[COUNT(*)] rows=1]\n- turn 2: How many per grade? -> sql [columns=[grade, COUNT(*)] rows=4]\n- turn 3: What grades have at least 10 students? -> sql: SELECT grade FROM Highschooler GROUP BY grade HAVING COUNT(*) >= 10 [columns=[grade] rows=0]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 332,
+      "turn": 0,
+      "db": "network_1",
+      "utterance": "Is there a highschooler named Kyle?",
+      "gold": "SELECT * FROM highschooler where name = \"Kyle\"",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT EXISTS(SELECT 1 FROM Highschooler WHERE name = 'Kyle') AS has_kyle",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT EXISTS(SELECT 1 FROM Highschooler WHERE name = 'Kyle') AS has_kyle",
+        "ok": false,
+        "reason": "column-count",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 332,
+      "turn": 1,
+      "db": "network_1",
+      "utterance": "Who does he like?",
+      "gold": "SELECT T3.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.liked_id  =  T3.id WHERE T2.name  =  \"Kyle\"",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT h2.name\nFROM Likes l\nJOIN Highschooler h1 ON h1.ID = l.student_id\nJOIN Highschooler h2 ON h2.ID = l.liked_id\nWHERE h1.name = 'he'",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT h2.name AS liked_name FROM Highschooler h1 JOIN Likes l ON l.student_id = h1.ID JOIN Highschooler h2 ON h2.ID = l.liked_id WHERE h1.name = 'Kyle'",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: Is there a highschooler named Kyle? -> sql: SELECT EXISTS(SELECT 1 FROM Highschooler WHERE name = 'Kyle') AS has_kyle [columns=[has_kyle] rows=1]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 332,
+      "turn": 2,
+      "db": "network_1",
+      "utterance": "What are the names of his friends?",
+      "gold": "SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.friend_id  =  T3.id WHERE T2.name  =  \"Kyle\"",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT h.name\nFROM Friend f\nJOIN Highschooler h ON h.ID = f.friend_id\nWHERE f.student_id = (SELECT ID FROM Highschooler WHERE name = 'his')",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT h2.name AS friend_name FROM Highschooler h1 JOIN Friend f ON f.student_id = h1.ID JOIN Highschooler h2 ON h2.ID = f.friend_id WHERE h1.name = 'Kyle'",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: Is there a highschooler named Kyle? -> sql [columns=[has_kyle] rows=1]\n- turn 2: Who does he like? -> sql: SELECT h2.name AS liked_name FROM Highschooler h1 JOIN Likes l ON l.student_id = h1.ID JOIN Highschooler h2 ON h2.ID = l.liked_id WHERE h1.name = 'Kyle' [columns=[liked_name] rows=1]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 332,
+      "turn": 3,
+      "db": "network_1",
+      "utterance": "How many are there?",
+      "gold": "SELECT count(*) FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.friend_id  =  T3.id WHERE T2.name  =  \"Kyle\"",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT COUNT(*) FROM Highschooler",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT COUNT(*) AS friend_count FROM Highschooler h1 JOIN Friend f ON f.student_id = h1.ID JOIN Highschooler h2 ON h2.ID = f.friend_id WHERE h1.name = 'Kyle'",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: Is there a highschooler named Kyle? -> sql [columns=[has_kyle] rows=1]\n- turn 2: Who does he like? -> sql [columns=[liked_name] rows=1]\n- turn 3: What are the names of his friends? -> sql: SELECT h2.name AS friend_name FROM Highschooler h1 JOIN Friend f ON f.student_id = h1.ID JOIN Highschooler h2 ON h2.ID = f.friend_id WHERE h1.name = 'Kyle' [columns=[friend_name] rows=1]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 385,
+      "turn": 0,
+      "db": "student_transcripts_tracking",
+      "utterance": "What's the name of the course with the least number of enrollments?",
+      "gold": "SELECT T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id  =  T2.course_id GROUP BY T1.course_name ORDER BY count(*) ASC LIMIT 1",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT c.course_name\nFROM Courses c\nLEFT JOIN Student_Enrolment_Courses sec ON sec.course_id = c.course_id\nGROUP BY c.course_id, c.course_name\nORDER BY COUNT(sec.student_course_id) ASC\nLIMIT 1",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT c.course_name\nFROM Courses c\nLEFT JOIN Student_Enrolment_Courses sec ON sec.course_id = c.course_id\nGROUP BY c.course_id, c.course_name\nORDER BY COUNT(sec.student_course_id) ASC\nLIMIT 1",
+        "ok": false,
+        "reason": "values",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 385,
+      "turn": 1,
+      "db": "student_transcripts_tracking",
+      "utterance": "How many enrollments does the course with most enrollments have?",
+      "gold": "SELECT count(*) FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id  =  T2.course_id GROUP BY T1.course_name ORDER BY count(*) DESC LIMIT 1",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT MAX(enrollment_count) FROM (SELECT COUNT(*) AS enrollment_count FROM Student_Enrolment_Courses GROUP BY course_id)",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT COUNT(sec.student_course_id) AS enrollment_count\nFROM Courses c\nLEFT JOIN Student_Enrolment_Courses sec ON sec.course_id = c.course_id\nGROUP BY c.course_id\nORDER BY COUNT(sec.student_course_id) DESC\nLIMIT 1",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: What's the name of the course with the least number of enrollments? -> sql: SELECT c.course_name\nFROM Courses c\nLEFT JOIN Student_Enrolment_Courses sec ON sec.course_id = c.course_id\nGROUP BY c.course_id, c.course_name\nORDER BY COUNT(sec.student_course_id) ASC\nLIMIT 1 [columns=[course_name] rows=1]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 385,
+      "turn": 2,
+      "db": "student_transcripts_tracking",
+      "utterance": "What's the name of that course?",
+      "gold": "SELECT T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id  =  T2.course_id GROUP BY T1.course_name ORDER BY count(*) DESC LIMIT 1",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT course_name FROM Courses LIMIT 1",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT c.course_name\nFROM Courses c\nLEFT JOIN Student_Enrolment_Courses sec ON sec.course_id = c.course_id\nGROUP BY c.course_id\nORDER BY COUNT(sec.student_course_id) DESC\nLIMIT 1",
+        "ok": false,
+        "reason": "values",
+        "card": "- turn 1: What's the name of the course with the least number of enrollments? -> sql [columns=[course_name] rows=1]\n- turn 2: How many enrollments does the course with most enrollments have? -> sql: SELECT COUNT(sec.student_course_id) AS enrollment_count\nFROM Courses c\nLEFT JOIN Student_Enrolment_Courses sec ON sec.course_id = c.course_id\nGROUP BY c.course_id\nORDER BY COUNT(sec.student_course_id) DESC\nLIMIT 1 [columns=[enrollment_count] rows=1]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 401,
+      "turn": 0,
+      "db": "dog_kennels",
+      "utterance": "List all the names of both Professionals and Owners.",
+      "gold": "SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT first_name, last_name FROM Professionals UNION SELECT first_name, last_name FROM Owners",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT first_name, last_name FROM Professionals UNION SELECT first_name, last_name FROM Owners",
+        "ok": false,
+        "reason": "column-count",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 401,
+      "turn": 1,
+      "db": "dog_kennels",
+      "utterance": "What about the dog names?",
+      "gold": "SELECT name FROM Dogs",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT name FROM Dogs",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT name FROM Dogs",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: List all the names of both Professionals and Owners. -> sql: SELECT first_name, last_name FROM Professionals UNION SELECT first_name, last_name FROM Owners [columns=[first_name, last_name] rows=30]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 401,
+      "turn": 2,
+      "db": "dog_kennels",
+      "utterance": "Which human names are not used as dog names.",
+      "gold": "SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT DISTINCT o.first_name AS human_name\nFROM Owners o\nWHERE NOT EXISTS (\n    SELECT 1 FROM Dogs d WHERE d.name = o.first_name\n)\nUNION\nSELECT DISTINCT o.last_name\nFROM Owners o\nWHERE NOT EXISTS (\n    SELECT 1 FROM Dogs d WHERE d.name = o.last_name\n)\nUNION\nSELECT DISTINCT p.first_name\nFROM Professionals p\nWHERE NOT EXISTS (\n    SELECT 1 FROM Dogs d WHERE d.name = p.first_name\n)\nUNION\nSELECT DISTINCT p.last_name\nFROM Professionals p\nWHERE NOT EXISTS (\n    SELECT 1 FROM Dogs d WHERE d.name = p.last_name\n)",
+        "ok": false,
+        "reason": "values"
+      },
+      "b": {
+        "sql": "SELECT first_name AS name FROM Owners\nUNION\nSELECT first_name FROM Professionals\nEXCEPT\nSELECT name FROM Dogs",
+        "ok": true,
+        "reason": "match",
+        "card": "- turn 1: List all the names of both Professionals and Owners. -> sql [columns=[first_name, last_name] rows=30]\n- turn 2: What about the dog names? -> sql: SELECT name FROM Dogs [columns=[name] rows=15]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 412,
+      "turn": 0,
+      "db": "dog_kennels",
+      "utterance": "Show the name of dogs whose owners are from the city 'Lake Tia'.",
+      "gold": "SELECT T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id WHERE T1.city  =  'Lake Tia'",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT Dogs.name\nFROM Dogs\nJOIN Owners ON Dogs.owner_id = Owners.owner_id\nWHERE Owners.city = 'Lake Tia'",
+        "ok": true,
+        "reason": "match"
+      },
+      "b": {
+        "sql": "SELECT Dogs.name\nFROM Dogs\nJOIN Owners ON Dogs.owner_id = Owners.owner_id\nWHERE Owners.city = 'Lake Tia'",
+        "ok": true,
+        "reason": "match",
+        "card": ""
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 412,
+      "turn": 1,
+      "db": "dog_kennels",
+      "utterance": "Add the owner's first names also.",
+      "gold": "SELECT T1.first_name, T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id WHERE T1.city  =  'Lake Tia'",
+      "contextDependent": false,
+      "judged": true,
+      "a": {
+        "sql": "SELECT o.owner_id, o.first_name, o.last_name, d.dog_id, d.name\nFROM Owners AS o\nJOIN Dogs AS d ON d.owner_id = o.owner_id",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT Dogs.name, Owners.first_name\nFROM Dogs\nJOIN Owners ON Dogs.owner_id = Owners.owner_id\nWHERE Owners.city = 'Lake Tia'",
+        "ok": false,
+        "reason": "values",
+        "card": "- turn 1: Show the name of dogs whose owners are from the city 'Lake Tia'. -> sql: SELECT Dogs.name\nFROM Dogs\nJOIN Owners ON Dogs.owner_id = Owners.owner_id\nWHERE Owners.city = 'Lake Tia' [columns=[name] rows=1]"
+      }
+    },
+    {
+      "dataset": "sparc",
+      "dialogue": 412,
+      "turn": 2,
+      "db": "dog_kennels",
+      "utterance": "What about when the owner is from the state of 'Virginia'?",
+      "gold": "SELECT T1.first_name ,  T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id WHERE T1.state  =  'Virginia'",
+      "contextDependent": true,
+      "judged": true,
+      "a": {
+        "sql": "SELECT o.owner_id, o.first_name, o.last_name, o.state, d.dog_id, d.name AS dog_name, d.abandoned_yn, d.date_arrived, d.date_adopted, d.date_departed FROM Owners o JOIN Dogs d ON d.owner_id = o.owner_id WHERE o.state = 'Virginia'",
+        "ok": false,
+        "reason": "column-count"
+      },
+      "b": {
+        "sql": "SELECT Dogs.name, Owners.first_name\nFROM Dogs\nJOIN Owners ON Dogs.owner_id = Owners.owner_id\nWHERE Owners.state = 'Virginia'",
+        "ok": false,
+        "reason": "values",
+        "card": "- turn 1: Show the name of dogs whose owners are from the city 'Lake Tia'. -> sql [columns=[name] rows=1]\n- turn 2: Add the owner's first names also. -> sql: SELECT Dogs.name, Owners.first_name\nFROM Dogs\nJOIN Owners ON Dogs.owner_id = Owners.owner_id\nWHERE Owners.city = 'Lake Tia' [columns=[name, first_name] rows=1]"
+      }
+    }
+  ]
+}
