@@ -1,0 +1,539 @@
+{
+  "round": 476,
+  "kind": "publish-readiness-audit",
+  "generatedAt": "2026-12-30T14:19:46Z",
+  "spentYuan": 0,
+  "modelCalls": 0,
+  "databaseCalls": 0,
+  "published": false,
+  "commits": {
+    "r470_r471_spec_contract": "add8290",
+    "r472_surface_wiring": "75be9da",
+    "r473_otel_package": "6cc6a6f",
+    "r474_microglia_callbacks": "3b3e063",
+    "r475a_english_docs_and_metadata": "06e09b4",
+    "r475b_chinese_docs_sync": "101a5e6",
+    "r476_studio_coverage_and_gates": "754416a",
+    "r476_final_head": "fc7b392"
+  },
+  "productCompletionPercent": 100,
+  "wave7": {
+    "totalRounds": 7,
+    "completedRounds": [
+      "R470",
+      "R471",
+      "R472A",
+      "R472B",
+      "R473",
+      "R474",
+      "R475A",
+      "R475B",
+      "R476"
+    ],
+    "remainingRounds": [],
+    "remainingWallHours": 0,
+    "remainingSpentYuan": 0
+  },
+  "staticGate": {
+    "command": "pnpm gate:npm-publish",
+    "packages": 11,
+    "rules": 11,
+    "passed": true,
+    "note": "PUB1-PUB11 pass over the 11-package tree: shared version 1.0.0, public access, README/LICENSE, declared targets, repository.directory, release workflow coverage and pnpm pack."
+  },
+  "verification": {
+    "typecheck": "passed",
+    "build": {
+      "packages": 11,
+      "successful": 11,
+      "forcedCacheBypassed": true
+    },
+    "fullTestSuite": {
+      "files": 541,
+      "passed": 13683,
+      "skipped": 45,
+      "failed": 0
+    },
+    "coverage": {
+      "statements": 99.57,
+      "branches": 97.97,
+      "functions": 99.8,
+      "lines": 99.57
+    },
+    "coverageGate": {
+      "packages": 11,
+      "allDimensionsAtLeast95": true
+    },
+    "packageCoverage": {
+      "ai": {
+        "st": 99.93,
+        "br": 97.01,
+        "fu": 100.0,
+        "li": 99.93
+      },
+      "chart": {
+        "st": 100.0,
+        "br": 99.92,
+        "fu": 100.0,
+        "li": 100.0
+      },
+      "cli": {
+        "st": 100.0,
+        "br": 96.52,
+        "fu": 100.0,
+        "li": 100.0
+      },
+      "core": {
+        "st": 99.89,
+        "br": 99.07,
+        "fu": 100.0,
+        "li": 99.89
+      },
+      "devkit": {
+        "st": 100.0,
+        "br": 99.49,
+        "fu": 100.0,
+        "li": 100.0
+      },
+      "mcp": {
+        "st": 99.02,
+        "br": 95.58,
+        "fu": 100.0,
+        "li": 99.02
+      },
+      "node": {
+        "st": 95.37,
+        "br": 96.25,
+        "fu": 97.79,
+        "li": 95.37
+      },
+      "openui": {
+        "st": 100.0,
+        "br": 98.2,
+        "fu": 100.0,
+        "li": 100.0
+      },
+      "otel": {
+        "st": 100.0,
+        "br": 99.28,
+        "fu": 100.0,
+        "li": 100.0
+      },
+      "spec": {
+        "st": 99.85,
+        "br": 98.84,
+        "fu": 100.0,
+        "li": 99.85
+      },
+      "studio": {
+        "st": 100.0,
+        "br": 98.84,
+        "fu": 100.0,
+        "li": 100.0
+      }
+    },
+    "apiSurface": {
+      "symbols": 1304,
+      "packages": 10,
+      "drift": false
+    },
+    "bundleBudgets": {
+      "packages": 11,
+      "withinBudget": 11,
+      "otelGzipBytes": 19043,
+      "otelCeilingBytes": 20000
+    },
+    "layering": {
+      "packages": 11,
+      "forbiddenEdges": 0,
+      "mutationSelfTest": "10/10"
+    },
+    "platform": {
+      "selfTest": "7/7"
+    },
+    "docInventory": {
+      "packages": 11,
+      "mismatches": 0
+    },
+    "changelog": {
+      "entries": 281,
+      "recordRound": 476,
+      "coveredFrom": 245
+    },
+    "commands": {
+      "commands": 377,
+      "documents": 111
+    },
+    "workflows": {
+      "workflows": 35
+    },
+    "secrets": {
+      "filesScanned": 1431,
+      "findings": 0
+    },
+    "evalCoverage": {
+      "status": "no file below its ledger; every dimension at target",
+      "selfTestChecks": 28
+    },
+    "gateParity": {
+      "commandsCovered": 32,
+      "passed": true
+    },
+    "otherGates": [
+      "coverage-gate self-test",
+      "coverage-reading self-test",
+      "local-db self-test",
+      "worker member coverage",
+      "config contract 17 levers / 5 groups",
+      "knowledge pages 4 pages / 22 marks / 15 rules / 15 codes",
+      "context-budget self-test (8 mutations refused)",
+      "closed levers 27/27",
+      "dispatch self-test",
+      "bird baseline self-test",
+      "bird summary/reconcile self-tests",
+      "stratify self-test",
+      "prearm register check (0 dispatchable)",
+      "marginal/compound self-tests",
+      "shipment and shipment-manifest self-tests",
+      "spider/nvbench2/text2vis checks",
+      "bench:guard",
+      "bench:competitors:intake",
+      "text2vis readouts and advisor pair"
+    ]
+  },
+  "tarballCheck": {
+    "method": "pnpm -r --filter \"./packages/*\" pack --pack-destination /tmp/nl2charts-packs-476 (real pnpm pack, nothing published)",
+    "tarballs": 11,
+    "totalBytes": 1030559,
+    "allVersionsShared": true,
+    "allWorkspaceRefsResolved": true,
+    "allReadmeLicenseDistPresent": true,
+    "allDeclaredTargetsPresent": true,
+    "declaredTargets": 81,
+    "credentialHits": 0,
+    "suspiciousPaths": 0,
+    "microgliaLeakage": 0,
+    "packages": [
+      {
+        "name": "@agentix-e/nl2charts-ai",
+        "version": "1.0.0",
+        "license": "Apache-2.0",
+        "tarball": "agentix-e-nl2charts-ai-1.0.0.tgz",
+        "tarballBytes": 416669,
+        "entries": 26,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 12,
+        "declaredTargets": 12,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-core@1.0.0",
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": [],
+        "microgliaHits": 0,
+        "sha256": "fd49324506b2e9dd8dc497c661b1a1978c69bbfb600c9bc0ab6d0968bf2567ca"
+      },
+      {
+        "name": "@agentix-e/nl2charts-chart",
+        "version": "1.0.0",
+        "license": "Apache-2.0",
+        "tarball": "agentix-e-nl2charts-chart-1.0.0.tgz",
+        "tarballBytes": 98458,
+        "entries": 7,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 2,
+        "declaredTargets": 3,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": [],
+        "microgliaHits": 0,
+        "sha256": "03102d951b17ff6d7b5baa55e1f6c463879bd6e855f75d59f4ea520534ff56ae"
+      },
+      {
+        "name": "@agentix-e/nl2charts-cli",
+        "version": "1.0.0",
+        "license": "Apache-2.0",
+        "tarball": "agentix-e-nl2charts-cli-1.0.0.tgz",
+        "tarballBytes": 13027,
+        "entries": 7,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 2,
+        "declaredTargets": 3,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-ai@1.0.0",
+          "@agentix-e/nl2charts-chart@1.0.0",
+          "@agentix-e/nl2charts-mcp@1.0.0",
+          "@agentix-e/nl2charts-core@1.0.0",
+          "@agentix-e/nl2charts-spec@1.0.0",
+          "@agentix-e/nl2charts-node@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": [],
+        "microgliaHits": 0,
+        "sha256": "d8f0dd71f92b260a6dc5bc9d85f3dc6f57d9741c0f21c61103a4eff01a5f32e2"
+      },
+      {
+        "name": "@agentix-e/nl2charts-core",
+        "version": "1.0.0",
+        "license": "Apache-2.0",
+        "tarball": "agentix-e-nl2charts-core-1.0.0.tgz",
+        "tarballBytes": 162075,
+        "entries": 33,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 14,
+        "declaredTargets": 18,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": [],
+        "microgliaHits": 0,
+        "sha256": "60e5a0ab6220faf712ab731d2d3c85bf7fc98e223a5b2c73c886a88566bbf8b1"
+      },
+      {
+        "name": "@agentix-e/nl2charts-devkit",
+        "version": "1.0.0",
+        "license": "Apache-2.0",
+        "tarball": "agentix-e-nl2charts-devkit-1.0.0.tgz",
+        "tarballBytes": 39302,
+        "entries": 7,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 2,
+        "declaredTargets": 3,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-ai@1.0.0",
+          "@agentix-e/nl2charts-core@1.0.0",
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": [],
+        "microgliaHits": 0,
+        "sha256": "b8d23ebdfc8f987db45066951d2c2ae1e04b176c3bdb7e7666758bb0bc9c9280"
+      },
+      {
+        "name": "@agentix-e/nl2charts-mcp",
+        "version": "1.0.0",
+        "license": "Apache-2.0",
+        "tarball": "agentix-e-nl2charts-mcp-1.0.0.tgz",
+        "tarballBytes": 41201,
+        "entries": 7,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 2,
+        "declaredTargets": 3,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-ai@1.0.0",
+          "@agentix-e/nl2charts-core@1.0.0",
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": [],
+        "microgliaHits": 0,
+        "sha256": "7b9b23bf30ce14121699622d8e18d03d1c64d69b88dfe8c74623d564dc739d8b"
+      },
+      {
+        "name": "@agentix-e/nl2charts-node",
+        "version": "1.0.0",
+        "license": "Apache-2.0",
+        "tarball": "agentix-e-nl2charts-node-1.0.0.tgz",
+        "tarballBytes": 77050,
+        "entries": 33,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 12,
+        "declaredTargets": 18,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-core@1.0.0",
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": [],
+        "microgliaHits": 0,
+        "sha256": "9be123504f019276349437a054ed2519363c32a1d7db9079e0bb7937a94dfa00"
+      },
+      {
+        "name": "@agentix-e/nl2charts-openui",
+        "version": "1.0.0",
+        "license": "Apache-2.0",
+        "tarball": "agentix-e-nl2charts-openui-1.0.0.tgz",
+        "tarballBytes": 51812,
+        "entries": 19,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 8,
+        "declaredTargets": 9,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-spec@1.0.0",
+          "@agentix-e/nl2charts-core@1.0.0",
+          "@agentix-e/nl2charts-chart@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": [],
+        "microgliaHits": 0,
+        "sha256": "10c470ebd8f61a75b664d54cde7bc009724a7ec1b8ec473609412e3caa363fe6"
+      },
+      {
+        "name": "@agentix-e/nl2charts-otel",
+        "version": "1.0.0",
+        "license": "Apache-2.0",
+        "tarball": "agentix-e-nl2charts-otel-1.0.0.tgz",
+        "tarballBytes": 28442,
+        "entries": 7,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 2,
+        "declaredTargets": 3,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": [],
+        "microgliaHits": 0,
+        "sha256": "80d454ecece3700f5d8a3fd23a7acbccd5a7496c5e42c14e19b31da4e45baa5a"
+      },
+      {
+        "name": "@agentix-e/nl2charts-spec",
+        "version": "1.0.0",
+        "license": "Apache-2.0",
+        "tarball": "agentix-e-nl2charts-spec-1.0.0.tgz",
+        "tarballBytes": 91012,
+        "entries": 14,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 6,
+        "declaredTargets": 6,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [],
+        "credentialHits": 0,
+        "suspiciousPaths": [],
+        "microgliaHits": 0,
+        "sha256": "4075bce0d8106cf856f85fa7cb760bd5f650319ba7b0a8823f8d98325232a39a"
+      },
+      {
+        "name": "@agentix-e/nl2charts-studio",
+        "version": "1.0.0",
+        "license": "Apache-2.0",
+        "tarball": "agentix-e-nl2charts-studio-1.0.0.tgz",
+        "tarballBytes": 11511,
+        "entries": 7,
+        "hasReadme": true,
+        "hasLicense": true,
+        "hasDist": true,
+        "declarations": 2,
+        "declaredTargets": 3,
+        "missingTargets": [],
+        "workspaceRefsRemaining": [],
+        "internalDepsResolved": [
+          "@agentix-e/nl2charts-spec@1.0.0"
+        ],
+        "credentialHits": 0,
+        "suspiciousPaths": [],
+        "microgliaHits": 0,
+        "sha256": "2d482e3172b7daa58751294627c2c87e1c10bc49b014d56f3c17b6f31c4f6961"
+      }
+    ]
+  },
+  "ci": {
+    "nl2charts": {
+      "head": "fc7b392",
+      "workflow": "ci",
+      "status": "completed",
+      "conclusion": "success",
+      "runId": 52766552269,
+      "pages": {
+        "conclusion": "success",
+        "runId": 52766552454
+      }
+    },
+    "nl2chartsDocs": {
+      "head": "101a5e6",
+      "workflow": "POC reproduction",
+      "conclusion": "success",
+      "runId": 52764830581
+    }
+  },
+  "accuracySota": {
+    "isAccuracySota": false,
+    "birdDev": 65.93,
+    "multiTurn": {
+      "sparc": 66.14,
+      "cosql": 68.67
+    },
+    "competitors": [
+      {
+        "name": "AskData",
+        "bird": 83.4,
+        "gapPp": -17.47
+      },
+      {
+        "name": "GrainSQL",
+        "bird": 82.95,
+        "gapPp": -17.02
+      },
+      {
+        "name": "DataGallery",
+        "bird": 82.39,
+        "gapPp": -16.46
+      },
+      {
+        "name": "DeepEye",
+        "bird": 74.48,
+        "gapPp": -8.55
+      },
+      {
+        "name": "MTSQL-R1 (trained)",
+        "multiTurn": "79.0/79.9"
+      },
+      {
+        "name": "GPT-4.1 (prompt-only)",
+        "multiTurn": "60.9/61.8"
+      }
+    ],
+    "note": "Wave 7 only raised observability, integrability and release maturity; no model calls, no accuracy change."
+  },
+  "publishSignal": {
+    "state": "ready-to-publish",
+    "scope": "11 packages at shared version 1.0.0 (ten previously published, @agentix-e/nl2charts-otel added in the next release from the same tree)",
+    "npmPublishAndGitTag": "left to repository owner; nothing was published by this task"
+  },
+  "remainingRounds": 0,
+  "remainingWallHours": 0,
+  "remainingSpentYuan": 0,
+  "cumulativeSpentYuan": 2.7974
+}
