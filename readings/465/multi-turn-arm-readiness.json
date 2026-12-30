@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "multi-turn-arm-readiness",
+  "round": 465,
+  "status": "harness-ready-not-dispatched",
+  "model": "deepseek-chat",
+  "temperature": 0,
+  "calls": 0,
+  "stages": ["slice", "sparc-full", "cosql-full"],
+  "slice": { "dialogues": 17, "turns": 63, "dependentTurns": 23, "projectedCny": 0.2246, "safetyCny": 0.3369, "capCny": 1 },
+  "fullCny": { "sparc": 4.2894, "cosql": 3.5906, "pooled": 7.88, "pooledSafety": 11.82, "capCny": 10 },
+  "files": {
+    "harness": "eval/multi-turn-arm.ts",
+    "fetcher": "eval/multi-turn-fetch.mjs",
+    "workflow": ".github/workflows/multi-turn-arm.yml",
+    "preregistration": "eval/prearms/multi-turn.json"
+  }
+}

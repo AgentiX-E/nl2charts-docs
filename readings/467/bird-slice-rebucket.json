@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "kind": "bird-slice-rebucket",
+  "round": 467,
+  "generatedAt": "2026-12-30T10:47:15.234Z",
+  "slice": {
+    "digest": "2f0843cacf0704c7",
+    "corpusDigest": "db9e8a1aba23ddd9",
+    "databases": [
+      "card_games",
+      "european_football_2",
+      "formula_1"
+    ],
+    "questions": 60,
+    "perDatabase": 20
+  },
+  "rows": [
+    {
+      "run": "chat",
+      "arm": "schema",
+      "model": "deepseek-chat",
+      "passed": 39,
+      "total": 60,
+      "failed": 21,
+      "accuracyPct": 65,
+      "buckets": {
+        "empty": 0,
+        "same-statement": 0,
+        "table-set": 3,
+        "predicate": 15,
+        "aggregate": 0,
+        "grain": 0,
+        "projection": 2,
+        "window": 1,
+        "other": 0
+      }
+    },
+    {
+      "run": "chat",
+      "arm": "guide",
+      "model": "deepseek-chat",
+      "passed": 40,
+      "total": 60,
+      "failed": 20,
+      "accuracyPct": 66.67,
+      "buckets": {
+        "empty": 0,
+        "same-statement": 0,
+        "table-set": 3,
+        "predicate": 12,
+        "aggregate": 2,
+        "grain": 0,
+        "projection": 3,
+        "window": 0,
+        "other": 0
+      }
+    },
+    {
+      "run": "chat",
+      "arm": "inline",
+      "model": "deepseek-chat",
+      "passed": 38,
+      "total": 60,
+      "failed": 22,
+      "accuracyPct": 63.33,
+      "buckets": {
+        "empty": 0,
+        "same-statement": 0,
+        "table-set": 3,
+        "predicate": 14,
+        "aggregate": 1,
+        "grain": 0,
+        "projection": 4,
+        "window": 0,
+        "other": 0
+      }
+    },
+    {
+      "run": "reasoner",
+      "arm": "schema",
+      "model": "deepseek-reasoner",
+      "passed": 39,
+      "total": 60,
+      "failed": 21,
+      "accuracyPct": 65,
+      "buckets": {
+        "empty": 0,
+        "same-statement": 0,
+        "table-set": 4,
+        "predicate": 15,
+        "aggregate": 0,
+        "grain": 0,
+        "projection": 2,
+        "window": 0,
+        "other": 0
+      }
+    },
+    {
+      "run": "reasoner",
+      "arm": "guide",
+      "model": "deepseek-reasoner",
+      "passed": 39,
+      "total": 60,
+      "failed": 21,
+      "accuracyPct": 65,
+      "buckets": {
+        "empty": 0,
+        "same-statement": 0,
+        "table-set": 4,
+        "predicate": 13,
+        "aggregate": 1,
+        "grain": 0,
+        "projection": 3,
+        "window": 0,
+        "other": 0
+      }
+    },
+    {
+      "run": "reasoner",
+      "arm": "inline",
+      "model": "deepseek-reasoner",
+      "passed": 40,
+      "total": 60,
+      "failed": 20,
+      "accuracyPct": 66.67,
+      "buckets": {
+        "empty": 0,
+        "same-statement": 0,
+        "table-set": 4,
+        "predicate": 13,
+        "aggregate": 1,
+        "grain": 0,
+        "projection": 2,
+        "window": 0,
+        "other": 0
+      }
+    }
+  ],
+  "mechanism": {
+    "id": "evidence-predicate-recovery",
+    "aliases": [
+      "evidence-grounded-predicate-recovery",
+      "evidence-predicate-block"
+    ],
+    "targetBuckets": [
+      "predicate"
+    ],
+    "blockMaxChars": 600,
+    "blockTokensPerQuestion": 150,
+    "callsPerQuestion": 1,
+    "reach": 15,
+    "reachPct": 25,
+    "barPp": 5,
+    "barNetWins": 3,
+    "minDiscordantNetWins": 6,
+    "clearsBar": true,
+    "verdict": "ceiling-clears-bar",
+    "audit": {
+      "mechanism": "evidence-predicate-recovery",
+      "allowed": true,
+      "unregistered": true,
+      "reason": "CLOSED-LEVERS: evidence-predicate-recovery is not in the registry — record a verdict before repeatedly spending on it",
+      "aliases": [
+        {
+          "name": "evidence-grounded-predicate-recovery",
+          "allowed": true,
+          "unregistered": true
+        },
+        {
+          "name": "evidence-predicate-block",
+          "allowed": true,
+          "unregistered": true
+        }
+      ],
+      "relatedClosedLevers": [
+        "values-rewrite",
+        "corpus-compound",
+        "askdata-demonstrations",
+        "macsql-mschema",
+        "join-path-hint"
+      ]
+    }
+  },
+  "cost": {
+    "model": "deepseek-chat",
+    "basis": {
+      "questions": 60,
+      "promptTokens": 149723,
+      "cachedPromptTokens": 139122,
+      "completionTokens": 2615,
+      "blockTokensPerQuestion": 150
+    },
+    "baselineSliceCny": 0.0477,
+    "treatmentSliceCny": 0.0657,
+    "pairedSliceCny": 0.1134,
+    "pairedSliceSafetyCny": 0.1701,
+    "sliceCapCny": 1,
+    "sliceFits": true,
+    "fullDevN": 1532,
+    "pairedFullDevCny": 2.8955,
+    "pairedFullDevSafetyCny": 4.3433,
+    "fullCapCny": 10,
+    "fullFits": true,
+    "safetyMultiple": 1.5
+  },
+  "decision": {
+    "action": "preregister",
+    "mechanism": "evidence-predicate-recovery",
+    "reason": "the evidence-predicate-recovery reach 25pp clears the +5pp slice bar and both staged caps fit"
+  }
+}
