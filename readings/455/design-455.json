@@ -1,0 +1,61 @@
+{
+  "round": 455,
+  "kind": "design",
+  "costCny": 0,
+  "modelCalls": 0,
+  "productSourceChanged": false,
+  "documents": [
+    "docs/design/semantic-conversation.md",
+    "docs/design/semantic-layer-targets.md",
+    "docs/design/host-memory-contracts.md"
+  ],
+  "questions": {
+    "q1MultiTurnSession": {
+      "model": "session as a fold over resolved turns",
+      "resolution": [
+        "deterministic MetricQueryEdit algebra",
+        "optional bounded FollowUpResolver (one call)",
+        "named refusal detail codes"
+      ],
+      "promptSurface": "PromptOptions.dialogue (bounded, byte-stable, empty string adds no heading)",
+      "newDetailCodes": [
+        "SESSION_NOT_CONFIGURED",
+        "SESSION_SCOPE_CHANGED",
+        "AMBIGUOUS_FOLLOWUP",
+        "EDIT_NOT_APPLICABLE",
+        "UNRESOLVED_FOLLOWUP"
+      ],
+      "validation": [
+        "zero-call conversation-script benchmark on the 49-question fixture",
+        "pre-registered paired arm on SParC/CoSQL dev (<= CNY 10)"
+      ]
+    },
+    "q2SemanticTargets": {
+      "targets": [
+        "sql",
+        "cypher",
+        "sparql"
+      ],
+      "mapping": "deterministic GraphMapping; TableDef.key or relationship-derived; MISSING_GRAPH_KEY otherwise",
+      "capabilityProfiles": "data; unsupported metric kinds/features refused with TARGET_UNSUPPORTED_*",
+      "equivalence": "one fixture materialised into DuckDB, Oxigraph, Kuzu; canonical rows equal for in-profile questions, named refusal otherwise"
+    },
+    "q3Cortex": {
+      "verdict": "optional host-side adapter via ConversationStore/DialogueContextPort/RecallSource; not a semantic compiler; no product dependency",
+      "evidence": "LongMemEval-S 93.40% mean, ~7346 prompt tokens/question; ontology gate is a pure value projection, does not execute queries",
+      "paidArm": "none before zero-call ceiling"
+    },
+    "q4Microglia": {
+      "verdict": "existing host-side connector; extend via RecallSource (semantic-authoring, conversation corrections); prompt knowledge only",
+      "priorReadings": "P2 10 packs; P3 net -2; P0 +13 p=0.0984 (< 16-net bar); P1 95/95 p=1.0",
+      "paidArm": "none before zero-call ceiling"
+    }
+  },
+  "gates": {
+    "gateChangelog": "261 entries, record at round 455, every round from 245 covered",
+    "gateCommands": "358 commands in 104 documents",
+    "gateDocInventory": "10 packages",
+    "checkSecrets": "1330 tracked files, 0 hits"
+  },
+  "published": false
+}
