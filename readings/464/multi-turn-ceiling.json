@@ -1,0 +1,74 @@
+{
+  "barPp": 5,
+  "datasets": {
+    "sparc": {
+      "turns": 1203,
+      "contextDependent": 538,
+      "sharePct": 44.72,
+      "clearsBar": true
+    },
+    "cosql": {
+      "turns": 1007,
+      "contextDependent": 290,
+      "sharePct": 28.8,
+      "clearsBar": true
+    }
+  },
+  "pooled": {
+    "turns": 2210,
+    "contextDependent": 828,
+    "sharePct": 37.47,
+    "clearsBar": true
+  },
+  "verdict": "ceiling-clears-bar",
+  "slice": {
+    "sparc": {
+      "dialogueIndices": [
+        241,
+        73,
+        17,
+        74,
+        332,
+        327,
+        206,
+        385,
+        412,
+        401
+      ],
+      "turns": 30,
+      "contextDependent": 9,
+      "sharePct": 30
+    },
+    "cosql": {
+      "dialogueIndices": [
+        124,
+        90,
+        257,
+        288,
+        59,
+        14,
+        273
+      ],
+      "turns": 33,
+      "contextDependent": 14,
+      "sharePct": 42.42
+    },
+    "turns": 63,
+    "contextDependent": 23,
+    "sharePct": 36.51,
+    "clearsBar": true
+  },
+  "cost": {
+    "basisQuestions": 60,
+    "perTurnPerArmCny": 0.0015,
+    "cardTokenOverheadCny": 0.0006,
+    "sliceProjectedCny": 0.2246,
+    "sliceCeilingCny": 1,
+    "sparcProjectedCny": 4.2894,
+    "cosqlProjectedCny": 3.5906,
+    "pooledProjectedCny": 7.88,
+    "pooledSafetyProjectedCny": 11.82,
+    "armCapCny": 10,
+    "safetyMultiple": 1.5
+  }
+}

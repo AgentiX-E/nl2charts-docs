@@ -1,0 +1,579 @@
+{
+  "dataset": "eval/fixtures/semantic.sql",
+  "model": "sales",
+  "inProfile": 27,
+  "outOfProfile": 9,
+  "targets": [
+    {
+      "target": "sparql",
+      "dataset": "eval/fixtures/semantic.sql",
+      "model": "sales",
+      "inProfile": 27,
+      "compiled": 27,
+      "matched": 27,
+      "mismatched": [],
+      "outOfProfile": 9,
+      "refusedByCode": {
+        "TARGET_UNSUPPORTED_FEATURE": 8,
+        "TARGET_UNSUPPORTED_METRIC": 1
+      },
+      "refusedUnexpectedly": [],
+      "ok": true,
+      "questions": [
+        {
+          "id": "total_orders",
+          "matched": true,
+          "columns": [
+            "orders"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "orders_by_region",
+          "matched": true,
+          "columns": [
+            "region",
+            "orders"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "gross_sales_by_region",
+          "matched": true,
+          "columns": [
+            "region",
+            "gross_sales"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "gross_sales_by_segment",
+          "matched": true,
+          "columns": [
+            "segment",
+            "gross_sales"
+          ],
+          "sqlRows": 3,
+          "targetRows": 3
+        },
+        {
+          "id": "gross_sales_by_zone",
+          "matched": true,
+          "columns": [
+            "zone",
+            "gross_sales"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        },
+        {
+          "id": "avg_sale_by_region",
+          "matched": true,
+          "columns": [
+            "region",
+            "avg_sale"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "avg_amount_by_channel",
+          "matched": true,
+          "columns": [
+            "channel",
+            "avg_amount"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        },
+        {
+          "id": "net_sales_by_channel",
+          "matched": true,
+          "columns": [
+            "channel",
+            "net_sales"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        },
+        {
+          "id": "sales_share_by_region",
+          "matched": true,
+          "columns": [
+            "region",
+            "sales_share"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "sales_share_total",
+          "matched": true,
+          "columns": [
+            "sales_share"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "paid_rate_by_region",
+          "matched": true,
+          "columns": [
+            "region",
+            "paid_rate"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "paid_rate_by_channel_and_region",
+          "matched": true,
+          "columns": [
+            "channel",
+            "region",
+            "paid_rate",
+            "orders"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "having_and_order",
+          "matched": true,
+          "columns": [
+            "region",
+            "gross_sales"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        },
+        {
+          "id": "two_metrics",
+          "matched": true,
+          "columns": [
+            "region",
+            "gross_sales",
+            "orders"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "month_grain",
+          "matched": true,
+          "columns": [
+            "month",
+            "gross_sales"
+          ],
+          "sqlRows": 5,
+          "targetRows": 5
+        },
+        {
+          "id": "year_grain",
+          "matched": true,
+          "columns": [
+            "month",
+            "gross_sales"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "day_grain",
+          "matched": true,
+          "columns": [
+            "month",
+            "orders"
+          ],
+          "sqlRows": 40,
+          "targetRows": 40
+        },
+        {
+          "id": "filter_equals",
+          "matched": true,
+          "columns": [
+            "channel",
+            "gross_sales"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "filter_in",
+          "matched": true,
+          "columns": [
+            "channel",
+            "orders"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        },
+        {
+          "id": "filter_greater",
+          "matched": true,
+          "columns": [
+            "channel",
+            "orders"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        },
+        {
+          "id": "filter_not_equals",
+          "matched": true,
+          "columns": [
+            "orders"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "filter_is_not_null",
+          "matched": true,
+          "columns": [
+            "orders"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "filter_is_null",
+          "matched": true,
+          "columns": [
+            "region",
+            "orders"
+          ],
+          "sqlRows": 0,
+          "targetRows": 0
+        },
+        {
+          "id": "filter_remote_dimension",
+          "matched": true,
+          "columns": [
+            "orders"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "filter_semi_join",
+          "matched": true,
+          "columns": [
+            "orders"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "order_limit",
+          "matched": true,
+          "columns": [
+            "channel",
+            "gross_sales"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "order_multi",
+          "matched": true,
+          "columns": [
+            "channel",
+            "orders"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        }
+      ]
+    },
+    {
+      "target": "cypher",
+      "dataset": "eval/fixtures/semantic.sql",
+      "model": "sales",
+      "inProfile": 27,
+      "compiled": 27,
+      "matched": 27,
+      "mismatched": [],
+      "outOfProfile": 9,
+      "refusedByCode": {
+        "TARGET_UNSUPPORTED_FEATURE": 8,
+        "TARGET_UNSUPPORTED_METRIC": 1
+      },
+      "refusedUnexpectedly": [],
+      "ok": true,
+      "questions": [
+        {
+          "id": "total_orders",
+          "matched": true,
+          "columns": [
+            "orders"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "orders_by_region",
+          "matched": true,
+          "columns": [
+            "region",
+            "orders"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "gross_sales_by_region",
+          "matched": true,
+          "columns": [
+            "region",
+            "gross_sales"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "gross_sales_by_segment",
+          "matched": true,
+          "columns": [
+            "segment",
+            "gross_sales"
+          ],
+          "sqlRows": 3,
+          "targetRows": 3
+        },
+        {
+          "id": "gross_sales_by_zone",
+          "matched": true,
+          "columns": [
+            "zone",
+            "gross_sales"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        },
+        {
+          "id": "avg_sale_by_region",
+          "matched": true,
+          "columns": [
+            "region",
+            "avg_sale"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "avg_amount_by_channel",
+          "matched": true,
+          "columns": [
+            "channel",
+            "avg_amount"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        },
+        {
+          "id": "net_sales_by_channel",
+          "matched": true,
+          "columns": [
+            "channel",
+            "net_sales"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        },
+        {
+          "id": "sales_share_by_region",
+          "matched": true,
+          "columns": [
+            "region",
+            "sales_share"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "sales_share_total",
+          "matched": true,
+          "columns": [
+            "sales_share"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "paid_rate_by_region",
+          "matched": true,
+          "columns": [
+            "region",
+            "paid_rate"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "paid_rate_by_channel_and_region",
+          "matched": true,
+          "columns": [
+            "channel",
+            "region",
+            "paid_rate",
+            "orders"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "having_and_order",
+          "matched": true,
+          "columns": [
+            "region",
+            "gross_sales"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        },
+        {
+          "id": "two_metrics",
+          "matched": true,
+          "columns": [
+            "region",
+            "gross_sales",
+            "orders"
+          ],
+          "sqlRows": 4,
+          "targetRows": 4
+        },
+        {
+          "id": "month_grain",
+          "matched": true,
+          "columns": [
+            "month",
+            "gross_sales"
+          ],
+          "sqlRows": 5,
+          "targetRows": 5
+        },
+        {
+          "id": "year_grain",
+          "matched": true,
+          "columns": [
+            "month",
+            "gross_sales"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "day_grain",
+          "matched": true,
+          "columns": [
+            "month",
+            "orders"
+          ],
+          "sqlRows": 40,
+          "targetRows": 40
+        },
+        {
+          "id": "filter_equals",
+          "matched": true,
+          "columns": [
+            "channel",
+            "gross_sales"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "filter_in",
+          "matched": true,
+          "columns": [
+            "channel",
+            "orders"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        },
+        {
+          "id": "filter_greater",
+          "matched": true,
+          "columns": [
+            "channel",
+            "orders"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        },
+        {
+          "id": "filter_not_equals",
+          "matched": true,
+          "columns": [
+            "orders"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "filter_is_not_null",
+          "matched": true,
+          "columns": [
+            "orders"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "filter_is_null",
+          "matched": true,
+          "columns": [
+            "region",
+            "orders"
+          ],
+          "sqlRows": 0,
+          "targetRows": 0
+        },
+        {
+          "id": "filter_remote_dimension",
+          "matched": true,
+          "columns": [
+            "orders"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "filter_semi_join",
+          "matched": true,
+          "columns": [
+            "orders"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "order_limit",
+          "matched": true,
+          "columns": [
+            "channel",
+            "gross_sales"
+          ],
+          "sqlRows": 1,
+          "targetRows": 1
+        },
+        {
+          "id": "order_multi",
+          "matched": true,
+          "columns": [
+            "channel",
+            "orders"
+          ],
+          "sqlRows": 2,
+          "targetRows": 2
+        }
+      ]
+    }
+  ],
+  "ok": true
+}
