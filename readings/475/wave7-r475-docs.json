@@ -1,0 +1,128 @@
+{
+  "round": 475,
+  "kind": "wave7-r475-docs-and-metadata",
+  "generatedAt": "2026-12-30T13:57:48Z",
+  "commits": {
+    "r475a_english_docs_and_metadata": "06e09b4",
+    "r475b_chinese_docs_sync": "this commit"
+  },
+  "spentYuan": 0,
+  "modelCalls": 0,
+  "productCompletionPercent": 94,
+  "wave7": {
+    "totalRounds": 7,
+    "completedRounds": [
+      "R470",
+      "R471",
+      "R472A",
+      "R472B",
+      "R473",
+      "R474",
+      "R475A",
+      "R475B"
+    ],
+    "remainingRounds": [
+      "R476"
+    ],
+    "remainingWallHours": 1.0,
+    "remainingSpentYuan": 0
+  },
+  "delivered": [
+    "docs/guide/81-observability-otel-and-dimensions.md: adapter wiring, root/stage/LLM/transport spans, GenAI/HTTP/DB semconv, trace-id identity rule and nl2charts.span.id attribute, 16 metric instruments (callback.duration intentionally absent), nine log event codes with none/redacted/full policy, dimensions sanitisation and limits, diagnostics/cache/shutdown",
+    "docs/guide/82-pipeline-node-callbacks.md: observation vs intervention planes, PipelineCallbacks example, 24-node closed vocabulary, bounded payloads, trace/observe lifecycle, prompt.augment and repair.hint rendering with byte-identical defaults, validateResults and contract violations, error isolation and timeouts, createCallbackRuntime direct use",
+    "updated guides 77, 78, 07, 54, 58, 02, README, docs/USAGE.md, docs/design-contracts.md, docs/runbooks/06-version-rollback.md, packages/devkit/README.md, site/index.html, site/llms.txt to the eleven-package inventory with @agentix-e/nl2charts-otel",
+    "CHANGELOG entries for rounds 470-475 in reverse order; docs/benchmarks.md Round 475 readout records zero accuracy change",
+    "test/runbooks.test.ts package-count assertion updated to 11; docs-sync verify receipt updated to 11 packages, 1,304 symbols across 10 library packages"
+  ],
+  "verification": {
+    "build": {
+      "packages": 11,
+      "successful": 11,
+      "forcedCacheBypassed": true
+    },
+    "apiSurface": {
+      "symbols": 1304,
+      "packages": 10,
+      "drift": false
+    },
+    "bundleBudgets": {
+      "packages": 11,
+      "withinBudget": 11,
+      "otelGzipBytes": 19043,
+      "otelCeilingBytes": 20000
+    },
+    "layering": {
+      "packages": 11,
+      "forbiddenEdges": 0,
+      "mutationSelfTest": "10/10"
+    },
+    "npmPublish": {
+      "packages": 11,
+      "rulesPassed": 11,
+      "selfTest": "both branches"
+    },
+    "docInventory": {
+      "packages": 11,
+      "mismatches": 0
+    },
+    "changelog": {
+      "entries": 280,
+      "maxRound": 475,
+      "coveredFrom": 245
+    },
+    "commands": {
+      "commands": 377,
+      "documents": 111
+    },
+    "workflows": {
+      "workflows": 35
+    },
+    "secrets": {
+      "filesScanned": 1431,
+      "findings": 0
+    },
+    "targetedTests": {
+      "docsSync": {
+        "files": 1,
+        "tests": 6,
+        "passed": 6
+      },
+      "runbooks": {
+        "files": 1,
+        "tests": 10,
+        "passed": 10,
+        "skipped": 2
+      },
+      "docInventoryTests": {
+        "files": 1,
+        "tests": 6,
+        "passed": 6
+      },
+      "npmPublishTests": {
+        "files": 1,
+        "tests": 10,
+        "passed": 10
+      }
+    },
+    "configContract": {
+      "levers": 17,
+      "groups": 5,
+      "consumers": 3
+    },
+    "knowledgeDocs": {
+      "pages": 4,
+      "marks": 22,
+      "rules": 15,
+      "codes": 15
+    },
+    "evalCoverage": {
+      "status": "all dimensions at target",
+      "selfTestChecks": 28
+    },
+    "modelCalls": 0
+  },
+  "scope": {
+    "accuracyChanged": false,
+    "note": "Documentation, metadata and gates only; zero model calls; accuracy conclusions unchanged."
+  }
+}

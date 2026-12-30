@@ -1,0 +1,61 @@
+{
+  "round": 474,
+  "kind": "wave7-r474-microglia-callbacks",
+  "generatedAt": "2026-12-30T13:57:48Z",
+  "commit": "3b3e063",
+  "spentYuan": 0,
+  "modelCalls": 0,
+  "productCompletionPercent": 90,
+  "wave7": {
+    "totalRounds": 7,
+    "completedRounds": [
+      "R470",
+      "R471",
+      "R472A",
+      "R472B",
+      "R473",
+      "R474"
+    ],
+    "remainingRounds": [
+      "R475A",
+      "R475B",
+      "R476"
+    ],
+    "remainingWallHours": 2.5,
+    "remainingSpentYuan": 0
+  },
+  "delivered": [
+    "test/fixtures/microglia/bridge.ts exposes PipelineCallbacks beside the legacy observability path: trace.start opens the task, observe.node opens and closes attempts, diagnose carries the failure class, guard/execute/retry track the failing stage, observe.result queues the accepted archive and immediate feedback, observe.error closes the failed attempt and abandons the task",
+    "test/fixtures/microglia/recall.ts adds createMicrogliaPromptCallbacks: repair.hint wraps recallOnFailure; optional prompt.augment is off by default and renders a Recalled context block only when explicitly enabled",
+    "dimensions enter the microglia scope only through an explicit scopeOf mapping; app.tenant and request.id are not propagated implicitly",
+    "microglia pin updated from f6688c2 to d7b1744d5e20b48e89c5cf6b1cc741a0c3896654 (microglia 1.0.0) in ci/release/microglia-live workflows, test/npm-publish.test.ts and docs/guide/78-microglia-connector.md",
+    "new consistency tests: test/fixtures/microglia/callbacks.test.ts (4) plus five new tests in connector.test.ts (18 total); recall.test.ts 5; 27 microglia fixture tests pass with zero model calls",
+    "product packages remain free of microglia imports and vocabulary (scanned across packages/*/src and package.json, 11 packages)"
+  ],
+  "verification": {
+    "microgliaFixtureTests": {
+      "files": 3,
+      "tests": 27,
+      "passed": 27
+    },
+    "newCallbacksTests": {
+      "callbacks": 4,
+      "connectorNew": 5
+    },
+    "behaviorChecks": [
+      "absent/empty/throwing/timed-out repair.hint produce byte-identical prompts for two repair turns versus no callbacks",
+      "prompt.augment is not installed by default; when enabled, first-turn prompts stay byte-identical for empty/slow/throwing hooks",
+      "Recalled context block appears in repair-turn history only when prompt.augment is explicitly enabled",
+      "legacy and callback lifecycles emit equal summary events while trace ids differ; accepted archive precedes immediate feedback edits"
+    ],
+    "npmPublishTest": {
+      "tests": 10,
+      "passed": 10
+    },
+    "modelCalls": 0
+  },
+  "scope": {
+    "accuracyChanged": false,
+    "note": "Host-side integration fixture only; zero model calls; no paid accuracy arm."
+  }
+}
