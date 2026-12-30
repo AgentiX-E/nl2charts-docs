@@ -1,0 +1,103 @@
+{
+  "round": 473,
+  "kind": "wave7-r470-r473-progress",
+  "generatedAt": "2026-12-30T13:42:41Z",
+  "commits": {
+    "r470_r471_spec_contract": "add8290",
+    "r472_surface_wiring": "75be9da",
+    "r473_otel_package": "6cc6a6f"
+  },
+  "spentYuan": 0,
+  "modelCalls": 0,
+  "productCompletionPercent": 86,
+  "wave7": {
+    "totalRounds": 7,
+    "completedRounds": [
+      "R470",
+      "R471",
+      "R472A",
+      "R472B",
+      "R473"
+    ],
+    "remainingRounds": [
+      "R474",
+      "R475A",
+      "R475B",
+      "R476"
+    ],
+    "remainingWallHours": 4.0,
+    "remainingSpentYuan": 0
+  },
+  "delivered": [
+    "spec telemetry contract v2: W3C traceparent/span ids, TraceEvent/ValidationEvent/CallbackErrorEvent, dimensions, LogRecord, MetricsCollector v2 with dimension groups, callback runtime with timeout/abort/strict validation and prompt augment/repair hint hooks",
+    "surface wiring across core/ai/openui/studio/mcp: callback runtime creation, node pairing, validation reporting, traceparent propagation, sanitized dimensions, legacy hook compatibility",
+    "new package @agentix-e/nl2charts-otel: createOtelTelemetry, combineObservability, OTEL semantic conventions, 16 metric instruments, log conversion, stateful span bridge, real SDK integration tests (traces/metrics/logs), no-SDK degrade, bounded caches"
+  ],
+  "designDeviations": [
+    {
+      "topic": "exported span id",
+      "detail": "The OpenTelemetry API does not let an adapter choose the span id an SDK exports; exported trace ids match the library trace id exactly, while the library span id is exported as nl2charts.span.id and used on correlated log records."
+    },
+    {
+      "topic": "callback duration metric",
+      "detail": "The v2 event contract has no callback completion timing event, so nl2charts.callback.duration is intentionally absent; the other 16 metric instruments are wired."
+    },
+    {
+      "topic": "bundle budgets",
+      "detail": "R470-R473 capability additions raised measured gzip totals: spec 37148 B (ceiling 38500), core 120429 (123000), ai 212113 (217000), studio 8230 (8500), openui 27889 (28500); otel 19043/20000. All 11 budgets pass with reviewed rationale in budgets.json."
+    }
+  ],
+  "verification": {
+    "otelTests": {
+      "files": 6,
+      "tests": 62,
+      "passed": 62
+    },
+    "otelCoverage": {
+      "statements": 100,
+      "branches": 99.27,
+      "functions": 100,
+      "lines": 100
+    },
+    "typecheck": "pass",
+    "build": "11 packages successful",
+    "budgets": {
+      "packages": 11,
+      "passed": 11
+    },
+    "layering": {
+      "packages": 11,
+      "forbiddenEdges": 0,
+      "selfTest": "10/10"
+    },
+    "exports": {
+      "packages": 10,
+      "symbols": 1304,
+      "drift": 0
+    },
+    "npmPublishGate": {
+      "packages": 11,
+      "rulesPassed": 11
+    }
+  },
+  "sota": {
+    "isSota": false,
+    "birdDev": 65.93,
+    "competitors": {
+      "AskData": 83.4,
+      "GrainSQL": 82.95,
+      "DataGallery": 82.39,
+      "DeepEye": 74.48
+    },
+    "multiTurn": {
+      "sparc": 66.14,
+      "cosql": 68.67
+    },
+    "trainingCompetitor": {
+      "name": "MTSQL-R1",
+      "sparc": 79.0,
+      "cosql": 79.9
+    },
+    "note": "Wave 7 raises observability, integrability and release maturity; accuracy ranking unchanged."
+  }
+}
