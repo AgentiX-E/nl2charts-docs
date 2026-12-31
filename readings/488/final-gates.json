@@ -1,0 +1,37 @@
+{
+  "round": 488,
+  "date": "2026-12-31",
+  "mainRepo": {
+    "branch": "master",
+    "remoteCommit": "4c200c9",
+    "commit": "8f7dbef -> 4c200c9 (rebased onto 18716fe3)",
+    "ciRun": 52915013162,
+    "workflow": "ci.yml",
+    "conclusion": "success",
+    "jobs": {
+      "does this push touch anything a prompt reads": "success",
+      "quality gates": "success",
+      "what a prompt shows, without a model": "success",
+      "benchmark and ablation": "success",
+      "BIRD Mini-Dev external evaluation": "skipped",
+      "live NL to SQL evaluation": "skipped"
+    },
+    "local": {
+      "typecheck": "pass",
+      "graphWrongBucketsTests": "45 passed",
+      "evalLedger": "304 files, eval/graph/wrong-buckets.ts 100/100/100/100",
+      "gates": "changelog, commands, doc-inventory, workflows, secrets, layering, exports, gate-parity, config-contract passed"
+    }
+  },
+  "docsRepo": {
+    "branch": "main",
+    "remoteCommit": "05fe06e",
+    "workflow": "POC reproduction",
+    "run": 52915039598,
+    "conclusion": "success"
+  },
+  "spend": {
+    "round488Cny": 0,
+    "cumulativePaidCny": 7.1759
+  }
+}
