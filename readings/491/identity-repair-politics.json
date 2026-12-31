@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-identity-repair-graph",
+  "mechanism": "cypher-node-identity-restoration",
+  "arm": "official-zero-shot-node-identity-restoration",
+  "graph": "politics",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 9,
+  "changed": 9,
+  "fixed": 7,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "42ed99bc-a6b6-49f8-bc78-bb60c1e4b48d",
+      "query": "MATCH (pp:PoliticalParty)-[:operatesIn]->(c:Country {name: 'France'}) OPTIONAL MATCH (pp)-[:foundedBy]->(p:Politician) RETURN pp.name, count(DISTINCT p)",
+      "repaired": "MATCH (pp:PoliticalParty)-[:operatesIn]->(c:Country {name: 'France'}) OPTIONAL MATCH (pp)-[:foundedBy]->(p:Politician) WITH pp, count(DISTINCT p) AS _agg0 RETURN pp.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "7460c180-f380-4886-968b-a6b06930c065",
+      "query": "MATCH (p:Position)-[:leads]->(g:GovernmentOrganization {name: \"Ministry of the Environment\"}) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Position)-[:leads]->(g:GovernmentOrganization {name: \"Ministry of the Environment\"}) WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "8702956e-26c3-42c1-b94b-fe740615f6a7",
+      "query": "MATCH (p:PoliticalParty)-[:foundedBy]->(pol:Politician), (p)-[:headedBy]->(pol) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:PoliticalParty)-[:foundedBy]->(pol:Politician), (p)-[:headedBy]->(pol) WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "870a8ac1-73b6-4e60-8222-947a978d402b",
+      "query": "MATCH (p:Politician {name: \"Geneviève Darrieussecq\"})-[:holdsPosition]->(pos:Position) WHERE pos.end_year IS NULL OR pos.end_year >= date().year RETURN DISTINCT pos.name",
+      "repaired": "MATCH (p:Politician {name: \"Geneviève Darrieussecq\"})-[:holdsPosition]->(pos:Position) WHERE pos.end_year IS NULL OR pos.end_year >= date().year WITH DISTINCT pos RETURN pos.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "9cc9a70d-62c0-4320-bc63-8ec905245cd9",
+      "query": "MATCH (g:GovernmentOrganization)-[:belongsTo]->(c:Country {name: 'Romania'}) RETURN DISTINCT g.name",
+      "repaired": "MATCH (g:GovernmentOrganization)-[:belongsTo]->(c:Country {name: 'Romania'}) WITH DISTINCT g RETURN g.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "a95a26cc-1f13-4a20-ab02-857845393ed0",
+      "query": "MATCH (pp:PoliticalParty)-[:operatesIn]->(c:Country {name: 'Sri Lanka'}) OPTIONAL MATCH (p:Politician)-[:memberOf]->(pp) RETURN pp.name, count(DISTINCT p)",
+      "repaired": "MATCH (pp:PoliticalParty)-[:operatesIn]->(c:Country {name: 'Sri Lanka'}) OPTIONAL MATCH (p:Politician)-[:memberOf]->(pp) WITH pp, count(DISTINCT p) AS _agg0 RETURN pp.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "b5fe8c80-d2af-4962-a8de-d5b0ab9a29ba",
+      "query": "MATCH (p:PoliticalParty)-[:foundedBy]->(pol:Politician), (p)-[:headedBy]->(pol) WHERE p.founding_date = date('2017-09-29') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:PoliticalParty)-[:foundedBy]->(pol:Politician), (p)-[:headedBy]->(pol) WHERE p.founding_date = date('2017-09-29') WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "c5f189e7-f30a-4446-80eb-921466238daa",
+      "query": "MATCH (p:Politician)-[:memberOf]->(pp:PoliticalParty {name: \"Party of Regions\"}) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)-[:memberOf]->(pp:PoliticalParty {name: \"Party of Regions\"}) WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d8ecca80-e5a5-487c-967e-5812fb90a3d4",
+      "query": "MATCH (p:Politician {name: 'Sandro Pertini'})<-[:hasHeadOfState]-(c:Country)<-[:operatesIn]-(pp:PoliticalParty) RETURN DISTINCT pp.name",
+      "repaired": "MATCH (p:Politician {name: 'Sandro Pertini'})<-[:hasHeadOfState]-(c:Country)<-[:operatesIn]-(pp:PoliticalParty) WITH DISTINCT pp RETURN pp.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

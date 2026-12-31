@@ -1,0 +1,114 @@
+{
+  "round": 491,
+  "date": "2026-12-31",
+  "tool": "eval/graph/identity-repair.ts",
+  "command": "pnpm bench:graph:identity-repair --graph <graph> --merged <round-487 merged report> --corpus test.json --out identity-repair-<graph>.json; merge with --merge",
+  "arm": "official-zero-shot-node-identity-restoration",
+  "parentArm": "official-zero-shot-neo4j-deepseek-chat",
+  "parentRun": 52907874133,
+  "model": null,
+  "calls": "0 model calls; executes rewritten queries once on the evaluation Neo4j 5.26-community store",
+  "status": "registered-confirmatory",
+  "registeredBar": 24,
+  "verdict": "cleared",
+  "provenance": "registration follows the round-490 exploration reading (86/153); confirmatory rather than blind pre-registration",
+  "workflow": "graph-identity-repair.yml",
+  "run": 52928957081,
+  "conclusion": "success",
+  "targetBucket": "identity-collapse",
+  "preselected": 153,
+  "rules": {
+    "with-distinct-node": {
+      "selected": 100,
+      "fixed": 44
+    },
+    "group-by-node": {
+      "selected": 52,
+      "fixed": 41
+    },
+    "with-aggregate-group-by-node": {
+      "selected": 1,
+      "fixed": 1
+    }
+  },
+  "merged": {
+    "total": 2348,
+    "baselinePassed": 1612,
+    "selected": 153,
+    "changed": 153,
+    "fixed": 86,
+    "stillWrong": 67,
+    "unchanged": 0,
+    "engineError": 0,
+    "passAfter": 1698,
+    "accuracyPercent": 72.3169,
+    "deltaPp": 3.6627,
+    "barFixed": 24,
+    "mcnemarP": 2.5849394142282195e-26,
+    "verdict": "cleared",
+    "costCny": 0,
+    "perGraph": {
+      "company": {
+        "selected": 25,
+        "rewritten": 25,
+        "fixed": 12,
+        "baselinePercent": 65.71,
+        "afterPercent": 69.16
+      },
+      "fictional_character": {
+        "selected": 60,
+        "rewritten": 60,
+        "fixed": 17,
+        "baselinePercent": 60.52,
+        "afterPercent": 64.94
+      },
+      "flight_accident": {
+        "selected": 4,
+        "rewritten": 4,
+        "fixed": 2,
+        "baselinePercent": 86.24,
+        "afterPercent": 87.3
+      },
+      "geography": {
+        "selected": 18,
+        "rewritten": 18,
+        "fixed": 16,
+        "baselinePercent": 66.67,
+        "afterPercent": 71.04
+      },
+      "movie": {
+        "selected": 25,
+        "rewritten": 25,
+        "fixed": 25,
+        "baselinePercent": 72.82,
+        "afterPercent": 79.05
+      },
+      "nba": {
+        "selected": 12,
+        "rewritten": 12,
+        "fixed": 7,
+        "baselinePercent": 67.41,
+        "afterPercent": 70.0
+      },
+      "politics": {
+        "selected": 9,
+        "rewritten": 9,
+        "fixed": 7,
+        "baselinePercent": 69.23,
+        "afterPercent": 71.03
+      }
+    }
+  },
+  "tests": {
+    "file": "test/graph-identity-repair.test.ts",
+    "count": 31,
+    "coverage": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100
+    }
+  },
+  "spendCny": 0,
+  "cumulativePaidCny": 7.1759
+}
