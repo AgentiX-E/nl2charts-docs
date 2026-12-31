@@ -1,0 +1,45 @@
+{
+  "round": 490,
+  "date": "2026-12-31",
+  "mainRepo": {
+    "branch": "master",
+    "remoteCommit": "b664005",
+    "commit": "b664005",
+    "ciRun": 52925392474,
+    "workflow": "ci.yml",
+    "conclusion": "success",
+    "jobs": {
+      "does this push touch anything a prompt reads": "success",
+      "quality gates": "success",
+      "what a prompt shows, without a model": "success",
+      "benchmark and ablation": "success",
+      "BIRD Mini-Dev external evaluation": "skipped",
+      "live NL to SQL evaluation": "skipped"
+    },
+    "explorationWorkflow": {
+      "file": "graph-identity-repair.yml",
+      "run": 52925398421,
+      "conclusion": "success",
+      "graphs": 7,
+      "artifact": "graph-identity-repair-merged",
+      "matchesLocal": "selected 153, fixed 86, per-graph counts and rule breakdown identical to the local exploration readout"
+    },
+    "local": {
+      "typecheck": "pass",
+      "graphIdentityRepairTests": "30 passed",
+      "evalLedger": "306 files, eval/graph/identity-repair.ts 100/100/100/100",
+      "gates": "changelog, commands, doc-inventory, workflows, secrets, layering, exports, gate-parity, config-contract passed"
+    }
+  },
+  "docsRepo": {
+    "branch": "main",
+    "remoteCommit": "c17fece",
+    "workflow": "POC reproduction",
+    "run": 52926817410,
+    "conclusion": "success"
+  },
+  "spend": {
+    "round490Cny": 0,
+    "cumulativePaidCny": 7.1759
+  }
+}
