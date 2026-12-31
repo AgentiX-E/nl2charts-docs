@@ -24,7 +24,8 @@
       "eval/prearms/designs.json",
       "eval/baseline/closed-levers.json",
       "eval/coverage-ledger.json"
-    ]
+    ],
+    "commit": "1c23d60bb68bae58994ca65452869ad577487594"
   },
   "tests": {
     "nvbench2Files": 34,
@@ -148,5 +149,15 @@
   "maintenance": [
     "prearm register evidence digest refreshed for closed-levers.json (new lever entry)",
     "bird-slice-rebucket and prearms tests updated to the 28-lever registry"
-  ]
+  ],
+  "docsDelivery": {
+    "commit": "20ee83a09e9c1cdd74cb2137d2d5f92e620ebe88",
+    "remote": "AgentiX-E/nl2charts-docs",
+    "pocRun": 53017459532,
+    "pocConclusion": "success",
+    "mainCiRun": 53017395937,
+    "mainCiConclusion": "success",
+    "pagesRun": 53017396794,
+    "pagesConclusion": "success"
+  }
 }
