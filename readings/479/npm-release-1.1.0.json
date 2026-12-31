@@ -1,0 +1,31 @@
+{
+  "round": 479,
+  "event": "npm-release-1.1.0",
+  "date": "2026-12-31",
+  "version": "1.1.0",
+  "tag": "v1.1.0",
+  "commit": "85284e209c06123a6724eaa361e91dce6c51eb72",
+  "workflowRun": 52888482909,
+  "workflow": "release.yml",
+  "conclusion": "success",
+  "publishedPackages": [
+    "@agentix-e/nl2charts-ai",
+    "@agentix-e/nl2charts-chart",
+    "@agentix-e/nl2charts-cli",
+    "@agentix-e/nl2charts-core",
+    "@agentix-e/nl2charts-devkit",
+    "@agentix-e/nl2charts-mcp",
+    "@agentix-e/nl2charts-node",
+    "@agentix-e/nl2charts-openui",
+    "@agentix-e/nl2charts-otel",
+    "@agentix-e/nl2charts-spec",
+    "@agentix-e/nl2charts-studio"
+  ],
+  "newPackage": "@agentix-e/nl2charts-otel",
+  "previousRelease": "1.0.0 (2026-12-20, ten packages)",
+  "oidcTrustedPublishing": true,
+  "notes": [
+    "The first tag run 52887430193 failed in quality gates at packages/otel/test/integration-sdk.test.ts (scope version fixture); fixed in 85284e2 and the v1.1.0 tag was moved; second run succeeded.",
+    "All eleven packages resolve at 1.1.0 with latest pointing at 1.1.0."
+  ]
+}
