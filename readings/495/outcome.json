@@ -1,0 +1,144 @@
+{
+  "round": 495,
+  "date": "2026-12-31",
+  "tool": "eval/graph/union-repair.ts",
+  "command": "pnpm bench:graph:union-repair --graph <graph> --merged <round-487 merged report> --corpus test.json --prior <round-493 merged>,<round-494 merged> --out union-repair-<graph>.json; merge with --merge",
+  "arm": "official-zero-shot-union-branch-repair",
+  "parentArm": "official-zero-shot-neo4j-deepseek-chat",
+  "parentRun": 52907874133,
+  "priorReports": [
+    {
+      "round": 493,
+      "run": 52941617634,
+      "artifact": "graph-repair-stack-merged",
+      "fixed": 310
+    },
+    {
+      "round": 494,
+      "run": 52944010842,
+      "artifact": "graph-case-repair-merged",
+      "fixed": 35
+    }
+  ],
+  "model": null,
+  "calls": "0 model calls; pure query rewriting of the 391 residual failures, read-only property-distinct and EXISTS probes, plus one execution of each cumulative candidate rewrite on the evaluation Neo4j 5.26-community store",
+  "status": "exploratory",
+  "registeredBar": null,
+  "verdict": null,
+  "workflow": "graph-union-repair.yml",
+  "run": 52948629231,
+  "commit": "d3b96c9",
+  "mainCiRun": 52948624759,
+  "pagesRun": 52948624608,
+  "conclusion": "success",
+  "rules": {
+    "union-node-collapse": {
+      "fired": 32,
+      "fixed": 25
+    },
+    "union-alternative-split": {
+      "fired": 11,
+      "fixed": 11
+    }
+  },
+  "stageStats": {
+    "union-rewrite": {
+      "fired": 43,
+      "fixed": 27
+    },
+    "literal-grounding": {
+      "fired": 6,
+      "fixed": 6
+    },
+    "direction-orientation": {
+      "fired": 7,
+      "fixed": 3
+    }
+  },
+  "fixedByBucket": {
+    "union-aggregate-flattened": 11,
+    "literal-name-mismatch": 9,
+    "union-omitted": 9,
+    "union-rows-flattened": 7
+  },
+  "selected": 391,
+  "rewritten": 43,
+  "fixed": 36,
+  "stillWrong": 7,
+  "engineError": 0,
+  "unchanged": 348,
+  "passAfter": 1648,
+  "accuracyPercent": 70.1874,
+  "deltaPp": 1.5332,
+  "mcnemarP": 2.9103830456733717e-11,
+  "costCny": 0,
+  "perGraph": {
+    "movie": {
+      "residualFailures": 63,
+      "rewritten": 7,
+      "fixed": 7,
+      "baselinePercent": 72.82,
+      "afterPercent": 74.56
+    },
+    "politics": {
+      "residualFailures": 77,
+      "rewritten": 4,
+      "fixed": 2,
+      "baselinePercent": 69.23,
+      "afterPercent": 69.74
+    },
+    "fictional_character": {
+      "residualFailures": 77,
+      "rewritten": 11,
+      "fixed": 10,
+      "baselinePercent": 60.52,
+      "afterPercent": 63.12
+    },
+    "geography": {
+      "residualFailures": 46,
+      "rewritten": 7,
+      "fixed": 6,
+      "baselinePercent": 66.67,
+      "afterPercent": 68.31
+    },
+    "company": {
+      "residualFailures": 67,
+      "rewritten": 7,
+      "fixed": 4,
+      "baselinePercent": 65.71,
+      "afterPercent": 66.86
+    },
+    "nba": {
+      "residualFailures": 44,
+      "rewritten": 6,
+      "fixed": 6,
+      "baselinePercent": 67.41,
+      "afterPercent": 69.63
+    },
+    "flight_accident": {
+      "residualFailures": 17,
+      "rewritten": 1,
+      "fixed": 1,
+      "baselinePercent": 86.24,
+      "afterPercent": 86.77
+    }
+  },
+  "stackedWithPriorRounds": {
+    "passAfter": 1993,
+    "total": 2348,
+    "accuracyPercent": 84.8807,
+    "deltaPp": 16.2265
+  },
+  "tests": {
+    "file": "test/graph-union-repair.test.ts",
+    "count": 32,
+    "coverage": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100
+    }
+  },
+  "spendCny": 0,
+  "cumulativePaidCny": 7.1759
+}
