@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-case-repair-graph",
+  "mechanism": "cypher-case-projection-repair",
+  "arm": "official-zero-shot-case-projection-repair",
+  "graph": "flight_accident",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 2,
+  "changed": 2,
+  "fixed": 2,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "0510a184-0934-48e2-af9d-75482987130b",
+      "query": "MATCH (a:AircraftModel) WHERE a.name IN ['Boeing 737', 'BAC One-Eleven'] RETURN a.name, a.service_entry ORDER BY a.service_entry DESC LIMIT 1",
+      "repaired": "MATCH (a:AircraftModel {name: 'Boeing 737'}), (b:AircraftModel {name: 'BAC One-Eleven'}) RETURN CASE WHEN a.service_entry > b.service_entry THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "e4e05191-dcc2-420c-ac5d-88877b7d2473",
+      "query": "MATCH (a:AircraftManufacturer) WHERE a.name IN ['Production Corporation Polyot', 'Saab Group'] RETURN a.name, a.launch_year ORDER BY a.launch_year DESC LIMIT 1",
+      "repaired": "MATCH (a:AircraftManufacturer {name: 'Production Corporation Polyot'}), (b:AircraftManufacturer {name: 'Saab Group'}) RETURN CASE WHEN a.launch_year > b.launch_year THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

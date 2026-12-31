@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-case-repair-graph",
+  "mechanism": "cypher-case-projection-repair",
+  "arm": "official-zero-shot-case-projection-repair",
+  "graph": "politics",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 4,
+  "changed": 4,
+  "fixed": 4,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "617bae5c-ea55-4c30-8ef0-027318946b98",
+      "query": "MATCH (c:Country) WHERE c.name IN ['Cambodia', 'Australia'] RETURN c.name, c.founding_date ORDER BY c.founding_date DESC LIMIT 1",
+      "repaired": "MATCH (a:Country {name: 'Cambodia'}), (b:Country {name: 'Australia'}) RETURN CASE WHEN a.founding_date > b.founding_date THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "6f8238ed-b126-4e4a-a639-efe053d7af14",
+      "query": "MATCH (p:PoliticalParty) WHERE p.name IN ['SWAPO Party', 'Stand Up.BG! We are coming!'] RETURN p.name, p.founding_date ORDER BY p.founding_date DESC LIMIT 1",
+      "repaired": "MATCH (a:PoliticalParty {name: 'SWAPO Party'}), (b:PoliticalParty {name: 'Stand Up.BG! We are coming!'}) RETURN CASE WHEN a.founding_date > b.founding_date THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "9a859ba0-3e6c-4fae-b433-dc1b02a9ad35",
+      "query": "MATCH (p:PoliticalParty) WHERE p.name IN ['Brothers of Italy', 'Union of Democrats for the Republic'] RETURN p.name, p.founding_date ORDER BY p.founding_date DESC LIMIT 1",
+      "repaired": "MATCH (a:PoliticalParty {name: 'Brothers of Italy'}), (b:PoliticalParty {name: 'Union of Democrats for the Republic'}) RETURN CASE WHEN a.founding_date > b.founding_date THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "bcd75063-a788-4768-8bcb-4be026b4bee9",
+      "query": "MATCH (c:Country) WHERE c.name IN ['Singapore', 'Nauru'] RETURN c.name, c.founding_date ORDER BY c.founding_date DESC LIMIT 1",
+      "repaired": "MATCH (a:Country {name: 'Singapore'}), (b:Country {name: 'Nauru'}) RETURN CASE WHEN a.founding_date > b.founding_date THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

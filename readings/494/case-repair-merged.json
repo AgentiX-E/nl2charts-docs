@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-case-repair-merged",
+  "mechanism": "cypher-case-projection-repair",
+  "arm": "official-zero-shot-case-projection-repair",
+  "graphs": [
+    "movie",
+    "politics",
+    "fictional_character",
+    "geography",
+    "company",
+    "nba",
+    "flight_accident"
+  ],
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 35,
+  "changed": 35,
+  "fixed": 35,
+  "passAfter": 1647,
+  "accuracyPercent": 70.1448,
+  "deltaPp": 1.4906,
+  "p": 5.820766091346754e-11,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "2f69c49f-df8e-41f3-ba02-5a81b9d4be69",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Denny Martin Flinn', 'Patrick Swayze'] RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Denny Martin Flinn'}), (b:Person {name: 'Patrick Swayze'}) RETURN CASE WHEN a.date_of_death > b.date_of_death THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "35e3e23c-72dc-4074-993d-8385c9aa3dd1",
+      "query": "MATCH (m:Movie) WHERE m.name IN ['Jerry Maguire', 'Dead Poets Society'] RETURN m.name, m.global_box_office_usd ORDER BY m.global_box_office_usd DESC LIMIT 1",
+      "repaired": "MATCH (a:Movie {name: 'Jerry Maguire'}), (b:Movie {name: 'Dead Poets Society'}) RETURN CASE WHEN a.global_box_office_usd > b.global_box_office_usd THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "40794d82-f9d3-427c-b385-0318a39ed9ae",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Victor Spinetti', 'Joan Potau'] RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Victor Spinetti'}), (b:Person {name: 'Joan Potau'}) RETURN CASE WHEN a.date_of_death > b.date_of_death THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "b0200691-b498-420f-9331-a30013b5d6a9",
+      "query": "MATCH (m:Movie) WHERE m.name IN ['Spectre', 'The Lost World: Jurassic Park'] RETURN m.name, m.global_box_office_usd ORDER BY m.global_box_office_usd DESC LIMIT 1",
+      "repaired": "MATCH (a:Movie {name: 'Spectre'}), (b:Movie {name: 'The Lost World: Jurassic Park'}) RETURN CASE WHEN a.global_box_office_usd > b.global_box_office_usd THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "b22f3fce-c1c8-4a45-8a90-94358df0415d",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Michael France', 'Tom Wu'] RETURN p.name, p.date_of_birth ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Michael France'}), (b:Person {name: 'Tom Wu'}) RETURN CASE WHEN a.date_of_birth > b.date_of_birth THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "ffda78bf-7f61-49f8-8baa-fcf5fa7f22b8",
+      "query": "MATCH (m:Movie) WHERE m.name IN ['The Long Way Home', 'The Father'] RETURN m.name, m.runtime_minute ORDER BY m.runtime_minute DESC LIMIT 1",
+      "repaired": "MATCH (a:Movie {name: 'The Long Way Home'}), (b:Movie {name: 'The Father'}) RETURN CASE WHEN a.runtime_minute > b.runtime_minute THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "617bae5c-ea55-4c30-8ef0-027318946b98",
+      "query": "MATCH (c:Country) WHERE c.name IN ['Cambodia', 'Australia'] RETURN c.name, c.founding_date ORDER BY c.founding_date DESC LIMIT 1",
+      "repaired": "MATCH (a:Country {name: 'Cambodia'}), (b:Country {name: 'Australia'}) RETURN CASE WHEN a.founding_date > b.founding_date THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "6f8238ed-b126-4e4a-a639-efe053d7af14",
+      "query": "MATCH (p:PoliticalParty) WHERE p.name IN ['SWAPO Party', 'Stand Up.BG! We are coming!'] RETURN p.name, p.founding_date ORDER BY p.founding_date DESC LIMIT 1",
+      "repaired": "MATCH (a:PoliticalParty {name: 'SWAPO Party'}), (b:PoliticalParty {name: 'Stand Up.BG! We are coming!'}) RETURN CASE WHEN a.founding_date > b.founding_date THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "9a859ba0-3e6c-4fae-b433-dc1b02a9ad35",
+      "query": "MATCH (p:PoliticalParty) WHERE p.name IN ['Brothers of Italy', 'Union of Democrats for the Republic'] RETURN p.name, p.founding_date ORDER BY p.founding_date DESC LIMIT 1",
+      "repaired": "MATCH (a:PoliticalParty {name: 'Brothers of Italy'}), (b:PoliticalParty {name: 'Union of Democrats for the Republic'}) RETURN CASE WHEN a.founding_date > b.founding_date THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "bcd75063-a788-4768-8bcb-4be026b4bee9",
+      "query": "MATCH (c:Country) WHERE c.name IN ['Singapore', 'Nauru'] RETURN c.name, c.founding_date ORDER BY c.founding_date DESC LIMIT 1",
+      "repaired": "MATCH (a:Country {name: 'Singapore'}), (b:Country {name: 'Nauru'}) RETURN CASE WHEN a.founding_date > b.founding_date THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "8a908fe9-d69f-4a23-82a0-ec221116df52",
+      "query": "MATCH (u:FictionalUniverse) WHERE u.name IN ['Known Space', 'Ultimate Universe'] RETURN u.name, u.inception_year ORDER BY u.inception_year DESC LIMIT 1",
+      "repaired": "MATCH (a:FictionalUniverse {name: 'Known Space'}), (b:FictionalUniverse {name: 'Ultimate Universe'}) RETURN CASE WHEN a.inception_year > b.inception_year THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "1481a5e2-e322-46b0-8fb1-66a07634c2e9",
+      "query": "MATCH (l:Lake) WHERE l.name IN ['Lake Pontchartrain', 'Lake Pátzcuaro'] RETURN l.name, l.vertical_depth_m ORDER BY l.vertical_depth_m DESC LIMIT 1",
+      "repaired": "MATCH (a:Lake {name: 'Lake Pontchartrain'}), (b:Lake {name: 'Lake Pátzcuaro'}) RETURN CASE WHEN a.vertical_depth_m > b.vertical_depth_m THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "2fc7509d-2f3d-4056-b5fe-930ba8a44b68",
+      "query": "MATCH (r:River) WHERE r.name IN ['Olyokma', 'Kasai River'] RETURN r.name, r.discharge_m3_s ORDER BY r.discharge_m3_s DESC LIMIT 1",
+      "repaired": "MATCH (a:River {name: 'Olyokma'}), (b:River {name: 'Kasai River'}) RETURN CASE WHEN a.discharge_m3_s > b.discharge_m3_s THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "3f5c25a7-ff1b-4b98-a3a9-30ee221e1f11",
+      "query": "MATCH (o:Ocean) WHERE o.name IN ['Arctic Ocean', 'Pacific Ocean'] RETURN o.name, o.area_km2 ORDER BY o.area_km2 DESC LIMIT 1",
+      "repaired": "MATCH (a:Ocean {name: 'Arctic Ocean'}), (b:Ocean {name: 'Pacific Ocean'}) RETURN CASE WHEN a.area_km2 > b.area_km2 THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "44b665fc-d80e-4bdd-becc-077b2b2ed360",
+      "query": "MATCH (m:Mountain) WHERE m.name IN ['Kharchakund', 'Denali'] RETURN m.name, m.elevation_m ORDER BY m.elevation_m DESC LIMIT 1",
+      "repaired": "MATCH (a:Mountain {name: 'Kharchakund'}), (b:Mountain {name: 'Denali'}) RETURN CASE WHEN a.elevation_m > b.elevation_m THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "65c8a37a-2a9f-4cf5-98e0-4dacd428f7e2",
+      "query": "MATCH (r:River) WHERE r.name IN ['Bandeya', 'Sultunka'] RETURN r.name, r.length_km ORDER BY r.length_km DESC LIMIT 1",
+      "repaired": "MATCH (a:River {name: 'Bandeya'}), (b:River {name: 'Sultunka'}) RETURN CASE WHEN a.length_km > b.length_km THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "6d479c24-b5fe-4273-a879-f151e2eff5a5",
+      "query": "MATCH (l:Lake) WHERE l.name IN ['Khyargas Nuur', 'Lac la Ronge'] RETURN l.name, l.area_km2 ORDER BY l.area_km2 DESC LIMIT 1",
+      "repaired": "MATCH (a:Lake {name: 'Khyargas Nuur'}), (b:Lake {name: 'Lac la Ronge'}) RETURN CASE WHEN a.area_km2 > b.area_km2 THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "755d89e2-ffed-4e83-838c-7aa62c461b6d",
+      "query": "MATCH (o:Ocean) WHERE o.name IN ['Southern Ocean', 'Indian Ocean'] RETURN o.name, o.area_km2 ORDER BY o.area_km2 DESC LIMIT 1",
+      "repaired": "MATCH (a:Ocean {name: 'Southern Ocean'}), (b:Ocean {name: 'Indian Ocean'}) RETURN CASE WHEN a.area_km2 > b.area_km2 THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "75f80b9b-947a-427b-b41b-7ee4a9d30424",
+      "query": "MATCH (r:River) WHERE r.name IN ['Tokko', 'Tyukyan'] RETURN r.name, r.discharge_m3_s ORDER BY r.discharge_m3_s DESC LIMIT 1",
+      "repaired": "MATCH (a:River {name: 'Tokko'}), (b:River {name: 'Tyukyan'}) RETURN CASE WHEN a.discharge_m3_s > b.discharge_m3_s THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "9d7ff1cb-ed13-4851-a385-b286c6fde280",
+      "query": "MATCH (c:Country) WHERE c.name IN ['Jordan', 'Paraguay'] RETURN c.name, c.area_km2 ORDER BY c.area_km2 DESC LIMIT 1",
+      "repaired": "MATCH (a:Country {name: 'Jordan'}), (b:Country {name: 'Paraguay'}) RETURN CASE WHEN a.area_km2 > b.area_km2 THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "b6839946-c77f-4e14-abbf-e9634c1bfb6d",
+      "query": "MATCH (m:Mountain) WHERE m.name IN ['Gyachung Kang', 'Chamar'] RETURN m.name, m.elevation_m ORDER BY m.elevation_m DESC LIMIT 1",
+      "repaired": "MATCH (a:Mountain {name: 'Gyachung Kang'}), (b:Mountain {name: 'Chamar'}) RETURN CASE WHEN a.elevation_m > b.elevation_m THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "b6db5500-1b1d-4971-abab-a1a19cc0cf1e",
+      "query": "MATCH (o:Ocean) WHERE o.name IN ['Pacific Ocean', 'Indian Ocean'] RETURN o.name, o.max_vertical_depth_m ORDER BY o.max_vertical_depth_m DESC LIMIT 1",
+      "repaired": "MATCH (a:Ocean {name: 'Pacific Ocean'}), (b:Ocean {name: 'Indian Ocean'}) RETURN CASE WHEN a.max_vertical_depth_m > b.max_vertical_depth_m THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "b7e1cb57-0bfc-4d9a-aa56-430ef00d9a5f",
+      "query": "MATCH (r:River) WHERE r.name IN ['Anerava', 'Menkere'] RETURN r.name, r.length_km ORDER BY r.length_km DESC LIMIT 1",
+      "repaired": "MATCH (a:River {name: 'Anerava'}), (b:River {name: 'Menkere'}) RETURN CASE WHEN a.length_km > b.length_km THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "b81e49bc-519a-400a-a5d7-bc169d051637",
+      "query": "MATCH (c:Country) WHERE c.name IN ['Republic of Ireland', 'Turkey'] RETURN c.name, c.area_km2 ORDER BY c.area_km2 DESC LIMIT 1",
+      "repaired": "MATCH (a:Country {name: 'Republic of Ireland'}), (b:Country {name: 'Turkey'}) RETURN CASE WHEN a.area_km2 > b.area_km2 THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "f8f393d6-c374-4c58-88e4-6473dcd0f474",
+      "query": "MATCH (o:Ocean) WHERE o.name IN ['Pacific Ocean', 'Indian Ocean'] RETURN o.name, o.avg_vertical_depth_m ORDER BY o.avg_vertical_depth_m DESC LIMIT 1",
+      "repaired": "MATCH (a:Ocean {name: 'Pacific Ocean'}), (b:Ocean {name: 'Indian Ocean'}) RETURN CASE WHEN a.avg_vertical_depth_m > b.avg_vertical_depth_m THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "fd233c66-5e62-4a5e-93e6-b9fa63adc1d3",
+      "query": "MATCH (a:Lake {name: 'Lac Burton'}), (b:Lake {name: 'Portnyagino Lake'}) WHERE a.area_km2 > b.area_km2 RETURN a.name",
+      "repaired": "MATCH (a:Lake {name: 'Lac Burton'}), (b:Lake {name: 'Portnyagino Lake'}) RETURN CASE WHEN a.area_km2 > b.area_km2 THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-binary-comparison"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "2e70e22a-0c4c-439a-83cf-5255946e2a2c",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Kurt Kokhauge Larsen', 'Pavel Baudiš'] RETURN p.name, p.date_of_birth ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Kurt Kokhauge Larsen'}), (b:Person {name: 'Pavel Baudiš'}) RETURN CASE WHEN a.date_of_birth > b.date_of_birth THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "a1734bac-b2a3-4b03-84d9-7b7e29bad544",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Henry A. Clark', 'Harvey Samuel Firestone'] RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Henry A. Clark'}), (b:Person {name: 'Harvey Samuel Firestone'}) RETURN CASE WHEN a.date_of_death > b.date_of_death THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "af8cd776-900f-40fb-a2f0-d2767d6c230a",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Dan Schulman', 'Ivo Lukačovič'] RETURN p.name, p.date_of_birth ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Dan Schulman'}), (b:Person {name: 'Ivo Lukačovič'}) RETURN CASE WHEN a.date_of_birth > b.date_of_birth THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "c23fab93-43c0-4999-a8f8-ade5a499c95b",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Marie Krogh', 'Ron W. Miller'] RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Marie Krogh'}), (b:Person {name: 'Ron W. Miller'}) RETURN CASE WHEN a.date_of_death > b.date_of_death THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "a9e50885-4a72-4f47-b146-c38f8f41e266",
+      "query": "MATCH (t:Team) WHERE t.name IN ['Portland Trail Blazers', 'Los Angeles Lakers'] RETURN t.name, t.inception_year ORDER BY t.inception_year DESC LIMIT 1",
+      "repaired": "MATCH (a:Team {name: 'Portland Trail Blazers'}), (b:Team {name: 'Los Angeles Lakers'}) RETURN CASE WHEN a.inception_year > b.inception_year THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "c6c6699e-c63a-4c0d-87d8-6efc71b8c2fa",
+      "query": "MATCH (t:Team) WHERE t.name IN ['Phoenix Suns', 'Charlotte Hornets'] RETURN t.name, t.inception_year ORDER BY t.inception_year DESC LIMIT 1",
+      "repaired": "MATCH (a:Team {name: 'Phoenix Suns'}), (b:Team {name: 'Charlotte Hornets'}) RETURN CASE WHEN a.inception_year > b.inception_year THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "f9f4c195-929a-4922-a5a0-e804df936190",
+      "query": "MATCH (p:Player) WHERE p.name IN ['Greg Jackson', 'Nate Hawthorne'] AND p.date_of_death IS NOT NULL RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "repaired": "MATCH (a:Player {name: 'Greg Jackson'}), (b:Player {name: 'Nate Hawthorne'}) RETURN CASE WHEN a.date_of_death > b.date_of_death THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "0510a184-0934-48e2-af9d-75482987130b",
+      "query": "MATCH (a:AircraftModel) WHERE a.name IN ['Boeing 737', 'BAC One-Eleven'] RETURN a.name, a.service_entry ORDER BY a.service_entry DESC LIMIT 1",
+      "repaired": "MATCH (a:AircraftModel {name: 'Boeing 737'}), (b:AircraftModel {name: 'BAC One-Eleven'}) RETURN CASE WHEN a.service_entry > b.service_entry THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "flight_accident"
+    },
+    {
+      "qid": "e4e05191-dcc2-420c-ac5d-88877b7d2473",
+      "query": "MATCH (a:AircraftManufacturer) WHERE a.name IN ['Production Corporation Polyot', 'Saab Group'] RETURN a.name, a.launch_year ORDER BY a.launch_year DESC LIMIT 1",
+      "repaired": "MATCH (a:AircraftManufacturer {name: 'Production Corporation Polyot'}), (b:AircraftManufacturer {name: 'Saab Group'}) RETURN CASE WHEN a.launch_year > b.launch_year THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "flight_accident"
+    }
+  ]
+}

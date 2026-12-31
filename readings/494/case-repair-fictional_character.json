@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-case-repair-graph",
+  "mechanism": "cypher-case-projection-repair",
+  "arm": "official-zero-shot-case-projection-repair",
+  "graph": "fictional_character",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 1,
+  "changed": 1,
+  "fixed": 1,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "8a908fe9-d69f-4a23-82a0-ec221116df52",
+      "query": "MATCH (u:FictionalUniverse) WHERE u.name IN ['Known Space', 'Ultimate Universe'] RETURN u.name, u.inception_year ORDER BY u.inception_year DESC LIMIT 1",
+      "repaired": "MATCH (a:FictionalUniverse {name: 'Known Space'}), (b:FictionalUniverse {name: 'Ultimate Universe'}) RETURN CASE WHEN a.inception_year > b.inception_year THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

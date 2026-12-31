@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-case-repair-graph",
+  "mechanism": "cypher-case-projection-repair",
+  "arm": "official-zero-shot-case-projection-repair",
+  "graph": "nba",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 3,
+  "changed": 3,
+  "fixed": 3,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "a9e50885-4a72-4f47-b146-c38f8f41e266",
+      "query": "MATCH (t:Team) WHERE t.name IN ['Portland Trail Blazers', 'Los Angeles Lakers'] RETURN t.name, t.inception_year ORDER BY t.inception_year DESC LIMIT 1",
+      "repaired": "MATCH (a:Team {name: 'Portland Trail Blazers'}), (b:Team {name: 'Los Angeles Lakers'}) RETURN CASE WHEN a.inception_year > b.inception_year THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "c6c6699e-c63a-4c0d-87d8-6efc71b8c2fa",
+      "query": "MATCH (t:Team) WHERE t.name IN ['Phoenix Suns', 'Charlotte Hornets'] RETURN t.name, t.inception_year ORDER BY t.inception_year DESC LIMIT 1",
+      "repaired": "MATCH (a:Team {name: 'Phoenix Suns'}), (b:Team {name: 'Charlotte Hornets'}) RETURN CASE WHEN a.inception_year > b.inception_year THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "f9f4c195-929a-4922-a5a0-e804df936190",
+      "query": "MATCH (p:Player) WHERE p.name IN ['Greg Jackson', 'Nate Hawthorne'] AND p.date_of_death IS NOT NULL RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "repaired": "MATCH (a:Player {name: 'Greg Jackson'}), (b:Player {name: 'Nate Hawthorne'}) RETURN CASE WHEN a.date_of_death > b.date_of_death THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

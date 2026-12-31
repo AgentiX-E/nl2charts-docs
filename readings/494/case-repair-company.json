@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-case-repair-graph",
+  "mechanism": "cypher-case-projection-repair",
+  "arm": "official-zero-shot-case-projection-repair",
+  "graph": "company",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 4,
+  "changed": 4,
+  "fixed": 4,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "2e70e22a-0c4c-439a-83cf-5255946e2a2c",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Kurt Kokhauge Larsen', 'Pavel Baudiš'] RETURN p.name, p.date_of_birth ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Kurt Kokhauge Larsen'}), (b:Person {name: 'Pavel Baudiš'}) RETURN CASE WHEN a.date_of_birth > b.date_of_birth THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "a1734bac-b2a3-4b03-84d9-7b7e29bad544",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Henry A. Clark', 'Harvey Samuel Firestone'] RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Henry A. Clark'}), (b:Person {name: 'Harvey Samuel Firestone'}) RETURN CASE WHEN a.date_of_death > b.date_of_death THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "af8cd776-900f-40fb-a2f0-d2767d6c230a",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Dan Schulman', 'Ivo Lukačovič'] RETURN p.name, p.date_of_birth ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Dan Schulman'}), (b:Person {name: 'Ivo Lukačovič'}) RETURN CASE WHEN a.date_of_birth > b.date_of_birth THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "c23fab93-43c0-4999-a8f8-ade5a499c95b",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Marie Krogh', 'Ron W. Miller'] RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Marie Krogh'}), (b:Person {name: 'Ron W. Miller'}) RETURN CASE WHEN a.date_of_death > b.date_of_death THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

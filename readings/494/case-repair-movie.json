@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-case-repair-graph",
+  "mechanism": "cypher-case-projection-repair",
+  "arm": "official-zero-shot-case-projection-repair",
+  "graph": "movie",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 6,
+  "changed": 6,
+  "fixed": 6,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "2f69c49f-df8e-41f3-ba02-5a81b9d4be69",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Denny Martin Flinn', 'Patrick Swayze'] RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Denny Martin Flinn'}), (b:Person {name: 'Patrick Swayze'}) RETURN CASE WHEN a.date_of_death > b.date_of_death THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "35e3e23c-72dc-4074-993d-8385c9aa3dd1",
+      "query": "MATCH (m:Movie) WHERE m.name IN ['Jerry Maguire', 'Dead Poets Society'] RETURN m.name, m.global_box_office_usd ORDER BY m.global_box_office_usd DESC LIMIT 1",
+      "repaired": "MATCH (a:Movie {name: 'Jerry Maguire'}), (b:Movie {name: 'Dead Poets Society'}) RETURN CASE WHEN a.global_box_office_usd > b.global_box_office_usd THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "40794d82-f9d3-427c-b385-0318a39ed9ae",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Victor Spinetti', 'Joan Potau'] RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Victor Spinetti'}), (b:Person {name: 'Joan Potau'}) RETURN CASE WHEN a.date_of_death > b.date_of_death THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "b0200691-b498-420f-9331-a30013b5d6a9",
+      "query": "MATCH (m:Movie) WHERE m.name IN ['Spectre', 'The Lost World: Jurassic Park'] RETURN m.name, m.global_box_office_usd ORDER BY m.global_box_office_usd DESC LIMIT 1",
+      "repaired": "MATCH (a:Movie {name: 'Spectre'}), (b:Movie {name: 'The Lost World: Jurassic Park'}) RETURN CASE WHEN a.global_box_office_usd > b.global_box_office_usd THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "b22f3fce-c1c8-4a45-8a90-94358df0415d",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Michael France', 'Tom Wu'] RETURN p.name, p.date_of_birth ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (a:Person {name: 'Michael France'}), (b:Person {name: 'Tom Wu'}) RETURN CASE WHEN a.date_of_birth > b.date_of_birth THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "ffda78bf-7f61-49f8-8baa-fcf5fa7f22b8",
+      "query": "MATCH (m:Movie) WHERE m.name IN ['The Long Way Home', 'The Father'] RETURN m.name, m.runtime_minute ORDER BY m.runtime_minute DESC LIMIT 1",
+      "repaired": "MATCH (a:Movie {name: 'The Long Way Home'}), (b:Movie {name: 'The Father'}) RETURN CASE WHEN a.runtime_minute > b.runtime_minute THEN a.name ELSE b.name END AS answer",
+      "bucket": "case-omitted",
+      "rules": [
+        "case-from-in-list-selector"
+      ],
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

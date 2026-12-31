@@ -1,0 +1,104 @@
+{
+  "round": 494,
+  "date": "2026-12-31",
+  "tool": "eval/graph/case-repair.ts",
+  "command": "pnpm bench:graph:case-repair --graph <graph> --merged <round-487 merged report> --corpus test.json --out case-repair-<graph>.json; merge with --merge",
+  "arm": "official-zero-shot-case-projection-repair",
+  "parentArm": "official-zero-shot-neo4j-deepseek-chat",
+  "parentRun": 52907874133,
+  "model": null,
+  "calls": "0 model calls; pure query rewriting of the 35 case-omitted failures plus one execution of each rewrite on the evaluation Neo4j 5.26-community store",
+  "status": "exploratory",
+  "registeredBar": null,
+  "verdict": null,
+  "workflow": "graph-case-repair.yml",
+  "run": 52944010842,
+  "commit": "d426543",
+  "mainCiRun": 52944011267,
+  "pagesRun": 52944011312,
+  "conclusion": "success",
+  "rules": {
+    "case-from-in-list-selector": {
+      "fired": 34,
+      "fixed": 34
+    },
+    "case-from-binary-comparison": {
+      "fired": 1,
+      "fixed": 1
+    }
+  },
+  "selected": 35,
+  "rewritten": 35,
+  "fixed": 35,
+  "stillWrong": 0,
+  "engineError": 0,
+  "unchanged": 0,
+  "passAfter": 1647,
+  "accuracyPercent": 70.1448,
+  "deltaPp": 1.4906,
+  "mcnemarP": 5.820766091346754e-11,
+  "costCny": 0,
+  "perGraph": {
+    "movie": {
+      "failures": 6,
+      "rewritten": 6,
+      "fixed": 6,
+      "baselinePercent": 72.82,
+      "afterPercent": 74.31
+    },
+    "politics": {
+      "failures": 4,
+      "rewritten": 4,
+      "fixed": 4,
+      "baselinePercent": 69.23,
+      "afterPercent": 70.26
+    },
+    "fictional_character": {
+      "failures": 1,
+      "rewritten": 1,
+      "fixed": 1,
+      "baselinePercent": 60.52,
+      "afterPercent": 60.78
+    },
+    "geography": {
+      "failures": 15,
+      "rewritten": 15,
+      "fixed": 15,
+      "baselinePercent": 66.67,
+      "afterPercent": 70.77
+    },
+    "company": {
+      "failures": 4,
+      "rewritten": 4,
+      "fixed": 4,
+      "baselinePercent": 65.71,
+      "afterPercent": 66.86
+    },
+    "nba": {
+      "failures": 3,
+      "rewritten": 3,
+      "fixed": 3,
+      "baselinePercent": 67.41,
+      "afterPercent": 68.52
+    },
+    "flight_accident": {
+      "failures": 2,
+      "rewritten": 2,
+      "fixed": 2,
+      "baselinePercent": 86.24,
+      "afterPercent": 87.3
+    }
+  },
+  "tests": {
+    "file": "test/graph-case-repair.test.ts",
+    "count": 26,
+    "coverage": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100
+    }
+  },
+  "spendCny": 0,
+  "cumulativePaidCny": 7.1759
+}
