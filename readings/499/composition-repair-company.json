@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-composition-repair-graph",
+  "mechanism": "cypher-execution-guided-composition-repair",
+  "arm": "official-zero-shot-composition-repair",
+  "graph": "company",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 27,
+  "changed": 16,
+  "fixed": 3,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "0416ddca-12b6-4d60-a9ad-a8ec7ad52b83",
+      "query": "MATCH (c:Company)-[:foundedBy]->(p:Person), (c)-[:hasCEO]->(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "repaired": "MATCH (c:Company)-[:foundedBy]->(p:Person), (c)-[:hasCEO]->(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "1ff5cd1e-bd91-47e4-9345-df0f0f1f0866",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"ice cream manufacturing\"}) OPTIONAL MATCH (s:Company)-[:subsidiaryOf]->(c) RETURN c.name, count(DISTINCT s)",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'ice cream manufacturer'}) OPTIONAL MATCH (s:Company)-[:subsidiaryOf]->(c) RETURN c.name, count(DISTINCT s)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "248750ab-0b65-4bc3-95fc-237e11f3756c",
+      "query": "MATCH (p:Person)-[:foundedBy]-(c:Company)-[:foundedBy]-(e:Person {name: 'Emmett Shear'}) WHERE p.date_of_birth > date('1982-12-31') AND p <> e RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:foundedBy]-(c:Company)-[:foundedBy]->(e:Person {name: 'Mike Shearwood'}) WHERE p.date_of_birth > date('1982-12-31') AND p <> e WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-undirected",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "27b81596-acf4-4923-a8fd-fd778c96cb0d",
+      "query": "MATCH (c:Company {name: 'Seznam.cz'})-[:hasCEO]->(p:Person) WHERE p.date_of_birth = date('1974-02-07') RETURN DISTINCT p.name",
+      "repaired": "MATCH (c:Company {name: 'Televize Seznam'})<-[:hasCEO]-(p:Person) WHERE p.date_of_birth = date('1974-02-07') WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "2cbad489-8031-49bb-b828-9a2d30372d5c",
+      "query": "MATCH (sub:Company)-[:subsidiaryOf]->(parent:Company {name: 'Interscope Records'}), (sub)-[:foundedBy]->(p:Person {name: 'Vincent Herbert'}) RETURN DISTINCT sub.name",
+      "repaired": "MATCH (sub:Company)<-[:subsidiaryOf]-(parent:Company {name: 'Interscope Records'}), (sub)<-[:foundedBy]-(p:Person {name: 'Vincent Bancheri'}) WITH DISTINCT sub UNWIND sub.name AS prop RETURN DISTINCT prop",
+      "bucket": "return-shape-mismatch",
+      "features": [
+        "return-shape-mismatch",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "31435361-3fd3-4170-8864-2639a525f663",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"Entertainment\"}), (c)-[:subsidiaryOf]->(:Company {name: \"Disney Digital Network\"}) RETURN DISTINCT c.name, c.launch_year",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'entertainment industry'}), (c)<-[:subsidiaryOf]-(:Company {name: \"Disney Digital Network\"}) RETURN DISTINCT c.name, c.launch_year",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction-composition",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "37838f6b-fa4b-413c-995e-2704923428b4",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'chemical'}), (c)-[r:hasBoardMember]->(p:Person) RETURN c.name, count(DISTINCT p)",
+      "repaired": "MATCH (c:Company)<-[:operatesIn]-(:Industry {name: 'metal industry'}), (c)<-[r:hasBoardMember]-(p:Person) WITH c, count(DISTINCT p) AS _agg0 RETURN c.name, _agg0",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "optional-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "3959d772-3747-40b0-af01-bfb05af43e1a",
+      "query": "MATCH (c:Company)-[:hasBoardMember]->(p:Person)<-[:foundedBy]-(c) RETURN DISTINCT c.name ORDER BY c.launch_year ASC",
+      "repaired": "MATCH (c:Company)-[:hasBoardMember]->(p:Person)<-[:foundedBy]-(c) RETURN DISTINCT c.name ORDER BY c.launch_year ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "3b8ca48a-6257-4e6b-9dbe-3f78bb4c5ccf",
+      "query": "MATCH (c:Company)-[:foundedBy]->(p:Person {name: 'Owen D. Young'}) RETURN DISTINCT c.name UNION MATCH (c:Company)-[:operatesIn]->(i:Industry {name: 'electronics'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)<-[:foundedBy]-(p:Person {name: 'Owen D. Young'}) RETURN DISTINCT c.name UNION OPTIONAL MATCH (c:Company)<-[:operatesIn]-(i:Industry {name: 'electronics manufacturing'}) RETURN DISTINCT c.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "union-rows-flattened",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "3f1b708f-8f19-4bb8-8f78-3871014cc94b",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'media'}) RETURN DISTINCT c.name UNION MATCH (c:Company)-[:subsidiaryOf]->(:Company {name: 'Sky Mobile'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'media industry'}) RETURN DISTINCT c.name UNION MATCH (c:Company)<-[:subsidiaryOf]-(:Company {name: 'Sky Mobile'}) RETURN DISTINCT c.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "union-rows-flattened",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "579daba2-039d-441b-973c-f24b6d1702e1",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"Educational Technology\"}) WITH DISTINCT c MATCH (c)-[:operatesIn]->(i:Industry) RETURN count(DISTINCT i)",
+      "repaired": "MATCH (c:Company)<-[:operatesIn]-(:Industry {name: 'educational system'}) WITH DISTINCT c MATCH (c)<-[:operatesIn]-(i:Industry) RETURN count(DISTINCT i)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "786f37e3-24a4-461e-8af3-388123946a7a",
+      "query": "MATCH (c:Company)-[:hasBoardMember]->(p:Person {name: 'Tim Cook'}), (c)-[:hasCEO]->(ceo:Person) RETURN DISTINCT ceo.name ORDER BY ceo.date_of_death ASC",
+      "repaired": "MATCH (c:Company)<-[:hasBoardMember]-(p:Person {name: 'Paul M. Cook'}), (c)<-[:hasCEO]-(ceo:Person) WITH DISTINCT ceo RETURN ceo.name ORDER BY ceo.date_of_death ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "847405aa-4feb-4d64-97d9-6670ba228994",
+      "query": "MATCH (c:Company)-[:subsidiaryOf]->(:Company {name: 'Adidas AG'}) RETURN count(DISTINCT c.name) UNION MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'Textile'}) RETURN count(DISTINCT c.name)",
+      "repaired": "MATCH (c:Company)-[:subsidiaryOf]->(:Company {name: 'Adidas AG'}) RETURN count(DISTINCT c.name) UNION MATCH (c:Company)<-[:operatesIn]-(:Industry {name: 'vehicle industry'}) RETURN count(DISTINCT c.name)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "union-aggregate-flattened",
+        "count-distinct-shape",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "8536d1ef-cb04-4bc6-8f9a-4aff1279dc0f",
+      "query": "MATCH (p:Person)-[:hasBoardMember]-(:Company) WHERE p.date_of_birth IS NOT NULL RETURN p.name ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (p:Person)-[:hasBoardMember]-(:Company) WHERE p.date_of_birth IS NOT NULL RETURN p.name ORDER BY p.date_of_birth DESC LIMIT 1",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "extra-where-filter",
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "89cd216c-d3a1-45bd-ac19-0576c780d524",
+      "query": "MATCH (c:Company)-[:hasBoardMember]->(p:Person) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "repaired": "MATCH (c:Company)-[:hasBoardMember]->(p:Person) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "a53ce8b0-7581-49e8-b8f6-63a80d702fce",
+      "query": "MATCH (c:Company)-[:basedIn]->(:Country {name: 'Italy'}), (c)-[:operatesIn]->(:Industry {name: 'retail'}) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "repaired": "MATCH (c:Company)<-[:basedIn]-(:Country {name: 'Italy'}), (c)<-[:operatesIn]-(:Industry {name: 'fashion retail industry'}) WITH DISTINCT c RETURN c.name ORDER BY c.launch_year DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "add4e8e9-4369-467e-89bb-b506d8809a01",
+      "query": "MATCH (c:Company)-[:foundedBy]->(p:Person), (c)-[:hasCEO]->(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "repaired": "MATCH (c:Company)-[:foundedBy]->(p:Person), (c)-[:hasCEO]->(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "ba17b87a-7866-4845-8e62-497992ad0611",
+      "query": "MATCH (p:Person)<-[:hasCEO]-(:Company), (p)<-[:foundedBy]-(:Company) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:hasCEO]-(:Company), (p)<-[:foundedBy]-(:Company) RETURN DISTINCT p.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "bb268815-79bc-40ea-92d7-2399df4e5f52",
+      "query": "MATCH (c:Company {name: 'Garmin'})-[:basedIn]->(:Country {name: 'United Kingdom'})<-[:subsidiaryOf]-(parent:Company)-[:operatesIn]->(i:Industry) RETURN count(DISTINCT i)",
+      "repaired": "MATCH (c:Company {name: 'Garmin (United Kingdom)'})-[:basedIn]->(:Country {name: 'United Kingdom'})<-[:subsidiaryOf]-(parent:Company)-[:operatesIn]->(i:Industry) WITH DISTINCT i RETURN count(DISTINCT i)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "relationship-endpoint-mismatch",
+        "preagg-distinct-missing",
+        "label-mismatch"
+      ],
+      "stage": "literal-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "c626da0a-e50e-4baf-b32e-699e46c4f9c2",
+      "query": "MATCH (p:Person) WHERE p.date_of_birth > date('1962-04-21') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person) WHERE p.date_of_birth > date('1962-04-21') RETURN DISTINCT p.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "c79bb91e-9503-423f-a27c-f3885678d233",
+      "query": "MATCH (c:Company)-[:basedIn]->(co:Country {name: 'Australia'}), (c)-[:hasBoardMember]->(p:Person) RETURN DISTINCT p.name, p.date_of_birth ORDER BY p.date_of_birth DESC",
+      "repaired": "MATCH (c:Company)<-[:basedIn]-(co:Country {name: 'Galicia'}), (c)<-[:hasBoardMember]-(p:Person) WITH DISTINCT p RETURN p.name ORDER BY p.date_of_birth DESC",
+      "bucket": "return-shape-mismatch",
+      "features": [
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "de8db4ea-7c7b-438e-81f1-50625f6ed2ad",
+      "query": "MATCH (p:Person)-[:foundedBy]-(c:Company)-[:hasBoardMember]-(p) WHERE p.date_of_death > date('1940-05-05') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)-[:foundedBy]-(c:Company)-[:hasBoardMember]-(p) WHERE p.date_of_death > date('1940-05-05') RETURN DISTINCT p.name",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "e9588566-08f0-4473-81e6-67e507817fcf",
+      "query": "MATCH (c:Company)-[:foundedBy]->(p:Person), (c)-[:hasBoardMember]->(p) RETURN DISTINCT c.name ORDER BY c.launch_year ASC",
+      "repaired": "MATCH (c:Company)-[:foundedBy]->(p:Person), (c)-[:hasBoardMember]->(p) RETURN DISTINCT c.name ORDER BY c.launch_year ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "ecb885df-4581-4fd5-ad3d-59dd0d2bba8e",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"rail transport\"}), (c)-[:hasCEO]->(p:Person) RETURN c.name, count(DISTINCT p)",
+      "repaired": "MATCH (c:Company)<-[:operatesIn]-(:Industry {name: 'transport company'}), (c)<-[:hasCEO]-(p:Person) WITH c, count(DISTINCT p) AS _agg0 RETURN c.name, _agg0",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "f1920b13-eac6-446b-8aa2-7bb28a809d38",
+      "query": "MATCH (p:Person)-[r1:hasBoardMember]->(c:Company)<-[r2:hasCEO]-(p) RETURN DISTINCT p.name ORDER BY p.date_of_death DESC",
+      "repaired": "MATCH (p:Person)-[r1:hasBoardMember]->(c:Company)<-[r2:hasCEO]-(p) RETURN DISTINCT p.name ORDER BY p.date_of_death DESC",
+      "bucket": "relationship-reversed",
+      "features": [
+        "relationship-reversed",
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "f62f09d8-7e16-4c01-a8a8-ebac7d043c24",
+      "query": "MATCH (p:Person)-[:hasCEO]-(:Company), (p)-[:foundedBy]-(:Company) RETURN DISTINCT p.country_of_citizenship",
+      "repaired": "MATCH (p:Person)-[:hasCEO]-(:Company), (p)-[:foundedBy]-(:Company) RETURN DISTINCT p.country_of_citizenship",
+      "bucket": "unwind-omitted",
+      "features": [
+        "unwind-omitted",
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "f88aa75d-839c-4b8a-9d43-3bc6af1e1435",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"hotel\"}), (c)-[:basedIn]->(co:Country) RETURN c.name, count(DISTINCT co)",
+      "repaired": "MATCH (c:Company)<-[:operatesIn]-(:Industry {name: 'coal industry'}), (c)<-[:basedIn]-(co:Country) WITH c, count(DISTINCT co) AS _agg0 RETURN c.name, _agg0",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "optional-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    }
+  ]
+}

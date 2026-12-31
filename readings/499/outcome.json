@@ -1,0 +1,348 @@
+{
+  "round": 499,
+  "date": "2026-12-31",
+  "tool": "eval/graph/composition-repair.ts",
+  "command": "pnpm bench:graph:composition-repair --graph <graph> --prior <round-498 merged report> --seed <round-497 merged report> --corpus test.json --out composition-repair-<graph>.json; merge with --merge",
+  "arm": "official-zero-shot-composition-repair",
+  "parentArm": "official-zero-shot-neo4j-deepseek-chat",
+  "parentRun": 52907874133,
+  "priorReports": [
+    {
+      "round": 493,
+      "run": 52941617634,
+      "artifact": "graph-repair-stack-merged",
+      "fixed": 310
+    },
+    {
+      "round": 494,
+      "run": 52944010842,
+      "artifact": "graph-case-repair-merged",
+      "fixed": 35
+    },
+    {
+      "round": 495,
+      "run": 52948629231,
+      "artifact": "graph-union-repair-merged",
+      "fixed": 36
+    },
+    {
+      "round": 496,
+      "run": 52956670722,
+      "artifact": "graph-shape-repair-merged",
+      "fixed": 87
+    },
+    {
+      "round": 497,
+      "run": 52962201346,
+      "artifact": "graph-residual-repair-merged",
+      "fixed": 34
+    },
+    {
+      "round": 498,
+      "run": 52974621282,
+      "artifact": "graph-mutation-repair-merged",
+      "fixed": 68
+    }
+  ],
+  "seedRun": 52962201346,
+  "model": null,
+  "calls": "0 model calls; pure query rewriting of the 166 residual failures (four store-guided composition and lexical stages) plus read-only property-distinct probes, and one execution of each candidate on the evaluation Neo4j 5.26-community store",
+  "status": "exploratory",
+  "registeredBar": null,
+  "verdict": null,
+  "workflow": "graph-composition-repair.yml",
+  "run": 52981070793,
+  "commit": "6919199a",
+  "localCommit": "1853a2a",
+  "mainCiRun": 52984851133,
+  "pagesRun": 52984851147,
+  "conclusion": "success",
+  "stages": [
+    "literal-grounding",
+    "lexical-similarity",
+    "literal-composition",
+    "direction-composition"
+  ],
+  "stageStats": {
+    "literal-grounding": {
+      "fired": 0,
+      "fixed": 0
+    },
+    "lexical-similarity": {
+      "fired": 33,
+      "fixed": 19
+    },
+    "literal-composition": {
+      "fired": 3,
+      "fixed": 2
+    },
+    "direction-composition": {
+      "fired": 96,
+      "fixed": 1
+    }
+  },
+  "fixedByBucket": {
+    "literal-name-mismatch": 18,
+    "return-shape-mismatch": 1,
+    "varlen-diff": 1,
+    "distinct-omitted": 2
+  },
+  "selected": 166,
+  "rewritten": 132,
+  "fixed": 22,
+  "stillWrong": 109,
+  "engineError": 1,
+  "unchanged": 34,
+  "passAfter": 2204,
+  "accuracyPercent": 93.8671,
+  "deltaPp": 25.2129,
+  "mcnemarP": 4.7683715820312495e-07,
+  "costCny": 0,
+  "perGraph": {
+    "movie": {
+      "residualFailures": 29,
+      "rewritten": 24,
+      "fixed": 6,
+      "stillWrong": 17,
+      "engineError": 1,
+      "unchanged": 5,
+      "priorPassed": 372,
+      "priorPercent": 92.7681,
+      "afterPassed": 378,
+      "afterPercent": 94.2643,
+      "residualGoldMismatch": 7,
+      "semanticallyReachable": 16
+    },
+    "politics": {
+      "residualFailures": 38,
+      "rewritten": 31,
+      "fixed": 3,
+      "stillWrong": 28,
+      "engineError": 0,
+      "unchanged": 7,
+      "priorPassed": 352,
+      "priorPercent": 90.2564,
+      "afterPassed": 355,
+      "afterPercent": 91.0256,
+      "residualGoldMismatch": 11,
+      "semanticallyReachable": 24
+    },
+    "fictional_character": {
+      "residualFailures": 17,
+      "rewritten": 14,
+      "fixed": 1,
+      "stillWrong": 13,
+      "engineError": 0,
+      "unchanged": 3,
+      "priorPassed": 368,
+      "priorPercent": 95.5844,
+      "afterPassed": 369,
+      "afterPercent": 95.8442,
+      "residualGoldMismatch": 0,
+      "semanticallyReachable": 16
+    },
+    "geography": {
+      "residualFailures": 23,
+      "rewritten": 18,
+      "fixed": 5,
+      "stillWrong": 13,
+      "engineError": 0,
+      "unchanged": 5,
+      "priorPassed": 343,
+      "priorPercent": 93.7158,
+      "afterPassed": 348,
+      "afterPercent": 95.082,
+      "residualGoldMismatch": 4,
+      "semanticallyReachable": 14
+    },
+    "company": {
+      "residualFailures": 27,
+      "rewritten": 16,
+      "fixed": 3,
+      "stillWrong": 13,
+      "engineError": 0,
+      "unchanged": 11,
+      "priorPassed": 320,
+      "priorPercent": 92.219,
+      "afterPassed": 323,
+      "afterPercent": 93.0836,
+      "residualGoldMismatch": 14,
+      "semanticallyReachable": 10
+    },
+    "nba": {
+      "residualFailures": 19,
+      "rewritten": 18,
+      "fixed": 0,
+      "stillWrong": 18,
+      "engineError": 0,
+      "unchanged": 1,
+      "priorPassed": 251,
+      "priorPercent": 92.963,
+      "afterPassed": 251,
+      "afterPercent": 92.963,
+      "residualGoldMismatch": 9,
+      "semanticallyReachable": 10
+    },
+    "flight_accident": {
+      "residualFailures": 13,
+      "rewritten": 11,
+      "fixed": 4,
+      "stillWrong": 7,
+      "engineError": 0,
+      "unchanged": 2,
+      "priorPassed": 176,
+      "priorPercent": 93.1217,
+      "afterPassed": 180,
+      "afterPercent": 95.2381,
+      "residualGoldMismatch": 7,
+      "semanticallyReachable": 2
+    }
+  },
+  "stackedWithPriorRounds": {
+    "passAfter": 2204,
+    "total": 2348,
+    "accuracyPercent": 93.8671,
+    "deltaPp": 25.2129
+  },
+  "tests": {
+    "file": "test/graph-composition-repair.test.ts",
+    "count": 34,
+    "coverage": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100
+    }
+  },
+  "goldAudit": {
+    "totalQuestions": 2348,
+    "goldMismatches": 54,
+    "goldMismatchRatePercent": 2.2998,
+    "buckets": {
+      "order/bag-equal": 27,
+      "multiset/bag-diff": 12,
+      "error": 11,
+      "order/bag-diff": 4
+    },
+    "perGraph": {
+      "company": {
+        "total": 347,
+        "pass": 332,
+        "mismatch": 15,
+        "buckets": {
+          "multiset/bag-diff": 3,
+          "order/bag-diff": 2,
+          "order/bag-equal": 9,
+          "error": 1
+        }
+      },
+      "fictional_character": {
+        "total": 385,
+        "pass": 385,
+        "mismatch": 0,
+        "buckets": {}
+      },
+      "flight_accident": {
+        "total": 189,
+        "pass": 182,
+        "mismatch": 7,
+        "buckets": {
+          "error": 3,
+          "multiset/bag-diff": 2,
+          "order/bag-diff": 1,
+          "order/bag-equal": 1
+        }
+      },
+      "geography": {
+        "total": 366,
+        "pass": 362,
+        "mismatch": 4,
+        "buckets": {
+          "order/bag-equal": 4
+        }
+      },
+      "movie": {
+        "total": 401,
+        "pass": 394,
+        "mismatch": 7,
+        "buckets": {
+          "multiset/bag-diff": 3,
+          "order/bag-equal": 3,
+          "error": 1
+        }
+      },
+      "nba": {
+        "total": 270,
+        "pass": 261,
+        "mismatch": 9,
+        "buckets": {
+          "order/bag-equal": 5,
+          "multiset/bag-diff": 2,
+          "error": 2
+        }
+      },
+      "politics": {
+        "total": 390,
+        "pass": 378,
+        "mismatch": 12,
+        "buckets": {
+          "order/bag-equal": 5,
+          "multiset/bag-diff": 2,
+          "error": 4,
+          "order/bag-diff": 1
+        }
+      }
+    },
+    "residualSelected": 144,
+    "residualWithGoldMismatch": 52,
+    "residualBuckets": {
+      "error": 11,
+      "order/bag-equal": 26,
+      "multiset/bag-diff": 12,
+      "order/bag-diff": 3
+    },
+    "semanticRepairUpperBound": 92,
+    "fixedAmongGoldMismatch": 0,
+    "note": "Each gold query was executed on the same evaluation Neo4j 5.26-community store and compared with the bundled answer using the benchmark rowsAgree rule and orderMatters = /\\border\\s+by\\b/i.",
+    "residualPerGraph": {
+      "movie": {
+        "residual": 29,
+        "goldMismatch": 7,
+        "semanticallyReachable": 16
+      },
+      "politics": {
+        "residual": 38,
+        "goldMismatch": 11,
+        "semanticallyReachable": 24
+      },
+      "fictional_character": {
+        "residual": 17,
+        "goldMismatch": 0,
+        "semanticallyReachable": 16
+      },
+      "geography": {
+        "residual": 23,
+        "goldMismatch": 4,
+        "semanticallyReachable": 14
+      },
+      "company": {
+        "residual": 27,
+        "goldMismatch": 14,
+        "semanticallyReachable": 10
+      },
+      "nba": {
+        "residual": 19,
+        "goldMismatch": 9,
+        "semanticallyReachable": 10
+      },
+      "flight_accident": {
+        "residual": 13,
+        "goldMismatch": 7,
+        "semanticallyReachable": 2
+      }
+    },
+    "fixedThisRoundAmongGoldMismatch": 0
+  },
+  "spendCny": 0,
+  "cumulativePaidCny": 7.1759
+}

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-composition-repair-graph",
+  "mechanism": "cypher-execution-guided-composition-repair",
+  "arm": "official-zero-shot-composition-repair",
+  "graph": "flight_accident",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 13,
+  "changed": 11,
+  "fixed": 4,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "0c26b909-4545-4656-bc14-c86aa3c6eab2",
+      "query": "MATCH (fa:FlightAccident)-[:destinedFor]->(a:Airport {name: \"Samui Airport\"}) WHERE fa.date >= date(\"2009-01-01\") AND fa.date <= date(\"2009-12-31\") RETURN DISTINCT fa.name",
+      "repaired": "MATCH (fa:FlightAccident)<-[:destinedFor]-(a:Airport {name: 'Bancasi Airport'}) WHERE fa.date >= date(\"2009-01-01\") AND fa.date <= date(\"2009-12-31\") WITH DISTINCT fa UNWIND fa.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "0ef793f7-1a2d-4dc7-8b8d-0942c32c08c6",
+      "query": "MATCH (a1:FlightAccident {name: \"Avianca Flight 671\"})-[:departsFrom]->(ap:Airport)<-[:destinedFor]-(a2:FlightAccident) WHERE a2.date > date(\"1975-06-24\") RETURN DISTINCT a2.name",
+      "repaired": "MATCH (a1:FlightAccident {name: 'Trans-Air Service Flight 671'})<-[:departsFrom]-(ap:Airport)-[:destinedFor]->(a2:FlightAccident) WHERE a2.date > date(\"1975-06-24\") WITH DISTINCT a2 UNWIND a2.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "168ce5e4-8b46-4a7a-a080-66f58fa95bd3",
+      "query": "MATCH (fa:FlightAccident {flight_number: 'Emirates Flight 521'}) RETURN fa.date",
+      "repaired": "MATCH (fa:FlightAccident {flight_number: 'EK521'}) RETURN fa.date",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "17275690-a3df-415b-bfd1-c4f74f0d1e6e",
+      "query": "MATCH (fa1:FlightAccident {name: 'Atlas Air Flight 3591'})-[:departsFrom]->(a1:Airport), (fa2:FlightAccident {name: 'American Airlines Flight 383'})-[:destinedFor]->(a2:Airport) RETURN a1.name, a1.location, a2.name, a2.location",
+      "repaired": "MATCH (fa1:FlightAccident {name: 'Atlas Air Flight 3591'})<-[:departsFrom]-(a1:Airport), (fa2:FlightAccident {name: 'American Airlines Flight 191'})<-[:destinedFor]-(a2:Airport) RETURN a1.name",
+      "bucket": "return-shape-mismatch",
+      "features": [
+        "return-shape-mismatch",
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "23c6b9bd-a6c1-4c0d-a1c9-d45625b56f6e",
+      "query": "MATCH (fa:FlightAccident)-[:destinedFor]->(a:Airport) WHERE a.name = 'Heathrow Airport' RETURN fa.name ORDER BY fa.number_of_injuries DESC",
+      "repaired": "MATCH (fa:FlightAccident)<-[:destinedFor]-(a:Airport) WHERE a.name = 'Faro Airport' WITH DISTINCT fa RETURN fa.name ORDER BY fa.number_of_injuries DESC",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "498e4613-6c00-4e1c-aad4-8ef3857a775e",
+      "query": "MATCH (fa:FlightAccident {flight_number: '1363'})-[:destinedFor]->(a:Airport) WHERE fa.name CONTAINS 'Air Ontario' RETURN a.name, a.country",
+      "repaired": "MATCH (fa:FlightAccident {flight_number: 'ONT1363'})-[:destinedFor]->(a:Airport) WHERE fa.name CONTAINS 'Air Ontario' RETURN a.name, a.country",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "59689af4-b48e-46a9-8259-db1c079bfba8",
+      "query": "MATCH (fa:FlightAccident) WHERE fa.date.year = 1988 RETURN fa.name",
+      "repaired": "MATCH (fa:FlightAccident) WHERE fa.date.year = 1988 RETURN fa.name",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "64cf4f37-0e9a-4b2f-964f-58e569f46af3",
+      "query": "MATCH (fa:FlightAccident {flight_number: '1363'})-[:destinedFor]->(a:Airport) WHERE fa.name CONTAINS 'Air Ontario' RETURN a.name",
+      "repaired": "MATCH (fa:FlightAccident {flight_number: 'ONT1363'})-[:destinedFor]->(a:Airport) WHERE fa.name CONTAINS 'Air Ontario' RETURN a.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "6a164c27-ce21-4dca-b45e-4ca02e9bbcbc",
+      "query": "MATCH (fa:FlightAccident)-[:departsFrom]->(a:Airport), (fa)-[:destinedFor]->(a) WHERE fa.date > date('1943-08-01') RETURN DISTINCT fa.name",
+      "repaired": "MATCH (fa:FlightAccident)-[:departsFrom]->(a:Airport), (fa)-[:destinedFor]->(a) WHERE fa.date > date('1943-08-01') RETURN DISTINCT fa.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "9af6d17e-0214-4cb4-8a66-635230fd7813",
+      "query": "MATCH (f:FlightAccident {flight_number: 'Emirates Flight 521'}) RETURN f.number_of_injuries",
+      "repaired": "MATCH (f:FlightAccident {flight_number: 'EK521'}) RETURN f.number_of_injuries",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "9d21a2b8-fcb1-4f0c-8631-a7470d481c85",
+      "query": "MATCH (m:AircraftModel)-[:manufacturedBy]->(c:AircraftManufacturer {name: 'Bombardier'}) WHERE m.first_flight > date('1978-12-31') RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:AircraftModel)<-[:manufacturedBy]-(c:AircraftManufacturer {name: 'Dornier'}) WHERE m.first_flight > date('1978-12-31') WITH DISTINCT m UNWIND m.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "c34ad241-00b9-483d-a52c-6e460f29988a",
+      "query": "MATCH (fa:FlightAccident)-[:operatedBy]->(o:Operator {name: 'LOT Polish Airlines'}) RETURN fa.name ORDER BY fa.number_of_injuries ASC LIMIT 1",
+      "repaired": "MATCH (fa:FlightAccident)<-[:operatedBy]-(o:Operator {name: 'Czech Airlines'}) WITH DISTINCT fa RETURN fa.name ORDER BY fa.number_of_injuries ASC LIMIT 1",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "d83aaaaf-508f-42df-9911-f4b60dd40e65",
+      "query": "MATCH (f:FlightAccident {flight_number: 'FlyMontserrat Flight 107'}) RETURN f.number_of_survivors",
+      "repaired": "MATCH (f:FlightAccident {flight_number: 'ONT1363'}) WITH DISTINCT f UNWIND f.number_of_survivors AS prop RETURN DISTINCT prop",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": false,
+      "reason": "still-wrong"
+    }
+  ]
+}

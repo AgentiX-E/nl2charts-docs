@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-composition-repair-graph",
+  "mechanism": "cypher-execution-guided-composition-repair",
+  "arm": "official-zero-shot-composition-repair",
+  "graph": "politics",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 38,
+  "changed": 31,
+  "fixed": 3,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "00cda28e-7dc3-451e-9a06-a06bbeeea1bd",
+      "query": "MATCH (c:Country)-[:hasHeadOfState]->(p:Politician)-[:memberOf]->(pp:PoliticalParty {name: 'The Republicans'}) RETURN c.name, count(DISTINCT p)",
+      "repaired": "MATCH (c:Country)<-[:hasHeadOfState]-(p:Politician)<-[:memberOf]-(pp:PoliticalParty {name: 'Caledonian Republicans'}) WITH c, count(DISTINCT p) AS _agg0 RETURN c.name, _agg0",
+      "bucket": "relationship-type-mismatch",
+      "features": [
+        "relationship-type-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "0473c362-b638-418e-bbc7-1298ef9e80e4",
+      "query": "MATCH (c:Country {name: 'Poland'})-[:hasHeadOfState]->(p:Politician)-[:memberOf]->(pp:PoliticalParty {name: 'Law and Justice'}) RETURN DISTINCT p.name",
+      "repaired": "MATCH (c:Country {name: 'Poland'})<-[:hasHeadOfState]-(p:Politician)<-[:memberOf]-(pp:PoliticalParty {name: 'Justice'}) WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "relationship-type-mismatch",
+      "features": [
+        "relationship-type-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "0666b5bc-6a41-4ab7-bf4f-1828e6b6a62c",
+      "query": "MATCH (p:Politician)-[:foundedBy]-(party:PoliticalParty)-[:headedBy]->(p) RETURN max(party.founding_date) AS latest_founding_year",
+      "repaired": "MATCH (p:Politician)-[:foundedBy]-(party:PoliticalParty)-[:headedBy]->(p) RETURN max(party.founding_date) AS latest_founding_year",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "distinct-omitted",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "169d33d5-a710-4842-bf02-788f2170f01c",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position)-[:leads]->(g:GovernmentOrganization)-[:belongsTo]->(c:Country {name: \"Iran\"}) WHERE pos.name = \"Foreign Affairs Minister\" RETURN DISTINCT g.name",
+      "repaired": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position)-[:leads]->(g:GovernmentOrganization)-[:belongsTo]->(c:Country {name: \"Iran\"}) WHERE pos.name = 'Foreign Affairs Minister of Iran' RETURN DISTINCT g.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "extra-where-filter",
+        "identity-collapse",
+        "label-mismatch"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "19fe93bf-f586-464d-acd0-c050f57dc301",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS 'roman governor' WITH collect(DISTINCT p) AS governors MATCH (g:Politician)-[:holdsPosition]->(p2:Position) WHERE g IN governors RETURN count(DISTINCT p2.name)",
+      "repaired": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS 'roman governor' WITH collect(DISTINCT p) AS governors MATCH (g:Politician)-[:holdsPosition]->(p2:Position) WHERE g IN governors RETURN count(DISTINCT p2.name)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "1bee4ea5-91a7-4b67-b52b-740e1a8d08b4",
+      "query": "MATCH (c:Country)-[:hasDiplomaticRelationWith]-(s:Country {name: 'Seychelles'}) WHERE c.founding_date > date('1784-05-12') RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Country)<-[:hasDiplomaticRelationWith]-(s:Country {name: 'People\\'s Republic of China'}) WHERE c.founding_date > date('1784-05-12') WITH DISTINCT c UNWIND c.name AS prop RETURN DISTINCT prop",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "22542ede-7311-47e5-87d4-004a24127ae4",
+      "query": "MATCH (p:Politician)-[:headedBy]-(pp:PoliticalParty)-[:foundedBy]->(p) RETURN p.date_of_birth ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (p:Politician)-[:headedBy]-(pp:PoliticalParty)-[:foundedBy]->(p) RETURN p.date_of_birth ORDER BY p.date_of_birth DESC LIMIT 1",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "extra-order-limit",
+        "distinct-omitted",
+        "preagg-distinct-missing",
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "2cd43827-9e69-437b-b4fb-a7d1ef4c50db",
+      "query": "MATCH (p:Politician)-[h:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS 'knesset' WITH p, pos MATCH (p)-[h2:holdsPosition]->(pos2:Position) RETURN pos2.name, count(DISTINCT p)",
+      "repaired": "MATCH (p:Politician)-[h:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS 'knesset' WITH p, pos MATCH (p)-[h2:holdsPosition]->(pos2:Position) RETURN pos2.name, count(DISTINCT p)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "35725f3d-a9d5-4a78-9041-b4db6d1d88f9",
+      "query": "MATCH (p:Politician)-[:memberOf]->(:PoliticalParty {name: 'Centre Union'})<-[:headedBy]-(pp:PoliticalParty) RETURN DISTINCT pp.name, pp.founding_date",
+      "repaired": "MATCH (p:Politician)<-[:memberOf]-(:PoliticalParty {name: 'Centre Union of Catalonia'})-[:headedBy]->(pp:PoliticalParty) WITH DISTINCT pp RETURN pp.name",
+      "bucket": "relationship-endpoint-mismatch",
+      "features": [
+        "relationship-endpoint-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "357e61d1-4424-40bb-bdb4-811bc44980da",
+      "query": "MATCH (p:PoliticalParty)-[:operatesIn]->(c:Country {name: 'Greece'}) RETURN p.name ORDER BY p.founding_date DESC LIMIT 1",
+      "repaired": "MATCH (p:PoliticalParty)<-[:operatesIn]-(c:Country {name: 'Saint Vincent and the Grenadines'}) WITH DISTINCT p RETURN p.name ORDER BY p.founding_date DESC LIMIT 1",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "3729d07a-dad3-471b-94c4-db76b79e4a91",
+      "query": "MATCH (p:PoliticalParty {name: \"Digital 9\"}) RETURN p.founding_date",
+      "repaired": "MATCH (p:PoliticalParty {name: 'Unitalia'}) WITH DISTINCT p UNWIND p.founding_date AS prop RETURN DISTINCT prop",
+      "bucket": "entity-role-mismatch",
+      "features": [
+        "entity-role-mismatch",
+        "distinct-omitted",
+        "identity-collapse",
+        "property-mismatch",
+        "label-mismatch"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "544e3036-6c53-4213-996d-81412c41b387",
+      "query": "MATCH (c:Country {name: 'Czech Republic'})-[:memberOf]->(io:InternationalOrganization)<-[:memberOf]-(other:Country) WITH io, count(DISTINCT other) AS countryCount RETURN io.name, countryCount",
+      "repaired": "MATCH (c:Country {name: 'Republic of Ireland'})<-[:memberOf]-(io:InternationalOrganization)-[:memberOf]->(other:Country) WITH io, count(DISTINCT other) AS countryCount RETURN io.name",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "5c806010-7c48-4102-a655-ca67fabcaf69",
+      "query": "MATCH (p:Politician)-[hp:holdsPosition]->(pos:Position), (p)-[:memberOf]->(party:PoliticalParty), (p)-[:holdsPosition]->(pos2:Position) WHERE pos.name = 'Ambassador of the Soviet Union to Canada' AND party.name = 'Communist Party of the Soviet Union' RETURN DISTINCT p.name, p.country_of_citizenship",
+      "repaired": "MATCH (p:Politician)-[hp:holdsPosition]->(pos:Position), (p)-[:memberOf]->(party:PoliticalParty), (p)-[:holdsPosition]->(pos2:Position) WHERE pos.name = 'ambassador of the Soviet Union to Canada' AND party.name = 'Liberal Democratic Party of the Soviet Union' RETURN DISTINCT p.name, p.country_of_citizenship",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "6a2c4f7b-0eea-4e9e-8d5c-cfa52db5b228",
+      "query": "MATCH (p:Politician)-[:memberOf]->(po:PoliticalParty) WHERE po.name = 'National Assembly of Armenia' MATCH (p)-[:holdsPosition]->(pos:Position) RETURN pos.name, COUNT(DISTINCT p)",
+      "repaired": "MATCH (p:Politician)<-[:memberOf]-(po:PoliticalParty) WHERE po.name = 'Social-National Assembly of Ukraine' MATCH (p)<-[:holdsPosition]-(pos:Position) WITH pos, COUNT(DISTINCT p) AS _agg0 RETURN pos.name, _agg0",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "extra-where-filter",
+        "identity-collapse",
+        "label-mismatch"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "70886817-c5bc-4449-b9ed-e07cbdbe49f3",
+      "query": "MATCH (p:Politician)-[r:hasHeadOfGovernment]-(c:Country)-[r2:hasHeadOfGovernment]-(l:Politician {name: 'Abraham Lincoln'}) WHERE p.date_of_birth > date('1800-01-01') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)<-[r:hasHeadOfGovernment]-(c:Country)-[r2:hasHeadOfGovernment]->(l:Politician {name: 'Abraham Lent'}) WHERE p.date_of_birth > date('1800-01-01') WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-undirected",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "729eee27-ea19-4933-878a-4c389a21fa15",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position)-[:leads]->(g:GovernmentOrganization), (c:Country {name: 'Iran'})-[:hasHeadOfGovernment|hasHeadOfState]->(p) WHERE pos.name = 'Foreign Affairs Minister' RETURN DISTINCT g.name",
+      "repaired": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position)-[:leads]->(g:GovernmentOrganization), (c:Country {name: 'Iran'})-[:hasHeadOfGovernment|hasHeadOfState]->(p) WHERE pos.name = 'Foreign Affairs Minister of Iran' RETURN DISTINCT g.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "extra-where-filter",
+        "identity-collapse",
+        "label-mismatch"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "80d039fd-6af3-429a-9c09-1138565b510d",
+      "query": "MATCH (io:InternationalOrganization)<-[:memberOf]-(c:Country)-[:hasDiplomaticRelationWith]-(:Country)-[:hasHeadOfGovernment|hasHeadOfState]-(:Politician)-[:holdsPosition]-(:Position)-[:leads]-(:GovernmentOrganization {name: \"Diputació d'Alacant\"}) RETURN DISTINCT io.name",
+      "repaired": "MATCH (io:InternationalOrganization)<-[:memberOf]-(c:Country)<-[:hasDiplomaticRelationWith]-(:Country)-[:hasHeadOfGovernment|hasHeadOfState]-(:Politician)<-[:holdsPosition]-(:Position)<-[:leads]-(:GovernmentOrganization {name: 'Barra d\\'Alcântara'}) WITH DISTINCT io UNWIND io.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "identity-collapse",
+        "label-mismatch"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "82d404e2-5b52-47af-8247-6074d9992ae6",
+      "query": "MATCH (c:Country)-[:hasHeadOfGovernment]->(p:Politician), (c)-[:hasHeadOfState]->(p) RETURN DISTINCT p.name ORDER BY p.date_of_death ASC",
+      "repaired": "MATCH (c:Country)-[:hasHeadOfGovernment]->(p:Politician), (c)-[:hasHeadOfState]->(p) RETURN DISTINCT p.name ORDER BY p.date_of_death ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "870a8ac1-73b6-4e60-8222-947a978d402b",
+      "query": "MATCH (p:Politician {name: \"Geneviève Darrieussecq\"})-[:holdsPosition]->(pos:Position) WHERE pos.end_year IS NULL OR pos.end_year >= date().year RETURN DISTINCT pos.name",
+      "repaired": "MATCH (p:Politician {name: 'Geneviève Fraisse'})<-[:holdsPosition]-(pos:Position) WHERE pos.end_year IS NULL OR pos.end_year >= date().year WITH DISTINCT pos UNWIND pos.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "89be43c3-a402-4279-9b90-b9041a225246",
+      "query": "MATCH (p:Politician)-[:memberOf]->(pp:PoliticalParty {name: \"Union of Democrats for the Republic\"}), (p)-[:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS \"president of a departmental council\" RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)<-[:memberOf]-(pp:PoliticalParty {name: 'Union for the Republic and Democracy'}), (p)<-[:holdsPosition]-(pos:Position) WHERE toLower(pos.name) CONTAINS \"president of a departmental council\" WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "8f81060d-7008-4389-b0f5-f21260566468",
+      "query": "MATCH (p:Position)-[:leads]->(g:GovernmentOrganization)-[:belongsTo]->(c:Country {name: \"Hellenic Republic of Greece\"}) WHERE g.name = \"Ministry of Foreign Affairs\" RETURN p.name",
+      "repaired": "MATCH (p:Position)-[:leads]->(g:GovernmentOrganization)-[:belongsTo]->(c:Country {name: 'Greece'}) WHERE g.name = 'Ministry of Foreign Affairs of the Hellenic Republic of Greece' RETURN p.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "extra-where-filter",
+        "distinct-omitted",
+        "identity-collapse",
+        "label-mismatch"
+      ],
+      "stage": "literal-composition",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "9988ec74-67b5-422b-9eda-e57b0fe50bca",
+      "query": "MATCH (h:Country {name: 'Haiti'})-[:hasDiplomaticRelationWith]-(c:Country)<-[:operatesIn]-(p:PoliticalParty) RETURN DISTINCT p.name ORDER BY p.founding_date DESC",
+      "repaired": "MATCH (h:Country {name: 'British North Borneo'})-[:hasDiplomaticRelationWith]->(c:Country)-[:operatesIn]->(p:PoliticalParty) WITH DISTINCT p RETURN p.name ORDER BY p.founding_date DESC",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "a03f2796-a714-4754-b907-a50730cbb868",
+      "query": "MATCH (c:Country)-[:hasDiplomaticRelationWith]-(:Country {name: 'Mali'}) RETURN count(DISTINCT c.name) AS count UNION MATCH (c:Country)-[:memberOf]-(:InternationalOrganization {name: 'North American Free Trade Agreement'}) RETURN count(DISTINCT c.name) AS count",
+      "repaired": "MATCH (c:Country)-[:hasDiplomaticRelationWith]->(:Country {name: 'Mali'}) RETURN count(DISTINCT c.name) AS count UNION MATCH (c:Country)-[:memberOf]->(:InternationalOrganization {name: 'North American Union'}) RETURN count(DISTINCT c.name) AS count",
+      "bucket": "union-aggregate-flattened",
+      "features": [
+        "union-aggregate-flattened",
+        "relationship-undirected",
+        "count-distinct-shape",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "a3d7c6c3-11bc-446b-819b-bb42a573a4df",
+      "query": "MATCH (p:Politician)-[:foundedBy]-(tp:PoliticalParty {name: 'The Patriots'})<-[:memberOf]-(p)-[:memberOf]->(pp:PoliticalParty) RETURN DISTINCT pp.name",
+      "repaired": "MATCH (p:Politician)-[:foundedBy]->(tp:PoliticalParty {name: 'Patriots of Ukraine'})<-[:memberOf]-(p)-[:memberOf]->(pp:PoliticalParty) WITH DISTINCT pp UNWIND pp.name AS prop RETURN DISTINCT prop",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "aac1df8c-e1f5-4e40-b996-6bafa69aad5c",
+      "query": "MATCH (p:PoliticalParty)-[:headedBy]->(pol:Politician)-[:memberOf]->(rp:PoliticalParty {name: 'The Republicans'}) WHERE p <> rp RETURN DISTINCT p.name, p.founding_date",
+      "repaired": "MATCH (p:PoliticalParty)<-[:headedBy]-(pol:Politician)<-[:memberOf]-(rp:PoliticalParty {name: 'Caledonian Republicans'}) WHERE p <> rp WITH DISTINCT p RETURN p.name, p.founding_date",
+      "bucket": "relationship-type-mismatch",
+      "features": [
+        "relationship-type-mismatch",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "b4583a9c-e0e9-4029-a4ac-35c1179adbde",
+      "query": "MATCH (russia:Country {name: 'Russia'})-[:memberOf]->(io:InternationalOrganization)<-[:memberOf]-(country:Country) WHERE country.name <> 'Russia' RETURN DISTINCT country.name, country.founding_date ORDER BY country.founding_date ASC",
+      "repaired": "MATCH (russia:Country {name: 'Russia'})<-[:memberOf]-(io:InternationalOrganization)-[:memberOf]->(country:Country) WHERE country.name <> 'Malaysia' WITH DISTINCT country RETURN country.name, country.founding_date ORDER BY country.founding_date ASC",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "b4a7e565-9815-402d-93c4-5fef69c0ac98",
+      "query": "MATCH (go:GovernmentOrganization {name: 'Govern Balear'})-[:belongsTo]->(c1:Country)-[:hasDiplomaticRelationWith]-(c2:Country) WHERE c1 <> c2 WITH DISTINCT c2 MATCH (c3:Country)-[:hasDiplomaticRelationWith]-(c2) WHERE c3 <> c2 RETURN c3.name, count(DISTINCT c2) AS nation_count",
+      "repaired": "MATCH (go:GovernmentOrganization {name: 'Govern de Catalunya 1984-1988'})-[:belongsTo]->(c1:Country)<-[:hasDiplomaticRelationWith]-(c2:Country) WHERE c1 <> c2 WITH DISTINCT c2 MATCH (c3:Country)<-[:hasDiplomaticRelationWith]-(c2) WHERE c3 <> c2 RETURN c3.name, count(DISTINCT c2) AS nation_count",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "extra-where-filter"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "b5fe8c80-d2af-4962-a8de-d5b0ab9a29ba",
+      "query": "MATCH (p:PoliticalParty)-[:foundedBy]->(pol:Politician), (p)-[:headedBy]->(pol) WHERE p.founding_date = date('2017-09-29') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:PoliticalParty)-[:foundedBy]->(pol:Politician), (p)-[:headedBy]->(pol) WHERE p.founding_date = date('2017-09-29') RETURN DISTINCT p.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "b9172e93-f844-4a4e-87b4-b6c49d139da3",
+      "query": "MATCH (a:Country {name: 'Antigua and Barbuda'})-[:hasDiplomaticRelationWith]-(b:Country)-[:hasDiplomaticRelationWith]-(c:Country) WHERE c.name <> 'Antigua and Barbuda' AND c <> b RETURN DISTINCT c.name AS name, c.founding_date AS founding_date ORDER BY founding_date DESC",
+      "repaired": "MATCH (a:Country {name: 'Antigua and Barbuda'})-[:hasDiplomaticRelationWith]->(b:Country)-[:hasDiplomaticRelationWith]->(c:Country) WHERE c.name <> 'Uganda' AND c <> b WITH DISTINCT c RETURN c.name AS name, c.founding_date AS founding_date ORDER BY founding_date DESC",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "extra-where-filter",
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "bdbe3528-5bb6-4e06-ac69-821a1b0bc9e3",
+      "query": "MATCH (c:Country)<-[:belongsTo]-(:GovernmentOrganization {name: 'Ministry of National Defence'})<-[:hasHeadOfState]-(p:Politician) RETURN DISTINCT p.name, p.schools_attended",
+      "repaired": "MATCH (c:Country)-[:belongsTo]->(:GovernmentOrganization {name: 'Ministry of Defence and National Service'})-[:hasHeadOfState]->(p:Politician) WITH DISTINCT p RETURN p.name",
+      "bucket": "relationship-endpoint-mismatch",
+      "features": [
+        "relationship-endpoint-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "c439d1cf-943e-4d7a-9cf5-54ba21cfe625",
+      "query": "MATCH (p:Politician {name: 'V. V. Giri'})<-[:hasHeadOfState]-(c1:Country)-[:hasDiplomaticRelationWith]-(c2:Country) WITH c1, count(DISTINCT c2) AS cnt RETURN c1.name, cnt",
+      "repaired": "MATCH (p:Politician {name: 'Tulsi Giri'})-[:hasHeadOfState]->(c1:Country)<-[:hasDiplomaticRelationWith]-(c2:Country) WITH c1, count(DISTINCT c2) AS cnt RETURN c1.name, cnt",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "cde8ba74-63f4-4b54-8aea-3d982f5dd335",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: \"Member of the Supreme Soviet of the Russian Soviet Federative Socialist Republic\"}), (p)-[:memberOf]->(party:PoliticalParty {name: \"Communist Party of the Soviet Union\"}) RETURN DISTINCT p.name, p.gender",
+      "repaired": "MATCH (p:Politician)<-[:holdsPosition]-(pos:Position {name: 'member of the Supreme Soviet of the Russian Soviet Federative Socialist Republic'}), (p)<-[:memberOf]-(party:PoliticalParty {name: 'Liberal Democratic Party of the Soviet Union'}) RETURN DISTINCT p.name, p.gender",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "d09359ee-4716-4daf-97e0-1e5b30f92deb",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: \"cardinal priest\"}) WHERE p.date_of_birth < date(\"1973-01-01\") RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)<-[:holdsPosition]-(pos:Position {name: 'Cardinal in pectore'}) WHERE p.date_of_birth < date(\"1973-01-01\") WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "d5a5ebbd-93da-4721-a6f6-72d2eb6cff42",
+      "query": "MATCH (p:PoliticalParty {name: 'Union of Democrats for the Republic'})-[:operatesIn]->(c:Country)-[:hasDiplomaticRelationWith]-(d:Country) RETURN c.name, count(DISTINCT d)",
+      "repaired": "MATCH (p:PoliticalParty {name: 'Union for the Republic and Democracy'})<-[:operatesIn]-(c:Country)<-[:hasDiplomaticRelationWith]-(d:Country) WITH c, count(DISTINCT d) AS _agg0 RETURN c.name, _agg0",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "dbe41e6a-4977-4eb4-872e-1e8b229126b8",
+      "query": "MATCH (c:Country {name: 'Andorra'})-[:hasHeadOfState]->(p:Politician) RETURN count(DISTINCT p.name) AS count UNION MATCH (p:Politician)-[:memberOf]->(pp:PoliticalParty {name: 'The Republicans'}) RETURN count(DISTINCT p.name) AS count",
+      "repaired": "MATCH (c:Country {name: 'Andorra'})<-[:hasHeadOfState]-(p:Politician) RETURN count(DISTINCT p) AS count UNION OPTIONAL MATCH (p:Politician)<-[:memberOf]-(pp:PoliticalParty {name: 'Caledonian Republicans'}) RETURN count(DISTINCT p) AS count",
+      "bucket": "union-aggregate-flattened",
+      "features": [
+        "union-aggregate-flattened",
+        "relationship-type-mismatch",
+        "count-distinct-shape",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "e02aabcf-8cb3-45bc-ad51-0a0bbada782b",
+      "query": "MATCH (c1:Country)-[:hasHeadOfGovernment]->(p:Politician {name: 'David Cameron'})<-[:hasDiplomaticRelationWith]-(c2:Country)-[:hasDiplomaticRelationWith]->(c3:Country) WHERE c1 <> c3 RETURN DISTINCT c3.name, count(DISTINCT c2)",
+      "repaired": "MATCH (c1:Country)-[:hasHeadOfGovernment]->(p:Politician {name: 'David Caux'})<-[:hasDiplomaticRelationWith]-(c2:Country)<-[:hasDiplomaticRelationWith]-(c3:Country) WHERE c1 <> c3 WITH c3, count(DISTINCT c2) AS _agg0 RETURN c3.name, _agg0",
+      "bucket": "relationship-endpoint-mismatch",
+      "features": [
+        "relationship-endpoint-mismatch",
+        "extra-where-filter",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "lexical-similarity",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "e9c562de-b9e4-4761-95fe-807498231842",
+      "query": "MATCH (p:Politician)-[:foundedBy]-(pp:PoliticalParty) RETURN max(p.date_of_birth) AS latest_birth_year",
+      "repaired": "MATCH (p:Politician)-[:foundedBy]-(pp:PoliticalParty) RETURN max(p.date_of_birth) AS latest_birth_year",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "distinct-omitted",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "literal-grounding",
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "f161fe9f-5c9f-455b-9776-919fc57d2b9b",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: \"minister of Italian Africa\"}) WHERE EXISTS { MATCH (c:Country {name: \"Kingdom of Italy\"})-[:hasHeadOfGovernment|hasHeadOfState]->(p) } RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)<-[:holdsPosition]-(pos:Position {name: \"minister of Italian Africa\"}) WHERE EXISTS { MATCH (c:Country {name: 'Mauritania'})<-[:hasHeadOfGovernment|hasHeadOfState]-(p) } RETURN DISTINCT p.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "extra-where-filter",
+        "identity-collapse",
+        "label-mismatch"
+      ],
+      "stage": "direction-composition",
+      "fixed": false,
+      "reason": "still-wrong"
+    }
+  ]
+}
