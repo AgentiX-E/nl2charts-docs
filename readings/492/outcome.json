@@ -1,0 +1,142 @@
+{
+  "round": 492,
+  "date": "2026-12-31",
+  "tool": "eval/graph/direction-repair.ts",
+  "command": "pnpm bench:graph:direction-repair --graph <graph> --merged <round-487 merged report> --corpus test.json --out direction-repair-<graph>.json; merge with --merge",
+  "arm": "official-zero-shot-relationship-direction-repair",
+  "parentArm": "official-zero-shot-neo4j-deepseek-chat",
+  "parentRun": 52907874133,
+  "model": null,
+  "calls": "0 model calls; read-only EXISTS probes and one execution of each rewritten query on the evaluation Neo4j 5.26-community store",
+  "status": "exploratory",
+  "registeredBar": null,
+  "verdict": null,
+  "workflow": "graph-direction-repair.yml",
+  "run": 52935779620,
+  "conclusion": "success",
+  "targetBuckets": [
+    "relationship-undirected",
+    "relationship-role-same-label",
+    "relationship-reversed",
+    "relationship-endpoint-mismatch"
+  ],
+  "preselected": 80,
+  "rules": {
+    "orient-undirected-toward-projection": {
+      "selected": 58,
+      "fixed": 24
+    },
+    "flip-missing-store-direction": {
+      "selected": 9,
+      "fixed": 9
+    },
+    "orient-same-label-toward-projection": {
+      "selected": 10,
+      "fixed": 9
+    }
+  },
+  "byBucket": {
+    "relationship-undirected": {
+      "selected": 58,
+      "fixed": 24
+    },
+    "relationship-role-same-label": {
+      "selected": 10,
+      "fixed": 9
+    },
+    "relationship-reversed": {
+      "selected": 7,
+      "fixed": 7
+    },
+    "relationship-endpoint-mismatch": {
+      "selected": 5,
+      "fixed": 1
+    }
+  },
+  "merged": {
+    "total": 2348,
+    "baselinePassed": 1612,
+    "selected": 80,
+    "changed": 75,
+    "fixed": 41,
+    "stillWrong": 34,
+    "unchanged": 5,
+    "engineError": 0,
+    "passAfter": 1653,
+    "accuracyPercent": 70.4003,
+    "deltaPp": 1.7462,
+    "mcnemarP": 9.094947017729299e-13,
+    "costCny": 0,
+    "perGraph": {
+      "company": {
+        "selected": 11,
+        "rewritten": 11,
+        "fixed": 8,
+        "baselinePercent": 65.71,
+        "afterPercent": 68.01
+      },
+      "fictional_character": {
+        "selected": 24,
+        "rewritten": 22,
+        "fixed": 18,
+        "baselinePercent": 60.52,
+        "afterPercent": 65.19
+      },
+      "flight_accident": {
+        "selected": 0,
+        "rewritten": 0,
+        "fixed": 0,
+        "baselinePercent": 86.24,
+        "afterPercent": 86.24
+      },
+      "geography": {
+        "selected": 1,
+        "rewritten": 1,
+        "fixed": 1,
+        "baselinePercent": 66.67,
+        "afterPercent": 66.94
+      },
+      "movie": {
+        "selected": 3,
+        "rewritten": 3,
+        "fixed": 1,
+        "baselinePercent": 72.82,
+        "afterPercent": 73.07
+      },
+      "nba": {
+        "selected": 0,
+        "rewritten": 0,
+        "fixed": 0,
+        "baselinePercent": 67.41,
+        "afterPercent": 67.41
+      },
+      "politics": {
+        "selected": 41,
+        "rewritten": 38,
+        "fixed": 13,
+        "baselinePercent": 69.23,
+        "afterPercent": 72.56
+      }
+    }
+  },
+  "stackedWithLiteralAndIdentity": {
+    "note": "disjoint primary buckets; literal fixed 79 from round 489, identity fixed 86 from round 490/491, direction fixed 41 from round 492",
+    "fixed": 206,
+    "passed": 1818,
+    "total": 2348,
+    "accuracyPercent": 77.4276,
+    "deltaPp": 8.7734
+  },
+  "tests": {
+    "file": "test/graph-direction-repair.test.ts",
+    "count": 44,
+    "coverage": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100
+    }
+  },
+  "spendCny": 0,
+  "cumulativePaidCny": 7.1759
+}

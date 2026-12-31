@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-direction-repair-graph",
+  "mechanism": "cypher-relationship-direction-repair",
+  "arm": "official-zero-shot-relationship-direction-repair",
+  "graph": "company",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 11,
+  "changed": 11,
+  "fixed": 8,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "3e276f48-8bd4-419a-90a6-f84d5aa530fa",
+      "query": "MATCH (parent:Company)-[:subsidiaryOf]-(sub:Company)<-[:hasCEO]-(p:Person {name: 'Mario Rossetti'}) RETURN min(parent.launch_year)",
+      "repaired": "MATCH (parent:Company)<-[:subsidiaryOf]-(sub:Company)-[:hasCEO]->(p:Person {name: 'Mario Rossetti'}) RETURN min(parent.launch_year)",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection",
+        "flip-missing-store-direction"
+      ],
+      "features": [
+        "relationship-undirected",
+        "relationship-reversed",
+        "distinct-omitted",
+        "preagg-distinct-missing"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "3e815bd2-daee-4999-94b7-09f4154eae0f",
+      "query": "MATCH (parent:Company {name: 'Groupe Flammarion'})<-[:subsidiaryOf]-(sub:Company) OPTIONAL MATCH (sub)<-[:foundedBy]-(p:Person) RETURN sub.name, count(DISTINCT p)",
+      "repaired": "MATCH (parent:Company {name: 'Groupe Flammarion'})<-[:subsidiaryOf]-(sub:Company) OPTIONAL MATCH (sub)-[:foundedBy]->(p:Person) RETURN sub.name, count(DISTINCT p)",
+      "bucket": "relationship-reversed",
+      "rules": [
+        "flip-missing-store-direction"
+      ],
+      "features": [
+        "relationship-reversed",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "445b1ddc-822c-4184-89e5-ab990e5a78ce",
+      "query": "MATCH (p:Person)-[:hasCEO]->(c1:Company {name: 'Fiat'}), (p)-[:hasCEO]->(c2:Company {name: 'Abarth'}) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:hasCEO]-(c1:Company {name: 'Fiat'}), (p)<-[:hasCEO]-(c2:Company {name: 'Abarth'}) RETURN DISTINCT p.name",
+      "bucket": "relationship-reversed",
+      "rules": [
+        "flip-missing-store-direction"
+      ],
+      "features": [
+        "relationship-reversed",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "5845e6b2-a6dc-4e5e-b77d-b8f2597f71b8",
+      "query": "MATCH (dreamworks:Company {name: 'DreamWorks'})<-[:foundedBy]-(p:Person)-[:foundedBy]->(c:Company) WHERE c.name <> 'DreamWorks' RETURN c.name, count(DISTINCT p)",
+      "repaired": "MATCH (dreamworks:Company {name: 'DreamWorks'})-[:foundedBy]->(p:Person)<-[:foundedBy]-(c:Company) WHERE c.name <> 'DreamWorks' RETURN c.name, count(DISTINCT p)",
+      "bucket": "relationship-reversed",
+      "rules": [
+        "flip-missing-store-direction"
+      ],
+      "features": [
+        "relationship-reversed",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "704bc9ba-8893-4d9a-b1ec-171820aee089",
+      "query": "MATCH (parent:Company)-[:subsidiaryOf]-(sub:Company)-[:hasBoardMember]->(p:Person {name: \"Daniel Yohannes\"}) RETURN parent.name, count(DISTINCT sub)",
+      "repaired": "MATCH (parent:Company)<-[:subsidiaryOf]-(sub:Company)-[:hasBoardMember]->(p:Person {name: \"Daniel Yohannes\"}) RETURN parent.name, count(DISTINCT sub)",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "8536d1ef-cb04-4bc6-8f9a-4aff1279dc0f",
+      "query": "MATCH (p:Person)-[:hasBoardMember]-(:Company) WHERE p.date_of_birth IS NOT NULL RETURN p.name ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (p:Person)<-[:hasBoardMember]-(:Company) WHERE p.date_of_birth IS NOT NULL RETURN p.name ORDER BY p.date_of_birth DESC LIMIT 1",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "extra-where-filter",
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "a715c952-35fc-47db-91a4-2e93daf5f6d0",
+      "query": "MATCH (parent:Company)-[:subsidiaryOf]-(sub:Company)-[:basedIn]->(c:Country {name: 'Canada'}) RETURN parent.name, count(DISTINCT sub)",
+      "repaired": "MATCH (parent:Company)<-[:subsidiaryOf]-(sub:Company)-[:basedIn]->(c:Country {name: 'Canada'}) RETURN parent.name, count(DISTINCT sub)",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "cc549a59-3462-4334-bd71-346c27e86efa",
+      "query": "MATCH (p:Person {name: 'John Alexander Thain'})<-[:hasBoardMember]-(c:Company)<-[:foundedBy]-(f:Person) RETURN f.name, count(DISTINCT c)",
+      "repaired": "MATCH (p:Person {name: 'John Alexander Thain'})<-[:hasBoardMember]-(c:Company)-[:foundedBy]->(f:Person) RETURN f.name, count(DISTINCT c)",
+      "bucket": "relationship-reversed",
+      "rules": [
+        "flip-missing-store-direction"
+      ],
+      "features": [
+        "relationship-reversed",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "de8db4ea-7c7b-438e-81f1-50625f6ed2ad",
+      "query": "MATCH (p:Person)-[:foundedBy]-(c:Company)-[:hasBoardMember]-(p) WHERE p.date_of_death > date('1940-05-05') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:foundedBy]-(c:Company)-[:hasBoardMember]->(p) WHERE p.date_of_death > date('1940-05-05') RETURN DISTINCT p.name",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "eae02bd8-5daa-4d17-86ff-37c42caccbcc",
+      "query": "MATCH (p:Person {name: 'Roberto Setúbal'})<-[:hasBoardMember]-(c:Company)<-[:foundedBy]-(f:Person) RETURN f.name, count(DISTINCT c)",
+      "repaired": "MATCH (p:Person {name: 'Roberto Setúbal'})<-[:hasBoardMember]-(c:Company)-[:foundedBy]->(f:Person) RETURN f.name, count(DISTINCT c)",
+      "bucket": "relationship-reversed",
+      "rules": [
+        "flip-missing-store-direction"
+      ],
+      "features": [
+        "relationship-reversed",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "f321016e-9987-41d7-bc22-408e09ec7377",
+      "query": "MATCH (c:Company)-[r1:hasCEO]->(p:Person)-[r2:hasBoardMember]-(a:Company {name: 'Agrofert'}) WHERE r1.start_year <= r2.end_year AND r1.end_year >= r2.start_year RETURN c.name, count(DISTINCT p)",
+      "repaired": "MATCH (c:Company)-[r1:hasCEO]->(p:Person)<-[r2:hasBoardMember]-(a:Company {name: 'Agrofert'}) WHERE r1.start_year <= r2.end_year AND r1.end_year >= r2.start_year RETURN c.name, count(DISTINCT p)",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "extra-where-filter",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    }
+  ]
+}

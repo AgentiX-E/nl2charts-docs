@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-direction-repair-graph",
+  "mechanism": "cypher-relationship-direction-repair",
+  "arm": "official-zero-shot-relationship-direction-repair",
+  "graph": "geography",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 1,
+  "changed": 1,
+  "fixed": 1,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "74d0ee4a-db37-4c89-b514-08f0898f9ce4",
+      "query": "MATCH (l:Lake {name: 'Beloye Lake'})<-[:locatedIn]-(c:Country)-[:locatedIn]->(cont:Continent) RETURN cont.name, count(DISTINCT c)",
+      "repaired": "MATCH (l:Lake {name: 'Beloye Lake'})-[:locatedIn]->(c:Country)-[:locatedIn]->(cont:Continent) RETURN cont.name, count(DISTINCT c)",
+      "bucket": "relationship-endpoint-mismatch",
+      "rules": [
+        "flip-missing-store-direction"
+      ],
+      "features": [
+        "relationship-endpoint-mismatch",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

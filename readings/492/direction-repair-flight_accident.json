@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-direction-repair-graph",
+  "mechanism": "cypher-relationship-direction-repair",
+  "arm": "official-zero-shot-relationship-direction-repair",
+  "graph": "flight_accident",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 0,
+  "changed": 0,
+  "fixed": 0,
+  "costCny": 0,
+  "cases": []
+}

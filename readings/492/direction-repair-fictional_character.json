@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-direction-repair-graph",
+  "mechanism": "cypher-relationship-direction-repair",
+  "arm": "official-zero-shot-relationship-direction-repair",
+  "graph": "fictional_character",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 24,
+  "changed": 22,
+  "fixed": 18,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "03e8a960-4d7c-4a81-9db8-75e5d417c81b",
+      "query": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'X-Men'}) OPTIONAL MATCH (c)-[:hasMother]->(child:Character) WITH c, count(DISTINCT child) AS childCount RETURN c.name, childCount",
+      "repaired": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'X-Men'}) OPTIONAL MATCH (c)<-[:hasMother]-(child:Character) WITH c, count(DISTINCT child) AS childCount RETURN c.name, childCount",
+      "bucket": "relationship-role-same-label",
+      "rules": [
+        "orient-same-label-toward-projection"
+      ],
+      "features": [
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "0bdcb028-9278-49a6-9c62-62326e580b73",
+      "query": "MATCH (killer:Character {name: 'Arya Stark'})-[:killedBy]-(c:Character) OPTIONAL MATCH (c)-[:hasFather]->(child:Character) WITH c, count(DISTINCT child) AS fatherCount RETURN c.name, fatherCount",
+      "repaired": "MATCH (killer:Character {name: 'Arya Stark'})-[:killedBy]->(c:Character) OPTIONAL MATCH (c)<-[:hasFather]-(child:Character) WITH c, count(DISTINCT child) AS fatherCount RETURN c.name, fatherCount",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection",
+        "orient-same-label-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "0f9a6d6e-e581-449a-9380-17a330274f35",
+      "query": "MATCH (mother:Character {name: 'Joanna Lannister'})<-[:hasMother]-(child:Character) OPTIONAL MATCH (child)-[:killedBy]->(victim:Character) WITH child, count(DISTINCT victim) AS killed_count RETURN child.name AS name, killed_count",
+      "repaired": "MATCH (mother:Character {name: 'Joanna Lannister'})<-[:hasMother]-(child:Character) OPTIONAL MATCH (child)<-[:killedBy]-(victim:Character) WITH child, count(DISTINCT victim) AS killed_count RETURN child.name AS name, killed_count",
+      "bucket": "relationship-role-same-label",
+      "rules": [
+        "orient-same-label-toward-projection"
+      ],
+      "features": [
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "1112cd83-cc47-4b29-a890-268b3ec54fe3",
+      "query": "MATCH (c:Character)-[:bornIn]->(:Location {name: 'Riverrun'}) OPTIONAL MATCH (c)-[:killedBy]->(v:Character) WITH c, count(DISTINCT v) AS killed_count RETURN c.name AS name, killed_count",
+      "repaired": "MATCH (c:Character)-[:bornIn]->(:Location {name: 'Riverrun'}) OPTIONAL MATCH (c)<-[:killedBy]-(v:Character) WITH c, count(DISTINCT v) AS killed_count RETURN c.name AS name, killed_count",
+      "bucket": "relationship-role-same-label",
+      "rules": [
+        "orient-same-label-toward-projection"
+      ],
+      "features": [
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "2ce37ae6-7021-485d-8469-84c4af112e77",
+      "query": "MATCH (c:Character)-[:killedBy]->(:Character) UNWIND c.country_of_citizenship AS country RETURN DISTINCT country",
+      "repaired": "MATCH (c:Character)<-[:killedBy]-(:Character) UNWIND c.country_of_citizenship AS country RETURN DISTINCT country",
+      "bucket": "relationship-role-same-label",
+      "rules": [
+        "orient-same-label-toward-projection"
+      ],
+      "features": [
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "2ed382b8-2a28-4c95-b467-dde2083a4e76",
+      "query": "MATCH (c:Character)-[:memberOf]->(o:Organization)-[:memberOf]->(a:Organization {name: 'The Assembly of Evil'}) RETURN count(DISTINCT o)",
+      "repaired": "MATCH (c:Character)-[:memberOf]->(o:Organization)-[:memberOf]->(a:Organization {name: 'The Assembly of Evil'}) RETURN count(DISTINCT o)",
+      "bucket": "relationship-endpoint-mismatch",
+      "rules": [],
+      "features": [
+        "relationship-endpoint-mismatch",
+        "preagg-distinct-missing"
+      ],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "326dcba2-8057-4f17-a749-268078571f43",
+      "query": "MATCH (killer:Character)-[:killedBy]-(victim:Character)-[:bornIn]->(loc:Location {name: 'Winterfell'}) RETURN killer.name, count(DISTINCT victim)",
+      "repaired": "MATCH (killer:Character)<-[:killedBy]-(victim:Character)-[:bornIn]->(loc:Location {name: 'Winterfell'}) RETURN killer.name, count(DISTINCT victim)",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "368bde79-3826-436e-ba45-45ba067deea8",
+      "query": "MATCH (father:Character)-[:hasFather]-(child:Character)-[:killedBy]-(euron:Character {name: \"Euron Greyjoy\"}) RETURN DISTINCT father.name",
+      "repaired": "MATCH (father:Character)<-[:hasFather]-(child:Character)<-[:killedBy]-(euron:Character {name: \"Euron Greyjoy\"}) RETURN DISTINCT father.name",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "3838a30e-eaba-4b6a-8db7-ec1a64f46948",
+      "query": "MATCH (f:Character)-[:hasFather]-(c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: \"Cthulhu Mythos\"}) RETURN f.name, count(DISTINCT c)",
+      "repaired": "MATCH (f:Character)<-[:hasFather]-(c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: \"Cthulhu Mythos\"}) RETURN f.name, count(DISTINCT c)",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "3d679949-de8d-4429-a6da-1ee8e3c1e701",
+      "query": "MATCH (u:FictionalUniverse {name: 'Cthulhu Mythos'})<-[:fromUniverse]-(c:Character) OPTIONAL MATCH (c)-[:hasFather]->(child:Character) WITH c, count(DISTINCT child) AS fatherCount RETURN c.name AS characterName, fatherCount",
+      "repaired": "MATCH (u:FictionalUniverse {name: 'Cthulhu Mythos'})<-[:fromUniverse]-(c:Character) OPTIONAL MATCH (c)<-[:hasFather]-(child:Character) WITH c, count(DISTINCT child) AS fatherCount RETURN c.name AS characterName, fatherCount",
+      "bucket": "relationship-role-same-label",
+      "rules": [
+        "orient-same-label-toward-projection"
+      ],
+      "features": [
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "41483491-9bb0-42ff-9465-f0531338044d",
+      "query": "MATCH (c:Character)-[:hasStudent]-(t:Character) RETURN DISTINCT c.name, c.birth_name",
+      "repaired": "MATCH (c:Character)<-[:hasStudent]-(t:Character) RETURN DISTINCT c.name, c.birth_name",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "6d1ebd7d-3963-44e4-9244-9e1b0b9d9281",
+      "query": "MATCH (killer:Character)-[:killedBy]-(lancel:Character {name: \"Lancel Lannister\"}), (mother:Character)-[:hasMother]-(killer) RETURN DISTINCT mother.name, mother.country_of_citizenship",
+      "repaired": "MATCH (killer:Character)<-[:killedBy]-(lancel:Character {name: \"Lancel Lannister\"}), (mother:Character)<-[:hasMother]-(killer) RETURN DISTINCT mother.name, mother.country_of_citizenship",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "7065849e-5efb-4817-9ed2-99b49cafed69",
+      "query": "MATCH (t:Character {name: 'Takao Hiyama'})-[:hasStudent]->(s:Character) OPTIONAL MATCH (s)-[:killedBy]->(v:Character) WITH s, count(DISTINCT v) AS killed_count RETURN s.name AS student_name, killed_count",
+      "repaired": "MATCH (t:Character {name: 'Takao Hiyama'})-[:hasStudent]->(s:Character) OPTIONAL MATCH (s)<-[:killedBy]-(v:Character) WITH s, count(DISTINCT v) AS killed_count RETURN s.name AS student_name, killed_count",
+      "bucket": "relationship-role-same-label",
+      "rules": [
+        "orient-same-label-toward-projection"
+      ],
+      "features": [
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "7e8a54df-6d96-47f4-b988-7e784bb18572",
+      "query": "MATCH (killer:Character)-[:killedBy]-(victim:Character)-[:fromUniverse]->(u:FictionalUniverse {name: \"Cosmere\"}) RETURN killer.name, count(DISTINCT victim)",
+      "repaired": "MATCH (killer:Character)<-[:killedBy]-(victim:Character)-[:fromUniverse]->(u:FictionalUniverse {name: \"Cosmere\"}) RETURN killer.name, count(DISTINCT victim)",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "861b8658-aa79-4c5c-b0bf-a61d2a9f7562",
+      "query": "MATCH (killer:Character)-[:killedBy]-(spouse:Character)-[:hasSpouse]-(petyr:Character {name: 'Petyr Baelish'}) RETURN DISTINCT killer.name",
+      "repaired": "MATCH (killer:Character)<-[:killedBy]-(spouse:Character)<-[:hasSpouse]-(petyr:Character {name: 'Petyr Baelish'}) RETURN DISTINCT killer.name",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "8bb41372-4a2d-465e-8a28-103a159b702f",
+      "query": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Defenders'}) OPTIONAL MATCH (c)-[:hasStudent]->(s:Character) WITH c, count(DISTINCT s) AS studentCount RETURN c.name AS characterName, studentCount",
+      "repaired": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Defenders'}) OPTIONAL MATCH (c)<-[:hasStudent]-(s:Character) WITH c, count(DISTINCT s) AS studentCount RETURN c.name AS characterName, studentCount",
+      "bucket": "relationship-role-same-label",
+      "rules": [
+        "orient-same-label-toward-projection"
+      ],
+      "features": [
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "8bbeb5b7-9295-4175-b78e-054e99ca7767",
+      "query": "MATCH (c:Character)-[:diedIn]->(l:Location {name: 'Twins'}) OPTIONAL MATCH (c)-[:killedBy]->(v:Character) WITH c, count(DISTINCT v) AS killed_count RETURN c.name, killed_count",
+      "repaired": "MATCH (c:Character)-[:diedIn]->(l:Location {name: 'Twins'}) OPTIONAL MATCH (c)<-[:killedBy]-(v:Character) WITH c, count(DISTINCT v) AS killed_count RETURN c.name, killed_count",
+      "bucket": "relationship-role-same-label",
+      "rules": [
+        "orient-same-label-toward-projection"
+      ],
+      "features": [
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "bb29b8f9-3ca2-441a-8072-65864b38e8cd",
+      "query": "MATCH (t:Character)<-[:hasStudent]-(c:Character), (t)-[:killedBy]-(k:Character {name: 'Yuno Gasai'}) RETURN c.name, count(DISTINCT t) AS teacher_count",
+      "repaired": "MATCH (t:Character)<-[:hasStudent]-(c:Character), (t)<-[:killedBy]-(k:Character {name: 'Yuno Gasai'}) RETURN c.name, count(DISTINCT t) AS teacher_count",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "c3b0d6f8-f7a4-4edc-a027-1716ee9bd647",
+      "query": "MATCH (father:Character)-[:hasFather]-(child:Character), (father)-[:killedBy]-(child) RETURN DISTINCT father.name",
+      "repaired": "MATCH (father:Character)<-[:hasFather]-(child:Character), (father)<-[:killedBy]-(child) RETURN DISTINCT father.name",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "c5fd47f1-ad30-42d6-94ed-5e603c53eb2a",
+      "query": "MATCH (killer:Character)-[:killedBy]-(victim:Character)-[:hasMother]->(mother:Character {name: \"Lady of House Sunderly\"}) RETURN killer.name, count(DISTINCT victim)",
+      "repaired": "MATCH (killer:Character)<-[:killedBy]-(victim:Character)-[:hasMother]->(mother:Character {name: \"Lady of House Sunderly\"}) RETURN killer.name, count(DISTINCT victim)",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "c65d78a8-1614-4863-be45-49fd653098a1",
+      "query": "MATCH (father:Character)-[:hasFather]-(child:Character), (father)-[:killedBy]-(child) RETURN DISTINCT father.name, father.occupation",
+      "repaired": "MATCH (father:Character)<-[:hasFather]-(child:Character), (father)<-[:killedBy]-(child) RETURN DISTINCT father.name, father.occupation",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "e0cb7c63-f9f1-4d3f-b58a-ab2e17832e93",
+      "query": "MATCH (c:Character)-[:killedBy]->(s:Character), (c)-[:hasSpouse]->(s) RETURN count(DISTINCT c.creator)",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(s:Character), (c)-[:hasSpouse]->(s) RETURN count(DISTINCT c.creator)",
+      "bucket": "relationship-role-same-label",
+      "rules": [],
+      "features": [
+        "preagg-distinct-missing",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "ea1ef42a-6e3f-48e7-a815-c5921fc7f53f",
+      "query": "MATCH (father:Character)-[:hasFather]-(child:Character)-[:killedBy]-(killer:Character {name: 'Ramsay Bolton'}) RETURN father.name, count(DISTINCT child)",
+      "repaired": "MATCH (father:Character)<-[:hasFather]-(child:Character)<-[:killedBy]-(killer:Character {name: 'Ramsay Bolton'}) RETURN father.name, count(DISTINCT child)",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "f20db99e-9f19-4fc6-878d-20c27d47341e",
+      "query": "MATCH (c:Character)-[:diedIn]->(:Location {name: 'Dorne'}) OPTIONAL MATCH (c)-[:hasMother]->(child:Character) WITH c, count(DISTINCT child) AS childCount RETURN c.name AS characterName, childCount",
+      "repaired": "MATCH (c:Character)-[:diedIn]->(:Location {name: 'Dorne'}) OPTIONAL MATCH (c)<-[:hasMother]-(child:Character) WITH c, count(DISTINCT child) AS childCount RETURN c.name AS characterName, childCount",
+      "bucket": "relationship-role-same-label",
+      "rules": [
+        "orient-same-label-toward-projection"
+      ],
+      "features": [
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

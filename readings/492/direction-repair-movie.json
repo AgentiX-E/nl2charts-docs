@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-direction-repair-graph",
+  "mechanism": "cypher-relationship-direction-repair",
+  "arm": "official-zero-shot-relationship-direction-repair",
+  "graph": "movie",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 3,
+  "changed": 3,
+  "fixed": 1,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "3768f097-4fb6-4238-a6d6-4b4dad7ec11a",
+      "query": "MATCH (p:Person)-[:writtenBy]-(m:Movie)-[:writtenBy]-(tony:Person {name: 'Tony Mendez'}) WHERE p <> tony RETURN DISTINCT p.name, p.date_of_death ORDER BY p.date_of_death DESC",
+      "repaired": "MATCH (p:Person)<-[:writtenBy]-(m:Movie)<-[:writtenBy]-(tony:Person {name: 'Tony Mendez'}) WHERE p <> tony RETURN DISTINCT p.name, p.date_of_death ORDER BY p.date_of_death DESC",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "extra-where-filter",
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "4c1bc1ba-6a9b-4bd2-aa41-4958f4850b4c",
+      "query": "MATCH (p:Person)-[r:hasCastMember]->(m:Movie {name: 'Django Unchained'}) WHERE p.place_of_birth = 'Flat Creek' RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[r:hasCastMember]-(m:Movie {name: 'Django Unchained'}) WHERE p.place_of_birth = 'Flat Creek' RETURN DISTINCT p.name",
+      "bucket": "relationship-reversed",
+      "rules": [
+        "flip-missing-store-direction"
+      ],
+      "features": [
+        "relationship-reversed",
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "dfe29560-5178-4ab0-b53e-014e32ce1f81",
+      "query": "MATCH (p:Person)-[:directedBy]-(m:Movie)-[:releasedIn]->(c:Country) WHERE p.date_of_death = date('2006-11-20') AND c.name = 'Canada' RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:directedBy]-(m:Movie)-[:releasedIn]->(c:Country) WHERE p.date_of_death = date('2006-11-20') AND c.name = 'Canada' RETURN DISTINCT p.name",
+      "bucket": "relationship-undirected",
+      "rules": [
+        "orient-undirected-toward-projection"
+      ],
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    }
+  ]
+}
