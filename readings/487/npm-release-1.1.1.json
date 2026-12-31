@@ -1,0 +1,45 @@
+{
+  "round": 487,
+  "date": "2026-12-31",
+  "release": {
+    "version": "1.1.1",
+    "tag": "v1.1.1",
+    "taggedCommit": "7b2f4e161b3c1670a8279208da187fb583831e14",
+    "localCommit": "0cc3ed3",
+    "message": "Release all eleven packages at shared version 1.1.1",
+    "workflow": ".github/workflows/release.yml",
+    "run": 52904598049,
+    "conclusion": "success",
+    "startedAt": "2026-12-31T04:54:10Z",
+    "updatedAt": "2026-12-31T05:07:08Z",
+    "jobs": {
+      "quality gates": { "conclusion": "success", "startedAt": "2026-12-31T04:54:18Z", "completedAt": "2026-12-31T05:03:43Z" },
+      "publish to npm (OIDC)": { "conclusion": "success", "startedAt": "2026-12-31T05:03:50Z", "completedAt": "2026-12-31T05:07:08Z" },
+      "verify tarballs (dry run)": { "conclusion": "skipped" }
+    }
+  },
+  "registry": {
+    "packages": [
+      "ai", "chart", "cli", "core", "devkit", "mcp", "node", "openui", "otel", "spec", "studio"
+    ],
+    "allAt111": true,
+    "allLatest111": true,
+    "publishedAtUtcRange": ["2026-12-31T05:05:54.873Z", "2026-12-31T05:06:48.047Z"],
+    "provenance": {
+      "checkedPackage": "@agentix-e/nl2charts-cli@1.1.1",
+      "url": "https://registry.npmjs.org/-/npm/v1/attestations/@agentix-e%2fnl2charts-cli@1.1.1",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "integrity": "sha512-dIJ22vYqGkb49BVOeFwZXT1ZoJ+8dzlP6dPqxJBgJ66yIMT6NaOnjju/ep/Lk54PBkIOipSHzyEljUQePiQPZA=="
+    }
+  },
+  "content": {
+    "fixes": [
+      "CLI entry point compares realpathSync on both sides so the node_modules/.bin symlink runs",
+      "--version inlined from packages/cli/package.json at build time (tsup define __PACKAGE_VERSION__)",
+      "@agentix-e/nl2charts-otel declares @opentelemetry/api as a required peer",
+      "test/package-runtime-imports.test.ts derives installability from each manifest",
+      "README and guide 81 show the two-package install"
+    ],
+    "localGates": "targeted tests 48/48, check-changelog 286 entries, check-doc-inventory, gate:npm-publish 11 ready, typecheck, build, CLI --version 1.1.1, budgets 11/11"
+  }
+}

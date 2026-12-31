@@ -1,0 +1,74 @@
+{
+  "round": 487,
+  "date": "2026-12-31",
+  "protocol": "CypherBench official zero-shot NL2Cypher",
+  "arm": "official-zero-shot-neo4j-deepseek-chat",
+  "model": "deepseek-chat",
+  "temperature": 0,
+  "samples": 1,
+  "exemplars": 0,
+  "retries": 0,
+  "repairs": 0,
+  "engine": "neo4j:5.26-community",
+  "commit": "938e2009",
+  "run": 52907874133,
+  "conclusion": "success",
+  "merged": {
+    "passed": 1612,
+    "total": 2348,
+    "accuracyPercent": 68.6542,
+    "graphAveragePercent": 69.7988,
+    "outcomes": { "passed": 1612, "wrong": 690, "engineError": 46, "empty": 0 },
+    "timeoutEngineErrors": 1,
+    "tokens": { "promptTokens": 1830322, "completionTokens": 111533, "cachedPromptTokens": 1436674 },
+    "costCny": 1.737,
+    "gate": { "allowed": true, "capCny": 10 },
+    "perGraph": {
+      "company": { "passed": 228, "total": 347, "accuracyPercent": 65.71, "wrong": 105, "engineError": 14, "costCny": 0.2707 },
+      "fictional_character": { "passed": 233, "total": 385, "accuracyPercent": 60.52, "wrong": 151, "engineError": 1, "costCny": 0.3143 },
+      "flight_accident": { "passed": 163, "total": 189, "accuracyPercent": 86.24, "wrong": 25, "engineError": 1, "costCny": 0.1374 },
+      "geography": { "passed": 244, "total": 366, "accuracyPercent": 66.67, "wrong": 115, "engineError": 7, "costCny": 0.2518 },
+      "movie": { "passed": 292, "total": 401, "accuracyPercent": 72.82, "wrong": 98, "engineError": 11, "costCny": 0.2948 },
+      "nba": { "passed": 182, "total": 270, "accuracyPercent": 67.41, "wrong": 82, "engineError": 6, "costCny": 0.1837 },
+      "politics": { "passed": 270, "total": 390, "accuracyPercent": 69.23, "wrong": 114, "engineError": 6, "costCny": 0.2843 }
+    }
+  },
+  "attempts": [
+    {
+      "run": 52906613901,
+      "commit": "1adc7e5e",
+      "conclusion": "failure",
+      "completedGraphs": 6,
+      "abortedGraph": "geography",
+      "cause": "120 s statement timeout was folded into NL2C_E_ENGINE_UNREACHABLE by the Neo4j client and aborted the graph",
+      "costCny": 1.5729,
+      "note": "fixed in commit c359fb6 (remote 938e200): NL2C_E_ENGINE_TIMEOUT is now a question-level engine error"
+    }
+  ],
+  "spend": {
+    "failedAttemptCny": 1.5729,
+    "cleanRunCny": 1.737,
+    "roundTotalCny": 3.3099,
+    "previousCumulativeCny": 3.866,
+    "cumulativeCny": 7.1759
+  },
+  "comparison": {
+    "paperZeroShot": {
+      "gpt-4o-mini": 31.43,
+      "gpt-4o": 60.18,
+      "claude-3.5-sonnet": 61.58
+    },
+    "otherReferences": {
+      "cheong-cypher-0.8b-question-avg": 87.95,
+      "cypherguard-88.5": 88.5,
+      "gpt-5.5-graph-avg": 89.32,
+      "opus-4.7-graph-avg": 88.58
+    },
+    "repoComposedArm": {
+      "accuracyPercent": 91.5247,
+      "samples": 3,
+      "note": "same corpus, different instrument: mask + exemplars + clause normaliser + arrow probe + two repair turns"
+    }
+  },
+  "evidence": "readings/487/official-protocol-merged.json (artifact of run 52907874133)"
+}
