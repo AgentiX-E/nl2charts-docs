@@ -1,0 +1,45 @@
+{
+  "round": 489,
+  "date": "2026-12-31",
+  "mainRepo": {
+    "branch": "master",
+    "remoteCommit": "40c2852",
+    "commit": "40c2852",
+    "ciRun": 52920916892,
+    "workflow": "ci.yml",
+    "conclusion": "success",
+    "jobs": {
+      "does this push touch anything a prompt reads": "success",
+      "quality gates": "success",
+      "what a prompt shows, without a model": "success",
+      "benchmark and ablation": "success",
+      "BIRD Mini-Dev external evaluation": "skipped",
+      "live NL to SQL evaluation": "skipped"
+    },
+    "armWorkflow": {
+      "file": "graph-literal-repair.yml",
+      "run": 52921001966,
+      "conclusion": "success",
+      "graphs": 7,
+      "artifact": "graph-literal-repair-merged",
+      "matchesLocal": "byte-identical JSON on merged and all seven shard reports"
+    },
+    "local": {
+      "typecheck": "pass",
+      "graphLiteralRepairTests": "59 passed",
+      "evalLedger": "305 files, eval/graph/literal-repair.ts 100/100/100/100",
+      "gates": "changelog, commands, doc-inventory, workflows, secrets, layering, exports, gate-parity, config-contract passed"
+    }
+  },
+  "docsRepo": {
+    "branch": "main",
+    "remoteCommit": "5301909",
+    "workflow": "POC reproduction",
+    "run": 52922457886,
+    "conclusion": "success"
+  },
+  "spend": {
+    "round489Cny": 0,
+    "cumulativePaidCny": 7.1759
+  }
+}
