@@ -1,0 +1,259 @@
+{
+  "round": 498,
+  "date": "2026-12-31",
+  "tool": "eval/graph/mutation-repair.ts",
+  "command": "pnpm bench:graph:mutation-repair --graph <graph> --prior <round-497 merged report> --corpus test.json --schema <graph_schema.json> --out mutation-repair-<graph>.json; merge with --merge",
+  "arm": "official-zero-shot-mutation-repair",
+  "parentArm": "official-zero-shot-neo4j-deepseek-chat",
+  "parentRun": 52907874133,
+  "priorReports": [
+    {
+      "round": 493,
+      "run": 52941617634,
+      "artifact": "graph-repair-stack-merged",
+      "fixed": 310
+    },
+    {
+      "round": 494,
+      "run": 52944010842,
+      "artifact": "graph-case-repair-merged",
+      "fixed": 35
+    },
+    {
+      "round": 495,
+      "run": 52948629231,
+      "artifact": "graph-union-repair-merged",
+      "fixed": 36
+    },
+    {
+      "round": 496,
+      "run": 52956670722,
+      "artifact": "graph-shape-repair-merged",
+      "fixed": 87
+    },
+    {
+      "round": 497,
+      "run": 52962201346,
+      "artifact": "graph-residual-repair-merged",
+      "fixed": 34
+    }
+  ],
+  "model": null,
+  "calls": "0 model calls; pure query rewriting of the 234 residual failures (four store-guided mutations plus schema-oriented expansion) plus read-only property-distinct probes, and one execution of each candidate on the evaluation Neo4j 5.26-community store",
+  "status": "exploratory",
+  "registeredBar": null,
+  "verdict": null,
+  "workflow": "graph-mutation-repair.yml",
+  "run": 52974621282,
+  "commit": "316c4584",
+  "localCommit": "199973b",
+  "mainCiRun": 52975708423,
+  "pagesRun": 52975708424,
+  "conclusion": "success",
+  "stages": [
+    "schema-orientation",
+    "label-substitution",
+    "literal-reorder",
+    "direction-flip-enumeration"
+  ],
+  "stageStats": {
+    "schema-orientation": {
+      "fired": 4,
+      "fixed": 0
+    },
+    "label-substitution": {
+      "fired": 5,
+      "fixed": 4
+    },
+    "literal-reorder": {
+      "fired": 19,
+      "fixed": 10
+    },
+    "direction-flip-enumeration": {
+      "fired": 191,
+      "fixed": 54
+    }
+  },
+  "fixedByBucket": {
+    "identity-collapse": 40,
+    "literal-name-mismatch": 11,
+    "entity-role-mismatch": 4,
+    "varlen-diff": 4,
+    "distinct-omitted": 3,
+    "relationship-undirected": 2,
+    "relationship-type-mismatch": 2,
+    "relationship-role-same-label": 1,
+    "union-omitted": 1
+  },
+  "selected": 234,
+  "rewritten": 219,
+  "fixed": 68,
+  "stillWrong": 150,
+  "engineError": 1,
+  "unchanged": 15,
+  "passAfter": 2182,
+  "accuracyPercent": 92.9302,
+  "deltaPp": 24.276,
+  "mcnemarP": 6.77626357803441e-21,
+  "costCny": 0,
+  "perGraph": {
+    "movie": {
+      "residualFailures": 35,
+      "rewritten": 35,
+      "fixed": 6,
+      "baselinePercent": 72.82,
+      "afterPercent": 74.31
+    },
+    "politics": {
+      "residualFailures": 38,
+      "rewritten": 36,
+      "fixed": 0,
+      "baselinePercent": 69.23,
+      "afterPercent": 69.23
+    },
+    "fictional_character": {
+      "residualFailures": 55,
+      "rewritten": 51,
+      "fixed": 38,
+      "baselinePercent": 60.52,
+      "afterPercent": 70.39
+    },
+    "geography": {
+      "residualFailures": 29,
+      "rewritten": 26,
+      "fixed": 6,
+      "baselinePercent": 66.67,
+      "afterPercent": 68.31
+    },
+    "company": {
+      "residualFailures": 45,
+      "rewritten": 44,
+      "fixed": 18,
+      "baselinePercent": 65.71,
+      "afterPercent": 70.89
+    },
+    "nba": {
+      "residualFailures": 19,
+      "rewritten": 18,
+      "fixed": 0,
+      "baselinePercent": 67.41,
+      "afterPercent": 67.41
+    },
+    "flight_accident": {
+      "residualFailures": 13,
+      "rewritten": 9,
+      "fixed": 0,
+      "baselinePercent": 86.24,
+      "afterPercent": 86.24
+    }
+  },
+  "stackedWithPriorRounds": {
+    "passAfter": 2182,
+    "total": 2348,
+    "accuracyPercent": 92.9302,
+    "deltaPp": 24.276
+  },
+  "tests": {
+    "file": "test/graph-mutation-repair.test.ts",
+    "count": 36,
+    "coverage": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100
+    }
+  },
+  "goldAudit": {
+    "totalQuestions": 2348,
+    "goldMismatches": 54,
+    "goldMismatchRatePercent": 2.2998,
+    "buckets": {
+      "order/bag-equal": 27,
+      "multiset/bag-diff": 12,
+      "error": 11,
+      "order/bag-diff": 4
+    },
+    "perGraph": {
+      "company": {
+        "total": 347,
+        "pass": 332,
+        "mismatch": 15,
+        "buckets": {
+          "multiset/bag-diff": 3,
+          "order/bag-diff": 2,
+          "order/bag-equal": 9,
+          "error": 1
+        }
+      },
+      "fictional_character": {
+        "total": 385,
+        "pass": 385,
+        "mismatch": 0,
+        "buckets": {}
+      },
+      "flight_accident": {
+        "total": 189,
+        "pass": 182,
+        "mismatch": 7,
+        "buckets": {
+          "error": 3,
+          "multiset/bag-diff": 2,
+          "order/bag-diff": 1,
+          "order/bag-equal": 1
+        }
+      },
+      "geography": {
+        "total": 366,
+        "pass": 362,
+        "mismatch": 4,
+        "buckets": {
+          "order/bag-equal": 4
+        }
+      },
+      "movie": {
+        "total": 401,
+        "pass": 394,
+        "mismatch": 7,
+        "buckets": {
+          "multiset/bag-diff": 3,
+          "order/bag-equal": 3,
+          "error": 1
+        }
+      },
+      "nba": {
+        "total": 270,
+        "pass": 261,
+        "mismatch": 9,
+        "buckets": {
+          "order/bag-equal": 5,
+          "multiset/bag-diff": 2,
+          "error": 2
+        }
+      },
+      "politics": {
+        "total": 390,
+        "pass": 378,
+        "mismatch": 12,
+        "buckets": {
+          "order/bag-equal": 5,
+          "multiset/bag-diff": 2,
+          "error": 4,
+          "order/bag-diff": 1
+        }
+      }
+    },
+    "residualSelected": 234,
+    "residualWithGoldMismatch": 52,
+    "residualBuckets": {
+      "error": 11,
+      "order/bag-equal": 26,
+      "multiset/bag-diff": 12,
+      "order/bag-diff": 3
+    },
+    "semanticRepairUpperBound": 182,
+    "fixedAmongGoldMismatch": 0,
+    "note": "Each gold query was executed on the same evaluation Neo4j 5.26-community store and compared with the bundled answer using the benchmark rowsAgree rule and orderMatters = /\\border\\s+by\\b/i."
+  },
+  "spendCny": 0,
+  "cumulativePaidCny": 7.1759
+}

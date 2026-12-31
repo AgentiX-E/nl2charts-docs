@@ -1,0 +1,91 @@
+{
+  "totalQuestions": 2348,
+  "goldMismatches": 54,
+  "goldMismatchRatePercent": 2.2998,
+  "buckets": {
+    "order/bag-equal": 27,
+    "multiset/bag-diff": 12,
+    "error": 11,
+    "order/bag-diff": 4
+  },
+  "perGraph": {
+    "company": {
+      "total": 347,
+      "pass": 332,
+      "mismatch": 15,
+      "buckets": {
+        "multiset/bag-diff": 3,
+        "order/bag-diff": 2,
+        "order/bag-equal": 9,
+        "error": 1
+      }
+    },
+    "fictional_character": {
+      "total": 385,
+      "pass": 385,
+      "mismatch": 0,
+      "buckets": {}
+    },
+    "flight_accident": {
+      "total": 189,
+      "pass": 182,
+      "mismatch": 7,
+      "buckets": {
+        "error": 3,
+        "multiset/bag-diff": 2,
+        "order/bag-diff": 1,
+        "order/bag-equal": 1
+      }
+    },
+    "geography": {
+      "total": 366,
+      "pass": 362,
+      "mismatch": 4,
+      "buckets": {
+        "order/bag-equal": 4
+      }
+    },
+    "movie": {
+      "total": 401,
+      "pass": 394,
+      "mismatch": 7,
+      "buckets": {
+        "multiset/bag-diff": 3,
+        "order/bag-equal": 3,
+        "error": 1
+      }
+    },
+    "nba": {
+      "total": 270,
+      "pass": 261,
+      "mismatch": 9,
+      "buckets": {
+        "order/bag-equal": 5,
+        "multiset/bag-diff": 2,
+        "error": 2
+      }
+    },
+    "politics": {
+      "total": 390,
+      "pass": 378,
+      "mismatch": 12,
+      "buckets": {
+        "order/bag-equal": 5,
+        "multiset/bag-diff": 2,
+        "error": 4,
+        "order/bag-diff": 1
+      }
+    }
+  },
+  "residualSelected": 234,
+  "residualWithGoldMismatch": 52,
+  "residualBuckets": {
+    "error": 11,
+    "order/bag-equal": 26,
+    "multiset/bag-diff": 12,
+    "order/bag-diff": 3
+  },
+  "semanticRepairUpperBound": 182,
+  "fixedAmongGoldMismatch": 0,
+  "note": "Each gold query was executed on the same evaluation Neo4j 5.26-community store and compared with the bundled answer using the benchmark rowsAgree rule and orderMatters = /\\border\\s+by\\b/i."
+}
