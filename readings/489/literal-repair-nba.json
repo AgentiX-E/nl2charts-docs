@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-literal-repair-graph",
+  "mechanism": "cypher-literal-grounded-repair",
+  "arm": "official-zero-shot-literal-grounded-repair",
+  "graph": "nba",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 34,
+  "changed": 31,
+  "fixed": 21,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "047e97cb-44fb-4148-b36e-c539e0340d16",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: \"Small Forward\"}), (p)-[:receivesAward]->(a:Award) RETURN DISTINCT a.name",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: 'small forward'}), (p)-[:receivesAward]->(a:Award) RETURN DISTINCT a.name",
+      "edits": [
+        {
+          "literal": "Small Forward",
+          "property": "name",
+          "label": "Position",
+          "replacement": "small forward"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "0e2bba75-f73f-4cee-956a-687dd1142f2d",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'Power Forward'}), (p)-[:playsFor]->(t:Team) RETURN t.name, COUNT(DISTINCT p)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'power forward'}), (p)-[:playsFor]->(t:Team) RETURN t.name, COUNT(DISTINCT p)",
+      "edits": [
+        {
+          "literal": "Power Forward",
+          "property": "name",
+          "label": "Position",
+          "replacement": "power forward"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "25f770ce-ef0f-4c72-91cd-353fbaf1007d",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: \"Small Forward\"}), (p)-[:draftedBy]->(t:Team) UNWIND t.owners AS owner RETURN DISTINCT owner",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'small forward'}), (p)-[:draftedBy]->(t:Team) UNWIND t.owners AS owner RETURN DISTINCT owner",
+      "edits": [
+        {
+          "literal": "Small Forward",
+          "property": "name",
+          "label": "Position",
+          "replacement": "small forward"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "26414c4a-54c7-4266-8f15-f7854fd714cb",
+      "query": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: \"NBA All-Star Game Kobe Bryant Most Valuable Player Award\"}) RETURN DISTINCT p.name UNION MATCH (p:Player)-[:playsPosition]->(pos:Position {name: \"Power forward\"}) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: \"NBA All-Star Game Kobe Bryant Most Valuable Player Award\"}) RETURN DISTINCT p.name UNION MATCH (p:Player)-[:playsPosition]->(pos:Position {name: 'power forward'}) RETURN DISTINCT p.name",
+      "edits": [
+        {
+          "literal": "Power forward",
+          "property": "name",
+          "label": "Position",
+          "replacement": "power forward"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "2e548453-7ec9-452d-aaf6-66847b9d242f",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'Shooting Guard'}) RETURN DISTINCT p.name UNION MATCH (p:Player)-[:playsFor]->(:Team {name: 'Dallas Mavericks'}) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'shooting guard'}) RETURN DISTINCT p.name UNION MATCH (p:Player)-[:playsFor]->(:Team {name: 'Dallas Mavericks'}) RETURN DISTINCT p.name",
+      "edits": [
+        {
+          "literal": "Shooting Guard",
+          "property": "name",
+          "label": "Position",
+          "replacement": "shooting guard"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "2eae7020-d970-42fb-9f2a-8308e63eec8f",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'Point Guard'}) OPTIONAL MATCH (p)-[:receivesAward]->(a:Award) RETURN p.name, count(DISTINCT a)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'point guard'}) OPTIONAL MATCH (p)-[:receivesAward]->(a:Award) RETURN p.name, count(DISTINCT a)",
+      "edits": [
+        {
+          "literal": "Point Guard",
+          "property": "name",
+          "label": "Position",
+          "replacement": "point guard"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "38066bd3-418d-4368-9d54-46461091f57a",
+      "query": "MATCH (p:Player)-[:playsFor]->(:Team {name: 'Utah Jazz'}) RETURN count(DISTINCT p.name) UNION MATCH (p:Player)-[:playsPosition]->(:Position {name: 'Small Forward'}) RETURN count(DISTINCT p.name)",
+      "repaired": "MATCH (p:Player)-[:playsFor]->(:Team {name: 'Utah Jazz'}) RETURN count(DISTINCT p.name) UNION MATCH (p:Player)-[:playsPosition]->(:Position {name: 'small forward'}) RETURN count(DISTINCT p.name)",
+      "edits": [
+        {
+          "literal": "Small Forward",
+          "property": "name",
+          "label": "Position",
+          "replacement": "small forward"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "3d3b116c-6da1-4cce-9080-e08f1c4ba87a",
+      "query": "MATCH (k:Player {name: 'Khalid El-Amin'})-[:playsFor]->(t:Team)<-[:draftedBy]-(p:Player) WHERE p.date_of_death IS NOT NULL AND p.date_of_death < date('2019-01-01') RETURN DISTINCT p.name",
+      "repaired": "MATCH (k:Player {name: 'Khalid El-Amin'})-[:playsFor]->(t:Team)<-[:draftedBy]-(p:Player) WHERE p.date_of_death IS NOT NULL AND p.date_of_death < date('2019-01-01') RETURN DISTINCT p.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "3f28fa8b-8b37-46ad-ab48-d4e573500312",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE pos.name IN ['Shooting guard', 'Swingman'] RETURN count(DISTINCT p)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE pos.name IN ['shooting guard', 'swingman'] RETURN count(DISTINCT p)",
+      "edits": [
+        {
+          "literal": "Shooting guard",
+          "property": "name",
+          "label": "Position",
+          "replacement": "shooting guard"
+        },
+        {
+          "literal": "Swingman",
+          "property": "name",
+          "label": "Position",
+          "replacement": "swingman"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "470cd22d-40b3-4459-9649-1ca3d6c47c13",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: \"Power Forward\"}) WHERE p.date_of_death IS NOT NULL RETURN min(p.date_of_death) AS earliest_year_of_death",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: 'power forward'}) WHERE p.date_of_death IS NOT NULL RETURN min(p.date_of_death) AS earliest_year_of_death",
+      "edits": [
+        {
+          "literal": "Power Forward",
+          "property": "name",
+          "label": "Position",
+          "replacement": "power forward"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "4cbfd81b-f7d7-42df-b67a-9b3fc942c36f",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE EXISTS { MATCH (p)-[:playsPosition]->(:Position {name: \"Power Forward\"}) } RETURN count(DISTINCT pos.name)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE EXISTS { MATCH (p)-[:playsPosition]->(:Position {name: 'power forward'}) } RETURN count(DISTINCT pos.name)",
+      "edits": [
+        {
+          "literal": "Power Forward",
+          "property": "name",
+          "label": "Position",
+          "replacement": "power forward"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "50c09ddc-f73d-4f75-b73b-7c9afa53ff5e",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position), (p)-[:playsPosition]->(:Position {name: 'Center'}) RETURN pos.name, COUNT(DISTINCT p)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(pos:Position), (p)-[:playsPosition]->(:Position {name: 'center'}) RETURN pos.name, COUNT(DISTINCT p)",
+      "edits": [
+        {
+          "literal": "Center",
+          "property": "name",
+          "label": "Position",
+          "replacement": "center"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "5257c6c3-779f-4b96-90d8-aaf6083d9e27",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: \"Point forward\"}), (p)-[:playsFor]->(t:Team) RETURN DISTINCT t.name, t.inception_year",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'point forward'}), (p)-[:playsFor]->(t:Team) RETURN DISTINCT t.name, t.inception_year",
+      "edits": [
+        {
+          "literal": "Point forward",
+          "property": "name",
+          "label": "Position",
+          "replacement": "point forward"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "56e62758-4355-47e3-ab35-27f316d2a681",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: \"Forward-center\"}) RETURN p.name, p.height_cm",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: 'forward-center'}) RETURN p.name, p.height_cm",
+      "edits": [
+        {
+          "literal": "Forward-center",
+          "property": "name",
+          "label": "Position",
+          "replacement": "forward-center"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "59cf99b7-51f8-4c7c-a7e7-9a58e5ce69a2",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: \"Shooting Guard\"})-[r:playsFor]->(t:Team) RETURN p.name, count(DISTINCT t)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'shooting guard'})-[r:playsFor]->(t:Team) RETURN p.name, count(DISTINCT t)",
+      "edits": [
+        {
+          "literal": "Shooting Guard",
+          "property": "name",
+          "label": "Position",
+          "replacement": "shooting guard"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "63f60dba-c276-412c-9f8a-45d9aa6d3b28",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: \"Swingman\"}) OPTIONAL MATCH (p)-[:receivesAward]->(a:Award) RETURN p.name, count(DISTINCT a)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: 'swingman'}) OPTIONAL MATCH (p)-[:receivesAward]->(a:Award) RETURN p.name, count(DISTINCT a)",
+      "edits": [
+        {
+          "literal": "Swingman",
+          "property": "name",
+          "label": "Position",
+          "replacement": "swingman"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "6544cdcb-6324-4881-8e6b-0c1c07736b99",
+      "query": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: 'Memphis Grizzlies'}), (p)-[:playsPosition]->(pos:Position {name: 'Center'}) UNWIND p.nicknames AS nickname RETURN DISTINCT nickname",
+      "repaired": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: 'Memphis Grizzlies'}), (p)-[:playsPosition]->(pos:Position {name: 'center'}) UNWIND p.nicknames AS nickname RETURN DISTINCT nickname",
+      "edits": [
+        {
+          "literal": "Center",
+          "property": "name",
+          "label": "Position",
+          "replacement": "center"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "65eb9ed3-3ad2-4438-99fe-76f8fbbdc1d4",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'Shooting Guard'}) RETURN DISTINCT p.name UNION MATCH (p:Player)-[:draftedBy]->(:Team {name: 'Houston Rockets'}) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'shooting guard'}) RETURN DISTINCT p.name UNION MATCH (p:Player)-[:draftedBy]->(:Team {name: 'Houston Rockets'}) RETURN DISTINCT p.name",
+      "edits": [
+        {
+          "literal": "Shooting Guard",
+          "property": "name",
+          "label": "Position",
+          "replacement": "shooting guard"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "75295cc6-0576-4131-9226-11efc882228d",
+      "query": "MATCH (a:Player {name: 'Jordan Farmar'}), (b:Player {name: 'Michael Cooper'}) RETURN a.name, a.height_cm, b.name, b.height_cm, CASE WHEN a.height_cm > b.height_cm THEN a.name WHEN b.height_cm > a.height_cm THEN b.name ELSE 'equal' END AS taller",
+      "repaired": "MATCH (a:Player {name: 'Jordan Farmar'}), (b:Player {name: 'Michael Cooper'}) RETURN a.name, a.height_cm, b.name, b.height_cm, CASE WHEN a.height_cm > b.height_cm THEN a.name WHEN b.height_cm > a.height_cm THEN b.name ELSE 'equal' END AS taller",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "75362c1e-12f9-4b88-8550-56f9e878c525",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: \"Swingman\"}), (p)-[:draftedBy]->(t:Team) RETURN t.name, count(DISTINCT p)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: 'swingman'}), (p)-[:draftedBy]->(t:Team) RETURN t.name, count(DISTINCT p)",
+      "edits": [
+        {
+          "literal": "Swingman",
+          "property": "name",
+          "label": "Position",
+          "replacement": "swingman"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "77741715-db78-4186-a03b-146bfce2ba79",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: \"Point Guard\"}), (p)-[:playsFor]->(:Team {name: \"Toronto Raptors\"}) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'point guard'}), (p)-[:playsFor]->(:Team {name: \"Toronto Raptors\"}) RETURN DISTINCT p.name",
+      "edits": [
+        {
+          "literal": "Point Guard",
+          "property": "name",
+          "label": "Position",
+          "replacement": "point guard"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "7950c517-8360-4905-879b-3b987f68a48a",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE pos.name = 'Swingman' MATCH (p)-[:playsPosition]->(allPos:Position) RETURN p.name, count(DISTINCT allPos)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE pos.name = 'swingman' MATCH (p)-[:playsPosition]->(allPos:Position) RETURN p.name, count(DISTINCT allPos)",
+      "edits": [
+        {
+          "literal": "Swingman",
+          "property": "name",
+          "label": "Position",
+          "replacement": "swingman"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "7ee9045b-2a28-48dd-82dd-9256673e3135",
+      "query": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: \"All-NBA Team\"}), (p)-[:playsPosition]->(pos:Position {name: \"Center\"}) WHERE p.date_of_death IS NOT NULL RETURN min(p.date_of_death) AS earliest_date_of_death",
+      "repaired": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: \"All-NBA Team\"}), (p)-[:playsPosition]->(pos:Position {name: 'center'}) WHERE p.date_of_death IS NOT NULL RETURN min(p.date_of_death) AS earliest_date_of_death",
+      "edits": [
+        {
+          "literal": "Center",
+          "property": "name",
+          "label": "Position",
+          "replacement": "center"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "88ab24c3-8798-49a0-90e6-7143a5cb7370",
+      "query": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: 'Boston Celtics'}) RETURN DISTINCT p.name UNION MATCH (p:Player)-[:playsPosition]->(pos:Position {name: 'Center'}) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:draftedBy]->(t:Team {name: 'Boston Celtics'}) RETURN DISTINCT p.name UNION MATCH (p:Player)-[:playsPosition]->(pos:Position {name: 'center'}) RETURN DISTINCT p.name",
+      "edits": [
+        {
+          "literal": "Center",
+          "property": "name",
+          "label": "Position",
+          "replacement": "center"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "a45276ae-ac0b-43f9-a182-912eff75f6b1",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'Center'}), (p)-[:playsFor]->(t:Team) RETURN t.name, count(DISTINCT p)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'center'}), (p)-[:playsFor]->(t:Team) RETURN t.name, count(DISTINCT p)",
+      "edits": [
+        {
+          "literal": "Center",
+          "property": "name",
+          "label": "Position",
+          "replacement": "center"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "a657a788-c2d4-4eb0-aeac-066c20685ad8",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: \"Power forward\"}), (p)-[:receivesAward]->(:Award {name: \"Princess of Asturias Award for Sports\"}) WHERE \"Lausanne Collegiate School\" IN p.schools_attended RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'power forward'}), (p)-[:receivesAward]->(:Award {name: \"Princess of Asturias Award for Sports\"}) WHERE \"Lausanne Collegiate School\" IN p.schools_attended RETURN DISTINCT p.name",
+      "edits": [
+        {
+          "literal": "Power forward",
+          "property": "name",
+          "label": "Position",
+          "replacement": "power forward"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "a7bfa0a6-69dc-4639-bccf-6ff8dafc2b6b",
+      "query": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: \"Big Ten Conference Men's Basketball Coach of the Year\"}), (p)-[:playsFor]->(t:Team) RETURN DISTINCT t.owners",
+      "repaired": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: \"Big Ten Conference Men's Basketball Coach of the Year\"}), (p)-[:playsFor]->(t:Team) RETURN DISTINCT t.owners",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "ac5fae91-630e-4df7-aaf1-070cede1c006",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: \"Point Guard\"}), (p)-[:playsPosition]->(:Position {name: \"Center\"}) RETURN DISTINCT p.name, p.schools_attended",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'point guard'}), (p)-[:playsPosition]->(:Position {name: 'center'}) RETURN DISTINCT p.name, p.schools_attended",
+      "edits": [
+        {
+          "literal": "Point Guard",
+          "property": "name",
+          "label": "Position",
+          "replacement": "point guard"
+        },
+        {
+          "literal": "Center",
+          "property": "name",
+          "label": "Position",
+          "replacement": "center"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "adc5d3af-fd77-4a53-af32-452d9c51f015",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: \"Point Guard\"})-[r:playsFor]->(t:Team) RETURN p.name, count(DISTINCT t)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'point guard'})-[r:playsFor]->(t:Team) RETURN p.name, count(DISTINCT t)",
+      "edits": [
+        {
+          "literal": "Point Guard",
+          "property": "name",
+          "label": "Position",
+          "replacement": "point guard"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "bca2820b-7edb-4322-ba52-8bc894d4839e",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position), (p)-[:playsPosition]->(:Position {name: \"Power Forward\"}) WHERE pos.name <> \"Power Forward\" RETURN pos.name, COUNT(DISTINCT p)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(pos:Position), (p)-[:playsPosition]->(:Position {name: 'power forward'}) WHERE pos.name <> 'power forward' RETURN pos.name, COUNT(DISTINCT p)",
+      "edits": [
+        {
+          "literal": "Power Forward",
+          "property": "name",
+          "label": "Position",
+          "replacement": "power forward"
+        },
+        {
+          "literal": "Power Forward",
+          "property": "name",
+          "label": "Position",
+          "replacement": "power forward"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d6badaed-4add-4b95-a078-68bf10f3541f",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: \"Swingman\"}), (p)-[:receivesAward]->(a:Award) RETURN a.name, COUNT(DISTINCT p)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'swingman'}), (p)-[:receivesAward]->(a:Award) RETURN a.name, COUNT(DISTINCT p)",
+      "edits": [
+        {
+          "literal": "Swingman",
+          "property": "name",
+          "label": "Position",
+          "replacement": "swingman"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "e19cf399-3883-4d92-aded-88d82fb3ccfb",
+      "query": "MATCH (p:Player) WHERE EXISTS { (p)-[:playsPosition]->(:Position {name: 'Shooting Guard'}) } OR EXISTS { (p)-[:receivesAward]->(:Award {name: 'Merited Master of Sports of the USSR'}) } RETURN count(DISTINCT p)",
+      "repaired": "MATCH (p:Player) WHERE EXISTS { (p)-[:playsPosition]->(:Position {name: 'shooting guard'}) } OR EXISTS { (p)-[:receivesAward]->(:Award {name: 'Merited Master of Sports of the USSR'}) } RETURN count(DISTINCT p)",
+      "edits": [
+        {
+          "literal": "Shooting Guard",
+          "property": "name",
+          "label": "Position",
+          "replacement": "shooting guard"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "e3518c25-3bb1-41d3-b3f2-e1677096ee67",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: 'Center'}), (p)-[:receivesAward]->(a:Award) RETURN a.name, COUNT(DISTINCT p)",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: 'center'}), (p)-[:receivesAward]->(a:Award) RETURN a.name, COUNT(DISTINCT p)",
+      "edits": [
+        {
+          "literal": "Center",
+          "property": "name",
+          "label": "Position",
+          "replacement": "center"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "fe1bf035-136a-430d-b98c-3c5d5dfdb37d",
+      "query": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'Small Forward'}) MATCH (p)-[:playsPosition]->(pos:Position) WITH p, count(DISTINCT pos) AS positionCount RETURN p.name AS playerName, positionCount",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(:Position {name: 'small forward'}) MATCH (p)-[:playsPosition]->(pos:Position) WITH p, count(DISTINCT pos) AS positionCount RETURN p.name AS playerName, positionCount",
+      "edits": [
+        {
+          "literal": "Small Forward",
+          "property": "name",
+          "label": "Position",
+          "replacement": "small forward"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

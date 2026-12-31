@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-literal-repair-graph",
+  "mechanism": "cypher-literal-grounded-repair",
+  "arm": "official-zero-shot-literal-grounded-repair",
+  "graph": "fictional_character",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 22,
+  "changed": 19,
+  "fixed": 12,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "0035a8ec-c55b-47a5-9429-ca74b117f86f",
+      "query": "MATCH (c:Character)-[:hasMother]->(:Character {name: \"Downy O'Drake\"}) WITH DISTINCT c.name AS name OPTIONAL MATCH (c)-[:hasFather]->(f:Character) RETURN name, count(DISTINCT f) AS father_count",
+      "repaired": "MATCH (c:Character)-[:hasMother]->(:Character {name: \"Downy O'Drake\"}) WITH DISTINCT c.name AS name OPTIONAL MATCH (c)-[:hasFather]->(f:Character) RETURN name, count(DISTINCT f) AS father_count",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "0cc2d1f0-be7b-4a38-a06e-102d0debdd99",
+      "query": "MATCH (c:Character)-[:hasSpouse]->(s:Character)-[:fromUniverse]->(u:FictionalUniverse {name: \"Åsa-Nisse\"}) RETURN count(DISTINCT c)",
+      "repaired": "MATCH (c:Character)-[:hasSpouse]->(s:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Åsa-Nisse universe'}) RETURN count(DISTINCT c)",
+      "edits": [
+        {
+          "literal": "Åsa-Nisse",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Åsa-Nisse universe"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "160b8a6f-dc6b-43d3-aeb7-7ebf09bea69b",
+      "query": "MATCH (killer:Character)-[:killedBy]-(victim:Character)-[:fromUniverse]->(u:FictionalUniverse {name: \"The Romance of the Three Kingdoms\"}) RETURN killer.name, count(DISTINCT victim)",
+      "repaired": "MATCH (killer:Character)-[:killedBy]-(victim:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'The Romance of the Three Kingdoms universe'}) RETURN killer.name, count(DISTINCT victim)",
+      "edits": [
+        {
+          "literal": "The Romance of the Three Kingdoms",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "The Romance of the Three Kingdoms universe"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "18c3970d-bd8a-4ad1-81ef-f776f57939ca",
+      "query": "MATCH (f:Character)-[:hasFather]->(c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Bråkmakargatan'}) RETURN f.name, count(DISTINCT c) AS child_count",
+      "repaired": "MATCH (f:Character)-[:hasFather]->(c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Bråkmakargatan universe'}) RETURN f.name, count(DISTINCT c) AS child_count",
+      "edits": [
+        {
+          "literal": "Bråkmakargatan",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Bråkmakargatan universe"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "347b00be-3a36-43cf-a853-a16a0016f9a3",
+      "query": "MATCH (teacher:Character)-[:hasStudent]->(student:Character {name: 'Muzha'}), (teacher)-[:fromUniverse]->(u:FictionalUniverse {name: 'Journey to the West'}) RETURN DISTINCT teacher.name, teacher.creator",
+      "repaired": "MATCH (teacher:Character)-[:hasStudent]->(student:Character {name: 'Muzha'}), (teacher)-[:fromUniverse]->(u:FictionalUniverse {name: 'Journey to the West universe'}) RETURN DISTINCT teacher.name, teacher.creator",
+      "edits": [
+        {
+          "literal": "Journey to the West",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Journey to the West universe"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "4760d85a-ff57-4be7-92d2-99ad65f4f53c",
+      "query": "MATCH (t:Character)-[:hasStudent]->(s:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Journey to the West'}) RETURN t.name, count(DISTINCT s)",
+      "repaired": "MATCH (t:Character)-[:hasStudent]->(s:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Journey to the West universe'}) RETURN t.name, count(DISTINCT s)",
+      "edits": [
+        {
+          "literal": "Journey to the West",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Journey to the West universe"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "599f3166-6c9e-4e23-8bdc-3077405fd757",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: \"Journey to the West\"}) OPTIONAL MATCH (t:Character)-[:hasStudent]->(c) RETURN c.name, count(DISTINCT t)",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Journey to the West universe'}) OPTIONAL MATCH (t:Character)-[:hasStudent]->(c) RETURN c.name, count(DISTINCT t)",
+      "edits": [
+        {
+          "literal": "Journey to the West",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Journey to the West universe"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "5beda893-cd5d-477b-aca0-188fe6e63556",
+      "query": "MATCH (c:Character)-[:hasMother]->(m:Character {name: 'Lady Wu'}), (c)-[:fromUniverse]->(u:FictionalUniverse {name: 'The Romance of the Three Kingdoms'}) RETURN DISTINCT c.name, c.birth_name",
+      "repaired": "MATCH (c:Character)-[:hasMother]->(m:Character {name: 'Lady Wu'}), (c)-[:fromUniverse]->(u:FictionalUniverse {name: 'The Romance of the Three Kingdoms universe'}) RETURN DISTINCT c.name, c.birth_name",
+      "edits": [
+        {
+          "literal": "The Romance of the Three Kingdoms",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "The Romance of the Three Kingdoms universe"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "5f5c2113-753a-42a3-b474-d45ef2014732",
+      "query": "MATCH (s:Character)-[:hasStudent]->(t:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Future Diary'}) RETURN s.name, count(DISTINCT t)",
+      "repaired": "MATCH (s:Character)-[:hasStudent]->(t:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Future Diary universe'}) RETURN s.name, count(DISTINCT t)",
+      "edits": [
+        {
+          "literal": "Future Diary",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Future Diary universe"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "62bf830e-6807-44af-b20b-d981c27accfb",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'The Simpsons'}), (c)-[:diedIn]->(l:Location) RETURN DISTINCT l.name",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'The Simpsons universe'}), (c)-[:diedIn]->(l:Location) RETURN DISTINCT l.name",
+      "edits": [
+        {
+          "literal": "The Simpsons",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "The Simpsons universe"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "743ec4f1-da62-4231-8d87-179984362622",
+      "query": "MATCH (t:Character)-[:hasStudent]->(s:Character), (t)-[:fromUniverse]->(u:FictionalUniverse {name: \"Journey to the West\"}) RETURN s.name, count(DISTINCT s)",
+      "repaired": "MATCH (t:Character)-[:hasStudent]->(s:Character), (t)-[:fromUniverse]->(u:FictionalUniverse {name: 'Journey to the West universe'}) RETURN s.name, count(DISTINCT s)",
+      "edits": [
+        {
+          "literal": "Journey to the West",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Journey to the West universe"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "7c84e66f-3534-4c94-b20c-fd2b13743938",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Bambi'}) OPTIONAL MATCH (c)-[:hasMother]->(child:Character) RETURN c.name, count(child)",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Bambi universe'}) OPTIONAL MATCH (c)-[:hasMother]->(child:Character) RETURN c.name, count(child)",
+      "edits": [
+        {
+          "literal": "Bambi",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Bambi universe"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "84d12938-1c6c-4268-a5d3-d10ddda231f4",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: \"Journey to the West\"}), (c)-[:hasStudent]->(:Character {name: \"Muzha\"}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Journey to the West universe'}), (c)-[:hasStudent]->(:Character {name: \"Muzha\"}) RETURN DISTINCT c.name",
+      "edits": [
+        {
+          "literal": "Journey to the West",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Journey to the West universe"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "8672e6ed-73e8-4ff6-bd7c-262f194a623d",
+      "query": "MATCH (c:Character)-[:hasFather]->(f:Character), (c)-[:hasMother]->(m:Character), (f)-[:hasFather]->(gf:Character), (m)-[:hasMother]->(gm:Character), (t:Character)-[:hasFather]->(p1:Character), (t)-[:hasMother]->(p2:Character), (p1)-[:hasFather]->(gf), (p2)-[:hasMother]->(gm) WHERE t.name = 'Troublemaker Street children' RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:hasFather]->(f:Character), (c)-[:hasMother]->(m:Character), (f)-[:hasFather]->(gf:Character), (m)-[:hasMother]->(gm:Character), (t:Character)-[:hasFather]->(p1:Character), (t)-[:hasMother]->(p2:Character), (p1)-[:hasFather]->(gf), (p2)-[:hasMother]->(gm) WHERE t.name = 'Troublemaker Street children' RETURN DISTINCT c.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "ac96c3e3-fabb-4aae-ae2e-f69263bf226d",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Journey to the West'}) OPTIONAL MATCH (c)-[:hasStudent]->(s:Character) RETURN c.name, count(DISTINCT s)",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Journey to the West universe'}) OPTIONAL MATCH (c)-[:hasStudent]->(s:Character) RETURN c.name, count(DISTINCT s)",
+      "edits": [
+        {
+          "literal": "Journey to the West",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Journey to the West universe"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "c41220e8-71cb-4361-8671-e2974494364f",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Future Diary'}), (c)-[:hasStudent]->(:Character {name: 'Takao Hiyama'}) WHERE 'serial killer' IN c.occupation RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Future Diary universe'}), (c)-[:hasStudent]->(:Character {name: 'Takao Hiyama'}) WHERE 'serial killer' IN c.occupation RETURN DISTINCT c.name",
+      "edits": [
+        {
+          "literal": "Future Diary",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Future Diary universe"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "cac64b27-c60f-40fa-a445-6ee4c0439748",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Future Diary'}) OPTIONAL MATCH (c)<-[:killedBy]-(victim:Character) RETURN c.name AS character, count(DISTINCT victim) AS killed_count",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Future Diary universe'}) OPTIONAL MATCH (c)<-[:killedBy]-(victim:Character) RETURN c.name AS character, count(DISTINCT victim) AS killed_count",
+      "edits": [
+        {
+          "literal": "Future Diary",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Future Diary universe"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d43468fd-1d27-40f3-88bc-8d007df90ea6",
+      "query": "MATCH (u:FictionalUniverse {name: 'Bluey'})<-[:fromUniverse]-(c:Character) OPTIONAL MATCH (c)-[:hasFather]->(child:Character) WITH c, count(DISTINCT child) AS childCount RETURN c.name AS name, childCount ORDER BY name",
+      "repaired": "MATCH (u:FictionalUniverse {name: 'Bluey universe'})<-[:fromUniverse]-(c:Character) OPTIONAL MATCH (c)-[:hasFather]->(child:Character) WITH c, count(DISTINCT child) AS childCount RETURN c.name AS name, childCount ORDER BY name",
+      "edits": [
+        {
+          "literal": "Bluey",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Bluey universe"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "d9b33125-8ab6-4e0c-8609-e37d41d367e7",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Forest'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Forest universe'}) RETURN DISTINCT c.name",
+      "edits": [
+        {
+          "literal": "Forest",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Forest universe"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "dd029021-ea21-405b-a328-db866dd3ac9f",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'The Romance of the Three Kingdoms'}), (c)-[:diedIn]->(l:Location {name: 'Jixian'}) RETURN DISTINCT c.name, c.birth_name",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'The Romance of the Three Kingdoms universe'}), (c)-[:diedIn]->(l:Location {name: 'Jixian'}) RETURN DISTINCT c.name, c.birth_name",
+      "edits": [
+        {
+          "literal": "The Romance of the Three Kingdoms",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "The Romance of the Three Kingdoms universe"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "f825ccbb-f67b-41a7-9d39-c65cd4e5876f",
+      "query": "MATCH (c:Character) WHERE (c)-[:bornIn]->(:Location {name: \"King's Landing\"}) OR (c)-[:hasFather]->(:Character {name: \"Aerys II Targaryen\"}) RETURN count(DISTINCT c)",
+      "repaired": "MATCH (c:Character) WHERE (c)-[:bornIn]->(:Location {name: \"King's Landing\"}) OR (c)-[:hasFather]->(:Character {name: \"Aerys II Targaryen\"}) RETURN count(DISTINCT c)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "ff75ccbf-df97-4172-8bee-cf539d44b8f1",
+      "query": "MATCH (o:Organization)-[:fromUniverse]->(u:FictionalUniverse {name: \"Rosario + Vampire\"}) RETURN DISTINCT o.name",
+      "repaired": "MATCH (o:Organization)-[:fromUniverse]->(u:FictionalUniverse {name: 'Rosario + Vampire universe'}) RETURN DISTINCT o.name",
+      "edits": [
+        {
+          "literal": "Rosario + Vampire",
+          "property": "name",
+          "label": "FictionalUniverse",
+          "replacement": "Rosario + Vampire universe"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "round": 489,
+  "date": "2026-12-31",
+  "tool": "eval/graph/literal-repair.ts",
+  "command": "pnpm bench:graph:literal-repair --graph <graph> --merged <round-487 merged report> --corpus test.json --out literal-repair-<graph>.json; merge with --merge",
+  "arm": "official-zero-shot-literal-grounded-repair",
+  "parentArm": "official-zero-shot-neo4j-deepseek-chat",
+  "parentRun": 52907874133,
+  "model": null,
+  "calls": "0 model calls; reads the evaluation Neo4j 5.26-community store and executes the rewritten query once",
+  "workflow": "graph-literal-repair.yml",
+  "run": 52921001966,
+  "conclusion": "success",
+  "targetBucket": "literal-name-mismatch",
+  "preselected": 190,
+  "oracleCeiling": {
+    "fixed": 113,
+    "shareOfSelectedPercent": 59.47,
+    "projectedAccuracyPercent": 73.4668,
+    "byGraph": {
+      "movie": 24,
+      "politics": 5,
+      "fictional_character": 12,
+      "geography": 35,
+      "company": 16,
+      "nba": 21,
+      "flight_accident": 0
+    }
+  },
+  "bar": {
+    "fixed": 24,
+    "passAfter": 1636,
+    "accuracyPercent": 69.6763,
+    "deltaPp": 1.0221,
+    "mcnemarP": 1.19e-7
+  },
+  "merged": {
+    "total": 2348,
+    "baselinePassed": 1612,
+    "selected": 190,
+    "changed": 132,
+    "fixed": 79,
+    "stillWrong": 53,
+    "unchanged": 58,
+    "engineError": 0,
+    "passAfter": 1691,
+    "accuracyPercent": 72.0187,
+    "deltaPp": 3.3646,
+    "mcnemarP": 3.308722450212117e-24,
+    "verdict": "cleared",
+    "costCny": 0,
+    "shareOfOraclePercent": 69.91,
+    "perGraph": {
+      "company": { "selected": 30, "changed": 14, "fixed": 9, "baselinePercent": 65.71, "afterPercent": 68.3 },
+      "fictional_character": { "selected": 22, "changed": 19, "fixed": 12, "baselinePercent": 60.52, "afterPercent": 63.64 },
+      "flight_accident": { "selected": 4, "changed": 2, "fixed": 0, "baselinePercent": 86.24, "afterPercent": 86.24 },
+      "geography": { "selected": 52, "changed": 45, "fixed": 29, "baselinePercent": 66.67, "afterPercent": 74.59 },
+      "movie": { "selected": 32, "changed": 15, "fixed": 6, "baselinePercent": 72.82, "afterPercent": 74.31 },
+      "nba": { "selected": 34, "changed": 31, "fixed": 21, "baselinePercent": 67.41, "afterPercent": 75.19 },
+      "politics": { "selected": 16, "changed": 6, "fixed": 2, "baselinePercent": 69.23, "afterPercent": 69.74 }
+    }
+  },
+  "tests": {
+    "file": "test/graph-literal-repair.test.ts",
+    "count": 59,
+    "coverage": { "lines": 100, "statements": 100, "functions": 100, "branches": 100 }
+  },
+  "spendCny": 0,
+  "cumulativePaidCny": 7.1759
+}

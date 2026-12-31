@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-literal-repair-graph",
+  "mechanism": "cypher-literal-grounded-repair",
+  "arm": "official-zero-shot-literal-grounded-repair",
+  "graph": "politics",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 16,
+  "changed": 6,
+  "fixed": 2,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "169d33d5-a710-4842-bf02-788f2170f01c",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position)-[:leads]->(g:GovernmentOrganization)-[:belongsTo]->(c:Country {name: \"Iran\"}) WHERE pos.name = \"Foreign Affairs Minister\" RETURN DISTINCT g.name",
+      "repaired": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position)-[:leads]->(g:GovernmentOrganization)-[:belongsTo]->(c:Country {name: \"Iran\"}) WHERE pos.name = \"Foreign Affairs Minister\" RETURN DISTINCT g.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "19fe93bf-f586-464d-acd0-c050f57dc301",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS 'roman governor' WITH collect(DISTINCT p) AS governors MATCH (g:Politician)-[:holdsPosition]->(p2:Position) WHERE g IN governors RETURN count(DISTINCT p2.name)",
+      "repaired": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS 'roman governor' WITH collect(DISTINCT p) AS governors MATCH (g:Politician)-[:holdsPosition]->(p2:Position) WHERE g IN governors RETURN count(DISTINCT p2.name)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "2cd43827-9e69-437b-b4fb-a7d1ef4c50db",
+      "query": "MATCH (p:Politician)-[h:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS 'knesset' WITH p, pos MATCH (p)-[h2:holdsPosition]->(pos2:Position) RETURN pos2.name, count(DISTINCT p)",
+      "repaired": "MATCH (p:Politician)-[h:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS 'knesset' WITH p, pos MATCH (p)-[h2:holdsPosition]->(pos2:Position) RETURN pos2.name, count(DISTINCT p)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "5a46adc7-4531-4102-982e-823cbaa9939c",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: \"Minister of Education and Religions of Greece\"}), (party:PoliticalParty)-[:foundedBy]->(p) RETURN party.name, COUNT(DISTINCT p)",
+      "repaired": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: 'Minister of Education and  Religions of Greece'}), (party:PoliticalParty)-[:foundedBy]->(p) RETURN party.name, COUNT(DISTINCT p)",
+      "edits": [
+        {
+          "literal": "Minister of Education and Religions of Greece",
+          "property": "name",
+          "label": "Position",
+          "replacement": "Minister of Education and  Religions of Greece"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "5c806010-7c48-4102-a655-ca67fabcaf69",
+      "query": "MATCH (p:Politician)-[hp:holdsPosition]->(pos:Position), (p)-[:memberOf]->(party:PoliticalParty), (p)-[:holdsPosition]->(pos2:Position) WHERE pos.name = 'Ambassador of the Soviet Union to Canada' AND party.name = 'Communist Party of the Soviet Union' RETURN DISTINCT p.name, p.country_of_citizenship",
+      "repaired": "MATCH (p:Politician)-[hp:holdsPosition]->(pos:Position), (p)-[:memberOf]->(party:PoliticalParty), (p)-[:holdsPosition]->(pos2:Position) WHERE pos.name = 'ambassador of the Soviet Union to Canada' AND party.name = 'Communist Party of the Soviet Union' RETURN DISTINCT p.name, p.country_of_citizenship",
+      "edits": [
+        {
+          "literal": "Ambassador of the Soviet Union to Canada",
+          "property": "name",
+          "label": "Position",
+          "replacement": "ambassador of the Soviet Union to Canada"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "67fff591-2886-45dc-b1e6-73c39aa69738",
+      "query": "MATCH (g:GovernmentOrganization {name: 'Spain Ministerio de Obras Públicas y Transportes'})-[:belongsTo]->(c:Country)-[:hasDiplomaticRelationWith]-(b:Country {name: 'Bulgaria'}) RETURN DISTINCT c.name, c.official_language",
+      "repaired": "MATCH (g:GovernmentOrganization {name: 'Spain. Ministerio de Obras Públicas y Transportes'})-[:belongsTo]->(c:Country)-[:hasDiplomaticRelationWith]-(b:Country {name: 'Bulgaria'}) RETURN DISTINCT c.name, c.official_language",
+      "edits": [
+        {
+          "literal": "Spain Ministerio de Obras Públicas y Transportes",
+          "property": "name",
+          "label": "GovernmentOrganization",
+          "replacement": "Spain. Ministerio de Obras Públicas y Transportes"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "6a2c4f7b-0eea-4e9e-8d5c-cfa52db5b228",
+      "query": "MATCH (p:Politician)-[:memberOf]->(po:PoliticalParty) WHERE po.name = 'National Assembly of Armenia' MATCH (p)-[:holdsPosition]->(pos:Position) RETURN pos.name, COUNT(DISTINCT p)",
+      "repaired": "MATCH (p:Politician)-[:memberOf]->(po:PoliticalParty) WHERE po.name = 'National Assembly of Armenia' MATCH (p)-[:holdsPosition]->(pos:Position) RETURN pos.name, COUNT(DISTINCT p)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "70886817-c5bc-4449-b9ed-e07cbdbe49f3",
+      "query": "MATCH (p:Politician)-[r:hasHeadOfGovernment]-(c:Country)-[r2:hasHeadOfGovernment]-(l:Politician {name: 'Abraham Lincoln'}) WHERE p.date_of_birth > date('1800-01-01') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)-[r:hasHeadOfGovernment]-(c:Country)-[r2:hasHeadOfGovernment]-(l:Politician {name: 'Abraham Lincoln'}) WHERE p.date_of_birth > date('1800-01-01') RETURN DISTINCT p.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "729eee27-ea19-4933-878a-4c389a21fa15",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position)-[:leads]->(g:GovernmentOrganization), (c:Country {name: 'Iran'})-[:hasHeadOfGovernment|hasHeadOfState]->(p) WHERE pos.name = 'Foreign Affairs Minister' RETURN DISTINCT g.name",
+      "repaired": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position)-[:leads]->(g:GovernmentOrganization), (c:Country {name: 'Iran'})-[:hasHeadOfGovernment|hasHeadOfState]->(p) WHERE pos.name = 'Foreign Affairs Minister' RETURN DISTINCT g.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "80d039fd-6af3-429a-9c09-1138565b510d",
+      "query": "MATCH (io:InternationalOrganization)<-[:memberOf]-(c:Country)-[:hasDiplomaticRelationWith]-(:Country)-[:hasHeadOfGovernment|hasHeadOfState]-(:Politician)-[:holdsPosition]-(:Position)-[:leads]-(:GovernmentOrganization {name: \"Diputació d'Alacant\"}) RETURN DISTINCT io.name",
+      "repaired": "MATCH (io:InternationalOrganization)<-[:memberOf]-(c:Country)-[:hasDiplomaticRelationWith]-(:Country)-[:hasHeadOfGovernment|hasHeadOfState]-(:Politician)-[:holdsPosition]-(:Position)-[:leads]-(:GovernmentOrganization {name: \"Diputació d'Alacant\"}) RETURN DISTINCT io.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "89be43c3-a402-4279-9b90-b9041a225246",
+      "query": "MATCH (p:Politician)-[:memberOf]->(pp:PoliticalParty {name: \"Union of Democrats for the Republic\"}), (p)-[:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS \"president of a departmental council\" RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)-[:memberOf]->(pp:PoliticalParty {name: \"Union of Democrats for the Republic\"}), (p)-[:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS \"president of a departmental council\" RETURN DISTINCT p.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "8f81060d-7008-4389-b0f5-f21260566468",
+      "query": "MATCH (p:Position)-[:leads]->(g:GovernmentOrganization)-[:belongsTo]->(c:Country {name: \"Hellenic Republic of Greece\"}) WHERE g.name = \"Ministry of Foreign Affairs\" RETURN p.name",
+      "repaired": "MATCH (p:Position)-[:leads]->(g:GovernmentOrganization)-[:belongsTo]->(c:Country {name: 'Greece'}) WHERE g.name = \"Ministry of Foreign Affairs\" RETURN p.name",
+      "edits": [
+        {
+          "literal": "Hellenic Republic of Greece",
+          "property": "name",
+          "label": "Country",
+          "replacement": "Greece"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "c8f54175-dd84-4ca7-9dae-b7993bb652c4",
+      "query": "MATCH (p:Politician)-[r:holdsPosition]->(pos:Position {name: \"Chamber of Deputies of Romania\"}) WHERE r.start_year <= 2008 AND (r.end_year >= 2008 OR r.end_year IS NULL) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)-[r:holdsPosition]->(pos:Position {name: \"Chamber of Deputies of Romania\"}) WHERE r.start_year <= 2008 AND (r.end_year >= 2008 OR r.end_year IS NULL) RETURN DISTINCT p.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "cde8ba74-63f4-4b54-8aea-3d982f5dd335",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: \"Member of the Supreme Soviet of the Russian Soviet Federative Socialist Republic\"}), (p)-[:memberOf]->(party:PoliticalParty {name: \"Communist Party of the Soviet Union\"}) RETURN DISTINCT p.name, p.gender",
+      "repaired": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: 'member of the Supreme Soviet of the Russian Soviet Federative Socialist Republic'}), (p)-[:memberOf]->(party:PoliticalParty {name: \"Communist Party of the Soviet Union\"}) RETURN DISTINCT p.name, p.gender",
+      "edits": [
+        {
+          "literal": "Member of the Supreme Soviet of the Russian Soviet Federative Socialist Republic",
+          "property": "name",
+          "label": "Position",
+          "replacement": "member of the Supreme Soviet of the Russian Soviet Federative Socialist Republic"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "d09359ee-4716-4daf-97e0-1e5b30f92deb",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: \"cardinal priest\"}) WHERE p.date_of_birth < date(\"1973-01-01\") RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: \"cardinal priest\"}) WHERE p.date_of_birth < date(\"1973-01-01\") RETURN DISTINCT p.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "f161fe9f-5c9f-455b-9776-919fc57d2b9b",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: \"minister of Italian Africa\"}) WHERE EXISTS { MATCH (c:Country {name: \"Kingdom of Italy\"})-[:hasHeadOfGovernment|hasHeadOfState]->(p) } RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: \"minister of Italian Africa\"}) WHERE EXISTS { MATCH (c:Country {name: 'Italy'})-[:hasHeadOfGovernment|hasHeadOfState]->(p) } RETURN DISTINCT p.name",
+      "edits": [
+        {
+          "literal": "Kingdom of Italy",
+          "property": "name",
+          "label": "Country",
+          "replacement": "Italy"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    }
+  ]
+}

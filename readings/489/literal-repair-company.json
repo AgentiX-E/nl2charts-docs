@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-literal-repair-graph",
+  "mechanism": "cypher-literal-grounded-repair",
+  "arm": "official-zero-shot-literal-grounded-repair",
+  "graph": "company",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 30,
+  "changed": 14,
+  "fixed": 9,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "0545330c-2fcb-48ff-87c9-edccff07d506",
+      "query": "MATCH (c:Company)-[:operatesIn]->(i:Industry {name: 'Electronics'}), (c)-[:basedIn]->(co:Country) RETURN co.name, count(DISTINCT c)",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(i:Industry {name: 'electronics'}), (c)-[:basedIn]->(co:Country) RETURN co.name, count(DISTINCT c)",
+      "edits": [
+        {
+          "literal": "Electronics",
+          "property": "name",
+          "label": "Industry",
+          "replacement": "electronics"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "0bcecd63-440e-413f-a2fa-dde2a4df1d5a",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"Jewelry\"}), (c)-[:basedIn]->(co:Country) RETURN DISTINCT co.name",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'jewelry'}), (c)-[:basedIn]->(co:Country) RETURN DISTINCT co.name",
+      "edits": [
+        {
+          "literal": "Jewelry",
+          "property": "name",
+          "label": "Industry",
+          "replacement": "jewelry"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "1638b795-c406-450d-a391-a52f2cbaaaec",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"Tyre\"}), (c)-[:hasCEO]->(p:Person) RETURN DISTINCT p.name",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'tyre industry'}), (c)-[:hasCEO]->(p:Person) RETURN DISTINCT p.name",
+      "edits": [
+        {
+          "literal": "Tyre",
+          "property": "name",
+          "label": "Industry",
+          "replacement": "tyre industry"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "1a13170f-30a5-44af-97c7-85b25ba51a4b",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'Media and Entertainment'}) OPTIONAL MATCH (c)-[:foundedBy]->(p:Person) RETURN c.name, count(DISTINCT p)",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'media & entertainment industry'}) OPTIONAL MATCH (c)-[:foundedBy]->(p:Person) RETURN c.name, count(DISTINCT p)",
+      "edits": [
+        {
+          "literal": "Media and Entertainment",
+          "property": "name",
+          "label": "Industry",
+          "replacement": "media & entertainment industry"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "1ff5cd1e-bd91-47e4-9345-df0f0f1f0866",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"ice cream manufacturing\"}) OPTIONAL MATCH (s:Company)-[:subsidiaryOf]->(c) RETURN c.name, count(DISTINCT s)",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"ice cream manufacturing\"}) OPTIONAL MATCH (s:Company)-[:subsidiaryOf]->(c) RETURN c.name, count(DISTINCT s)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "248750ab-0b65-4bc3-95fc-237e11f3756c",
+      "query": "MATCH (p:Person)-[:foundedBy]-(c:Company)-[:foundedBy]-(e:Person {name: 'Emmett Shear'}) WHERE p.date_of_birth > date('1982-12-31') AND p <> e RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)-[:foundedBy]-(c:Company)-[:foundedBy]-(e:Person {name: 'Emmett Shear'}) WHERE p.date_of_birth > date('1982-12-31') AND p <> e RETURN DISTINCT p.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "2d542a3f-2321-4a1d-b7c9-913f528979b2",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"mobile phone\"}) OPTIONAL MATCH (c)-[:basedIn]->(co:Country) RETURN c.name, count(DISTINCT co)",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'mobile phone industry'}) OPTIONAL MATCH (c)-[:basedIn]->(co:Country) RETURN c.name, count(DISTINCT co)",
+      "edits": [
+        {
+          "literal": "mobile phone",
+          "property": "name",
+          "label": "Industry",
+          "replacement": "mobile phone industry"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "31435361-3fd3-4170-8864-2639a525f663",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"Entertainment\"}), (c)-[:subsidiaryOf]->(:Company {name: \"Disney Digital Network\"}) RETURN DISTINCT c.name, c.launch_year",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"Entertainment\"}), (c)-[:subsidiaryOf]->(:Company {name: \"Disney Digital Network\"}) RETURN DISTINCT c.name, c.launch_year",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "37838f6b-fa4b-413c-995e-2704923428b4",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'chemical'}), (c)-[r:hasBoardMember]->(p:Person) RETURN c.name, count(DISTINCT p)",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'chemical'}), (c)-[r:hasBoardMember]->(p:Person) RETURN c.name, count(DISTINCT p)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "3b8ca48a-6257-4e6b-9dbe-3f78bb4c5ccf",
+      "query": "MATCH (c:Company)-[:foundedBy]->(p:Person {name: 'Owen D. Young'}) RETURN DISTINCT c.name UNION MATCH (c:Company)-[:operatesIn]->(i:Industry {name: 'electronics'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)-[:foundedBy]->(p:Person {name: 'Owen D. Young'}) RETURN DISTINCT c.name UNION MATCH (c:Company)-[:operatesIn]->(i:Industry {name: 'electronics'}) RETURN DISTINCT c.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "3f1b708f-8f19-4bb8-8f78-3871014cc94b",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'media'}) RETURN DISTINCT c.name UNION MATCH (c:Company)-[:subsidiaryOf]->(:Company {name: 'Sky Mobile'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'media'}) RETURN DISTINCT c.name UNION MATCH (c:Company)-[:subsidiaryOf]->(:Company {name: 'Sky Mobile'}) RETURN DISTINCT c.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "407fe4c2-5898-48f4-9a51-0834d70c90d6",
+      "query": "MATCH (c:Company)-[:hasBoardMember]->(p:Person {name: 'Harvey C. Jones'}) RETURN count(DISTINCT c.name) UNION MATCH (c:Company)-[:operatesIn]->(i:Industry {name: 'semiconductor'}) RETURN count(DISTINCT c.name)",
+      "repaired": "MATCH (c:Company)-[:hasBoardMember]->(p:Person {name: 'Harvey C. Jones'}) RETURN count(DISTINCT c.name) UNION MATCH (c:Company)-[:operatesIn]->(i:Industry {name: 'semiconductor industry'}) RETURN count(DISTINCT c.name)",
+      "edits": [
+        {
+          "literal": "semiconductor",
+          "property": "name",
+          "label": "Industry",
+          "replacement": "semiconductor industry"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "497b2c40-c7f8-4c01-a277-e6e2ce8b6459",
+      "query": "MATCH (c:Company) WHERE (c)-[:operatesIn]->(:Industry {name: \"Publishing\"}) OR (c)-[:hasCEO]->(:Person {name: \"Nancy McKinstry\"}) RETURN count(DISTINCT c)",
+      "repaired": "MATCH (c:Company) WHERE (c)-[:operatesIn]->(:Industry {name: 'publishing'}) OR (c)-[:hasCEO]->(:Person {name: \"Nancy McKinstry\"}) RETURN count(DISTINCT c)",
+      "edits": [
+        {
+          "literal": "Publishing",
+          "property": "name",
+          "label": "Industry",
+          "replacement": "publishing"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "4c2870fb-cab3-4bf7-9af3-c1ad670ad82a",
+      "query": "MATCH (parent:Company)-[:subsidiaryOf]->(sub:Company)-[:basedIn]->(c:Country {name: \"People's Republic of China\"}) RETURN parent.name, count(DISTINCT sub)",
+      "repaired": "MATCH (parent:Company)-[:subsidiaryOf]->(sub:Company)-[:basedIn]->(c:Country {name: \"People's Republic of China\"}) RETURN parent.name, count(DISTINCT sub)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "4fd4c383-5ff8-4f06-ae87-f0feca39e032",
+      "query": "MATCH (c:Company)-[:basedIn]->(co:Country {name: \"Mexico\"}), (c)-[:operatesIn]->(i:Industry {name: \"Banking\"}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)-[:basedIn]->(co:Country {name: \"Mexico\"}), (c)-[:operatesIn]->(i:Industry {name: \"Banking\"}) RETURN DISTINCT c.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "579daba2-039d-441b-973c-f24b6d1702e1",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"Educational Technology\"}) WITH DISTINCT c MATCH (c)-[:operatesIn]->(i:Industry) RETURN count(DISTINCT i)",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'educational technology'}) WITH DISTINCT c MATCH (c)-[:operatesIn]->(i:Industry) RETURN count(DISTINCT i)",
+      "edits": [
+        {
+          "literal": "Educational Technology",
+          "property": "name",
+          "label": "Industry",
+          "replacement": "educational technology"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "60d7383c-7ef8-4d63-9cb3-46f89b88142f",
+      "query": "MATCH (c:Company)-[:operatesIn]->(i:Industry) WHERE i.name IN ['powertrain technology', 'electrical'] RETURN count(DISTINCT c)",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(i:Industry) WHERE i.name IN ['powertrain technology', 'electrical industry'] RETURN count(DISTINCT c)",
+      "edits": [
+        {
+          "literal": "electrical",
+          "property": "name",
+          "label": "Industry",
+          "replacement": "electrical industry"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "6e16e751-1501-420d-99d2-7c64b9b282c5",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"Film\"}) OPTIONAL MATCH (c)-[:hasBoardMember]->(p:Person) RETURN c.name, count(DISTINCT p)",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"Film\"}) OPTIONAL MATCH (c)-[:hasBoardMember]->(p:Person) RETURN c.name, count(DISTINCT p)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "706d5649-1b1a-4f49-8641-da3401e33fed",
+      "query": "MATCH (c:Company)-[:basedIn]->(:Country {name: \"United States of America\"}), (c)-[:subsidiaryOf]->(:Company {name: \"Domino's Pizza Group plc\"}) RETURN DISTINCT c.name, c.launch_year",
+      "repaired": "MATCH (c:Company)-[:basedIn]->(:Country {name: \"United States of America\"}), (c)-[:subsidiaryOf]->(:Company {name: \"Domino's Pizza Group plc\"}) RETURN DISTINCT c.name, c.launch_year",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "741f0d90-0394-4fb7-a0c2-c35d99076dad",
+      "query": "MATCH (c:Company) WHERE (c)-[:hasCEO]->(:Person {name: 'Bob Swan'}) OR (c)-[:operatesIn]->(:Industry {name: 'electrical'}) RETURN count(DISTINCT c)",
+      "repaired": "MATCH (c:Company) WHERE (c)-[:hasCEO]->(:Person {name: 'Bob Swan'}) OR (c)-[:operatesIn]->(:Industry {name: 'electrical industry'}) RETURN count(DISTINCT c)",
+      "edits": [
+        {
+          "literal": "electrical",
+          "property": "name",
+          "label": "Industry",
+          "replacement": "electrical industry"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "847405aa-4feb-4d64-97d9-6670ba228994",
+      "query": "MATCH (c:Company)-[:subsidiaryOf]->(:Company {name: 'Adidas AG'}) RETURN count(DISTINCT c.name) UNION MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'Textile'}) RETURN count(DISTINCT c.name)",
+      "repaired": "MATCH (c:Company)-[:subsidiaryOf]->(:Company {name: 'Adidas AG'}) RETURN count(DISTINCT c.name) UNION MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'Textile'}) RETURN count(DISTINCT c.name)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "96b9f7b0-8274-46c7-bd44-5cff496b4e4d",
+      "query": "MATCH (c:Company {name: 'Teva Pharmaceutical Industries Ltd.'})-[:hasCEO]->(p:Person) WHERE (c)-[:hasCEO {end_year: null}]->(p) OR NOT EXISTS { MATCH (c)-[r:hasCEO]->(p) WHERE r.end_year IS NOT NULL } RETURN p.name",
+      "repaired": "MATCH (c:Company {name: 'Teva- Pharmaceutical Industries Ltd.'})-[:hasCEO]->(p:Person) WHERE (c)-[:hasCEO {end_year: null}]->(p) OR NOT EXISTS { MATCH (c)-[r:hasCEO]->(p) WHERE r.end_year IS NOT NULL } RETURN p.name",
+      "edits": [
+        {
+          "literal": "Teva Pharmaceutical Industries Ltd.",
+          "property": "name",
+          "label": "Company",
+          "replacement": "Teva- Pharmaceutical Industries Ltd."
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "9f6dd7cb-ecf8-4e12-8895-2ce5dd99af9f",
+      "query": "MATCH (p:Person)<-[:hasCEO]-(c:Company)-[:operatesIn]->(i:Industry {name: \"Petroleum\"}) RETURN p.name, count(DISTINCT c)",
+      "repaired": "MATCH (p:Person)<-[:hasCEO]-(c:Company)-[:operatesIn]->(i:Industry {name: \"Petroleum\"}) RETURN p.name, count(DISTINCT c)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "a288930b-bd6e-454f-8fcb-c503e2db2116",
+      "query": "MATCH (c:Company)-[:operatesIn]->(i:Industry {name: \"software\"}), (c)-[r:hasCEO]->(p:Person {name: \"Juha Varelius\"}) RETURN DISTINCT c.name, c.launch_year",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(i:Industry {name: \"software\"}), (c)-[r:hasCEO]->(p:Person {name: \"Juha Varelius\"}) RETURN DISTINCT c.name, c.launch_year",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "a6dc38a4-24b2-42f0-8447-6f389b493b2b",
+      "query": "MATCH (p:Person)-[r:hasBoardMember]->(c:Company)-[:operatesIn]->(i:Industry) WHERE p.place_of_birth = 'Addis Ababa' AND i.name = 'Leisure' RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)-[r:hasBoardMember]->(c:Company)-[:operatesIn]->(i:Industry) WHERE p.place_of_birth = 'Addis Ababa' AND i.name = 'Leisure' RETURN DISTINCT p.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "a8ed414d-86b8-4f2d-a1ef-2c45df64661c",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"hospitality\"}), (c)-[:subsidiaryOf]->(:Company {name: \"Raffles Hotels & Resorts\"}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'hospitality industry'}), (c)-[:subsidiaryOf]->(:Company {name: \"Raffles Hotels & Resorts\"}) RETURN DISTINCT c.name",
+      "edits": [
+        {
+          "literal": "hospitality",
+          "property": "name",
+          "label": "Industry",
+          "replacement": "hospitality industry"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "bb268815-79bc-40ea-92d7-2399df4e5f52",
+      "query": "MATCH (c:Company {name: 'Garmin'})-[:basedIn]->(:Country {name: 'United Kingdom'})<-[:subsidiaryOf]-(parent:Company)-[:operatesIn]->(i:Industry) RETURN count(DISTINCT i)",
+      "repaired": "MATCH (c:Company {name: 'Garmin'})-[:basedIn]->(:Country {name: 'United Kingdom'})<-[:subsidiaryOf]-(parent:Company)-[:operatesIn]->(i:Industry) RETURN count(DISTINCT i)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "d4c18c0d-8778-4ab2-8bdb-d6a121f8ef0e",
+      "query": "MATCH (p:Person)<-[:hasBoardMember]-(c:Company)-[:operatesIn]->(i:Industry {name: \"petroleum extraction\"}) RETURN p.name, COUNT(DISTINCT c) AS company_count",
+      "repaired": "MATCH (p:Person)<-[:hasBoardMember]-(c:Company)-[:operatesIn]->(i:Industry {name: \"petroleum extraction\"}) RETURN p.name, COUNT(DISTINCT c) AS company_count",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "d987b804-24f6-4734-9100-b9ff4b2716c6",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"footwear\"}), (c)-[:foundedBy]->(p:Person) RETURN DISTINCT p.name, p.gender",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'footwear industry'}), (c)-[:foundedBy]->(p:Person) RETURN DISTINCT p.name, p.gender",
+      "edits": [
+        {
+          "literal": "footwear",
+          "property": "name",
+          "label": "Industry",
+          "replacement": "footwear industry"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "f88aa75d-839c-4b8a-9d43-3bc6af1e1435",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"hotel\"}), (c)-[:basedIn]->(co:Country) RETURN c.name, count(DISTINCT co)",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: 'hotel industry'}), (c)-[:basedIn]->(co:Country) RETURN c.name, count(DISTINCT co)",
+      "edits": [
+        {
+          "literal": "hotel",
+          "property": "name",
+          "label": "Industry",
+          "replacement": "hotel industry"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    }
+  ]
+}

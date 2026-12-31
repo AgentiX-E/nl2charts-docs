@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-literal-repair-graph",
+  "mechanism": "cypher-literal-grounded-repair",
+  "arm": "official-zero-shot-literal-grounded-repair",
+  "graph": "flight_accident",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 4,
+  "changed": 2,
+  "fixed": 0,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "0c26b909-4545-4656-bc14-c86aa3c6eab2",
+      "query": "MATCH (fa:FlightAccident)-[:destinedFor]->(a:Airport {name: \"Samui Airport\"}) WHERE fa.date >= date(\"2009-01-01\") AND fa.date <= date(\"2009-12-31\") RETURN DISTINCT fa.name",
+      "repaired": "MATCH (fa:FlightAccident)-[:destinedFor]->(a:Airport {name: \"Samui Airport\"}) WHERE fa.date >= date(\"2009-01-01\") AND fa.date <= date(\"2009-12-31\") RETURN DISTINCT fa.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "498e4613-6c00-4e1c-aad4-8ef3857a775e",
+      "query": "MATCH (fa:FlightAccident {flight_number: '1363'})-[:destinedFor]->(a:Airport) WHERE fa.name CONTAINS 'Air Ontario' RETURN a.name, a.country",
+      "repaired": "MATCH (fa:FlightAccident {flight_number: '1363'})-[:destinedFor]->(a:Airport) WHERE fa.name CONTAINS 'Air Ontario Flight 1363' RETURN a.name, a.country",
+      "edits": [
+        {
+          "literal": "Air Ontario",
+          "property": "name",
+          "label": "FlightAccident",
+          "replacement": "Air Ontario Flight 1363"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "64cf4f37-0e9a-4b2f-964f-58e569f46af3",
+      "query": "MATCH (fa:FlightAccident {flight_number: '1363'})-[:destinedFor]->(a:Airport) WHERE fa.name CONTAINS 'Air Ontario' RETURN a.name",
+      "repaired": "MATCH (fa:FlightAccident {flight_number: '1363'})-[:destinedFor]->(a:Airport) WHERE fa.name CONTAINS 'Air Ontario Flight 1363' RETURN a.name",
+      "edits": [
+        {
+          "literal": "Air Ontario",
+          "property": "name",
+          "label": "FlightAccident",
+          "replacement": "Air Ontario Flight 1363"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "9d21a2b8-fcb1-4f0c-8631-a7470d481c85",
+      "query": "MATCH (m:AircraftModel)-[:manufacturedBy]->(c:AircraftManufacturer {name: 'Bombardier'}) WHERE m.first_flight > date('1978-12-31') RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:AircraftModel)-[:manufacturedBy]->(c:AircraftManufacturer {name: 'Bombardier'}) WHERE m.first_flight > date('1978-12-31') RETURN DISTINCT m.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    }
+  ]
+}

@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-literal-repair-graph",
+  "mechanism": "cypher-literal-grounded-repair",
+  "arm": "official-zero-shot-literal-grounded-repair",
+  "graph": "geography",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 52,
+  "changed": 45,
+  "fixed": 29,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "077c9102-73f4-4cca-b7d6-bb22af5a6274",
+      "query": "MATCH (b: River {name: 'Bobrovka River'})<-[:flowsInto]-(t: River)<-[:flowsInto]-(r: River) RETURN r.name, count(DISTINCT t)",
+      "repaired": "MATCH (b: River {name: 'Bobrovka'})<-[:flowsInto]-(t: River)<-[:flowsInto]-(r: River) RETURN r.name, count(DISTINCT t)",
+      "edits": [
+        {
+          "literal": "Bobrovka River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Bobrovka"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "0c482d3f-02c8-4be3-9204-c20b12a48c4e",
+      "query": "MATCH (a:River {name: 'Anerava River'}), (m:River {name: 'Menkere River'}) RETURN a.length_km - m.length_km",
+      "repaired": "MATCH (a:River {name: 'Anerava'}), (m:River {name: 'Menkere'}) RETURN a.length_km - m.length_km",
+      "edits": [
+        {
+          "literal": "Anerava River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Anerava"
+        },
+        {
+          "literal": "Menkere River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Menkere"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "119ee89d-64bb-44bc-b968-a4e9b585fd1a",
+      "query": "MATCH (a:DrainageBasin {name: 'Congo'}), (b:DrainageBasin {name: 'Tobol'}) RETURN CASE WHEN a.area_km2 > b.area_km2 THEN a.name ELSE b.name END AS larger_basin",
+      "repaired": "MATCH (a:DrainageBasin {name: 'Congo'}), (b:DrainageBasin {name: 'Tobol basin'}) RETURN CASE WHEN a.area_km2 > b.area_km2 THEN a.name ELSE b.name END AS larger_basin",
+      "edits": [
+        {
+          "literal": "Tobol",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Tobol basin"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "18135e58-986b-48e7-99d8-b2b6f58b3cf9",
+      "query": "MATCH (r:River)-[:flowsThrough]->(c:Country {name: 'Kazakhstan'}) RETURN r.name UNION MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Irtysh'}) RETURN r.name",
+      "repaired": "MATCH (r:River)-[:flowsThrough]->(c:Country {name: 'Kazakhstan'}) RETURN r.name UNION MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Irtysh basin'}) RETURN r.name",
+      "edits": [
+        {
+          "literal": "Irtysh",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Irtysh basin"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "185bd48b-66b7-4b46-98f3-a72d58eb4dab",
+      "query": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Tobol'}), (r)-[:flowsInto]->(r2:River {name: 'Posyrya'}) WHERE r.length_km >= 14 RETURN DISTINCT r.name",
+      "repaired": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Tobol basin'}), (r)-[:flowsInto]->(r2:River {name: 'Posyrya'}) WHERE r.length_km >= 14 RETURN DISTINCT r.name",
+      "edits": [
+        {
+          "literal": "Tobol",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Tobol basin"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "2074cb50-f885-46b2-8c39-4fefbaa26cea",
+      "query": "MATCH (r:River)-[:partOf]->(:DrainageBasin {name: 'Lena'}) RETURN DISTINCT r.name UNION MATCH (r:River)-[:flowsInto]->(:Ocean {name: 'Arctic Ocean'}) RETURN DISTINCT r.name",
+      "repaired": "MATCH (r:River)-[:partOf]->(:DrainageBasin {name: 'Lena basin'}) RETURN DISTINCT r.name UNION MATCH (r:River)-[:flowsInto]->(:Ocean {name: 'Arctic Ocean'}) RETURN DISTINCT r.name",
+      "edits": [
+        {
+          "literal": "Lena",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Lena basin"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "23d72957-8cc8-480a-b886-a68a0dd24a05",
+      "query": "MATCH (c:Country)<-[:locatedIn]-(:DrainageBasin)<-[:partOf]-(:River {name: 'Nottaway River'}), (c)<-[:locatedIn]-(:Lake {name: 'Selwyn Lake'}) RETURN DISTINCT c.name, c.capital",
+      "repaired": "MATCH (c:Country)<-[:locatedIn]-(:DrainageBasin)<-[:partOf]-(:River {name: 'Nottaway River'}), (c)<-[:locatedIn]-(:Lake {name: 'Selwyn Lake'}) RETURN DISTINCT c.name, c.capital",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "262dad9e-5c1d-4aa7-9387-e56b4375c876",
+      "query": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Lena'}), (r)-[:flowsInto]->(o:Ocean {name: 'Atlantic Ocean'}) RETURN DISTINCT r.name, r.length_km",
+      "repaired": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Lena basin'}), (r)-[:flowsInto]->(o:Ocean {name: 'Atlantic Ocean'}) RETURN DISTINCT r.name, r.length_km",
+      "edits": [
+        {
+          "literal": "Lena",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Lena basin"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "266adbd5-e795-4dc8-ab4f-6b376c5f5f3a",
+      "query": "MATCH (r:River {name: 'Sangha River'})-[:partOf]->(d:DrainageBasin) RETURN d.name, d.area_km2",
+      "repaired": "MATCH (r:River {name: 'Sangha'})-[:partOf]->(d:DrainageBasin) RETURN d.name, d.area_km2",
+      "edits": [
+        {
+          "literal": "Sangha River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Sangha"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "283de32a-2f45-4f92-a0f9-7412b136b93b",
+      "query": "MATCH (c:Country)-[:locatedIn]->(:Continent {name: 'South America'}), (b:DrainageBasin {name: 'Camarones'})-[:locatedIn]->(c) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Country)-[:locatedIn]->(:Continent {name: 'South America'}), (b:DrainageBasin {name: 'Camarones basin'})-[:locatedIn]->(c) RETURN DISTINCT c.name",
+      "edits": [
+        {
+          "literal": "Camarones",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Camarones basin"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "2db66c1c-4c3a-4eaa-91d5-eca7fed913a5",
+      "query": "MATCH (b:DrainageBasin {name: 'Tobol'})-[:locatedIn]->(c:Country), (r:River {name: 'Yemnaya'})-[:flowsThrough]->(c) RETURN DISTINCT c.name, c.area_km2",
+      "repaired": "MATCH (b:DrainageBasin {name: 'Tobol basin'})-[:locatedIn]->(c:Country), (r:River {name: 'Yemnaya'})-[:flowsThrough]->(c) RETURN DISTINCT c.name, c.area_km2",
+      "edits": [
+        {
+          "literal": "Tobol",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Tobol basin"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "2fecf526-d6da-450c-bf8d-f7f6260c7b4e",
+      "query": "MATCH (r1:River)-[:partOf]->(b:DrainageBasin {name: 'Lena'}), (r2:River)-[:flowsInto]->(r1) RETURN r1.name, count(DISTINCT r2)",
+      "repaired": "MATCH (r1:River)-[:partOf]->(b:DrainageBasin {name: 'Lena basin'}), (r2:River)-[:flowsInto]->(r1) RETURN r1.name, count(DISTINCT r2)",
+      "edits": [
+        {
+          "literal": "Lena",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Lena basin"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "3008f4e0-c6ab-4562-b101-56824082f3d4",
+      "query": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Atlantic Ocean'}) RETURN DISTINCT r.name UNION MATCH (t:River {name: 'Kyuelenke River'})-[:flowsInto]->(r:River) RETURN DISTINCT r.name",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Atlantic Ocean'}) RETURN DISTINCT r.name UNION MATCH (t:River {name: 'Kyuelenke'})-[:flowsInto]->(r:River) RETURN DISTINCT r.name",
+      "edits": [
+        {
+          "literal": "Kyuelenke River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Kyuelenke"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "3011103b-8b88-4cf4-ae55-04bd1c782248",
+      "query": "MATCH (a:River {name: 'Bandeya River'}), (b:River {name: 'Sultunka River'}) RETURN a.length_km - b.length_km",
+      "repaired": "MATCH (a:River {name: 'Bandeya'}), (b:River {name: 'Sultunka'}) RETURN a.length_km - b.length_km",
+      "edits": [
+        {
+          "literal": "Bandeya River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Bandeya"
+        },
+        {
+          "literal": "Sultunka River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Sultunka"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "305ce2dc-8c45-4a7c-a320-10b0b37ae75e",
+      "query": "MATCH (l:Lake {name: 'Franklin D. Roosevelt Lake'})-[:locatedIn]->(c:Country), (r:River {name: 'Ogeechee'})-[:partOf]->(b:DrainageBasin)-[:locatedIn]->(c) RETURN DISTINCT c.name, c.area_km2",
+      "repaired": "MATCH (l:Lake {name: 'Franklin D. Roosevelt Lake'})-[:locatedIn]->(c:Country), (r:River {name: 'Ogeechee River'})-[:partOf]->(b:DrainageBasin)-[:locatedIn]->(c) RETURN DISTINCT c.name, c.area_km2",
+      "edits": [
+        {
+          "literal": "Ogeechee",
+          "property": "name",
+          "label": "River",
+          "replacement": "Ogeechee River"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "3dd6480e-1d5e-43fb-98f4-11e8dc731116",
+      "query": "MATCH (r:River {name: 'Malaya Pikhtovaya River'})-[:flowsThrough]->(c:Country)-[:locatedIn]->(cont:Continent) RETURN cont.name, count(DISTINCT c)",
+      "repaired": "MATCH (r:River {name: 'Malaya Pikhtovaya River'})-[:flowsThrough]->(c:Country)-[:locatedIn]->(cont:Continent) RETURN cont.name, count(DISTINCT c)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "3e06e1ab-e7e6-4582-a33b-b662c44d443c",
+      "query": "MATCH (r:River)-[:partOf]->(:DrainageBasin {name: 'Tobol'}) RETURN count(DISTINCT r) AS count UNION MATCH (r:River)-[:flowsInto]->(:River {name: 'Netva'}) RETURN count(DISTINCT r) AS count",
+      "repaired": "MATCH (r:River)-[:partOf]->(:DrainageBasin {name: 'Tobol basin'}) RETURN count(DISTINCT r) AS count UNION MATCH (r:River)-[:flowsInto]->(:River {name: 'Netva'}) RETURN count(DISTINCT r) AS count",
+      "edits": [
+        {
+          "literal": "Tobol",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Tobol basin"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "49203673-e7a7-48ea-84bb-ff404871aa20",
+      "query": "MATCH (r1:River {name: 'Olyokma'}), (r2:River {name: 'Kasai'}) RETURN r1.discharge_m3_s - r2.discharge_m3_s",
+      "repaired": "MATCH (r1:River {name: 'Olyokma'}), (r2:River {name: 'Kasai River'}) RETURN r1.discharge_m3_s - r2.discharge_m3_s",
+      "edits": [
+        {
+          "literal": "Kasai",
+          "property": "name",
+          "label": "River",
+          "replacement": "Kasai River"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "52834d3b-accb-430f-9533-214c56229396",
+      "query": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Lena'}) OPTIONAL MATCH (other:River)-[:flowsInto]->(r) RETURN r.name, count(other)",
+      "repaired": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Lena basin'}) OPTIONAL MATCH (other:River)-[:flowsInto]->(r) RETURN r.name, count(other)",
+      "edits": [
+        {
+          "literal": "Lena",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Lena basin"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "5430d203-868a-4b48-9c18-e0873c089511",
+      "query": "MATCH (r1:River {name: 'Amazon'})-[:flowsInto]->(o:Ocean)<-[:flowsInto]-(r2:River {name: 'Hamza'}) RETURN DISTINCT o.name, o.avg_vertical_depth_m",
+      "repaired": "MATCH (r1:River {name: 'Amazon'})-[:flowsInto]->(o:Ocean)<-[:flowsInto]-(r2:River {name: 'Hamza River'}) RETURN DISTINCT o.name, o.avg_vertical_depth_m",
+      "edits": [
+        {
+          "literal": "Hamza",
+          "property": "name",
+          "label": "River",
+          "replacement": "Hamza River"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "57269213-a394-4a28-bf11-ec20ccc14667",
+      "query": "MATCH (r:River {name: 'Ottawa River'})-[:partOf]->(db:DrainageBasin)<-[:partOf]-(l:Lake)-[:locatedIn]->(c:Country) RETURN DISTINCT c.name, c.area_km2",
+      "repaired": "MATCH (r:River {name: 'Ottawa River'})-[:partOf]->(db:DrainageBasin)<-[:partOf]-(l:Lake)-[:locatedIn]->(c:Country) RETURN DISTINCT c.name, c.area_km2",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "595377ea-253d-4df4-a51b-69861a30a849",
+      "query": "MATCH (r:River)-[:flowsInto]->(n:River {name: 'Niyap River'}) RETURN r.name, r.discharge_m3_s",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(n:River {name: 'Niyap'}) RETURN r.name, r.discharge_m3_s",
+      "edits": [
+        {
+          "literal": "Niyap River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Niyap"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "5ccda891-9f3c-4787-993c-0c72e07de25c",
+      "query": "MATCH (r:River {name: 'Natara River'})-[:flowsThrough]->(c:Country)<-[:locatedIn]-(l:Lake) WHERE l.area_km2 < 390000 RETURN DISTINCT l.name",
+      "repaired": "MATCH (r:River {name: 'Natara'})-[:flowsThrough]->(c:Country)<-[:locatedIn]-(l:Lake) WHERE l.area_km2 < 390000 RETURN DISTINCT l.name",
+      "edits": [
+        {
+          "literal": "Natara River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Natara"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "637611cb-17c7-41ff-b625-c9ef3a52ea80",
+      "query": "MATCH (r:River)-[:flowsInto]->(t:River) WHERE r.name = 'Niyap River' RETURN t.name",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(t:River) WHERE r.name = 'Niyap' RETURN t.name",
+      "edits": [
+        {
+          "literal": "Niyap River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Niyap"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "64515040-e01f-42e0-a8aa-454cd6123935",
+      "query": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Orinoco'}) OPTIONAL MATCH (other:River)-[:flowsInto]->(r) RETURN r.name, count(other)",
+      "repaired": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Orinoco basin'}) OPTIONAL MATCH (other:River)-[:flowsInto]->(r) RETURN r.name, count(other)",
+      "edits": [
+        {
+          "literal": "Orinoco",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Orinoco basin"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "7376c7c7-1a30-4d29-92a4-7fce00cb3982",
+      "query": "MATCH (b:DrainageBasin {name: 'Orinoco Basin'})<-[:partOf]-(r:River)-[:flowsThrough]->(c:Country)<-[:locatedIn]-(b) WITH r, count(DISTINCT c) AS countryCount RETURN r.name, countryCount",
+      "repaired": "MATCH (b:DrainageBasin {name: 'Orinoco basin'})<-[:partOf]-(r:River)-[:flowsThrough]->(c:Country)<-[:locatedIn]-(b) WITH r, count(DISTINCT c) AS countryCount RETURN r.name, countryCount",
+      "edits": [
+        {
+          "literal": "Orinoco Basin",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Orinoco basin"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "745aa6a4-781e-45cc-8d47-978f92d5481d",
+      "query": "MATCH (l:Lake)-[:locatedIn]->(c:Country)<-[:locatedIn]-(l2:Lake) WHERE l.name = 'Lake Teletskoe' RETURN max(l2.area_km2)",
+      "repaired": "MATCH (l:Lake)-[:locatedIn]->(c:Country)<-[:locatedIn]-(l2:Lake) WHERE l.name = 'Lake Teletskoe' RETURN max(l2.area_km2)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "7f34ced0-7245-4e45-9cc3-6f1f22d6912c",
+      "query": "MATCH (l:Lake)-[:partOf]->(b:DrainageBasin {name: 'Léman'}) RETURN l.name, l.vertical_depth_m",
+      "repaired": "MATCH (l:Lake)-[:partOf]->(b:DrainageBasin {name: 'Léman basin'}) RETURN l.name, l.vertical_depth_m",
+      "edits": [
+        {
+          "literal": "Léman",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Léman basin"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "8035c85d-6aad-4eea-af6d-185160b944be",
+      "query": "MATCH (c:Country)<-[:locatedIn]-(:DrainageBasin {name: 'Léman'}), (c)<-[:locatedIn]-(:DrainageBasin {name: 'Rhône'}) RETURN avg(c.area_km2)",
+      "repaired": "MATCH (c:Country)<-[:locatedIn]-(:DrainageBasin {name: 'Léman basin'}), (c)<-[:locatedIn]-(:DrainageBasin {name: 'Rhône basin'}) RETURN avg(c.area_km2)",
+      "edits": [
+        {
+          "literal": "Léman",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Léman basin"
+        },
+        {
+          "literal": "Rhône",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Rhône basin"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "826816dc-610a-486f-98f3-9c5a51420d90",
+      "query": "MATCH (c:Country) WHERE (c)<-[:locatedIn]-(:DrainageBasin {name: 'Irtysh'}) OR (c)<-[:locatedIn]-(:Lake {name: 'Keta'}) RETURN count(DISTINCT c)",
+      "repaired": "MATCH (c:Country) WHERE (c)<-[:locatedIn]-(:DrainageBasin {name: 'Irtysh basin'}) OR (c)<-[:locatedIn]-(:Lake {name: 'Keta'}) RETURN count(DISTINCT c)",
+      "edits": [
+        {
+          "literal": "Irtysh",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Irtysh basin"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "844f577d-7db8-43ee-8462-7511171a6ef9",
+      "query": "MATCH (r:River)-[:partOf]->(b:DrainageBasin)<-[:partOf]-(a:River {name: 'Atyus River'}) WHERE r <> a RETURN r.name ORDER BY r.length_km DESC LIMIT 1",
+      "repaired": "MATCH (r:River)-[:partOf]->(b:DrainageBasin)<-[:partOf]-(a:River {name: 'Atyus'}) WHERE r <> a RETURN r.name ORDER BY r.length_km DESC LIMIT 1",
+      "edits": [
+        {
+          "literal": "Atyus River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Atyus"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "86d32f7f-36cd-4757-9e60-fb39d2f3ac7c",
+      "query": "MATCH (r:River {name: 'Nile River'})-[:flowsInto]->(o:Ocean) RETURN o.name, o.area_km2",
+      "repaired": "MATCH (r:River {name: 'Nile River'})-[:flowsInto]->(o:Ocean) RETURN o.name, o.area_km2",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "8c848e89-3f3f-4198-9953-dccbe326fa4a",
+      "query": "MATCH (o:Ocean) WHERE o.name IN ['Atlantic', 'Arctic'] RETURN o.name, o.max_vertical_depth_m ORDER BY o.max_vertical_depth_m DESC LIMIT 1",
+      "repaired": "MATCH (o:Ocean) WHERE o.name IN ['Atlantic Ocean', 'Arctic Ocean'] RETURN o.name, o.max_vertical_depth_m ORDER BY o.max_vertical_depth_m DESC LIMIT 1",
+      "edits": [
+        {
+          "literal": "Atlantic",
+          "property": "name",
+          "label": "Ocean",
+          "replacement": "Atlantic Ocean"
+        },
+        {
+          "literal": "Arctic",
+          "property": "name",
+          "label": "Ocean",
+          "replacement": "Arctic Ocean"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "8d30af25-46ff-4541-b310-c5067f68e0f7",
+      "query": "MATCH (r:River)-[:partOf]->(:DrainageBasin {name: 'Tobol'}), (:River {name: 'Posyrya'})-[:flowsInto]->(r) RETURN DISTINCT r.name, r.length_km",
+      "repaired": "MATCH (r:River)-[:partOf]->(:DrainageBasin {name: 'Tobol basin'}), (:River {name: 'Posyrya'})-[:flowsInto]->(r) RETURN DISTINCT r.name, r.length_km",
+      "edits": [
+        {
+          "literal": "Tobol",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Tobol basin"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "91e2c425-8006-4153-8199-1eb159a6ded2",
+      "query": "MATCH (r:River)-[:partOf]->(:DrainageBasin {name: 'Tobol'}) RETURN count(DISTINCT r) AS count UNION MATCH (r:River)-[:flowsInto]->(:River {name: 'Netva'}) RETURN count(DISTINCT r) AS count",
+      "repaired": "MATCH (r:River)-[:partOf]->(:DrainageBasin {name: 'Tobol basin'}) RETURN count(DISTINCT r) AS count UNION MATCH (r:River)-[:flowsInto]->(:River {name: 'Netva'}) RETURN count(DISTINCT r) AS count",
+      "edits": [
+        {
+          "literal": "Tobol",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Tobol basin"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "942ddefb-08fb-4dcd-9cfa-e860b86580fa",
+      "query": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Tobol'}) RETURN count(DISTINCT r)",
+      "repaired": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Tobol basin'}) RETURN count(DISTINCT r)",
+      "edits": [
+        {
+          "literal": "Tobol",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Tobol basin"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "99bcabcb-7a34-4971-83e1-02bcbf68727f",
+      "query": "MATCH (r:River)-[:flowsThrough]->(c:Country) WHERE r.name IN ['Balda River', 'Krush River'] RETURN count(DISTINCT c)",
+      "repaired": "MATCH (r:River)-[:flowsThrough]->(c:Country) WHERE r.name IN ['Balda', 'Krush'] RETURN count(DISTINCT c)",
+      "edits": [
+        {
+          "literal": "Balda River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Balda"
+        },
+        {
+          "literal": "Krush River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Krush"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "a5563210-24de-4116-a159-c2343916209a",
+      "query": "MATCH (l:Lake)-[:partOf]->(b:DrainageBasin {name: 'Don'}) RETURN l.name, l.vertical_depth_m",
+      "repaired": "MATCH (l:Lake)-[:partOf]->(b:DrainageBasin {name: 'Don basin'}) RETURN l.name, l.vertical_depth_m",
+      "edits": [
+        {
+          "literal": "Don",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Don basin"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "b3489674-1f6e-4ec6-9c40-4763c95bd96e",
+      "query": "MATCH (r:River)-[:flowsInto]->(r2:River {name: 'Obukhovka'}) RETURN count(DISTINCT r.name) AS count UNION MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Tobol'}) RETURN count(DISTINCT r.name) AS count",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(r2:River {name: 'Obukhovka'}) RETURN count(DISTINCT r.name) AS count UNION MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Tobol basin'}) RETURN count(DISTINCT r.name) AS count",
+      "edits": [
+        {
+          "literal": "Tobol",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Tobol basin"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "be389d22-3ea3-46a4-a067-24aacfa77375",
+      "query": "MATCH (b:DrainageBasin {name: 'Quebrada Pan de Azúcar'})-[:locatedIn]->(c:Country), (m:Mountain {name: 'Socompa'})-[:locatedIn]->(c) RETURN DISTINCT c.name",
+      "repaired": "MATCH (b:DrainageBasin {name: 'Quebrada Pan de Azúcar basin'})-[:locatedIn]->(c:Country), (m:Mountain {name: 'Socompa'})-[:locatedIn]->(c) RETURN DISTINCT c.name",
+      "edits": [
+        {
+          "literal": "Quebrada Pan de Azúcar",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Quebrada Pan de Azúcar basin"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "c7e6e5d6-7a33-4b62-b1df-5f45ad5e05bb",
+      "query": "MATCH (r:River {name: 'Taygusa River'})-[:flowsThrough]->(c:Country), (l:Lake {name: 'Jänisjärvi'})-[:locatedIn]->(c) RETURN DISTINCT c.name, c.area_km2",
+      "repaired": "MATCH (r:River {name: 'Taygusa'})-[:flowsThrough]->(c:Country), (l:Lake {name: 'Jänisjärvi'})-[:locatedIn]->(c) RETURN DISTINCT c.name, c.area_km2",
+      "edits": [
+        {
+          "literal": "Taygusa River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Taygusa"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "cbbb5218-1e74-4f05-b8f7-ff4d6650938b",
+      "query": "MATCH (l:Lake)-[:locatedIn]->(c:Country {name: \"People's Republic of China\"}) OPTIONAL MATCH (r:River)-[:flowsInto]->(l) RETURN l.name AS lake, count(DISTINCT r) AS river_count",
+      "repaired": "MATCH (l:Lake)-[:locatedIn]->(c:Country {name: \"People's Republic of China\"}) OPTIONAL MATCH (r:River)-[:flowsInto]->(l) RETURN l.name AS lake, count(DISTINCT r) AS river_count",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "cbda4a6c-eed4-4325-9edd-0a64dcfc3b5a",
+      "query": "MATCH (r:River {name: 'Tayma River'})-[:partOf]->(b:DrainageBasin)-[:locatedIn]->(c:Country {name: 'Russia'}) RETURN DISTINCT b.name",
+      "repaired": "MATCH (r:River {name: 'Tayma'})-[:partOf]->(b:DrainageBasin)-[:locatedIn]->(c:Country {name: 'Russia'}) RETURN DISTINCT b.name",
+      "edits": [
+        {
+          "literal": "Tayma River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Tayma"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d455f43d-9ed9-494d-be9a-80c6e854e1f4",
+      "query": "MATCH (r:River {name: 'Malyye Tugry River'})-[:flowsThrough]->(c:Country) RETURN c.name, c.area_km2",
+      "repaired": "MATCH (r:River {name: 'Malyye Tugry'})-[:flowsThrough]->(c:Country) RETURN c.name, c.area_km2",
+      "edits": [
+        {
+          "literal": "Malyye Tugry River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Malyye Tugry"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d7e8b366-5d4f-4148-b538-ad309fe4493f",
+      "query": "MATCH (r:River {name: 'Kyrtau River'})-[:flowsThrough]->(c:Country), (b:DrainageBasin {name: 'Narva'})-[:locatedIn]->(c) RETURN DISTINCT c.name, c.area_km2",
+      "repaired": "MATCH (r:River {name: 'Kyrtau'})-[:flowsThrough]->(c:Country), (b:DrainageBasin {name: 'Narva'})-[:locatedIn]->(c) RETURN DISTINCT c.name, c.area_km2",
+      "edits": [
+        {
+          "literal": "Kyrtau River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Kyrtau"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "d9e2ed74-a64d-40b5-b84f-985fa7a6a412",
+      "query": "MATCH (r:River)-[:flowsInto]->(k:River {name: 'Keyzes River'}), (r)-[:flowsThrough]->(c:Country) RETURN DISTINCT c.name, c.area_km2",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(k:River {name: 'Keyzes'}), (r)-[:flowsThrough]->(c:Country) RETURN DISTINCT c.name, c.area_km2",
+      "edits": [
+        {
+          "literal": "Keyzes River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Keyzes"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "da1e688a-b6fe-4a68-bff8-2aa636740de2",
+      "query": "MATCH (r:River {name: 'Sangha River'})-[:partOf]->(b:DrainageBasin) RETURN b.name",
+      "repaired": "MATCH (r:River {name: 'Sangha'})-[:partOf]->(b:DrainageBasin) RETURN b.name",
+      "edits": [
+        {
+          "literal": "Sangha River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Sangha"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "eb45a364-0902-4f6e-8b96-81d247a246df",
+      "query": "MATCH (l:Lake)-[:partOf]->(b:DrainageBasin {name: 'Don'}) RETURN DISTINCT l.name",
+      "repaired": "MATCH (l:Lake)-[:partOf]->(b:DrainageBasin {name: 'Don basin'}) RETURN DISTINCT l.name",
+      "edits": [
+        {
+          "literal": "Don",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Don basin"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "ebf05021-cfaa-41f7-8752-0cc2a82765b2",
+      "query": "MATCH (l:Lake {name: 'Lake Keret'})-[:locatedIn]->(c:Country), (r:River {name: 'Prorvinskaya River'})-[:flowsThrough]->(c) RETURN DISTINCT c.name, c.area_km2",
+      "repaired": "MATCH (l:Lake {name: 'Lake Keret'})-[:locatedIn]->(c:Country), (r:River {name: 'Prorvinskaya'})-[:flowsThrough]->(c) RETURN DISTINCT c.name, c.area_km2",
+      "edits": [
+        {
+          "literal": "Prorvinskaya River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Prorvinskaya"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "ec1874cf-318d-44d9-90d0-0cfa93357d7d",
+      "query": "MATCH (r:River {name: 'Anabar River'})-[:flowsInto]->(o:Ocean) MATCH (r2:River)-[:flowsInto]->(o) RETURN o.name, count(DISTINCT r2)",
+      "repaired": "MATCH (r:River {name: 'Anabar'})-[:flowsInto]->(o:Ocean) MATCH (r2:River)-[:flowsInto]->(o) RETURN o.name, count(DISTINCT r2)",
+      "edits": [
+        {
+          "literal": "Anabar River",
+          "property": "name",
+          "label": "River",
+          "replacement": "Anabar"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "fd715d82-f406-4e4e-a736-e917f544ab3a",
+      "query": "MATCH (m:Mountain) WHERE (m)-[:locatedIn]->(:Country {name: \"People's Republic of China\"}) OR (m)-[:partOf]->(:MountainRange {name: \"Daxue Mountains\"}) RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Mountain) WHERE (m)-[:locatedIn]->(:Country {name: \"People's Republic of China\"}) OR (m)-[:partOf]->(:MountainRange {name: \"Daxue Mountains\"}) RETURN DISTINCT m.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "fdf028ff-2d51-4b6b-bcfd-5c74cd48836b",
+      "query": "MATCH (a:DrainageBasin {name: 'Congo'}), (b:DrainageBasin {name: 'Tobol'}) RETURN a.area_km2 - b.area_km2",
+      "repaired": "MATCH (a:DrainageBasin {name: 'Congo'}), (b:DrainageBasin {name: 'Tobol basin'}) RETURN a.area_km2 - b.area_km2",
+      "edits": [
+        {
+          "literal": "Tobol",
+          "property": "name",
+          "label": "DrainageBasin",
+          "replacement": "Tobol basin"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    }
+  ]
+}

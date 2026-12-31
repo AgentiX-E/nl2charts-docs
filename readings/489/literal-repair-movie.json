@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-literal-repair-graph",
+  "mechanism": "cypher-literal-grounded-repair",
+  "arm": "official-zero-shot-literal-grounded-repair",
+  "graph": "movie",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 32,
+  "changed": 15,
+  "fixed": 6,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "0421178a-370a-48b5-8f42-c45a7fc57b45",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Switzerland'}) WHERE EXISTS { (m)-[:hasGenre]->(:Genre {name: 'Novel'}) } RETURN DISTINCT m.name, m.filming_location",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Switzerland'}) WHERE EXISTS { (m)-[:hasGenre]->(:Genre {name: 'novel'}) } RETURN DISTINCT m.name, m.filming_location",
+      "edits": [
+        {
+          "literal": "Novel",
+          "property": "name",
+          "label": "Genre",
+          "replacement": "novel"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "095156aa-3624-45d4-a196-645017c5110f",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"boxing\"}), (m)-[:hasCastMember]->(p:Person) RETURN p.name, count(DISTINCT m) AS boxing_films ORDER BY boxing_films DESC",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'boxing film'}), (m)-[:hasCastMember]->(p:Person) RETURN p.name, count(DISTINCT m) AS boxing_films ORDER BY boxing_films DESC",
+      "edits": [
+        {
+          "literal": "boxing",
+          "property": "name",
+          "label": "Genre",
+          "replacement": "boxing film"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "110312ee-1a71-43d0-bb26-2c5ddf5ffd81",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'superhero'}), (m)-[:partOfSeries]->(:FilmSeries {name: 'Superman'}) RETURN min(m.global_box_office_usd)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'superhero film'}), (m)-[:partOfSeries]->(:FilmSeries {name: 'Superman in film'}) RETURN min(m.global_box_office_usd)",
+      "edits": [
+        {
+          "literal": "superhero",
+          "property": "name",
+          "label": "Genre",
+          "replacement": "superhero film"
+        },
+        {
+          "literal": "Superman",
+          "property": "name",
+          "label": "FilmSeries",
+          "replacement": "Superman in film"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "12d7b5ed-4d14-4ce7-9f57-370041c3c933",
+      "query": "MATCH (m:Movie) WHERE EXISTS { MATCH (m)-[:producedBy]->(:ProductionCompany {name: '1492 Pictures'}) } OR EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'comedy-drama'}) } RETURN count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie) WHERE EXISTS { MATCH (m)-[:producedBy]->(:ProductionCompany {name: '1492 Pictures'}) } OR EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'comedy drama'}) } RETURN count(DISTINCT m)",
+      "edits": [
+        {
+          "literal": "comedy-drama",
+          "property": "name",
+          "label": "Genre",
+          "replacement": "comedy drama"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "1d26a2d1-520e-445f-8a46-874a1f58f206",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'adventure'}), (m)-[:hasCastMember]->(:Person {name: 'Gemma Arterton'}) RETURN DISTINCT m.name, m.filming_location",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'adventure'}), (m)-[:hasCastMember]->(:Person {name: 'Gemma Arterton'}) RETURN DISTINCT m.name, m.filming_location",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "1ece1296-4940-4dc5-8468-8b5e6df7bc95",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"musical\"}), (m)-[:receivesAward]->(a:Award) RETURN count(DISTINCT a)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"musical\"}), (m)-[:receivesAward]->(a:Award) RETURN count(DISTINCT a)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "2ef8a9f6-d05e-422a-921a-749508d68ab8",
+      "query": "MATCH (m:Movie) WHERE (EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'Action'}) } AND EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'Thriller'}) }) OR EXISTS { MATCH (m)-[:producedBy]->(:ProductionCompany {name: 'Eon Productions'}) } RETURN count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie) WHERE (EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'Action'}) } AND EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'thriller'}) }) OR EXISTS { MATCH (m)-[:producedBy]->(:ProductionCompany {name: 'Eon Productions'}) } RETURN count(DISTINCT m)",
+      "edits": [
+        {
+          "literal": "Thriller",
+          "property": "name",
+          "label": "Genre",
+          "replacement": "thriller"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "2fc84693-a3e6-4463-860a-a7d6e787c75e",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'Thriller'}) MATCH (m)-[r:hasCastMember]->(p:Person) RETURN m.name, count(DISTINCT p)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'thriller'}) MATCH (m)-[r:hasCastMember]->(p:Person) RETURN m.name, count(DISTINCT p)",
+      "edits": [
+        {
+          "literal": "Thriller",
+          "property": "name",
+          "label": "Genre",
+          "replacement": "thriller"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "31e31b5a-bf54-46f4-87ad-89f7f87dddb0",
+      "query": "MATCH (m1:Movie {name: \"Schindler's List\"})-[:directedBy]->(p1:Person) RETURN count(DISTINCT p1.name) AS count UNION MATCH (m2:Movie {name: \"Men in Black\"})-[:hasCastMember]->(p2:Person) RETURN count(DISTINCT p2.name) AS count",
+      "repaired": "MATCH (m1:Movie {name: \"Schindler's List\"})-[:directedBy]->(p1:Person) RETURN count(DISTINCT p1.name) AS count UNION MATCH (m2:Movie {name: \"Men in Black\"})-[:hasCastMember]->(p2:Person) RETURN count(DISTINCT p2.name) AS count",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "34646f11-80a5-4347-9aa4-6367041c3afa",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(g:Genre {name: 'epic'}), (m)-[:releasedIn]->(c:Country) RETURN c.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(g:Genre {name: 'epic'}), (m)-[:releasedIn]->(c:Country) RETURN c.name, count(DISTINCT m)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "456086ea-9107-4db3-a50e-627f6b07c398",
+      "query": "MATCH (p:Person {name: 'Dean Norris'})<-[:hasCastMember]-(m:Movie)-[:receivesAward]->(a:Award {name: 'Grand Prix du Festival de Deauville'}) RETURN DISTINCT m.name, m.runtime_minute",
+      "repaired": "MATCH (p:Person {name: 'Dean Norris'})<-[:hasCastMember]-(m:Movie)-[:receivesAward]->(a:Award {name: 'Grand prix du Festival de Deauville'}) RETURN DISTINCT m.name, m.runtime_minute",
+      "edits": [
+        {
+          "literal": "Grand Prix du Festival de Deauville",
+          "property": "name",
+          "label": "Award",
+          "replacement": "Grand prix du Festival de Deauville"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "478797ba-4f44-4e4f-9bd0-4eb2e5aa7ee0",
+      "query": "MATCH (m:Movie) WHERE EXISTS { MATCH (m)-[:hasCastMember]->(:Person {name: 'Billy Connolly'}) } OR EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'comedy'}) } RETURN count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie) WHERE EXISTS { MATCH (m)-[:hasCastMember]->(:Person {name: 'Billy Connolly'}) } OR EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'comedy'}) } RETURN count(DISTINCT m)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "4f58c7d2-088d-4cf9-87fe-a1a863948515",
+      "query": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"Gaudí Award for Best Supporting Actress\"}) RETURN DISTINCT m.name, m.filming_location",
+      "repaired": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"Gaudí Award for Best Supporting Actress\"}) RETURN DISTINCT m.name, m.filming_location",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "51b7cc57-6240-4fc0-8721-0657943f7f3b",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"documentary\"}), (m)-[:directedBy]->(:Person {name: \"Allie Light\"}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"documentary\"}), (m)-[:directedBy]->(:Person {name: \"Allie Light\"}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "5f5e0e69-ec30-4b50-85ed-b4442ad092fb",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'Animation'}), (m)-[:directedBy]->(:Person {name: 'Joel Crawford'}) RETURN DISTINCT m.name, m.original_language",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'Animation'}), (m)-[:directedBy]->(:Person {name: 'Joel Crawford'}) RETURN DISTINCT m.name, m.original_language",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "64b2de85-c076-4a9d-afe8-587a69451cbc",
+      "query": "MATCH (m:Movie)-[:partOfSeries]->(s:FilmSeries) WHERE s.name = 'The Hobbit' AND m.global_box_office_usd < 960000000 RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:partOfSeries]->(s:FilmSeries) WHERE s.name = 'The Hobbit trilogy' AND m.global_box_office_usd < 960000000 RETURN DISTINCT m.name",
+      "edits": [
+        {
+          "literal": "The Hobbit",
+          "property": "name",
+          "label": "FilmSeries",
+          "replacement": "The Hobbit trilogy"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "683e11b9-19e9-46b1-8b39-fa9ee6a7e008",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'fantasy'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) RETURN m.name, count(DISTINCT d)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'fantasy'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) RETURN m.name, count(DISTINCT d)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "71c744a2-45a5-4683-9578-7c393dfa970d",
+      "query": "MATCH (m:Movie) WHERE (m)-[:receivesAward]->(:Award {name: 'Academy Award for Best Cinematography'}) OR (m)-[:hasGenre]->(:Genre {name: 'Fantasy'}) RETURN count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie) WHERE (m)-[:receivesAward]->(:Award {name: 'Academy Award for Best Cinematography'}) OR (m)-[:hasGenre]->(:Genre {name: 'fantasy'}) RETURN count(DISTINCT m)",
+      "edits": [
+        {
+          "literal": "Fantasy",
+          "property": "name",
+          "label": "Genre",
+          "replacement": "fantasy"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "7378325c-219d-4980-8aab-f8c84274ab60",
+      "query": "MATCH (m:Movie)-[:writtenBy]->(p:Person {name: \"Josh Friedman\"}), (m)-[:hasGenre]->(g:Genre {name: \"science fiction\"}) WHERE \"Na'vi\" IN m.original_language RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:writtenBy]->(p:Person {name: \"Josh Friedman\"}), (m)-[:hasGenre]->(g:Genre {name: \"science fiction\"}) WHERE \"Na'vi\" IN m.original_language RETURN DISTINCT m.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "769956fc-22b8-4efb-83cc-8c64c55b1927",
+      "query": "MATCH (m:Movie)-[:partOfSeries]->(fs:FilmSeries {name: 'Walt Disney Animation Studios'}) MATCH (m)-[:releasedIn]->(c:Country) RETURN m.name, count(DISTINCT c)",
+      "repaired": "MATCH (m:Movie)-[:partOfSeries]->(fs:FilmSeries {name: 'Walt Disney Animation Studios film'}) MATCH (m)-[:releasedIn]->(c:Country) RETURN m.name, count(DISTINCT c)",
+      "edits": [
+        {
+          "literal": "Walt Disney Animation Studios",
+          "property": "name",
+          "label": "FilmSeries",
+          "replacement": "Walt Disney Animation Studios film"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "7de97cdc-09af-411e-aa9c-ed092a8ba940",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"science fiction\"}), (m)-[:hasCastMember]->(p:Person {name: \"M.C. Gainey\"}) RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"science fiction\"}), (m)-[:hasCastMember]->(p:Person {name: \"M.C. Gainey\"}) RETURN DISTINCT m.name",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "8163f80b-8323-4300-9697-1910ded21b18",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'Action'}), (m)-[:producedBy]->(:ProductionCompany {name: 'Relativity Media'}) RETURN DISTINCT m.name, m.original_language",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'Action'}), (m)-[:producedBy]->(:ProductionCompany {name: 'Relativity Media'}) RETURN DISTINCT m.name, m.original_language",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "87c89366-dbaa-4ca8-8073-a9e7e193ffec",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"adventure\"}), (m)-[r:receivesAward]->(:Award {name: \"BAFTA Award for Best Production Design\"}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"adventure\"}), (m)-[r:receivesAward]->(:Award {name: \"BAFTA Award for Best Production Design\"}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "90b2cef8-8928-4f08-8bdd-62b294c957ee",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"vampire\"}), (m)-[:originatesFrom]->(:Country {name: \"United States\"}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"vampire\"}), (m)-[:originatesFrom]->(:Country {name: 'United States of America'}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "edits": [
+        {
+          "literal": "United States",
+          "property": "name",
+          "label": "Country",
+          "replacement": "United States of America"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "a7fe2c9f-ea70-4570-8189-2437ec3b4c81",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'Independent'}), (m)-[:writtenBy]->(p:Person) RETURN p.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'independent film'}), (m)-[:writtenBy]->(p:Person) RETURN p.name, count(DISTINCT m)",
+      "edits": [
+        {
+          "literal": "Independent",
+          "property": "name",
+          "label": "Genre",
+          "replacement": "independent film"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "aa645272-0f65-4eb1-bb15-e3d62fb67f2a",
+      "query": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"Gaudí Award for Best Supporting Actress\"}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "repaired": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"Gaudí Award for Best Supporting Actress\"}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "d423efdb-2fa2-4a56-a87f-1848951f35fc",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"pirate\"}), (m)-[:producedBy]->(p:ProductionCompany) RETURN p.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'pirate film'}), (m)-[:producedBy]->(p:ProductionCompany) RETURN p.name, count(DISTINCT m)",
+      "edits": [
+        {
+          "literal": "pirate",
+          "property": "name",
+          "label": "Genre",
+          "replacement": "pirate film"
+        }
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "e149c8ad-bcfe-43de-88c7-8f405095fba1",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'romance'}), (m)-[:receivesAward]->(a:Award) RETURN a.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'romance'}), (m)-[:receivesAward]->(a:Award) RETURN a.name, count(DISTINCT m)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "ec82bd45-92ab-44a5-94ea-7831fca0bec3",
+      "query": "MATCH (m:Movie) WHERE EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'science fiction'}) } OR EXISTS { MATCH (m)-[:directedBy]->(:Person {name: 'Alfonso Cuarón'}) } RETURN count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie) WHERE EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'science fiction'}) } OR EXISTS { MATCH (m)-[:directedBy]->(:Person {name: 'Alfonso Cuarón'}) } RETURN count(DISTINCT m)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "ed19e956-2766-4edc-b24e-62e5ce28e786",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"pirate\"})-[r:releasedIn]->(c:Country) RETURN m.name, count(DISTINCT c)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'pirate film'})-[r:releasedIn]->(c:Country) RETURN m.name, count(DISTINCT c)",
+      "edits": [
+        {
+          "literal": "pirate",
+          "property": "name",
+          "label": "Genre",
+          "replacement": "pirate film"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "f3871480-3819-4859-93aa-5a87284173a0",
+      "query": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"Sundance World Cinema Audience Award for Documentary\"}), (m)-[:releasedIn]->(c:Country) RETURN count(DISTINCT c.name)",
+      "repaired": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: 'Sundance World Cinema Audience Award'}), (m)-[:releasedIn]->(c:Country) RETURN count(DISTINCT c.name)",
+      "edits": [
+        {
+          "literal": "Sundance World Cinema Audience Award for Documentary",
+          "property": "name",
+          "label": "Award",
+          "replacement": "Sundance World Cinema Audience Award"
+        }
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "f5dfc6da-9892-4782-8a40-787e1c1dfb8b",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'War'}), (m)-[:partOfSeries]->(s:FilmSeries) RETURN s.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'War'}), (m)-[:partOfSeries]->(s:FilmSeries) RETURN s.name, count(DISTINCT m)",
+      "edits": [],
+      "fixed": false,
+      "reason": "unchanged"
+    }
+  ]
+}
