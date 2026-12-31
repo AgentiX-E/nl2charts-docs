@@ -1,0 +1,209 @@
+{
+  "round": 503,
+  "date": "2027-01-01",
+  "scope": "nvbench2-gvs-core-and-lexical-grounding-probe",
+  "spendCny": 0,
+  "cumulativePaidCny": 7.1759,
+  "status": "zero-call; no published reading changed",
+  "mainRepo": {
+    "commitLocal": "1d02d25",
+    "remote": "d193201b68def009fb17687dd4baee230114917c",
+    "files": [
+      "eval/nvbench2/core/types.ts",
+      "eval/nvbench2/core/signature.ts",
+      "eval/nvbench2/core/intent.ts",
+      "eval/nvbench2/core/verify.ts",
+      "eval/nvbench2/core/pool.ts",
+      "eval/nvbench2/core/rank.ts",
+      "eval/nvbench2/grounding-probe.ts",
+      "test/nvbench2-gvs-types.test.ts",
+      "test/nvbench2-intent.test.ts",
+      "test/nvbench2-verify.test.ts",
+      "test/nvbench2-pool.test.ts",
+      "test/nvbench2-rank.test.ts",
+      "test/nvbench2-grounding-probe.test.ts",
+      "eval/coverage-ledger.json",
+      "package.json",
+      "CHANGELOG.md",
+      "docs/benchmarks.md",
+      "eval/nvbench2/arm.ts"
+    ]
+  },
+  "tests": {
+    "files": 8,
+    "count": 73,
+    "coverage": "100/100/100/100 on all eight new files",
+    "ledgerFiles": 323
+  },
+  "probe": {
+    "dev": {
+      "split": "dev",
+      "questions": 750,
+      "golds": 2321,
+      "goldFieldEncodings": 4567,
+      "goldFields": {
+        "total": 2370,
+        "matched": 1123,
+        "rate": 0.4738
+      },
+      "mention": {
+        "exactOrValue": {
+          "total": 4567,
+          "matched": 931,
+          "rate": 0.2039
+        },
+        "tokenOrBetter": {
+          "total": 4567,
+          "matched": 1115,
+          "rate": 0.2441
+        },
+        "any": {
+          "total": 4567,
+          "matched": 2682,
+          "rate": 0.5873
+        }
+      },
+      "channelRank": {
+        "top1": {
+          "total": 4567,
+          "matched": 1939,
+          "rate": 0.4246
+        },
+        "top3": {
+          "total": 4567,
+          "matched": 3680,
+          "rate": 0.8058
+        }
+      },
+      "typeCompat": {
+        "total": 4567,
+        "matched": 4567,
+        "rate": 1
+      },
+      "unusedColumns": {
+        "total": 1788,
+        "matched": 379,
+        "rate": 0.212
+      },
+      "cues": {
+        "aggregate": {
+          "total": 1890,
+          "matched": 1133,
+          "cueAbsent": 717,
+          "mismatched": 40
+        },
+        "mark": {
+          "total": 2321,
+          "matched": 1503,
+          "cueAbsent": 753,
+          "mismatched": 65
+        },
+        "bin": {
+          "goldBinned": 31,
+          "cueBin": 39,
+          "matched": 2
+        },
+        "groupBy": {
+          "cueGroupBy": 249,
+          "goldUsesTwoFields": 222
+        },
+        "filter": {
+          "cueFilter": 31,
+          "goldFiltered": 31
+        }
+      },
+      "emptySchema": 0
+    },
+    "test": {
+      "split": "test",
+      "questions": 751,
+      "golds": 2260,
+      "goldFieldEncodings": 4509,
+      "goldFields": {
+        "total": 2461,
+        "matched": 1110,
+        "rate": 0.451
+      },
+      "mention": {
+        "exactOrValue": {
+          "total": 4509,
+          "matched": 880,
+          "rate": 0.1952
+        },
+        "tokenOrBetter": {
+          "total": 4509,
+          "matched": 1109,
+          "rate": 0.246
+        },
+        "any": {
+          "total": 4509,
+          "matched": 2542,
+          "rate": 0.5638
+        }
+      },
+      "channelRank": {
+        "top1": {
+          "total": 4509,
+          "matched": 1918,
+          "rate": 0.4254
+        },
+        "top3": {
+          "total": 4509,
+          "matched": 3503,
+          "rate": 0.7769
+        }
+      },
+      "typeCompat": {
+        "total": 4509,
+        "matched": 4509,
+        "rate": 1
+      },
+      "unusedColumns": {
+        "total": 2333,
+        "matched": 435,
+        "rate": 0.1865
+      },
+      "cues": {
+        "aggregate": {
+          "total": 1778,
+          "matched": 1006,
+          "cueAbsent": 708,
+          "mismatched": 64
+        },
+        "mark": {
+          "total": 2260,
+          "matched": 1447,
+          "cueAbsent": 681,
+          "mismatched": 132
+        },
+        "bin": {
+          "goldBinned": 19,
+          "cueBin": 46,
+          "matched": 0
+        },
+        "groupBy": {
+          "cueGroupBy": 247,
+          "goldUsesTwoFields": 212
+        },
+        "filter": {
+          "cueFilter": 31,
+          "goldFiltered": 31
+        }
+      },
+      "emptySchema": 0
+    }
+  },
+  "designRevisions": [
+    "Lexical grounding mentions only 47.38% of unique gold fields on dev (45.10% test) and 58.73% of gold field encodings (56.38%): embedding grounding becomes required before R505, not optional.",
+    "21.20% of unused schema columns are mentioned anyway (18.65% test): W_UNGROUNDED stays a ranking signal and never rewrites a field; only hard E_* codes trigger deterministic repairs.",
+    "Gold type compatibility is 100.00% on both splits: the channel-type matrix is safe as a hard verifier filter.",
+    "Cue agreement when stated: aggregate 96.6%, mark 95.9%, group-by 222/249, filter 31/31; the bin cue is weak (39 cues, 2 matches) and is kept as a small score signal only."
+  ],
+  "evidence": {
+    "probe": "readings/503-nvbench/grounding-probe.json"
+  },
+  "next": [
+    "R504b replay-pool + preregistration",
+    "R505 chat dev GVS arm (<= CNY 3)"
+  ]
+}

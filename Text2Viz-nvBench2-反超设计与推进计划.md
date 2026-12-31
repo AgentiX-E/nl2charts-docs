@@ -529,3 +529,29 @@ R502 ─┬─ R503 ─────────────┐
 | `readings/502-nvbench/mechanisms.json` | 13 条来源（论文/仓库/数据集/Zenodo）逐条：机制、是否训练免费、映射模块、证据、采用方式；不可比清单 |
 | `readings/502-nvbench/plan.json` | 14 步计划、并行组、三条预算路径、门禁规则、决策分支、延期项（Cypher round 502） |
 | 本文 | 设计主文档：§1 坐标系、§2 研究、§3 根因、§4 GVS 设计、§5 实现、§6 预注册、§7 计划与成本、§8 风险、§9 成熟度/SOTA、§10 决策 |
+
+
+---
+
+## 12. R503 / R504a 结果与设计修订（round 503，零调用）
+
+**一、已落地文件（主仓，提交 `1d02d25` / 远端 `d193201b`）。** 六个纯函数核心 `eval/nvbench2/core/{types,signature,intent,verify,pool,rank}.ts`（无网络/无时钟/无 gold 导入）与 `eval/nvbench2/grounding-probe.ts`（`pnpm bench:nvbench2:grounding-probe --split dev|test|both --cache <dir> --out <path>`）；5 个核心测试文件（64 测）+ 探针测试（9 测）；8 个新文件四维覆盖 100/100/100/100；覆盖率账本 323 文件。
+
+**二、探针读数（dev / test）。**
+
+| 统计量 | dev | test |
+| --- | ---: | ---: |
+| 唯一 gold 字段被问题提及 | 47.38%（1,123/2,370） | 45.10%（1,110/2,461） |
+| gold 字段编码提及（exact/value、token+、any） | 20.39% / 24.41% / 58.73% | 19.52% / 24.60% / 56.38% |
+| 通道接地排序 top-1 / top-3 | 42.46% / 80.58% | 42.54% / 77.69% |
+| 未用 schema 列被提及（误报压力） | 21.20%（379/1,788） | 18.65%（435/2,333） |
+| gold 编码类型-通道兼容 | 100.00% | 100.00% |
+| 线索（有陈述时命中） | 聚合 96.6%、mark 95.9%、分组 222/249、过滤 31/31、分箱 2/39 | 聚合 94.0%、mark 91.6%、分组 212/247、过滤 31/31、分箱 0/19 |
+
+**三、对 §4 设计的 4 条修订（后续实现必须遵守）。**
+1. **embedding 接地升为 R505 必需**：词法只覆盖 47.38% 的唯一 gold 字段。新增 `eval/nvbench2/core` 的注入式 `EmbeddingProvider`（列名+问题短语向量化，磁盘缓存键 sha256(model+text)，429 指数退避+抖动，离线 fallback），在 R504c 实现并测试（新文件四维 100/100/100/100）。
+2. **`W_UNGROUNDED` 不得自动改写**：21.20% 的未用列被提及，过半 gold 字段词法未命中；只有硬错误 `E_*` 触发确定性修复（replace-field/drop-channel），W 只进入 `features.grounding` 与 `p`。
+3. **类型矩阵作硬过滤**：gold 编码 100.00% 兼容，`verify.ts` 的 `E_TYPE_CHANNEL` 不会伤到 gold。
+4. **权重保持保守**：§4.5 的初始 `DEFAULT_WEIGHTS` 只作先验，R506a 在 dev 内 5 折拟合后冻结；探针的分箱线索弱（dev 2/39；test 0/19）—— `bin` 线索仅保留作小权重打分信号，`transform` 候选默认关闭，待 R506a 重放定价。
+
+**四、下一步（更新 §7 表）：** R504b（replay-pool + 预注册，∥）与新增 R504c（embedding 接地层，∥，<¥1）→ R505 chat dev 付费臂（≤¥3）→ R506a 权重拟合 ∥ R507a reasoner dev ∥ R508a chat test → R508b reasoner test 晋升 → R509–R513。核心路径仍 10 轮 / 6–8 h / 约 ¥56（50–65）；本轮 ¥0，累计付费 ¥7.1759。
