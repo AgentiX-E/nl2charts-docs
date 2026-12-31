@@ -1,0 +1,38 @@
+{
+  "round": 486,
+  "date": "2026-12-31",
+  "mainRepo": {
+    "branch": "master",
+    "localCommit": "3b04f0e",
+    "remoteCommit": "05faca0",
+    "ciRun": 52897409289,
+    "workflow": "ci.yml",
+    "conclusion": "success",
+    "jobs": {
+      "does this push touch anything a prompt reads": "success",
+      "quality gates": "success",
+      "what a prompt shows, without a model": "success",
+      "benchmark and ablation": "success"
+    },
+    "previousCommitCi": {
+      "remoteCommit": "a0193e0",
+      "run": 52896407142,
+      "conclusion": "success"
+    }
+  },
+  "docsRepo": {
+    "branch": "main",
+    "remoteCommit": "69708d0",
+    "workflow": "POC reproduction",
+    "conclusion": "success"
+  },
+  "localGateAll": "passed after tsup.config.js fix (coverage-scope test, budgets 11/11, full suite 548 files 13,813 passed | 45 skipped)",
+  "npmPublish": {
+    "published": false,
+    "note": "1.1.1 fixes are in tree; publication and tag remain with the owner"
+  },
+  "spend": {
+    "round484Cny": 0.4178,
+    "cumulativePaidCny": 3.866
+  }
+}
