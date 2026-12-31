@@ -1,0 +1,42 @@
+{
+  "round": 478,
+  "mechanism": "semantic-grain-card",
+  "blockMaxChars": 1200,
+  "blockTokensPerQuestion": 300,
+  "measuredBlockChars": {
+    "california_schools": 573,
+    "card_games": 646,
+    "codebase_community": 731,
+    "debit_card_specializing": 433,
+    "european_football_2": 772,
+    "financial": 591,
+    "formula_1": 1046,
+    "student_club": 625,
+    "superhero": 717,
+    "thrombosis_prediction": 433,
+    "toxicology": 368
+  },
+  "sliceDatabaseBlocks": {
+    "card_games": 646,
+    "european_football_2": 772,
+    "formula_1": 1046
+  },
+  "examples": {
+    "formula_1": {
+      "tables": 13,
+      "grainExamples": {
+        "lapTimes": "(raceId, driverId, lap)",
+        "pitStops": "(raceId, driverId, stop)"
+      }
+    }
+  },
+  "costProjection": {
+    "pairedSliceCny": 0.1314,
+    "pairedSliceSafetyCny": 0.1971,
+    "sliceCapCny": 1,
+    "pairedFullDevCny": 3.3588,
+    "pairedFullDevSafetyCny": 5.0382,
+    "fullCapCny": 10
+  },
+  "note": "Measured locally on the frozen BIRD dev cache with zero model calls."
+}

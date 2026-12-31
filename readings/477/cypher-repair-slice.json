@@ -1,0 +1,62 @@
+{
+  "stage": "slice",
+  "graphs": [
+    "company",
+    "fictional_character",
+    "flight_accident",
+    "geography",
+    "movie",
+    "nba",
+    "politics"
+  ],
+  "mechanism": "cypher-failure-repair-turn",
+  "total": 2348,
+  "baselinePassed": 2017,
+  "selected": 120,
+  "repairable": 119,
+  "fixed": 38,
+  "accuracy": 87.5213,
+  "sotaAccuracy": 88.5,
+  "fullBarFixes": 61,
+  "sliceMinFixes": 23,
+  "verdict": "cleared",
+  "reasons": [],
+  "costCny": 0.1679,
+  "perGraph": {
+    "company": {
+      "selected": 17,
+      "fixed": 5,
+      "failures": 46
+    },
+    "fictional_character": {
+      "selected": 40,
+      "fixed": 17,
+      "failures": 109
+    },
+    "flight_accident": {
+      "selected": 2,
+      "fixed": 2,
+      "failures": 11
+    },
+    "geography": {
+      "selected": 19,
+      "fixed": 4,
+      "failures": 52
+    },
+    "movie": {
+      "selected": 17,
+      "fixed": 6,
+      "failures": 46
+    },
+    "nba": {
+      "selected": 4,
+      "fixed": 0,
+      "failures": 10
+    },
+    "politics": {
+      "selected": 21,
+      "fixed": 4,
+      "failures": 57
+    }
+  }
+}
