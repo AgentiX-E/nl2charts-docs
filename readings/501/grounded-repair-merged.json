@@ -1,0 +1,1599 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-grounded-repair-merged",
+  "mechanism": "cypher-schema-grounded-semantic-repair",
+  "arm": "official-zero-shot-grounded-repair",
+  "graphs": [
+    "movie",
+    "politics",
+    "fictional_character",
+    "geography",
+    "company",
+    "nba",
+    "flight_accident"
+  ],
+  "total": 2348,
+  "baselinePassed": 1612,
+  "priorPassed": 2242,
+  "selected": 106,
+  "changed": 106,
+  "fixed": 13,
+  "passAfter": 2255,
+  "accuracyPercent": 96.0392,
+  "deltaPp": 27.385,
+  "p": 0.00024414062500000016,
+  "costCny": 0,
+  "stageStats": {
+    "structure": {
+      "fired": 8,
+      "fixed": 6
+    },
+    "identity": {
+      "fired": 2,
+      "fixed": 2
+    },
+    "literal": {
+      "fired": 5,
+      "fixed": 5
+    },
+    "direction": {
+      "fired": 91,
+      "fixed": 0
+    }
+  },
+  "cases": [
+    {
+      "qid": "00a3fbdb-2237-48e6-9e10-5efb0f4cbbad",
+      "query": "MATCH (m1:Movie)-[:releasedIn]->(c1:Country) WHERE m1.name = 'A Star Is Born' WITH collect(DISTINCT c1.name) AS c1s MATCH (m2:Movie)-[:originatesFrom]->(c2:Country) WHERE m2.name = 'Dead Poets Society' WITH c1s, collect(DISTINCT c2.name) AS c2s RETURN size(apoc.coll.toSet(c1s + c2s)) AS count",
+      "repaired": "MATCH (m1:Movie)<-[:originatesFrom]-(c1:Country) WHERE m1.name = 'A Star Is Born' WITH collect(DISTINCT c1.name) AS c1s MATCH (m2:Movie)<-[:releasedIn]-(c2:Country) WHERE m2.name = 'Dead Poets Society' WITH c1s, collect(DISTINCT c2.name) AS c2s RETURN size(apoc.coll.toSet(c1s + c2s)) AS count",
+      "bucket": "union-omitted",
+      "features": [
+        "union-omitted",
+        "extra-where-filter",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "Unknown function 'apoc.coll.toSet' (line 1, column 258 (offset: 257))\n\"MATCH (m1:Movie)<-[:originatesFrom]-(c1:Country) WHERE m1.name = 'A Star Is Born' WITH collect(DISTINCT c1.name) AS c1s MATCH (m2:Movie)<-[:releasedIn]-(c2:Country) WHERE m2.name = 'Dead Poets Society' WITH c1s, collect(DISTINCT c2.name) AS c2s RETURN size(apoc.coll.toSet(c1s + c2s)) AS count\"\n                                                                                                                                                                                                                                                                  ^",
+      "graph": "movie"
+    },
+    {
+      "qid": "0421178a-370a-48b5-8f42-c45a7fc57b45",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Switzerland'}) WHERE EXISTS { (m)-[:hasGenre]->(:Genre {name: 'Novel'}) } RETURN DISTINCT m.name, m.filming_location",
+      "repaired": "MATCH (m:Movie)<-[:releasedIn]-(:Country {name: 'Switzerland'}) WHERE EXISTS { (m)<-[:hasGenre]-(:Genre {name: 'noir novel'}) } RETURN DISTINCT m.name, m.filming_location",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "movie"
+    },
+    {
+      "qid": "0431ec1b-11b2-498d-b8de-b8a56c6883a3",
+      "query": "MATCH (m:Movie {name: 'The Bourne Supremacy'})-[:producedBy]->(pc:ProductionCompany)<-[:producedBy]-(m2:Movie) WHERE m2.global_box_office_usd IS NOT NULL RETURN avg(m2.global_box_office_usd)",
+      "repaired": "MATCH (m:Movie {name: 'The Bourne Supremacy'})<-[:producedBy]-(pc:ProductionCompany)-[:producedBy]->(m2:Movie) WITH DISTINCT m2 RETURN avg(m2.global_box_office_usd)",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "distinct-omitted",
+        "preagg-distinct-missing"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "movie"
+    },
+    {
+      "qid": "23bcc7ef-1c73-401d-b8fc-3a224c33b35b",
+      "query": "MATCH (jp:Movie {name: 'Jurassic Park'})-[:hasGenre]->(g:Genre)<-[:hasGenre]-(m:Movie) WHERE m.name <> 'Jurassic Park' RETURN avg(m.global_box_office_usd)",
+      "repaired": "MATCH (jp:Movie {name: 'Jurassic Park III'})<-[:hasGenre]-(g:Genre)-[:hasGenre]->(m:Movie) WHERE m.name <> 'Jurassic Park III' RETURN avg(m.global_box_office_usd)",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "distinct-omitted",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "movie"
+    },
+    {
+      "qid": "3231b9a9-ec4e-4ed5-8cf8-7ca8465d9232",
+      "query": "MATCH (m:Movie)-[:directedBy]->(p:Person {name: \"The Big Short\"})<-[:writtenBy]-(m2:Movie) RETURN DISTINCT m2.name",
+      "repaired": "MATCH (m:Movie)<-[:directedBy]-(p:Person {name: \"The Big Short\"})-[:hasCastMember]->(m2:Movie) RETURN DISTINCT m2.name",
+      "bucket": "entity-role-mismatch",
+      "features": [
+        "entity-role-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "movie"
+    },
+    {
+      "qid": "3742dfc9-a326-47df-a310-a74fb0787eeb",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Israel'}) RETURN DISTINCT m.name ORDER BY m.runtime_minute DESC",
+      "repaired": "MATCH (m:Movie)<-[:originatesFrom]-(c:Country {name: 'Israel'}) WITH DISTINCT m RETURN m.name ORDER BY m.runtime_minute DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "movie"
+    },
+    {
+      "qid": "3768f097-4fb6-4238-a6d6-4b4dad7ec11a",
+      "query": "MATCH (p:Person)-[:writtenBy]-(m:Movie)-[:writtenBy]-(tony:Person {name: 'Tony Mendez'}) WHERE p <> tony RETURN DISTINCT p.name, p.date_of_death ORDER BY p.date_of_death DESC",
+      "repaired": "MATCH (p:Person)<-[:writtenBy]-(m:Movie)<-[:directedBy]-(tony:Person {name: 'Tony Mendez'}) WHERE p <> tony RETURN DISTINCT p.name, p.date_of_death ORDER BY p.date_of_death DESC",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "extra-where-filter",
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "movie"
+    },
+    {
+      "qid": "4e12ff81-53b4-4536-8bc1-76af5cc385a5",
+      "query": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"National Society of Film Critics Award for Best Screenplay\"}) RETURN DISTINCT m.name ORDER BY m.global_box_office_usd DESC",
+      "repaired": "MATCH (m:Movie)<-[r:receivesAward]-(a:Award {name: \"National Society of Film Critics Award for Best Screenplay\"}) WITH DISTINCT m RETURN m.name ORDER BY m.global_box_office_usd DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "movie"
+    },
+    {
+      "qid": "4f58c7d2-088d-4cf9-87fe-a1a863948515",
+      "query": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"Gaudí Award for Best Supporting Actress\"}) RETURN DISTINCT m.name, m.filming_location",
+      "repaired": "MATCH (m:Movie)<-[r:receivesAward]-(a:Award {name: 'Goya Award for Best Supporting Actress'}) RETURN DISTINCT m.name, m.filming_location",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "movie"
+    },
+    {
+      "qid": "5f5e0e69-ec30-4b50-85ed-b4442ad092fb",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'Animation'}), (m)-[:directedBy]->(:Person {name: 'Joel Crawford'}) RETURN DISTINCT m.name, m.original_language",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'animated film'}), (m)-[:directedBy]->(:Person {name: 'Joel Crawford'}) RETURN DISTINCT m.name, m.original_language",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "literal",
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "7e3169b9-2699-4bcc-aa01-a28062f43025",
+      "query": "MATCH (m:Movie)-[:directedBy]->(p:Person), (m)-[:hasCastMember]->(p) RETURN max(p.date_of_birth.year) AS latest_birth_year",
+      "repaired": "MATCH (m:Movie)<-[:directedBy]-(p:Person), (m)<-[:directedBy]-(p) WITH DISTINCT p RETURN max(p.date_of_birth.year) AS latest_birth_year",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "preagg-distinct-missing"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "movie"
+    },
+    {
+      "qid": "aa645272-0f65-4eb1-bb15-e3d62fb67f2a",
+      "query": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"Gaudí Award for Best Supporting Actress\"}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "repaired": "MATCH (m:Movie)<-[r:receivesAward]-(a:Award {name: 'Goya Award for Best Supporting Actress'}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "movie"
+    },
+    {
+      "qid": "cd3b2a45-e2fd-454d-8f1b-79415b1022e0",
+      "query": "MATCH (m:Movie)-[:writtenBy]->(p:Person {name: 'Dreamgirls'})<-[:directedBy]-(m2:Movie) RETURN m2.name, count(DISTINCT p)",
+      "repaired": "MATCH (m:Movie)<-[:hasCastMember]-(p:Person {name: 'Dreamgirls'})-[:writtenBy]->(m2:Movie) RETURN m2.name, count(DISTINCT p)",
+      "bucket": "entity-role-mismatch",
+      "features": [
+        "entity-role-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "movie"
+    },
+    {
+      "qid": "dfe29560-5178-4ab0-b53e-014e32ce1f81",
+      "query": "MATCH (p:Person)-[:directedBy]-(m:Movie)-[:releasedIn]->(c:Country) WHERE p.date_of_death = date('2006-11-20') AND c.name = 'Canada' RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:writtenBy]-(m:Movie)<-[:releasedIn]-(c:Country) WHERE p.date_of_death = date('2006-11-20') AND c.name = 'Canada' WITH DISTINCT p RETURN p.name",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "movie"
+    },
+    {
+      "qid": "eca9189c-ef0f-4d14-9153-d4ad413d7e42",
+      "query": "MATCH (m:Movie)-[r:receivesAward]->(a:Award) WHERE 'Jameson People\\'s Choice Award for Best Actor' IN r.winners WITH m, a RETURN a.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)<-[r:receivesAward]-(a:Award) WHERE 'Jameson People\\'s Choice Award for Best Actor' IN r.winners WITH m, a WITH a, count(DISTINCT m) AS _agg0 RETURN a.name, _agg0",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "movie"
+    },
+    {
+      "qid": "0666b5bc-6a41-4ab7-bf4f-1828e6b6a62c",
+      "query": "MATCH (p:Politician)-[:foundedBy]-(party:PoliticalParty)-[:headedBy]->(p) RETURN max(party.founding_date) AS latest_founding_year",
+      "repaired": "MATCH (p:Politician)<-[:memberOf]-(party:PoliticalParty)<-[:headedBy]-(p) WITH DISTINCT party RETURN max(party.founding_date) AS latest_founding_year",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "distinct-omitted",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "19fe93bf-f586-464d-acd0-c050f57dc301",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS 'roman governor' WITH collect(DISTINCT p) AS governors MATCH (g:Politician)-[:holdsPosition]->(p2:Position) WHERE g IN governors RETURN count(DISTINCT p2.name)",
+      "repaired": "MATCH (p:Politician)<-[:holdsPosition]-(pos:Position) WHERE toLower(pos.name) CONTAINS 'Governor of Angola' WITH collect(DISTINCT p) AS governors MATCH (g:Politician)<-[:holdsPosition]-(p2:Position) WHERE g IN governors RETURN count(DISTINCT p2.name)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "1bee4ea5-91a7-4b67-b52b-740e1a8d08b4",
+      "query": "MATCH (c:Country)-[:hasDiplomaticRelationWith]-(s:Country {name: 'Seychelles'}) WHERE c.founding_date > date('1784-05-12') RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Country)<-[:hasDiplomaticRelationWith]-(s:Country {name: 'Seychelles'}) WHERE c.founding_date > date('1784-05-12') WITH DISTINCT c UNWIND c.name AS prop RETURN DISTINCT prop",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "22542ede-7311-47e5-87d4-004a24127ae4",
+      "query": "MATCH (p:Politician)-[:headedBy]-(pp:PoliticalParty)-[:foundedBy]->(p) RETURN p.date_of_birth ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (p:Politician)-[:headedBy]-(pp:PoliticalParty)-[:foundedBy]->(p) WITH p RETURN max(p.date_of_birth)",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "extra-order-limit",
+        "distinct-omitted",
+        "preagg-distinct-missing",
+        "identity-collapse"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "2cd43827-9e69-437b-b4fb-a7d1ef4c50db",
+      "query": "MATCH (p:Politician)-[h:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS 'knesset' WITH p, pos MATCH (p)-[h2:holdsPosition]->(pos2:Position) RETURN pos2.name, count(DISTINCT p)",
+      "repaired": "MATCH (p:Politician)<-[h:holdsPosition]-(pos:Position) WHERE toLower(pos.name) CONTAINS 'Speaker of the Knesset' WITH p, pos MATCH (p)<-[h2:holdsPosition]-(pos2:Position) RETURN pos2.name, count(DISTINCT p)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "357e61d1-4424-40bb-bdb4-811bc44980da",
+      "query": "MATCH (p:PoliticalParty)-[:operatesIn]->(c:Country {name: 'Greece'}) RETURN p.name ORDER BY p.founding_date DESC LIMIT 1",
+      "repaired": "MATCH (p:PoliticalParty)<-[:operatesIn]-(c:Country {name: 'Greece'}) WITH DISTINCT p RETURN p.name ORDER BY p.founding_date DESC LIMIT 1",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "5c806010-7c48-4102-a655-ca67fabcaf69",
+      "query": "MATCH (p:Politician)-[hp:holdsPosition]->(pos:Position), (p)-[:memberOf]->(party:PoliticalParty), (p)-[:holdsPosition]->(pos2:Position) WHERE pos.name = 'Ambassador of the Soviet Union to Canada' AND party.name = 'Communist Party of the Soviet Union' RETURN DISTINCT p.name, p.country_of_citizenship",
+      "repaired": "MATCH (p:Politician)<-[hp:holdsPosition]-(pos:Position), (p)<-[:foundedBy]-(party:PoliticalParty), (p)<-[:holdsPosition]-(pos2:Position) WHERE pos.name = 'Ambassador of the Soviet Union to Canada' AND party.name = 'Communist Party of the Soviet Union' WITH DISTINCT p RETURN p.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "6a2c4f7b-0eea-4e9e-8d5c-cfa52db5b228",
+      "query": "MATCH (p:Politician)-[:memberOf]->(po:PoliticalParty) WHERE po.name = 'National Assembly of Armenia' MATCH (p)-[:holdsPosition]->(pos:Position) RETURN pos.name, COUNT(DISTINCT p)",
+      "repaired": "MATCH (p:Politician)<-[:memberOf]-(po:PoliticalParty) WHERE po.name = 'Nation' MATCH (p)<-[:holdsPosition]-(pos:Position) RETURN pos.name, COUNT(DISTINCT p)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "extra-where-filter",
+        "identity-collapse",
+        "label-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "70886817-c5bc-4449-b9ed-e07cbdbe49f3",
+      "query": "MATCH (p:Politician)-[r:hasHeadOfGovernment]-(c:Country)-[r2:hasHeadOfGovernment]-(l:Politician {name: 'Abraham Lincoln'}) WHERE p.date_of_birth > date('1800-01-01') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)<-[r:hasHeadOfGovernment]-(c:Country)<-[r2:hasHeadOfState]-(l:Politician {name: 'Abraham Lincoln'}) WHERE p.date_of_birth > date('1800-01-01') WITH DISTINCT p RETURN p.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-undirected",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "80d039fd-6af3-429a-9c09-1138565b510d",
+      "query": "MATCH (io:InternationalOrganization)<-[:memberOf]-(c:Country)-[:hasDiplomaticRelationWith]-(:Country)-[:hasHeadOfGovernment|hasHeadOfState]-(:Politician)-[:holdsPosition]-(:Position)-[:leads]-(:GovernmentOrganization {name: \"Diputació d'Alacant\"}) RETURN DISTINCT io.name",
+      "repaired": "MATCH (io:InternationalOrganization)<-[:memberOf]-(c:Country)<-[:hasDiplomaticRelationWith]-(:Country)-[:hasHeadOfGovernment|hasHeadOfState]-(:Politician)-[:holdsPosition]-(:Position)<-[:leads]-(:GovernmentOrganization {name: \"Diputació d'Alacant\"}) RETURN DISTINCT io.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "identity-collapse",
+        "label-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "82d404e2-5b52-47af-8247-6074d9992ae6",
+      "query": "MATCH (c:Country)-[:hasHeadOfGovernment]->(p:Politician), (c)-[:hasHeadOfState]->(p) RETURN DISTINCT p.name ORDER BY p.date_of_death ASC",
+      "repaired": "MATCH (c:Country)<-[:hasHeadOfState]-(p:Politician), (c)<-[:hasHeadOfGovernment]-(p) RETURN DISTINCT p.name ORDER BY p.date_of_death ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: p (line 1, column 118 (offset: 117))\n\"MATCH (c:Country)<-[:hasHeadOfState]-(p:Politician), (c)<-[:hasHeadOfGovernment]-(p) RETURN DISTINCT p.name ORDER BY p.date_of_death ASC\"\n                                                                                                                      ^",
+      "graph": "politics"
+    },
+    {
+      "qid": "870a8ac1-73b6-4e60-8222-947a978d402b",
+      "query": "MATCH (p:Politician {name: \"Geneviève Darrieussecq\"})-[:holdsPosition]->(pos:Position) WHERE pos.end_year IS NULL OR pos.end_year >= date().year RETURN DISTINCT pos.name",
+      "repaired": "MATCH (p:Politician {name: \"Geneviève Darrieussecq\"})-[r:holdsPosition]->(pos:Position) WHERE r.start_year IS NOT NULL AND r.end_year IS NULL RETURN DISTINCT pos.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "89be43c3-a402-4279-9b90-b9041a225246",
+      "query": "MATCH (p:Politician)-[:memberOf]->(pp:PoliticalParty {name: \"Union of Democrats for the Republic\"}), (p)-[:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS \"president of a departmental council\" RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)-[:memberOf]->(pp:PoliticalParty {name: \"Union of Democrats for the Republic\"}), (p)-[:holdsPosition]->(pos:Position) WHERE toLower(pos.name) CONTAINS 'president of departmental council' RETURN DISTINCT p.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stage": "literal",
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "9988ec74-67b5-422b-9eda-e57b0fe50bca",
+      "query": "MATCH (h:Country {name: 'Haiti'})-[:hasDiplomaticRelationWith]-(c:Country)<-[:operatesIn]-(p:PoliticalParty) RETURN DISTINCT p.name ORDER BY p.founding_date DESC",
+      "repaired": "MATCH (h:Country {name: 'Haiti'})<-[:hasDiplomaticRelationWith]-(c:Country)<-[:operatesIn]-(p:PoliticalParty) WITH DISTINCT p RETURN p.name ORDER BY p.founding_date DESC",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "b4583a9c-e0e9-4029-a4ac-35c1179adbde",
+      "query": "MATCH (russia:Country {name: 'Russia'})-[:memberOf]->(io:InternationalOrganization)<-[:memberOf]-(country:Country) WHERE country.name <> 'Russia' RETURN DISTINCT country.name, country.founding_date ORDER BY country.founding_date ASC",
+      "repaired": "MATCH (russia:Country {name: 'Russia'})<-[:memberOf]-(io:InternationalOrganization)-[:memberOf]->(country:Country) RETURN DISTINCT country.name ORDER BY country.founding_date ASC",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: country (line 1, column 154 (offset: 153))\n\"MATCH (russia:Country {name: 'Russia'})<-[:memberOf]-(io:InternationalOrganization)-[:memberOf]->(country:Country) RETURN DISTINCT country.name ORDER BY country.founding_date ASC\"\n                                                                                                                                                          ^",
+      "graph": "politics"
+    },
+    {
+      "qid": "b4a7e565-9815-402d-93c4-5fef69c0ac98",
+      "query": "MATCH (go:GovernmentOrganization {name: 'Govern Balear'})-[:belongsTo]->(c1:Country)-[:hasDiplomaticRelationWith]-(c2:Country) WHERE c1 <> c2 WITH DISTINCT c2 MATCH (c3:Country)-[:hasDiplomaticRelationWith]-(c2) WHERE c3 <> c2 RETURN c3.name, count(DISTINCT c2) AS nation_count",
+      "repaired": "MATCH (go:GovernmentOrganization {name: 'Govern Balear'})<-[:belongsTo]-(c1:Country)<-[:hasDiplomaticRelationWith]-(c2:Country) WHERE c1 <> c2 WITH DISTINCT c2 OPTIONAL MATCH (c3:Country)<-[:hasDiplomaticRelationWith]-(c2) WHERE c3 <> c2 WITH c3, count(DISTINCT c2) AS nation_count RETURN c3.name, nation_count",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "extra-where-filter"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "b5fe8c80-d2af-4962-a8de-d5b0ab9a29ba",
+      "query": "MATCH (p:PoliticalParty)-[:foundedBy]->(pol:Politician), (p)-[:headedBy]->(pol) WHERE p.founding_date = date('2017-09-29') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:PoliticalParty)<-[:foundedBy]-(pol:Politician), (p)<-[:memberOf]-(pol) WHERE p.founding_date = date('2017-09-29') RETURN DISTINCT p.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "b9172e93-f844-4a4e-87b4-b6c49d139da3",
+      "query": "MATCH (a:Country {name: 'Antigua and Barbuda'})-[:hasDiplomaticRelationWith]-(b:Country)-[:hasDiplomaticRelationWith]-(c:Country) WHERE c.name <> 'Antigua and Barbuda' AND c <> b RETURN DISTINCT c.name AS name, c.founding_date AS founding_date ORDER BY founding_date DESC",
+      "repaired": "MATCH (a:Country {name: 'Antigua and Barbuda'})<-[:hasDiplomaticRelationWith]-(b:Country)<-[:hasDiplomaticRelationWith]-(c:Country) WITH DISTINCT c RETURN c.name AS name ORDER BY c.founding_date DESC",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "extra-where-filter",
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "c439d1cf-943e-4d7a-9cf5-54ba21cfe625",
+      "query": "MATCH (p:Politician {name: 'V. V. Giri'})<-[:hasHeadOfState]-(c1:Country)-[:hasDiplomaticRelationWith]-(c2:Country) WITH c1, count(DISTINCT c2) AS cnt RETURN c1.name, cnt",
+      "repaired": "MATCH (p:Politician {name: 'V. V. Giri'})<-[:hasHeadOfGovernment]-(c1:Country) OPTIONAL MATCH (c1)<-[:hasDiplomaticRelationWith]-(c2:Country) WITH c1, count(DISTINCT c2) AS cnt RETURN c1.name, cnt",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "cde8ba74-63f4-4b54-8aea-3d982f5dd335",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: \"Member of the Supreme Soviet of the Russian Soviet Federative Socialist Republic\"}), (p)-[:memberOf]->(party:PoliticalParty {name: \"Communist Party of the Soviet Union\"}) RETURN DISTINCT p.name, p.gender",
+      "repaired": "MATCH (p:Politician)<-[:holdsPosition]-(pos:Position {name: \"Member of the Supreme Soviet of the Russian Soviet Federative Socialist Republic\"}), (p)<-[:foundedBy]-(party:PoliticalParty {name: \"Communist Party of the Soviet Union\"}) WITH DISTINCT p RETURN p.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "d09359ee-4716-4daf-97e0-1e5b30f92deb",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: \"cardinal priest\"}) WHERE p.date_of_birth < date(\"1973-01-01\") RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)<-[:holdsPosition]-(pos:Position {name: \"cardinal priest\"}) WHERE p.date_of_birth < date(\"1973-01-01\") WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "d5a5ebbd-93da-4721-a6f6-72d2eb6cff42",
+      "query": "MATCH (p:PoliticalParty {name: 'Union of Democrats for the Republic'})-[:operatesIn]->(c:Country)-[:hasDiplomaticRelationWith]-(d:Country) RETURN c.name, count(DISTINCT d)",
+      "repaired": "MATCH (p:PoliticalParty {name: 'Union of Democrats for the Republic'})<-[:operatesIn]-(c:Country)<-[:hasDiplomaticRelationWith]-(d:Country) WITH c, count(DISTINCT d) AS _agg0 RETURN c.name, _agg0",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "e9c562de-b9e4-4761-95fe-807498231842",
+      "query": "MATCH (p:Politician)-[:foundedBy]-(pp:PoliticalParty) RETURN max(p.date_of_birth) AS latest_birth_year",
+      "repaired": "MATCH (p:Politician)<-[:memberOf]-(pp:PoliticalParty) WITH DISTINCT p RETURN max(p.date_of_birth) AS latest_birth_year",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "distinct-omitted",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "f161fe9f-5c9f-455b-9776-919fc57d2b9b",
+      "query": "MATCH (p:Politician)-[:holdsPosition]->(pos:Position {name: \"minister of Italian Africa\"}) WHERE EXISTS { MATCH (c:Country {name: \"Kingdom of Italy\"})-[:hasHeadOfGovernment|hasHeadOfState]->(p) } RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)<-[:holdsPosition]-(pos:Position {name: 'minister of Italian Africa of the Kingdom of Italy'}) WHERE EXISTS { MATCH (c:Country {name: \"Kingdom of Italy\"})<-[:hasHeadOfGovernment|hasHeadOfState]-(p) } RETURN DISTINCT p.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "extra-where-filter",
+        "identity-collapse",
+        "label-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "0035a8ec-c55b-47a5-9429-ca74b117f86f",
+      "query": "MATCH (c:Character)-[:hasMother]->(:Character {name: \"Downy O'Drake\"}) WITH DISTINCT c.name AS name OPTIONAL MATCH (c)-[:hasFather]->(f:Character) RETURN name, count(DISTINCT f) AS father_count",
+      "repaired": "MATCH (c:Character)<-[:hasSpouse]-(:Character {name: \"Downy O'Drake\"}) WITH DISTINCT c.name AS name OPTIONAL MATCH (c)<-[:hasSpouse]-(f:Character) RETURN name, count(DISTINCT f) AS father_count",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "02f3276d-227b-4537-9df3-ccd260117722",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (s:Character)-[:hasStudent]->(k), (s)-[:hasStudent]->(subhuti:Character {name: \"Subhuti\"}) RETURN DISTINCT c.gender",
+      "repaired": "MATCH (c:Character)<-[:killedBy]-(k:Character), (s:Character)<-[:hasSpouse]-(k), (s)<-[:hasStudent]-(subhuti:Character {name: \"Subhuti\"}) RETURN DISTINCT c.gender",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "1bdc8f7e-3027-492f-8605-4a530adc0d8d",
+      "query": "MATCH (c:Character)-[:hasMother]->(m:Character {name: 'Cassana Baratheon'}) RETURN DISTINCT c.name UNION MATCH (k:Character)-[:killedBy]->(c:Character {name: 'Mance Rayder'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)<-[:hasFather]-(m:Character {name: 'Cassana Baratheon'}) RETURN DISTINCT c.name UNION OPTIONAL MATCH (k:Character)<-[:killedBy]-(c:Character {name: 'Mance Rayder'}) RETURN DISTINCT c.name",
+      "bucket": "union-rows-flattened",
+      "features": [
+        "union-rows-flattened",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "3273de86-a1a7-4ec1-bb1e-7f2b5f06ab31",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasFather]->(f:Character), (c)-[:hasFather]->(f) RETURN DISTINCT c.name, c.birth_name",
+      "repaired": "MATCH (c:Character)<-[:killedBy]-(k:Character), (k)<-[:hasFather]-(f:Character), (c)<-[:hasMother]-(f) RETURN DISTINCT c.name, c.birth_name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "56478a07-d4c1-4e61-a49f-4d18ea7735cb",
+      "query": "MATCH (t:Character)-[:hasStudent]->(c:Character), (t)-[:hasStudent]->(e:Character) WHERE t.name = 'Daredevil' AND e.name = 'Elektra' RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (t:Character)<-[:hasStudent]-(c:Character), (t)<-[:hasSpouse]-(e:Character) WHERE t.name = 'Daredevil' AND e.name = 'Elektra' RETURN DISTINCT c.name, c.gender",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "643c3b69-54b9-49b7-882f-b0a134e925db",
+      "query": "MATCH (mother:Character {name: 'Jacqueline Bouvier'})<-[:hasMother]-(child:Character) WITH mother, collect(DISTINCT child.name) AS children UNWIND children AS childName RETURN childName, size(children) AS count",
+      "repaired": "MATCH (mother:Character {name: 'Jacqueline Bouvier'})-[:hasSpouse]->(child:Character) WITH mother, collect(DISTINCT child.name) AS children UNWIND children AS childName RETURN childName",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted",
+        "count-distinct-shape",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "743ec4f1-da62-4231-8d87-179984362622",
+      "query": "MATCH (t:Character)-[:hasStudent]->(s:Character), (t)-[:fromUniverse]->(u:FictionalUniverse {name: \"Journey to the West\"}) RETURN s.name, count(DISTINCT s)",
+      "repaired": "MATCH (t:Character)<-[:hasStudent]-(s:Character), (t)<-[:fromUniverse]-(u:FictionalUniverse {name: 'How to Train Your Dragon universe'}) RETURN s.name, count(DISTINCT s)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "8672e6ed-73e8-4ff6-bd7c-262f194a623d",
+      "query": "MATCH (c:Character)-[:hasFather]->(f:Character), (c)-[:hasMother]->(m:Character), (f)-[:hasFather]->(gf:Character), (m)-[:hasMother]->(gm:Character), (t:Character)-[:hasFather]->(p1:Character), (t)-[:hasMother]->(p2:Character), (p1)-[:hasFather]->(gf), (p2)-[:hasMother]->(gm) WHERE t.name = 'Troublemaker Street children' RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:hasFather]->(f:Character), (c)-[:hasMother]->(m:Character), (f)-[:hasSpouse]->(gf:Character), (m)-[:hasMother]->(gm:Character), (t:Character)-[:hasFather]->(p1:Character), (t)-[:hasMother]->(p2:Character), (p1)-[:hasFather]->(gf), (p2)<-[:hasMother]-(gm) WHERE t.name = 'Troublemaker Street children' RETURN DISTINCT c.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "f1f8601e-1a17-49e1-99c7-d5dffe1b2fac",
+      "query": "MATCH (killer:Character {name: 'Sun Lin'})-[:killedBy]-(c:Character)-[:hasFather]->(f:Character), (c)-[:hasFather]->(f), (f)-[:hasSpouse]->(e:Character {name: 'Empress Quan'}) RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (killer:Character {name: 'Sun Lin'})-[:killedBy]-(c:Character)-[:hasFather]->(f:Character), (c)-[:hasMother]->(f), (f)<-[:hasSpouse]-(e:Character {name: 'Empress Quan'}) RETURN DISTINCT c.name, c.gender",
+      "bucket": "relationship-type-mismatch",
+      "features": [
+        "relationship-type-mismatch",
+        "relationship-undirected",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "014630c9-24d8-4e9f-a629-de0bc77d30cb",
+      "query": "MATCH (l:Lake {name: 'Casa de Piedra Reservoir'})-[:locatedIn]->(c:Country)<-[:flowsThrough]-(r:River) RETURN DISTINCT r.name ORDER BY r.discharge_m3_s DESC",
+      "repaired": "MATCH (l:Lake {name: 'Casa de Piedra Reservoir'})<-[:locatedIn]-(c:Country)-[:flowsThrough]->(r:River) WITH DISTINCT r RETURN r.name ORDER BY r.discharge_m3_s DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "0d51c972-7d99-42a2-9229-35ff20329710",
+      "query": "MATCH (r:River)-[:flowsThrough]->(c:Country {name: \"Republic of the Congo\"}) RETURN DISTINCT r.name ORDER BY r.discharge_m3_s DESC",
+      "repaired": "MATCH (r:River)<-[:flowsThrough]-(c:Country {name: \"Republic of the Congo\"}) WITH DISTINCT r RETURN r.name ORDER BY r.discharge_m3_s DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "1c754d7c-f350-4563-8559-4812294e990f",
+      "query": "MATCH (mr:MountainRange)-[:partOf*0..]->(k:MountainRange {name: 'Karakoram'}) RETURN count(DISTINCT mr.name) UNION MATCH (g:Mountain {name: 'Gasherbrum'})-[:partOf*1..]->(mr:MountainRange) RETURN count(DISTINCT mr.name)",
+      "repaired": "CALL { MATCH (mr:MountainRange)<-[:partOf*0..]-(k:MountainRange {name: 'Karakoram'}) RETURN mr AS n UNION MATCH (g:Mountain {name: 'Gasherbrum'})<-[:partOf*1..]-(mr:MountainRange) RETURN mr AS n } WITH DISTINCT n RETURN count(n) AS count",
+      "bucket": "entity-role-mismatch",
+      "features": [
+        "entity-role-mismatch",
+        "union-aggregate-flattened",
+        "varlen-diff",
+        "relationship-endpoint-mismatch",
+        "count-distinct-shape",
+        "preagg-distinct-missing",
+        "property-mismatch",
+        "label-mismatch",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "1cbfb720-1ed3-4343-9243-b5a72d1f04e7",
+      "query": "MATCH (m1:Mountain {name: 'Gangotri Group'})-[:partOf]->(r:MountainRange), (m2:Mountain {name: 'Annapurna'})-[:partOf]->(r) RETURN DISTINCT r.name",
+      "repaired": "MATCH (m1:Mountain {name: 'Gangotri Group'})<-[:partOf]-(r:MountainRange), (m2:Mountain {name: 'Annapurna II'})<-[:partOf]-(r) RETURN DISTINCT r.name",
+      "bucket": "entity-role-mismatch",
+      "features": [
+        "entity-role-mismatch",
+        "relationship-endpoint-mismatch",
+        "identity-collapse",
+        "label-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "2fecf526-d6da-450c-bf8d-f7f6260c7b4e",
+      "query": "MATCH (r1:River)-[:partOf]->(b:DrainageBasin {name: 'Lena'}), (r2:River)-[:flowsInto]->(r1) RETURN r1.name, count(DISTINCT r2)",
+      "repaired": "MATCH (r1:River)<-[:partOf]-(b:Mountain {name: 'Lena'}), (r2:River)<-[:flowsInto]-(r1) RETURN r1.name, count(DISTINCT r2)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "347c3926-6d3d-4dfa-9151-f461b498756c",
+      "query": "MATCH (m:Mountain)-[:partOf]->(r:MountainRange) WHERE m.name IN ['Rimo Muztagh', 'South Ghujerab Mountains'] RETURN DISTINCT r.name",
+      "repaired": "CALL { MATCH (m:MountainRange {name: 'Rimo Muztagh'})-[:partOf]->(r:MountainRange) RETURN r UNION MATCH (m:Mountain {name: 'South Ghujerab Mountains'})-[:partOf]->(r:MountainRange) RETURN r } WITH DISTINCT r RETURN r.name",
+      "bucket": "union-omitted",
+      "features": [
+        "union-omitted",
+        "relationship-endpoint-mismatch",
+        "extra-where-filter",
+        "identity-collapse",
+        "label-mismatch"
+      ],
+      "stage": "literal",
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "3c242824-4d16-40ab-a462-51416d94f141",
+      "query": "MATCH (nile:River {name: 'Nile'})-[:flowsInto]->(o:Ocean)<-[:flowsInto]-(r:River) WHERE r.name <> 'Nile' RETURN DISTINCT r.name, r.discharge_m3_s ORDER BY r.discharge_m3_s ASC",
+      "repaired": "MATCH (nile:River {name: 'Nile River'})<-[:flowsInto]-(o:Ocean)-[:flowsInto]->(r:River) WHERE r.name <> 'Nile River' RETURN DISTINCT r.name, r.discharge_m3_s ORDER BY r.discharge_m3_s ASC",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "54ecff59-235d-4183-b74d-27b2880266be",
+      "query": "MATCH (m:Mountain)-[:locatedIn]->(c:Country {name: 'Peru'}) RETURN DISTINCT c.name, c.capital",
+      "repaired": "MATCH (m:Mountain)<-[:locatedIn]-(c:Country {name: 'Peru'}) WITH DISTINCT c UNWIND c.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "7376c7c7-1a30-4d29-92a4-7fce00cb3982",
+      "query": "MATCH (b:DrainageBasin {name: 'Orinoco Basin'})<-[:partOf]-(r:River)-[:flowsThrough]->(c:Country)<-[:locatedIn]-(b) WITH r, count(DISTINCT c) AS countryCount RETURN r.name, countryCount",
+      "repaired": "MATCH (b:DrainageBasin {name: 'Llico basin'})-[:partOf]->(r:River)<-[:flowsThrough]-(c:Country)-[:locatedIn]->(b) WITH r, count(DISTINCT c) AS countryCount RETURN r.name, countryCount",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "86d32f7f-36cd-4757-9e60-fb39d2f3ac7c",
+      "query": "MATCH (r:River {name: 'Nile River'})-[:flowsInto]->(o:Ocean) RETURN o.name, o.area_km2",
+      "repaired": "MATCH (r:River {name: 'Nile River'})<-[:flowsInto]-(o:Ocean) WITH DISTINCT o UNWIND o.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "a5d834eb-f5b5-4a5f-b5b1-88193de45819",
+      "query": "MATCH (db:DrainageBasin {name: 'Sava Basin'})<-[:partOf]-(r:River)-[:flowsThrough]->(c:Country) WITH DISTINCT c MATCH (l:Lake)-[:locatedIn]->(c) RETURN c.name, count(DISTINCT l)",
+      "repaired": "MATCH (db:DrainageBasin {name: 'Sava Basin'})-[:partOf]->(r:River)<-[:flowsThrough]-(c:Country) WITH DISTINCT c OPTIONAL MATCH (l:Lake)<-[:locatedIn]-(c) WITH c, count(DISTINCT l) AS _agg0 RETURN c.name, _agg0",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted",
+        "relationship-type-mismatch",
+        "relationship-endpoint-mismatch",
+        "label-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "b46c6433-b591-4188-b6e1-b33b5cf340b3",
+      "query": "MATCH (mr:MountainRange)-[:partOf]->(:MountainRange {name: 'Karakoram'}), (m:Mountain {name: 'Gasherbrum'})-[:partOf]->(mr) RETURN DISTINCT mr.name",
+      "repaired": "MATCH (mr:MountainRange)<-[:partOf]-(:MountainRange {name: 'Karakoram'}), (m:Mountain {name: 'Gasherbrum'})<-[:partOf]-(mr) WITH DISTINCT mr UNWIND mr.name AS prop RETURN DISTINCT prop",
+      "bucket": "entity-role-mismatch",
+      "features": [
+        "entity-role-mismatch",
+        "relationship-endpoint-mismatch",
+        "identity-collapse",
+        "label-mismatch",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "d41f8d33-8319-4d38-8fd1-9ff2430bf6e3",
+      "query": "MATCH (m:Mountain)-[:locatedIn]->(c:Country {name: 'Nepal'}) RETURN m.name ORDER BY m.elevation_m ASC",
+      "repaired": "MATCH (m:Mountain)<-[:locatedIn]-(c:Country {name: 'Nepal'}) WITH DISTINCT m RETURN m.name ORDER BY m.elevation_m ASC",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "ebf05021-cfaa-41f7-8752-0cc2a82765b2",
+      "query": "MATCH (l:Lake {name: 'Lake Keret'})-[:locatedIn]->(c:Country), (r:River {name: 'Prorvinskaya River'})-[:flowsThrough]->(c) RETURN DISTINCT c.name, c.area_km2",
+      "repaired": "MATCH (l:Lake {name: 'Keret'})-[:locatedIn]->(c:Country), (r:River {name: 'Prorvinskaya'})-[:flowsThrough]->(c) RETURN DISTINCT c.name, c.area_km2",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "literal",
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "0416ddca-12b6-4d60-a9ad-a8ec7ad52b83",
+      "query": "MATCH (c:Company)-[:foundedBy]->(p:Person), (c)-[:hasCEO]->(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "repaired": "MATCH (c:Company)<-[:foundedBy]-(p:Person), (c)<-[:hasBoardMember]-(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: c (line 1, column 104 (offset: 103))\n\"MATCH (c:Company)<-[:foundedBy]-(p:Person), (c)<-[:hasBoardMember]-(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC\"\n                                                                                                        ^",
+      "graph": "company"
+    },
+    {
+      "qid": "248750ab-0b65-4bc3-95fc-237e11f3756c",
+      "query": "MATCH (p:Person)-[:foundedBy]-(c:Company)-[:foundedBy]-(e:Person {name: 'Emmett Shear'}) WHERE p.date_of_birth > date('1982-12-31') AND p <> e RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:foundedBy]-(c:Company)<-[:hasCEO]-(e:Person {name: 'Emmett Shear'}) WHERE p.date_of_birth > date('1982-12-31') AND p <> e RETURN DISTINCT p.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-undirected",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "27b81596-acf4-4923-a8fd-fd778c96cb0d",
+      "query": "MATCH (c:Company {name: 'Seznam.cz'})-[:hasCEO]->(p:Person) WHERE p.date_of_birth = date('1974-02-07') RETURN DISTINCT p.name",
+      "repaired": "MATCH (c:Company {name: 'Seznam.cz'})<-[:hasBoardMember]-(p:Person) WHERE p.date_of_birth = date('1974-02-07') WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "2cbad489-8031-49bb-b828-9a2d30372d5c",
+      "query": "MATCH (sub:Company)-[:subsidiaryOf]->(parent:Company {name: 'Interscope Records'}), (sub)-[:foundedBy]->(p:Person {name: 'Vincent Herbert'}) RETURN DISTINCT sub.name",
+      "repaired": "MATCH (sub:Company)<-[:subsidiaryOf]-(parent:Company {name: 'Interscope Records'}), (sub)<-[:hasCEO]-(p:Person {name: 'Vincent Herbert'}) WITH DISTINCT sub UNWIND sub.name AS prop RETURN DISTINCT prop",
+      "bucket": "return-shape-mismatch",
+      "features": [
+        "return-shape-mismatch",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "3959d772-3747-40b0-af01-bfb05af43e1a",
+      "query": "MATCH (c:Company)-[:hasBoardMember]->(p:Person)<-[:foundedBy]-(c) RETURN DISTINCT c.name ORDER BY c.launch_year ASC",
+      "repaired": "MATCH (c:Company)<-[:hasBoardMember]-(p:Person)-[:hasCEO]->(c) RETURN DISTINCT c.name ORDER BY c.launch_year ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: c (line 1, column 96 (offset: 95))\n\"MATCH (c:Company)<-[:hasBoardMember]-(p:Person)-[:hasCEO]->(c) RETURN DISTINCT c.name ORDER BY c.launch_year ASC\"\n                                                                                                ^",
+      "graph": "company"
+    },
+    {
+      "qid": "3b8ca48a-6257-4e6b-9dbe-3f78bb4c5ccf",
+      "query": "MATCH (c:Company)-[:foundedBy]->(p:Person {name: 'Owen D. Young'}) RETURN DISTINCT c.name UNION MATCH (c:Company)-[:operatesIn]->(i:Industry {name: 'electronics'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)<-[:hasCEO]-(p:Person {name: 'Owen D. Young'}) RETURN DISTINCT c.name UNION OPTIONAL MATCH (c:Company)<-[:operatesIn]-(i:Industry {name: 'electronics'}) RETURN DISTINCT c.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "union-rows-flattened",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "579daba2-039d-441b-973c-f24b6d1702e1",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"Educational Technology\"}) WITH DISTINCT c MATCH (c)-[:operatesIn]->(i:Industry) RETURN count(DISTINCT i)",
+      "repaired": "MATCH (c:Company)<-[:operatesIn]-(:Industry {name: 'information technology'}) WITH DISTINCT c MATCH (c)<-[:operatesIn]-(i:Industry) RETURN count(DISTINCT i)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "786f37e3-24a4-461e-8af3-388123946a7a",
+      "query": "MATCH (c:Company)-[:hasBoardMember]->(p:Person {name: 'Tim Cook'}), (c)-[:hasCEO]->(ceo:Person) RETURN DISTINCT ceo.name ORDER BY ceo.date_of_death ASC",
+      "repaired": "MATCH (c:Company)<-[:hasBoardMember]-(p:Person {name: 'Tim Cook'}), (c)<-[:hasBoardMember]-(ceo:Person) RETURN DISTINCT ceo.name ORDER BY ceo.date_of_death ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: ceo (line 1, column 139 (offset: 138))\n\"MATCH (c:Company)<-[:hasBoardMember]-(p:Person {name: 'Tim Cook'}), (c)<-[:hasBoardMember]-(ceo:Person) RETURN DISTINCT ceo.name ORDER BY ceo.date_of_death ASC\"\n                                                                                                                                           ^",
+      "graph": "company"
+    },
+    {
+      "qid": "8536d1ef-cb04-4bc6-8f9a-4aff1279dc0f",
+      "query": "MATCH (p:Person)-[:hasBoardMember]-(:Company) WHERE p.date_of_birth IS NOT NULL RETURN p.name ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (p:Person)<-[:hasCEO]-(:Company) RETURN p.name ORDER BY p.date_of_birth DESC LIMIT 1",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "extra-where-filter",
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "89cd216c-d3a1-45bd-ac19-0576c780d524",
+      "query": "MATCH (c:Company)-[:hasBoardMember]->(p:Person) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "repaired": "MATCH (c:Company)<-[:hasCEO]-(p:Person) WITH DISTINCT c RETURN c.name ORDER BY c.launch_year DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "a53ce8b0-7581-49e8-b8f6-63a80d702fce",
+      "query": "MATCH (c:Company)-[:basedIn]->(:Country {name: 'Italy'}), (c)-[:operatesIn]->(:Industry {name: 'retail'}) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "repaired": "MATCH (c:Company)<-[:basedIn]-(:Country {name: 'Italy'}), (c)<-[:operatesIn]-(:Industry {name: 'retail'}) WITH DISTINCT c RETURN c.name ORDER BY c.launch_year DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "add4e8e9-4369-467e-89bb-b506d8809a01",
+      "query": "MATCH (c:Company)-[:foundedBy]->(p:Person), (c)-[:hasCEO]->(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "repaired": "MATCH (c:Company)<-[:foundedBy]-(p:Person), (c)<-[:hasBoardMember]-(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: c (line 1, column 104 (offset: 103))\n\"MATCH (c:Company)<-[:foundedBy]-(p:Person), (c)<-[:hasBoardMember]-(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC\"\n                                                                                                        ^",
+      "graph": "company"
+    },
+    {
+      "qid": "ba17b87a-7866-4845-8e62-497992ad0611",
+      "query": "MATCH (p:Person)<-[:hasCEO]-(:Company), (p)<-[:foundedBy]-(:Company) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:hasCEO]-(unified:Company), (p)<-[:foundedBy]-(unified:Company) RETURN DISTINCT p.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "identity",
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "bb268815-79bc-40ea-92d7-2399df4e5f52",
+      "query": "MATCH (c:Company {name: 'Garmin'})-[:basedIn]->(:Country {name: 'United Kingdom'})<-[:subsidiaryOf]-(parent:Company)-[:operatesIn]->(i:Industry) RETURN count(DISTINCT i)",
+      "repaired": "MATCH (c:Company {name: 'Garmin (United Kingdom)'})<-[:basedIn]-(:Country {name: 'United Kingdom'})-[:subsidiaryOf]->(parent:Company)<-[:operatesIn]-(i:Industry) RETURN count(DISTINCT i)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "relationship-endpoint-mismatch",
+        "preagg-distinct-missing",
+        "label-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "c626da0a-e50e-4baf-b32e-699e46c4f9c2",
+      "query": "MATCH (p:Person) WHERE p.date_of_birth > date('1962-04-21') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person) WHERE p.date_of_birth > date('1962-04-21') WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "structure",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "c79bb91e-9503-423f-a27c-f3885678d233",
+      "query": "MATCH (c:Company)-[:basedIn]->(co:Country {name: 'Australia'}), (c)-[:hasBoardMember]->(p:Person) RETURN DISTINCT p.name, p.date_of_birth ORDER BY p.date_of_birth DESC",
+      "repaired": "MATCH (c:Company)<-[:basedIn]-(co:Country {name: 'Australia'}), (c)<-[:foundedBy]-(p:Person) WITH DISTINCT p RETURN p.name ORDER BY p.date_of_birth DESC",
+      "bucket": "return-shape-mismatch",
+      "features": [
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "de8db4ea-7c7b-438e-81f1-50625f6ed2ad",
+      "query": "MATCH (p:Person)-[:foundedBy]-(c:Company)-[:hasBoardMember]-(p) WHERE p.date_of_death > date('1940-05-05') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:foundedBy]-(c:Company)<-[:hasCEO]-(p) WHERE p.date_of_death > date('1940-05-05') RETURN DISTINCT p.name",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "e9588566-08f0-4473-81e6-67e507817fcf",
+      "query": "MATCH (c:Company)-[:foundedBy]->(p:Person), (c)-[:hasBoardMember]->(p) RETURN DISTINCT c.name ORDER BY c.launch_year ASC",
+      "repaired": "MATCH (c:Company)<-[:foundedBy]-(p:Person), (c)<-[:hasCEO]-(p) RETURN DISTINCT c.name ORDER BY c.launch_year ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: c (line 1, column 96 (offset: 95))\n\"MATCH (c:Company)<-[:foundedBy]-(p:Person), (c)<-[:hasCEO]-(p) RETURN DISTINCT c.name ORDER BY c.launch_year ASC\"\n                                                                                                ^",
+      "graph": "company"
+    },
+    {
+      "qid": "f1920b13-eac6-446b-8aa2-7bb28a809d38",
+      "query": "MATCH (p:Person)-[r1:hasBoardMember]->(c:Company)<-[r2:hasCEO]-(p) RETURN DISTINCT p.name ORDER BY p.date_of_death DESC",
+      "repaired": "MATCH (p:Person)<-[r1:hasBoardMember]-(c:Company)-[r2:hasBoardMember]->(p) RETURN DISTINCT p.name ORDER BY p.date_of_death DESC",
+      "bucket": "relationship-reversed",
+      "features": [
+        "relationship-reversed",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: p (line 1, column 108 (offset: 107))\n\"MATCH (p:Person)<-[r1:hasBoardMember]-(c:Company)-[r2:hasBoardMember]->(p) RETURN DISTINCT p.name ORDER BY p.date_of_death DESC\"\n                                                                                                            ^",
+      "graph": "company"
+    },
+    {
+      "qid": "f62f09d8-7e16-4c01-a8a8-ebac7d043c24",
+      "query": "MATCH (p:Person)-[:hasCEO]-(:Company), (p)-[:foundedBy]-(:Company) RETURN DISTINCT p.country_of_citizenship",
+      "repaired": "MATCH (p:Person)-[:hasCEO]-(unified:Company), (p)-[:foundedBy]-(unified:Company) WITH DISTINCT p UNWIND p.country_of_citizenship AS prop RETURN DISTINCT prop",
+      "bucket": "unwind-omitted",
+      "features": [
+        "unwind-omitted",
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "identity",
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "0057ca47-ddfa-410f-9634-a4400849ee20",
+      "query": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Orlando Magic'}) WHERE r.end_year IS NULL RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Orlando Magic'}) WHERE r.start_year IS NOT NULL AND r.end_year IS NULL RETURN DISTINCT p.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "0ca8e2d8-6c25-4108-a5aa-d5c2a83d711d",
+      "query": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'Sports Illustrated Sportsperson of the Year'}) WITH p, count(a) AS awardCount RETURN p.name, awardCount",
+      "repaired": "MATCH (p:Player)<-[:receivesAward]-(a:Award {name: 'Sports Illustrated Sportsperson of the Year'}) WITH p, count(a) AS awardCount WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted",
+        "distinct-omitted",
+        "count-distinct-shape"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "nba"
+    },
+    {
+      "qid": "15cc498b-3256-4dae-8279-1b6a7a219240",
+      "query": "MATCH (p:Player)-[:draftedBy]->(t:Team) RETURN DISTINCT p.name ORDER BY p.mass_kg DESC",
+      "repaired": "MATCH (p:Player)<-[:playsFor]-(t:Team) WITH DISTINCT p RETURN p.name ORDER BY p.mass_kg DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "nba"
+    },
+    {
+      "qid": "26a87c72-1215-40a2-bf9e-393434267cf4",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team {name: \"Brooklyn Nets\"}), (p)-[:draftedBy]->(dt:Team) RETURN DISTINCT dt.name ORDER BY dt.inception_year ASC",
+      "repaired": "MATCH (p:Player)<-[:draftedBy]-(t:Team {name: \"Brooklyn Nets\"}), (p)<-[:playsFor]-(dt:Team) RETURN DISTINCT dt.name ORDER BY dt.inception_year ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: dt (line 1, column 126 (offset: 125))\n\"MATCH (p:Player)<-[:draftedBy]-(t:Team {name: \"Brooklyn Nets\"}), (p)<-[:playsFor]-(dt:Team) RETURN DISTINCT dt.name ORDER BY dt.inception_year ASC\"\n                                                                                                                              ^",
+      "graph": "nba"
+    },
+    {
+      "qid": "3043b730-ff1a-4ecc-9970-aed55ba7512e",
+      "query": "MATCH (p:Player {name: 'Elfrid Payton'})-[:playsFor]->(t:Team) WHERE (p)-[:playsFor]->(t) AND NOT EXISTS { MATCH (p)-[r:playsFor]->(t) WHERE r.end_year IS NOT NULL } RETURN DISTINCT t.name",
+      "repaired": "MATCH (p:Player {name: 'Elfrid Payton'})-[r:playsFor]->(t:Team) WHERE r.start_year IS NOT NULL AND r.end_year IS NULL RETURN DISTINCT t.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "3d3b116c-6da1-4cce-9080-e08f1c4ba87a",
+      "query": "MATCH (k:Player {name: 'Khalid El-Amin'})-[:playsFor]->(t:Team)<-[:draftedBy]-(p:Player) WHERE p.date_of_death IS NOT NULL AND p.date_of_death < date('2019-01-01') RETURN DISTINCT p.name",
+      "repaired": "MATCH (k:Player {name: 'Khalid El-Amin'})<-[:playsFor]-(t:Team)-[:playsFor]->(p:Player) WHERE p.date_of_death IS NOT NULL AND p.date_of_death < date('2019-01-01') WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "nba"
+    },
+    {
+      "qid": "452aab89-80b8-4b69-8d1a-4cbfd98dc024",
+      "query": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Atlanta Hawks'}) WHERE r.end_year IS NULL RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Atlanta Hawks'}) WHERE r.start_year IS NOT NULL AND r.end_year IS NULL RETURN DISTINCT p.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "470cd22d-40b3-4459-9649-1ca3d6c47c13",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: \"Power Forward\"}) WHERE p.date_of_death IS NOT NULL RETURN min(p.date_of_death) AS earliest_year_of_death",
+      "repaired": "MATCH (p:Player)<-[:playsPosition]-(pos:Position {name: 'small forward'}) WHERE p.date_of_death IS NOT NULL RETURN min(p.date_of_death) AS earliest_year_of_death",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "distinct-omitted",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "nba"
+    },
+    {
+      "qid": "4cbfd81b-f7d7-42df-b67a-9b3fc942c36f",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE EXISTS { MATCH (p)-[:playsPosition]->(:Position {name: \"Power Forward\"}) } RETURN count(DISTINCT pos.name)",
+      "repaired": "MATCH (p:Player)<-[:playsPosition]-(pos:Position) WHERE EXISTS { MATCH (p)<-[:playsPosition]-(:Position {name: 'small forward'}) } RETURN count(DISTINCT pos.name)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "nba"
+    },
+    {
+      "qid": "50d44b7a-64e6-49f6-8ba2-602c29e3ef9e",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Utah Jazz'}) WHERE p.date_of_birth = date('1978-02-28') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)<-[:draftedBy]-(t:Team {name: 'Utah Jazz'}) WHERE p.date_of_birth = date('1978-02-28') WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "nba"
+    },
+    {
+      "qid": "6b3e04ef-80e2-43e7-b7ea-fdcc0aaf11c9",
+      "query": "MATCH (cw:Player {name: 'Chris Whitney'})-[:draftedBy]->(t:Team)<-[:playsFor]-(p:Player) WHERE p <> cw RETURN p.date_of_birth ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (cw:Player {name: 'Chris Whitney'})-[:draftedBy]->(t:Team)<-[:playsFor]-(p:Player) WHERE p <> cw WITH p RETURN max(p.date_of_birth)",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "extra-order-limit",
+        "distinct-omitted",
+        "preagg-distinct-missing",
+        "identity-collapse"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "70338d8d-1a76-44bd-911d-413d96a0972e",
+      "query": "MATCH (p:Player)-[:playsFor]->(:Team {name: 'Dallas Mavericks'}), (p)-[:playsFor]->(:Team {name: 'Indiana Pacers'}) RETURN DISTINCT p.name ORDER BY p.mass_kg DESC",
+      "repaired": "MATCH (p:Player)<-[:draftedBy]-(:Team {name: 'Dallas Mavericks'}), (p)<-[:draftedBy]-(:Team {name: 'Indiana Pacers'}) RETURN DISTINCT p.name ORDER BY p.mass_kg DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: p (line 1, column 151 (offset: 150))\n\"MATCH (p:Player)<-[:draftedBy]-(:Team {name: 'Dallas Mavericks'}), (p)<-[:draftedBy]-(:Team {name: 'Indiana Pacers'}) RETURN DISTINCT p.name ORDER BY p.mass_kg DESC\"\n                                                                                                                                                       ^",
+      "graph": "nba"
+    },
+    {
+      "qid": "d332a07b-c0a7-4b9c-985d-e1aedfffc886",
+      "query": "MATCH (p:Player)-[:draftedBy]->(t:Team)-[:hasHomeVenue]->(v:Venue {name: 'Hy-Vee Arena'}) WHERE p.date_of_birth < date('1950-01-22') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)<-[:playsFor]-(t:Team)<-[:hasHomeVenue]-(v:Venue {name: 'Hy-Vee Arena'}) WHERE p.date_of_birth < date('1950-01-22') WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "nba"
+    },
+    {
+      "qid": "dc90d247-c0f6-4411-904a-33c6da3058ce",
+      "query": "MATCH (p:Player)-[:draftedBy]->(t:Team)<-[:draftedBy]-(p2:Player) WHERE p.name = 'James Ray' AND p2.name <> 'James Ray' RETURN DISTINCT p2.name ORDER BY p2.date_of_birth DESC",
+      "repaired": "MATCH (p:Player)<-[:playsFor]-(t:Team)-[:playsFor]->(p2:Player) WHERE p.name = 'James Ray' AND p2.name <> 'James Ray' RETURN DISTINCT p2.name ORDER BY p2.date_of_birth DESC",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: p2 (line 1, column 152 (offset: 151))\n\"MATCH (p:Player)<-[:playsFor]-(t:Team)-[:playsFor]->(p2:Player) WHERE p.name = 'James Ray' AND p2.name <> 'James Ray' RETURN DISTINCT p2.name ORDER BY p2.date_of_birth DESC\"\n                                                                                                                                                        ^",
+      "graph": "nba"
+    },
+    {
+      "qid": "f0286ead-19cd-4a2b-80ac-45bf53611953",
+      "query": "MATCH (p:Player)-[:draftedBy]->(t1:Team {name: 'Philadelphia 76ers'}), (p)-[:playsFor]->(t2:Team {name: 'Chicago Bulls'}) RETURN DISTINCT p.name ORDER BY p.mass_kg ASC",
+      "repaired": "MATCH (p:Player)<-[:playsFor]-(t1:Team {name: 'Philadelphia 76ers'}), (p)<-[:draftedBy]-(t2:Team {name: 'Chicago Bulls'}) RETURN DISTINCT p.name ORDER BY p.mass_kg ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: p (line 1, column 155 (offset: 154))\n\"MATCH (p:Player)<-[:playsFor]-(t1:Team {name: 'Philadelphia 76ers'}), (p)<-[:draftedBy]-(t2:Team {name: 'Chicago Bulls'}) RETURN DISTINCT p.name ORDER BY p.mass_kg ASC\"\n                                                                                                                                                           ^",
+      "graph": "nba"
+    },
+    {
+      "qid": "0c26b909-4545-4656-bc14-c86aa3c6eab2",
+      "query": "MATCH (fa:FlightAccident)-[:destinedFor]->(a:Airport {name: \"Samui Airport\"}) WHERE fa.date >= date(\"2009-01-01\") AND fa.date <= date(\"2009-12-31\") RETURN DISTINCT fa.name",
+      "repaired": "MATCH (fa:FlightAccident)<-[:departsFrom]-(a:Airport {name: \"Samui Airport\"}) WHERE fa.date >= date(\"2009-01-01\") AND fa.date <= date(\"2009-12-31\") WITH DISTINCT fa UNWIND fa.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "flight_accident"
+    },
+    {
+      "qid": "0ef793f7-1a2d-4dc7-8b8d-0942c32c08c6",
+      "query": "MATCH (a1:FlightAccident {name: \"Avianca Flight 671\"})-[:departsFrom]->(ap:Airport)<-[:destinedFor]-(a2:FlightAccident) WHERE a2.date > date(\"1975-06-24\") RETURN DISTINCT a2.name",
+      "repaired": "MATCH (a1:FlightAccident {name: \"Avianca Flight 671\"})<-[:departsFrom]-(ap:Airport)-[:departsFrom]->(a2:FlightAccident) WHERE a2.date > date(\"1975-06-24\") WITH DISTINCT a2 UNWIND a2.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "flight_accident"
+    },
+    {
+      "qid": "17275690-a3df-415b-bfd1-c4f74f0d1e6e",
+      "query": "MATCH (fa1:FlightAccident {name: 'Atlas Air Flight 3591'})-[:departsFrom]->(a1:Airport), (fa2:FlightAccident {name: 'American Airlines Flight 383'})-[:destinedFor]->(a2:Airport) RETURN a1.name, a1.location, a2.name, a2.location",
+      "repaired": "MATCH (fa1:FlightAccident {name: 'Atlas Air Flight 3591'})<-[:destinedFor]-(a1:Airport), (fa2:FlightAccident {name: 'American Airlines Flight 383'})<-[:departsFrom]-(a2:Airport) RETURN a1.name, a1.location, a2.name, a2.location",
+      "bucket": "return-shape-mismatch",
+      "features": [
+        "return-shape-mismatch",
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "flight_accident"
+    },
+    {
+      "qid": "23c6b9bd-a6c1-4c0d-a1c9-d45625b56f6e",
+      "query": "MATCH (fa:FlightAccident)-[:destinedFor]->(a:Airport) WHERE a.name = 'Heathrow Airport' RETURN fa.name ORDER BY fa.number_of_injuries DESC",
+      "repaired": "MATCH (fa:FlightAccident)<-[:departsFrom]-(a:Airport) WHERE a.name = 'Heathrow Airport' WITH DISTINCT fa RETURN fa.name ORDER BY fa.number_of_injuries DESC",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "flight_accident"
+    },
+    {
+      "qid": "59689af4-b48e-46a9-8259-db1c079bfba8",
+      "query": "MATCH (fa:FlightAccident) WHERE fa.date.year = 1988 RETURN fa.name",
+      "repaired": "MATCH (fa:FlightAccident) WHERE fa.date.year = 1988 WITH DISTINCT fa UNWIND fa.name AS prop RETURN DISTINCT prop",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "structure",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "Type mismatch: expected a map but was String(\"2016-12-07\")",
+      "graph": "flight_accident"
+    },
+    {
+      "qid": "6a164c27-ce21-4dca-b45e-4ca02e9bbcbc",
+      "query": "MATCH (fa:FlightAccident)-[:departsFrom]->(a:Airport), (fa)-[:destinedFor]->(a) WHERE fa.date > date('1943-08-01') RETURN DISTINCT fa.name",
+      "repaired": "MATCH (fa:FlightAccident)<-[:departsFrom]-(a:Airport), (fa)<-[:departsFrom]-(a) WHERE fa.date > date('1943-08-01') WITH DISTINCT fa UNWIND fa.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "flight_accident"
+    },
+    {
+      "qid": "9d21a2b8-fcb1-4f0c-8631-a7470d481c85",
+      "query": "MATCH (m:AircraftModel)-[:manufacturedBy]->(c:AircraftManufacturer {name: 'Bombardier'}) WHERE m.first_flight > date('1978-12-31') RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:AircraftModel)<-[:manufacturedBy]-(c:AircraftManufacturer {name: 'Bombardier'}) WHERE m.first_flight > date('1978-12-31') WITH DISTINCT m UNWIND m.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "flight_accident"
+    },
+    {
+      "qid": "c34ad241-00b9-483d-a52c-6e460f29988a",
+      "query": "MATCH (fa:FlightAccident)-[:operatedBy]->(o:Operator {name: 'LOT Polish Airlines'}) RETURN fa.name ORDER BY fa.number_of_injuries ASC LIMIT 1",
+      "repaired": "MATCH (fa:FlightAccident)<-[:operatedBy]-(o:Operator {name: 'LOT Polish Airlines'}) WITH DISTINCT fa RETURN fa.name ORDER BY fa.number_of_injuries ASC LIMIT 1",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "flight_accident"
+    },
+    {
+      "qid": "d83aaaaf-508f-42df-9911-f4b60dd40e65",
+      "query": "MATCH (f:FlightAccident {flight_number: 'FlyMontserrat Flight 107'}) RETURN f.number_of_survivors",
+      "repaired": "MATCH (f:FlightAccident {name: 'FlyMontserrat Flight 107'}) RETURN f.number_of_survivors",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "literal",
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "flight_accident"
+    }
+  ]
+}

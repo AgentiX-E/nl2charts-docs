@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-grounded-repair-graph",
+  "mechanism": "cypher-schema-grounded-semantic-repair",
+  "arm": "official-zero-shot-grounded-repair",
+  "graph": "company",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 20,
+  "changed": 20,
+  "fixed": 2,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "0416ddca-12b6-4d60-a9ad-a8ec7ad52b83",
+      "query": "MATCH (c:Company)-[:foundedBy]->(p:Person), (c)-[:hasCEO]->(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "repaired": "MATCH (c:Company)<-[:foundedBy]-(p:Person), (c)<-[:hasBoardMember]-(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: c (line 1, column 104 (offset: 103))\n\"MATCH (c:Company)<-[:foundedBy]-(p:Person), (c)<-[:hasBoardMember]-(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC\"\n                                                                                                        ^"
+    },
+    {
+      "qid": "248750ab-0b65-4bc3-95fc-237e11f3756c",
+      "query": "MATCH (p:Person)-[:foundedBy]-(c:Company)-[:foundedBy]-(e:Person {name: 'Emmett Shear'}) WHERE p.date_of_birth > date('1982-12-31') AND p <> e RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:foundedBy]-(c:Company)<-[:hasCEO]-(e:Person {name: 'Emmett Shear'}) WHERE p.date_of_birth > date('1982-12-31') AND p <> e RETURN DISTINCT p.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-undirected",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "27b81596-acf4-4923-a8fd-fd778c96cb0d",
+      "query": "MATCH (c:Company {name: 'Seznam.cz'})-[:hasCEO]->(p:Person) WHERE p.date_of_birth = date('1974-02-07') RETURN DISTINCT p.name",
+      "repaired": "MATCH (c:Company {name: 'Seznam.cz'})<-[:hasBoardMember]-(p:Person) WHERE p.date_of_birth = date('1974-02-07') WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "2cbad489-8031-49bb-b828-9a2d30372d5c",
+      "query": "MATCH (sub:Company)-[:subsidiaryOf]->(parent:Company {name: 'Interscope Records'}), (sub)-[:foundedBy]->(p:Person {name: 'Vincent Herbert'}) RETURN DISTINCT sub.name",
+      "repaired": "MATCH (sub:Company)<-[:subsidiaryOf]-(parent:Company {name: 'Interscope Records'}), (sub)<-[:hasCEO]-(p:Person {name: 'Vincent Herbert'}) WITH DISTINCT sub UNWIND sub.name AS prop RETURN DISTINCT prop",
+      "bucket": "return-shape-mismatch",
+      "features": [
+        "return-shape-mismatch",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "3959d772-3747-40b0-af01-bfb05af43e1a",
+      "query": "MATCH (c:Company)-[:hasBoardMember]->(p:Person)<-[:foundedBy]-(c) RETURN DISTINCT c.name ORDER BY c.launch_year ASC",
+      "repaired": "MATCH (c:Company)<-[:hasBoardMember]-(p:Person)-[:hasCEO]->(c) RETURN DISTINCT c.name ORDER BY c.launch_year ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: c (line 1, column 96 (offset: 95))\n\"MATCH (c:Company)<-[:hasBoardMember]-(p:Person)-[:hasCEO]->(c) RETURN DISTINCT c.name ORDER BY c.launch_year ASC\"\n                                                                                                ^"
+    },
+    {
+      "qid": "3b8ca48a-6257-4e6b-9dbe-3f78bb4c5ccf",
+      "query": "MATCH (c:Company)-[:foundedBy]->(p:Person {name: 'Owen D. Young'}) RETURN DISTINCT c.name UNION MATCH (c:Company)-[:operatesIn]->(i:Industry {name: 'electronics'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)<-[:hasCEO]-(p:Person {name: 'Owen D. Young'}) RETURN DISTINCT c.name UNION OPTIONAL MATCH (c:Company)<-[:operatesIn]-(i:Industry {name: 'electronics'}) RETURN DISTINCT c.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "union-rows-flattened",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "579daba2-039d-441b-973c-f24b6d1702e1",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"Educational Technology\"}) WITH DISTINCT c MATCH (c)-[:operatesIn]->(i:Industry) RETURN count(DISTINCT i)",
+      "repaired": "MATCH (c:Company)<-[:operatesIn]-(:Industry {name: 'information technology'}) WITH DISTINCT c MATCH (c)<-[:operatesIn]-(i:Industry) RETURN count(DISTINCT i)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "786f37e3-24a4-461e-8af3-388123946a7a",
+      "query": "MATCH (c:Company)-[:hasBoardMember]->(p:Person {name: 'Tim Cook'}), (c)-[:hasCEO]->(ceo:Person) RETURN DISTINCT ceo.name ORDER BY ceo.date_of_death ASC",
+      "repaired": "MATCH (c:Company)<-[:hasBoardMember]-(p:Person {name: 'Tim Cook'}), (c)<-[:hasBoardMember]-(ceo:Person) RETURN DISTINCT ceo.name ORDER BY ceo.date_of_death ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: ceo (line 1, column 139 (offset: 138))\n\"MATCH (c:Company)<-[:hasBoardMember]-(p:Person {name: 'Tim Cook'}), (c)<-[:hasBoardMember]-(ceo:Person) RETURN DISTINCT ceo.name ORDER BY ceo.date_of_death ASC\"\n                                                                                                                                           ^"
+    },
+    {
+      "qid": "8536d1ef-cb04-4bc6-8f9a-4aff1279dc0f",
+      "query": "MATCH (p:Person)-[:hasBoardMember]-(:Company) WHERE p.date_of_birth IS NOT NULL RETURN p.name ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (p:Person)<-[:hasCEO]-(:Company) RETURN p.name ORDER BY p.date_of_birth DESC LIMIT 1",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "extra-where-filter",
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "89cd216c-d3a1-45bd-ac19-0576c780d524",
+      "query": "MATCH (c:Company)-[:hasBoardMember]->(p:Person) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "repaired": "MATCH (c:Company)<-[:hasCEO]-(p:Person) WITH DISTINCT c RETURN c.name ORDER BY c.launch_year DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "a53ce8b0-7581-49e8-b8f6-63a80d702fce",
+      "query": "MATCH (c:Company)-[:basedIn]->(:Country {name: 'Italy'}), (c)-[:operatesIn]->(:Industry {name: 'retail'}) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "repaired": "MATCH (c:Company)<-[:basedIn]-(:Country {name: 'Italy'}), (c)<-[:operatesIn]-(:Industry {name: 'retail'}) WITH DISTINCT c RETURN c.name ORDER BY c.launch_year DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "add4e8e9-4369-467e-89bb-b506d8809a01",
+      "query": "MATCH (c:Company)-[:foundedBy]->(p:Person), (c)-[:hasCEO]->(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "repaired": "MATCH (c:Company)<-[:foundedBy]-(p:Person), (c)<-[:hasBoardMember]-(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: c (line 1, column 104 (offset: 103))\n\"MATCH (c:Company)<-[:foundedBy]-(p:Person), (c)<-[:hasBoardMember]-(p) RETURN DISTINCT c.name ORDER BY c.launch_year DESC\"\n                                                                                                        ^"
+    },
+    {
+      "qid": "ba17b87a-7866-4845-8e62-497992ad0611",
+      "query": "MATCH (p:Person)<-[:hasCEO]-(:Company), (p)<-[:foundedBy]-(:Company) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:hasCEO]-(unified:Company), (p)<-[:foundedBy]-(unified:Company) RETURN DISTINCT p.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "identity",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "bb268815-79bc-40ea-92d7-2399df4e5f52",
+      "query": "MATCH (c:Company {name: 'Garmin'})-[:basedIn]->(:Country {name: 'United Kingdom'})<-[:subsidiaryOf]-(parent:Company)-[:operatesIn]->(i:Industry) RETURN count(DISTINCT i)",
+      "repaired": "MATCH (c:Company {name: 'Garmin (United Kingdom)'})<-[:basedIn]-(:Country {name: 'United Kingdom'})-[:subsidiaryOf]->(parent:Company)<-[:operatesIn]-(i:Industry) RETURN count(DISTINCT i)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch",
+        "relationship-endpoint-mismatch",
+        "preagg-distinct-missing",
+        "label-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "c626da0a-e50e-4baf-b32e-699e46c4f9c2",
+      "query": "MATCH (p:Person) WHERE p.date_of_birth > date('1962-04-21') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person) WHERE p.date_of_birth > date('1962-04-21') WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "structure",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "c79bb91e-9503-423f-a27c-f3885678d233",
+      "query": "MATCH (c:Company)-[:basedIn]->(co:Country {name: 'Australia'}), (c)-[:hasBoardMember]->(p:Person) RETURN DISTINCT p.name, p.date_of_birth ORDER BY p.date_of_birth DESC",
+      "repaired": "MATCH (c:Company)<-[:basedIn]-(co:Country {name: 'Australia'}), (c)<-[:foundedBy]-(p:Person) WITH DISTINCT p RETURN p.name ORDER BY p.date_of_birth DESC",
+      "bucket": "return-shape-mismatch",
+      "features": [
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "de8db4ea-7c7b-438e-81f1-50625f6ed2ad",
+      "query": "MATCH (p:Person)-[:foundedBy]-(c:Company)-[:hasBoardMember]-(p) WHERE p.date_of_death > date('1940-05-05') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:foundedBy]-(c:Company)<-[:hasCEO]-(p) WHERE p.date_of_death > date('1940-05-05') RETURN DISTINCT p.name",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "e9588566-08f0-4473-81e6-67e507817fcf",
+      "query": "MATCH (c:Company)-[:foundedBy]->(p:Person), (c)-[:hasBoardMember]->(p) RETURN DISTINCT c.name ORDER BY c.launch_year ASC",
+      "repaired": "MATCH (c:Company)<-[:foundedBy]-(p:Person), (c)<-[:hasCEO]-(p) RETURN DISTINCT c.name ORDER BY c.launch_year ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: c (line 1, column 96 (offset: 95))\n\"MATCH (c:Company)<-[:foundedBy]-(p:Person), (c)<-[:hasCEO]-(p) RETURN DISTINCT c.name ORDER BY c.launch_year ASC\"\n                                                                                                ^"
+    },
+    {
+      "qid": "f1920b13-eac6-446b-8aa2-7bb28a809d38",
+      "query": "MATCH (p:Person)-[r1:hasBoardMember]->(c:Company)<-[r2:hasCEO]-(p) RETURN DISTINCT p.name ORDER BY p.date_of_death DESC",
+      "repaired": "MATCH (p:Person)<-[r1:hasBoardMember]-(c:Company)-[r2:hasBoardMember]->(p) RETURN DISTINCT p.name ORDER BY p.date_of_death DESC",
+      "bucket": "relationship-reversed",
+      "features": [
+        "relationship-reversed",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: p (line 1, column 108 (offset: 107))\n\"MATCH (p:Person)<-[r1:hasBoardMember]-(c:Company)-[r2:hasBoardMember]->(p) RETURN DISTINCT p.name ORDER BY p.date_of_death DESC\"\n                                                                                                            ^"
+    },
+    {
+      "qid": "f62f09d8-7e16-4c01-a8a8-ebac7d043c24",
+      "query": "MATCH (p:Person)-[:hasCEO]-(:Company), (p)-[:foundedBy]-(:Company) RETURN DISTINCT p.country_of_citizenship",
+      "repaired": "MATCH (p:Person)-[:hasCEO]-(unified:Company), (p)-[:foundedBy]-(unified:Company) WITH DISTINCT p UNWIND p.country_of_citizenship AS prop RETURN DISTINCT prop",
+      "bucket": "unwind-omitted",
+      "features": [
+        "unwind-omitted",
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stage": "identity",
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

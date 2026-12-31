@@ -1,0 +1,243 @@
+{
+  "totalQuestions": 2348,
+  "goldMismatches": 54,
+  "goldMismatchRatePercent": 2.2998,
+  "buckets": {
+    "order/bag-equal": 27,
+    "multiset/bag-diff": 12,
+    "error": 11,
+    "order/bag-diff": 4
+  },
+  "perGraph": {
+    "company": {
+      "total": 347,
+      "pass": 332,
+      "mismatch": 15,
+      "buckets": {
+        "multiset/bag-diff": 3,
+        "order/bag-diff": 2,
+        "order/bag-equal": 9,
+        "error": 1
+      }
+    },
+    "fictional_character": {
+      "total": 385,
+      "pass": 385,
+      "mismatch": 0,
+      "buckets": {}
+    },
+    "flight_accident": {
+      "total": 189,
+      "pass": 182,
+      "mismatch": 7,
+      "buckets": {
+        "error": 3,
+        "multiset/bag-diff": 2,
+        "order/bag-diff": 1,
+        "order/bag-equal": 1
+      }
+    },
+    "geography": {
+      "total": 366,
+      "pass": 362,
+      "mismatch": 4,
+      "buckets": {
+        "order/bag-equal": 4
+      }
+    },
+    "movie": {
+      "total": 401,
+      "pass": 394,
+      "mismatch": 7,
+      "buckets": {
+        "multiset/bag-diff": 3,
+        "order/bag-equal": 3,
+        "error": 1
+      }
+    },
+    "nba": {
+      "total": 270,
+      "pass": 261,
+      "mismatch": 9,
+      "buckets": {
+        "order/bag-equal": 5,
+        "multiset/bag-diff": 2,
+        "error": 2
+      }
+    },
+    "politics": {
+      "total": 390,
+      "pass": 378,
+      "mismatch": 12,
+      "buckets": {
+        "order/bag-equal": 5,
+        "multiset/bag-diff": 2,
+        "error": 4,
+        "order/bag-diff": 1
+      }
+    }
+  },
+  "residualSelected": 144,
+  "residualWithGoldMismatch": 52,
+  "residualBuckets": {
+    "error": 11,
+    "order/bag-equal": 26,
+    "multiset/bag-diff": 12,
+    "order/bag-diff": 3
+  },
+  "semanticRepairUpperBound": 92,
+  "fixedAmongGoldMismatch": 0,
+  "note": "Each gold query was executed on the same evaluation Neo4j 5.26-community store and compared with the bundled answer using the benchmark rowsAgree rule and orderMatters = /\\border\\s+by\\b/i.",
+  "residualPerGraph": {
+    "movie": {
+      "residual": 23,
+      "goldMismatch": 7,
+      "semanticallyReachable": 16
+    },
+    "politics": {
+      "residual": 35,
+      "goldMismatch": 11,
+      "semanticallyReachable": 24
+    },
+    "fictional_character": {
+      "residual": 16,
+      "goldMismatch": 0,
+      "semanticallyReachable": 16
+    },
+    "geography": {
+      "residual": 18,
+      "goldMismatch": 4,
+      "semanticallyReachable": 14
+    },
+    "company": {
+      "residual": 24,
+      "goldMismatch": 14,
+      "semanticallyReachable": 10
+    },
+    "nba": {
+      "residual": 19,
+      "goldMismatch": 9,
+      "semanticallyReachable": 10
+    },
+    "flight_accident": {
+      "residual": 9,
+      "goldMismatch": 7,
+      "semanticallyReachable": 2
+    }
+  },
+  "remainingAfterRound500": {
+    "residual": 106,
+    "goldMismatch": 52,
+    "semanticRepairUpperBound": 54,
+    "buckets": {
+      "error": 11,
+      "multiset/bag-diff": 12,
+      "order/bag-diff": 3,
+      "order/bag-equal": 26
+    },
+    "fixedAmongGoldMismatch": 0,
+    "residualPerGraph": {
+      "movie": {
+        "residual": 15,
+        "goldMismatch": 7,
+        "semanticallyReachable": 8
+      },
+      "politics": {
+        "residual": 24,
+        "goldMismatch": 11,
+        "semanticallyReachable": 13
+      },
+      "fictional_character": {
+        "residual": 9,
+        "goldMismatch": 0,
+        "semanticallyReachable": 9
+      },
+      "geography": {
+        "residual": 14,
+        "goldMismatch": 4,
+        "semanticallyReachable": 10
+      },
+      "company": {
+        "residual": 20,
+        "goldMismatch": 14,
+        "semanticallyReachable": 6
+      },
+      "nba": {
+        "residual": 15,
+        "goldMismatch": 9,
+        "semanticallyReachable": 6
+      },
+      "flight_accident": {
+        "residual": 9,
+        "goldMismatch": 7,
+        "semanticallyReachable": 2
+      }
+    }
+  },
+  "fixedThisRoundAmongGoldMismatch": 0,
+  "remainingAfterRound501": {
+    "residual": 93,
+    "goldMismatch": 52,
+    "semanticRepairUpperBound": 41,
+    "buckets": {
+      "identity-collapse": 23,
+      "relationship-undirected": 9,
+      "literal-name-mismatch": 7,
+      "extra-where-filter": 6,
+      "distinct-omitted": 5,
+      "return-shape-mismatch": 1,
+      "relationship-reversed": 1
+    },
+    "fixedAmongGoldMismatch": 0,
+    "residualPerGraph": {
+      "movie": {
+        "residual": 14,
+        "goldMismatch": 7,
+        "semanticallyReachable": 7
+      },
+      "politics": {
+        "residual": 21,
+        "goldMismatch": 11,
+        "semanticallyReachable": 10
+      },
+      "fictional_character": {
+        "residual": 9,
+        "goldMismatch": 0,
+        "semanticallyReachable": 9
+      },
+      "geography": {
+        "residual": 12,
+        "goldMismatch": 4,
+        "semanticallyReachable": 8
+      },
+      "company": {
+        "residual": 18,
+        "goldMismatch": 14,
+        "semanticallyReachable": 4
+      },
+      "nba": {
+        "residual": 11,
+        "goldMismatch": 9,
+        "semanticallyReachable": 2
+      },
+      "flight_accident": {
+        "residual": 8,
+        "goldMismatch": 7,
+        "semanticallyReachable": 1
+      }
+    },
+    "reachableBuckets": {
+      "literal-name-mismatch": 20,
+      "entity-role-mismatch": 5,
+      "relationship-undirected": 3,
+      "identity-collapse": 3,
+      "optional-omitted": 3,
+      "extra-where-filter": 2,
+      "return-shape-mismatch": 2,
+      "union-omitted": 1,
+      "union-rows-flattened": 1,
+      "relationship-type-mismatch": 1
+    },
+    "goldAllPassThisRound": 13
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-grounded-repair-graph",
+  "mechanism": "cypher-schema-grounded-semantic-repair",
+  "arm": "official-zero-shot-grounded-repair",
+  "graph": "nba",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 15,
+  "changed": 15,
+  "fixed": 4,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "0057ca47-ddfa-410f-9634-a4400849ee20",
+      "query": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Orlando Magic'}) WHERE r.end_year IS NULL RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Orlando Magic'}) WHERE r.start_year IS NOT NULL AND r.end_year IS NULL RETURN DISTINCT p.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "0ca8e2d8-6c25-4108-a5aa-d5c2a83d711d",
+      "query": "MATCH (p:Player)-[:receivesAward]->(a:Award {name: 'Sports Illustrated Sportsperson of the Year'}) WITH p, count(a) AS awardCount RETURN p.name, awardCount",
+      "repaired": "MATCH (p:Player)<-[:receivesAward]-(a:Award {name: 'Sports Illustrated Sportsperson of the Year'}) WITH p, count(a) AS awardCount WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted",
+        "distinct-omitted",
+        "count-distinct-shape"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "15cc498b-3256-4dae-8279-1b6a7a219240",
+      "query": "MATCH (p:Player)-[:draftedBy]->(t:Team) RETURN DISTINCT p.name ORDER BY p.mass_kg DESC",
+      "repaired": "MATCH (p:Player)<-[:playsFor]-(t:Team) WITH DISTINCT p RETURN p.name ORDER BY p.mass_kg DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "26a87c72-1215-40a2-bf9e-393434267cf4",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team {name: \"Brooklyn Nets\"}), (p)-[:draftedBy]->(dt:Team) RETURN DISTINCT dt.name ORDER BY dt.inception_year ASC",
+      "repaired": "MATCH (p:Player)<-[:draftedBy]-(t:Team {name: \"Brooklyn Nets\"}), (p)<-[:playsFor]-(dt:Team) RETURN DISTINCT dt.name ORDER BY dt.inception_year ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: dt (line 1, column 126 (offset: 125))\n\"MATCH (p:Player)<-[:draftedBy]-(t:Team {name: \"Brooklyn Nets\"}), (p)<-[:playsFor]-(dt:Team) RETURN DISTINCT dt.name ORDER BY dt.inception_year ASC\"\n                                                                                                                              ^"
+    },
+    {
+      "qid": "3043b730-ff1a-4ecc-9970-aed55ba7512e",
+      "query": "MATCH (p:Player {name: 'Elfrid Payton'})-[:playsFor]->(t:Team) WHERE (p)-[:playsFor]->(t) AND NOT EXISTS { MATCH (p)-[r:playsFor]->(t) WHERE r.end_year IS NOT NULL } RETURN DISTINCT t.name",
+      "repaired": "MATCH (p:Player {name: 'Elfrid Payton'})-[r:playsFor]->(t:Team) WHERE r.start_year IS NOT NULL AND r.end_year IS NULL RETURN DISTINCT t.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "3d3b116c-6da1-4cce-9080-e08f1c4ba87a",
+      "query": "MATCH (k:Player {name: 'Khalid El-Amin'})-[:playsFor]->(t:Team)<-[:draftedBy]-(p:Player) WHERE p.date_of_death IS NOT NULL AND p.date_of_death < date('2019-01-01') RETURN DISTINCT p.name",
+      "repaired": "MATCH (k:Player {name: 'Khalid El-Amin'})<-[:playsFor]-(t:Team)-[:playsFor]->(p:Player) WHERE p.date_of_death IS NOT NULL AND p.date_of_death < date('2019-01-01') WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "452aab89-80b8-4b69-8d1a-4cbfd98dc024",
+      "query": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Atlanta Hawks'}) WHERE r.end_year IS NULL RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Atlanta Hawks'}) WHERE r.start_year IS NOT NULL AND r.end_year IS NULL RETURN DISTINCT p.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "470cd22d-40b3-4459-9649-1ca3d6c47c13",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position {name: \"Power Forward\"}) WHERE p.date_of_death IS NOT NULL RETURN min(p.date_of_death) AS earliest_year_of_death",
+      "repaired": "MATCH (p:Player)<-[:playsPosition]-(pos:Position {name: 'small forward'}) WHERE p.date_of_death IS NOT NULL RETURN min(p.date_of_death) AS earliest_year_of_death",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "distinct-omitted",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "4cbfd81b-f7d7-42df-b67a-9b3fc942c36f",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position) WHERE EXISTS { MATCH (p)-[:playsPosition]->(:Position {name: \"Power Forward\"}) } RETURN count(DISTINCT pos.name)",
+      "repaired": "MATCH (p:Player)<-[:playsPosition]-(pos:Position) WHERE EXISTS { MATCH (p)<-[:playsPosition]-(:Position {name: 'small forward'}) } RETURN count(DISTINCT pos.name)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "50d44b7a-64e6-49f6-8ba2-602c29e3ef9e",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Utah Jazz'}) WHERE p.date_of_birth = date('1978-02-28') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)<-[:draftedBy]-(t:Team {name: 'Utah Jazz'}) WHERE p.date_of_birth = date('1978-02-28') WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "6b3e04ef-80e2-43e7-b7ea-fdcc0aaf11c9",
+      "query": "MATCH (cw:Player {name: 'Chris Whitney'})-[:draftedBy]->(t:Team)<-[:playsFor]-(p:Player) WHERE p <> cw RETURN p.date_of_birth ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (cw:Player {name: 'Chris Whitney'})-[:draftedBy]->(t:Team)<-[:playsFor]-(p:Player) WHERE p <> cw WITH p RETURN max(p.date_of_birth)",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "extra-order-limit",
+        "distinct-omitted",
+        "preagg-distinct-missing",
+        "identity-collapse"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "70338d8d-1a76-44bd-911d-413d96a0972e",
+      "query": "MATCH (p:Player)-[:playsFor]->(:Team {name: 'Dallas Mavericks'}), (p)-[:playsFor]->(:Team {name: 'Indiana Pacers'}) RETURN DISTINCT p.name ORDER BY p.mass_kg DESC",
+      "repaired": "MATCH (p:Player)<-[:draftedBy]-(:Team {name: 'Dallas Mavericks'}), (p)<-[:draftedBy]-(:Team {name: 'Indiana Pacers'}) RETURN DISTINCT p.name ORDER BY p.mass_kg DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: p (line 1, column 151 (offset: 150))\n\"MATCH (p:Player)<-[:draftedBy]-(:Team {name: 'Dallas Mavericks'}), (p)<-[:draftedBy]-(:Team {name: 'Indiana Pacers'}) RETURN DISTINCT p.name ORDER BY p.mass_kg DESC\"\n                                                                                                                                                       ^"
+    },
+    {
+      "qid": "d332a07b-c0a7-4b9c-985d-e1aedfffc886",
+      "query": "MATCH (p:Player)-[:draftedBy]->(t:Team)-[:hasHomeVenue]->(v:Venue {name: 'Hy-Vee Arena'}) WHERE p.date_of_birth < date('1950-01-22') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)<-[:playsFor]-(t:Team)<-[:hasHomeVenue]-(v:Venue {name: 'Hy-Vee Arena'}) WHERE p.date_of_birth < date('1950-01-22') WITH DISTINCT p UNWIND p.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "dc90d247-c0f6-4411-904a-33c6da3058ce",
+      "query": "MATCH (p:Player)-[:draftedBy]->(t:Team)<-[:draftedBy]-(p2:Player) WHERE p.name = 'James Ray' AND p2.name <> 'James Ray' RETURN DISTINCT p2.name ORDER BY p2.date_of_birth DESC",
+      "repaired": "MATCH (p:Player)<-[:playsFor]-(t:Team)-[:playsFor]->(p2:Player) WHERE p.name = 'James Ray' AND p2.name <> 'James Ray' RETURN DISTINCT p2.name ORDER BY p2.date_of_birth DESC",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: p2 (line 1, column 152 (offset: 151))\n\"MATCH (p:Player)<-[:playsFor]-(t:Team)-[:playsFor]->(p2:Player) WHERE p.name = 'James Ray' AND p2.name <> 'James Ray' RETURN DISTINCT p2.name ORDER BY p2.date_of_birth DESC\"\n                                                                                                                                                        ^"
+    },
+    {
+      "qid": "f0286ead-19cd-4a2b-80ac-45bf53611953",
+      "query": "MATCH (p:Player)-[:draftedBy]->(t1:Team {name: 'Philadelphia 76ers'}), (p)-[:playsFor]->(t2:Team {name: 'Chicago Bulls'}) RETURN DISTINCT p.name ORDER BY p.mass_kg ASC",
+      "repaired": "MATCH (p:Player)<-[:playsFor]-(t1:Team {name: 'Philadelphia 76ers'}), (p)<-[:draftedBy]-(t2:Team {name: 'Chicago Bulls'}) RETURN DISTINCT p.name ORDER BY p.mass_kg ASC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: p (line 1, column 155 (offset: 154))\n\"MATCH (p:Player)<-[:playsFor]-(t1:Team {name: 'Philadelphia 76ers'}), (p)<-[:draftedBy]-(t2:Team {name: 'Chicago Bulls'}) RETURN DISTINCT p.name ORDER BY p.mass_kg ASC\"\n                                                                                                                                                           ^"
+    }
+  ]
+}
