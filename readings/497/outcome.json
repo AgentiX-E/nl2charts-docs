@@ -1,0 +1,181 @@
+{
+  "round": 497,
+  "date": "2026-12-31",
+  "tool": "eval/graph/residual-repair.ts",
+  "command": "pnpm bench:graph:residual-repair --graph <graph> --merged <round-487 merged report> --corpus test.json --prior <round-493 merged>,<round-494 merged>,<round-495 merged>,<round-496 merged> --out residual-repair-<graph>.json; merge with --merge",
+  "arm": "official-zero-shot-composed-residual-repair",
+  "parentArm": "official-zero-shot-neo4j-deepseek-chat",
+  "parentRun": 52907874133,
+  "priorReports": [
+    {
+      "round": 493,
+      "run": 52941617634,
+      "artifact": "graph-repair-stack-merged",
+      "fixed": 310
+    },
+    {
+      "round": 494,
+      "run": 52944010842,
+      "artifact": "graph-case-repair-merged",
+      "fixed": 35
+    },
+    {
+      "round": 495,
+      "run": 52948629231,
+      "artifact": "graph-union-repair-merged",
+      "fixed": 36
+    },
+    {
+      "round": 496,
+      "run": 52956670722,
+      "artifact": "graph-shape-repair-merged",
+      "fixed": 87
+    }
+  ],
+  "model": null,
+  "calls": "0 model calls; pure query rewriting of the 268 residual failures (six-stage candidate chain) plus read-only property-distinct and EXISTS probes, and one execution of each cumulative candidate rewrite on the evaluation Neo4j 5.26-community store",
+  "status": "exploratory",
+  "registeredBar": null,
+  "verdict": null,
+  "workflow": "graph-residual-repair.yml",
+  "run": 52962201346,
+  "commit": "d62eb3f3",
+  "localCommit": "0ad6473",
+  "mainCiRun": 52962193379,
+  "pagesRun": 52965038329,
+  "conclusion": "success",
+  "stages": [
+    "shape-rule",
+    "literal-grounding",
+    "literal-disambiguation",
+    "identity-restoration",
+    "direction-orientation",
+    "direction-enumeration"
+  ],
+  "stageStats": {
+    "shape-rule": {
+      "fired": 142,
+      "fixed": 0
+    },
+    "literal-grounding": {
+      "fired": 15,
+      "fixed": 0
+    },
+    "literal-disambiguation": {
+      "fired": 25,
+      "fixed": 12
+    },
+    "identity-restoration": {
+      "fired": 28,
+      "fixed": 1
+    },
+    "direction-orientation": {
+      "fired": 14,
+      "fixed": 0
+    },
+    "direction-enumeration": {
+      "fired": 42,
+      "fixed": 21
+    }
+  },
+  "fixedByBucket": {
+    "literal-name-mismatch": 13,
+    "optional-omitted": 5,
+    "relationship-undirected": 14,
+    "union-omitted": 1,
+    "relationship-type-mismatch": 1
+  },
+  "selected": 268,
+  "rewritten": 266,
+  "fixed": 34,
+  "stillWrong": 229,
+  "engineError": 3,
+  "unchanged": 2,
+  "passAfter": 1646,
+  "accuracyPercent": 70.1022,
+  "deltaPp": 1.448,
+  "mcnemarP": 1.164153218269349e-10,
+  "costCny": 0,
+  "perGraph": {
+    "movie": {
+      "residualFailures": 40,
+      "rewritten": 38,
+      "fixed": 5,
+      "baselinePercent": 72.82,
+      "afterPercent": 74.06
+    },
+    "politics": {
+      "residualFailures": 58,
+      "rewritten": 58,
+      "fixed": 20,
+      "baselinePercent": 69.23,
+      "afterPercent": 74.36
+    },
+    "fictional_character": {
+      "residualFailures": 57,
+      "rewritten": 57,
+      "fixed": 2,
+      "baselinePercent": 60.52,
+      "afterPercent": 61.04
+    },
+    "geography": {
+      "residualFailures": 33,
+      "rewritten": 33,
+      "fixed": 4,
+      "baselinePercent": 66.67,
+      "afterPercent": 67.76
+    },
+    "company": {
+      "residualFailures": 48,
+      "rewritten": 48,
+      "fixed": 3,
+      "baselinePercent": 65.71,
+      "afterPercent": 66.57
+    },
+    "nba": {
+      "residualFailures": 19,
+      "rewritten": 19,
+      "fixed": 0,
+      "baselinePercent": 67.41,
+      "afterPercent": 67.41
+    },
+    "flight_accident": {
+      "residualFailures": 13,
+      "rewritten": 13,
+      "fixed": 0,
+      "baselinePercent": 86.24,
+      "afterPercent": 86.24
+    }
+  },
+  "stackedWithPriorRounds": {
+    "passAfter": 2114,
+    "total": 2348,
+    "accuracyPercent": 90.0341,
+    "deltaPp": 21.3799
+  },
+  "tests": {
+    "file": "test/graph-residual-repair.test.ts",
+    "count": 31,
+    "coverage": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100
+    }
+  },
+  "auxiliaryFixes": {
+    "file": "eval/graph/identity-repair.ts",
+    "defect": "rewriteIdentity dropped trailing ORDER BY / LIMIT clauses after RETURN; tail is now preserved in both with-distinct-node and group-by-node rewrites",
+    "regressionTests": 2,
+    "testFile": "test/graph-identity-repair.test.ts",
+    "testCount": 31,
+    "coverage": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100
+    }
+  },
+  "spendCny": 0,
+  "cumulativePaidCny": 7.1759
+}
