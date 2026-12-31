@@ -1,0 +1,113 @@
+{
+  "label": "chat-test-rank",
+  "artifact": "/tmp/nvarts/chat-test-rank/nvbench2-arm.json",
+  "split": "test",
+  "questions": 751,
+  "k": 3,
+  "baseline": {
+    "hit": {
+      "1": 0.45272969374167776,
+      "3": 0.5352862849533955,
+      "5": 0.5352862849533955
+    },
+    "recall": {
+      "1": 0.16291611185086555,
+      "3": 0.3340878828229024,
+      "5": 0.3340878828229024
+    },
+    "precision": {
+      "1": 0.45272969374167776,
+      "3": 0.3477585441633381,
+      "5": 0.3477585441633381
+    },
+    "f1": {
+      "1": 0.2340434975588104,
+      "3": 0.3301692980787532,
+      "5": 0.3301692980787532
+    },
+    "questions": 751
+  },
+  "gvs": {
+    "hit": {
+      "1": 0.45139813581890814,
+      "3": 0.5419440745672437,
+      "5": 0.5419440745672437
+    },
+    "recall": {
+      "1": 0.16276076342654242,
+      "3": 0.3245450510430534,
+      "5": 0.3245450510430534
+    },
+    "precision": {
+      "1": 0.45139813581890814,
+      "3": 0.3313359964491789,
+      "5": 0.3313359964491789
+    },
+    "f1": {
+      "1": 0.23373280071016414,
+      "3": 0.31705028216346554,
+      "5": 0.31705028216346554
+    },
+    "questions": 751
+  },
+  "delta": {
+    "f1": {
+      "1": -0.00031069684864626357,
+      "3": -0.01311901591528769,
+      "5": -0.01311901591528769
+    },
+    "ci95": {
+      "lower": -0.022328958214444222,
+      "upper": -0.0040866146725001586
+    },
+    "mcnemarP": 0.332305908203125,
+    "discordant": {
+      "baselineOnly": 6,
+      "gvsOnly": 11
+    }
+  },
+  "pool": {
+    "candidates": 5843,
+    "oracleHits": 438,
+    "oracleRate": 0.5832223701731025
+  },
+  "selection": {
+    "chosen": 1761,
+    "fallback": 128
+  },
+  "sources": {
+    "replace": 288,
+    "model": 1171,
+    "swap": 196,
+    "transform": 32,
+    "aggregate": 43,
+    "mirror": 20,
+    "add-channel": 6,
+    "filter": 5
+  },
+  "verification": {
+    "rejected": 2447,
+    "codes": {
+      "W_UNGROUNDED": 3086,
+      "E_DUPLICATE_FIELD": 991,
+      "E_TYPE_CHANNEL": 331,
+      "E_AGG_ILLEGAL": 1600,
+      "W_AGG_UNGROUNDED": 104,
+      "W_FILTER_UNGROUNDED": 394
+    }
+  },
+  "shape": {
+    "malformedBaseline": 0,
+    "malformedGvs": 0,
+    "duplicateBaseline": 76,
+    "duplicateGvs": 29,
+    "chartsBaseline": 2124,
+    "chartsGvs": 2119
+  },
+  "embedding": false,
+  "constraints": [
+    "count-group-color"
+  ],
+  "resamples": 10000,
+  "seed": 20270101
+}

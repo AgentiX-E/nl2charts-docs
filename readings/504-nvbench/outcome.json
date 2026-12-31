@@ -1,0 +1,152 @@
+{
+  "round": 504,
+  "date": "2027-01-01",
+  "scope": "nvbench2-gvs-semantic-tier-and-zero-call-replay",
+  "spendCny": 0,
+  "cumulativePaidCny": 7.1759,
+  "status": "zero-call; no published reading changed; default prior below bar",
+  "mainRepo": {
+    "files": [
+      "eval/nvbench2/core/semantic.ts",
+      "eval/nvbench2/embed-grounding.ts",
+      "eval/nvbench2/replay-gvs.ts",
+      "eval/nvbench2/core/types.ts",
+      "eval/nvbench2/core/verify.ts",
+      "test/nvbench2-semantic.test.ts",
+      "test/nvbench2-embed-grounding.test.ts",
+      "test/nvbench2-replay-gvs.test.ts",
+      "test/nvbench2-verify.test.ts",
+      "test/nvbench2-gvs-types.test.ts",
+      "package.json",
+      "docs/design/nvbench2-gvs-preregistration.md",
+      "docs/benchmarks.md",
+      "CHANGELOG.md",
+      "eval/prearms/designs.json",
+      "eval/baseline/closed-levers.json",
+      "eval/coverage-ledger.json"
+    ]
+  },
+  "tests": {
+    "nvbench2Files": 34,
+    "nvbench2Tests": 686,
+    "newFilesCoverage": "100/100/100/100 on core/semantic.ts, embed-grounding.ts, replay-gvs.ts"
+  },
+  "verifierFixes": [
+    "E_DUPLICATE_FIELD: 0 of 2,321 dev golds and 0 of 2,260 test golds repeat a field across channels; pool replace edits produced such charts and the selector kept them",
+    "E_AGG_ILLEGAL now also fires for a fieldless aggregate on x or color (0 of 3,530 gold x encodings carry an aggregate); a bare count on x passed verification"
+  ],
+  "frozenArtifacts": [
+    {
+      "id": 15033365825,
+      "name": "deepseek-chat-dev-3-count_ranks_corpus_corpus2_steps",
+      "samples": 750,
+      "ownF13": 0.282
+    },
+    {
+      "id": 15032607503,
+      "name": "deepseek-reasoner-dev-3-count_corpus_corpus2_steps",
+      "samples": 750,
+      "ownF13": 0.3257
+    },
+    {
+      "id": 15045171852,
+      "name": "deepseek-chat-test-3-count_ranks_corpus_corpus2_steps",
+      "samples": 751,
+      "ownF13": 0.305
+    }
+  ],
+  "replayReadout": {
+    "note": "replay applies SHIPPED_CHART_CONSTRAINTS before baseline and pool; baseline reproduces published readings exactly for chat dev 31.96 and chat test 33.02; the retained reasoner-dev artifact reads 32.57 -> 35.26 (its own samples)",
+    "arms": {
+      "chat-dev": {
+        "baselineF13": 0.3196,
+        "gvsF13": 0.3088,
+        "deltaPp": -1.08,
+        "ci95": [
+          -2.12,
+          -0.07
+        ],
+        "mcnemarP": 0.8555,
+        "poolOracle": 0.6227,
+        "fallback": 132,
+        "hit3": [
+          0.5813,
+          0.584
+        ],
+        "precision3": [
+          0.3356,
+          0.3211
+        ]
+      },
+      "reasoner-dev": {
+        "baselineF13": 0.3526,
+        "gvsF13": 0.3396,
+        "deltaPp": -1.31,
+        "ci95": [
+          -2.48,
+          -0.17
+        ],
+        "mcnemarP": 0.0001565,
+        "poolOracle": 0.6547,
+        "fallback": 141,
+        "hit3": [
+          0.6027,
+          0.628
+        ],
+        "precision3": [
+          0.4456,
+          0.3871
+        ]
+      },
+      "chat-test": {
+        "baselineF13": 0.3302,
+        "gvsF13": 0.3171,
+        "deltaPp": -1.31,
+        "ci95": [
+          -2.23,
+          -0.41
+        ],
+        "mcnemarP": 0.3323,
+        "poolOracle": 0.5832,
+        "fallback": 128,
+        "hit3": [
+          0.5353,
+          0.5419
+        ],
+        "precision3": [
+          0.3478,
+          0.3313
+        ]
+      }
+    },
+    "hashEmbedding": {
+      "arm": "chat-dev",
+      "baselineF13": 0.3196,
+      "gvsF13": 0.3065,
+      "deltaPp": -1.31,
+      "note": "offline hash provider is a determinism fixture, not a semantic model; harness proof only"
+    }
+  },
+  "decision": {
+    "candidate": "nvbench2-gvs-default-prior",
+    "verdict": "closed (below bar)",
+    "recordedIn": "eval/baseline/closed-levers.json",
+    "nextCandidate": "gvs-fitted-policy",
+    "preregistration": "docs/design/nvbench2-gvs-preregistration.md",
+    "note": "pool oracle is +4.1..+5.2pp above baseline hit@3; loss is placement/precision dilution; next candidate fits weights on dev folds and stops adding candidates when calibrated q <= F1/2"
+  },
+  "evidence": {
+    "chatDev": "readings/504-nvbench/replay-chat-dev.json",
+    "reasonerDev": "readings/504-nvbench/replay-reasoner-dev.json",
+    "chatTest": "readings/504-nvbench/replay-chat-test.json",
+    "chatDevHash": "readings/504-nvbench/replay-chat-dev-hash.json"
+  },
+  "next": [
+    "R505 zero-call gvs-fitted-policy replay on the same frozen artifacts",
+    "R505 reasoner-test artifact with samples (paid arm) or fresh frozen chat-test confirmation"
+  ],
+  "maintenance": [
+    "prearm register evidence digest refreshed for closed-levers.json (new lever entry)",
+    "bird-slice-rebucket and prearms tests updated to the 28-lever registry"
+  ]
+}

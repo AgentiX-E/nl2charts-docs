@@ -555,3 +555,24 @@ R502 ─┬─ R503 ─────────────┐
 4. **权重保持保守**：§4.5 的初始 `DEFAULT_WEIGHTS` 只作先验，R506a 在 dev 内 5 折拟合后冻结；探针的分箱线索弱（dev 2/39；test 0/19）—— `bin` 线索仅保留作小权重打分信号，`transform` 候选默认关闭，待 R506a 重放定价。
 
 **四、下一步（更新 §7 表）：** R504b（replay-pool + 预注册，∥）与新增 R504c（embedding 接地层，∥，<¥1）→ R505 chat dev 付费臂（≤¥3）→ R506a 权重拟合 ∥ R507a reasoner dev ∥ R508a chat test → R508b reasoner test 晋升 → R509–R513。核心路径仍 10 轮 / 6–8 h / 约 ¥56（50–65）；本轮 ¥0，累计付费 ¥7.1759。
+
+
+---
+
+## 13. R504b / R504c 结果与下一候选预注册（round 504，零调用）
+
+**一、已落地文件。** `eval/nvbench2/core/semantic.ts`、`eval/nvbench2/embed-grounding.ts`、`eval/nvbench2/replay-gvs.ts`（`pnpm bench:nvbench2:replay-gvs`）；新增/更新测试 `test/nvbench2-{semantic,embed-grounding,replay-gvs,verify}.test.ts`；`eval/nvbench2/core/{types,verify}.ts` 增补 `E_DUPLICATE_FIELD` 与 x/color 无字段聚合拒绝；关闭杠杆 `nvbench2-gvs-default-prior`；预注册 `docs/design/nvbench2-gvs-preregistration.md`。
+
+**二、默认先验重放失败（三份冻结 artifact，零调用，发货约束已应用）：**
+
+| 臂 | 基线 F1@3 | GVS | Δ | CI | hit@3 | precision | 池 oracle |
+| --- | ---: | ---: | ---: | --- | --- | --- | ---: |
+| chat dev | 31.96% | 30.88% | −1.08pp | [−2.12,−0.07] | 58.13→58.40% | 33.56→32.11% | 62.27% |
+| reasoner dev | 35.26% | 33.96% | −1.31pp | [−2.48,−0.17] | 60.27→62.80% | 44.56→38.71% | 65.47% |
+| chat test | 33.02% | 31.71% | −1.31pp | [−2.23,−0.41] | 53.53→54.19% | 34.78→33.13% | 58.32% |
+
+**三、机制性修订（后续实现必须遵守）。**
+1. **停止规则入选择器**：加入候选 i 仅当校准命中概率 `q_i · (1 − overlap)` 大于该题当前 `F1_current/2`；不再无条件填满 k 槽（F1 期望增益推导：`2(m+q)/(n+1+G) > 2m/(n+G) ⇔ q > m/(n+G)`）。
+2. **权重与校准只在 dev 内拟合**（5 折按题），冻结后才允许碰 test；评分的 logistic 输出不得直接当 q。
+3. **保留模型图优先**的候选策略（不替换已验证的模型图）与去掉无正权重来源（`swap`/`transform`）作为同轮零调用定价的两个候选。
+4. **embedding 只在 Runner 用智谱 `embedding-3`** 评测（本地无 key 时 `hash` 仅作确定性夹具，不能当语义证据）；`NVBENCH2_EMBEDDING=off|hash|zhipu|auto`。
