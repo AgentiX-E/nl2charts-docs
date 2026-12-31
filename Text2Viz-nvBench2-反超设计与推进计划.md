@@ -140,7 +140,7 @@
 4. **纯函数核心**：`core/*` 不读网络、不读时钟、不读随机数（显式 seed），可逐字节重放。
 5. **验证先于花钱**：schema/类型/意图校验零成本；只有 `verify` 返回 `needsModel` 才允许补调。
 6. **可解释与可审计**：每个候选带 `source`、特征向量、验证码、最终边际分。
-7. **供应商可注入**：LLM 走 `@agentix-e/nl2charts-ai` 的 `LlmProvider`；Embedding 走可注入接口（智谱 embedding-3 主、`@agentix-e/embed-code-node` 离线备）。
+7. **供应商可注入**：LLM 走 `@agentix-e/nl2charts-ai` 的 `LlmProvider`；Embedding 走可注入接口（智谱 embedding-3 主、仓内离线 onnxruntime-node 包（embed-code-node） 离线备）。
 8. **强弱分层**：chat 与 reasoner 共享一切核心，只在规则集（`ranks` 给 chat）与 `maxTokens` 分叉。
 9. **零成本先证伪**：每个机制先过 `replay-pool` 冻结重放，再预注册，再派发。
 10. **产品默认路径不变**：GVS 只进 `eval/nvbench2` 与 `packages/chart` 的 opt-in 接口；不改变产品零模型默认输出，除非另有发货读数。
@@ -242,7 +242,7 @@ export interface Selected {
 目的：把"问题说了什么"变成每个列的**证据**，修复 `unused` 138 与 `elsewhere` 167。
 
 1. 规范化问题：小写、保留数字与连字符、去停用词；抽出 n-gram（1–3）与数值/年份/引号串。
-2. 列名匹配：`exact-name`（归一化后整串命中）→ 1.0；`token`（列名 token 与问题 token 交集，Jaccard 折算）→ ≤0.8；`value`（问题里出现该列样本值/唯一值串，如 "comedy"）→ ≤0.9；`alias`（别名表：由列名派生，如 `Gross`→`World Gross`/`Local Gross`，词干/复数/下划线拆词）；可选 `embedding`（仅对**列名+问题短语**做余弦，智谱 embedding-3，结果缓存，成本可忽略；429 退避；离线 fallback 走 `@agentix-e/embed-code-node`）。
+2. 列名匹配：`exact-name`（归一化后整串命中）→ 1.0；`token`（列名 token 与问题 token 交集，Jaccard 折算）→ ≤0.8；`value`（问题里出现该列样本值/唯一值串，如 "comedy"）→ ≤0.9；`alias`（别名表：由列名派生，如 `Gross`→`World Gross`/`Local Gross`，词干/复数/下划线拆词）；可选 `embedding`（仅对**列名+问题短语**做余弦，智谱 embedding-3，结果缓存，成本可忽略；429 退避；离线 fallback 走 仓内离线 onnxruntime-node 包（embed-code-node））。
 3. 线索抽取：聚合（average/mean→mean，total/sum→sum，count/how many→count，highest/most→max/top-k）；过滤（"in [COMEDY, ACTION]"、"where"、"for [year]"、值命中）；时间/分箱（"by year"、"monthly"、"over time"→bin + line）；图型（trend→line、proportion/percentage→arc、distribution→boxplot、relationship→point；优先级低于类型矩阵）。
 4. 歧义检测：多个列同时具有高 grounding 且同角色（如 `World Gross`/`Local Gross`）→ 标 `ambiguous(field_group)`；问题省略主语（"the average author order"）→ 标 `ambiguous(missing_subject)`；"by X" 有多个 X 候选 → 标 `ambiguous(group_by)`。歧义标签用于**选槽**，不直接决定输出。
 
@@ -343,7 +343,7 @@ for each question:
 - **同一核心**：`core/*` 与 `pipeline/*` 不感知模型；`RULES_BY_TIER` 继续承载分层规则（chat 带 `ranks`，reasoner 带 `steps`）。
 - **推理层收益仍要实测**：R505（chat）过门后才跑 R507（reasoner），两者用同一 `POOL_MAX`/权重/验证器，配对检验；若 reasoner 提升不再 ≥ +2pp，不升级默认。
 - **LLM 注入**：沿用 `createHttpProvider`/`ChatMessage`；新增 `--provider deepseek` 只是工厂的一个 key；任何第三方 provider 通过同一 `LlmProvider` 注入，不写死 endpoint。
-- **Embedding 注入**：`EmbeddingProvider.embed(texts): Promise<number[][]>`；默认 `zhipu-embedding-3`（env 注入 key，绝不入仓；429 指数退避 + 抖动，上限 3 次）；fallback `@agentix-e/embed-code-node` 本地 onnx；嵌入缓存键 `sha256(model+text)`，落 `.cache/nvbench2/embeddings`。
+- **Embedding 注入**：`EmbeddingProvider.embed(texts): Promise<number[][]>`；默认 `zhipu-embedding-3`（env 注入 key，绝不入仓；429 指数退避 + 抖动，上限 3 次）；fallback 仓内离线 onnxruntime-node 包（embed-code-node） 本地 onnx；嵌入缓存键 `sha256(model+text)`，落 `.cache/nvbench2/embeddings`。
 - **弱模型（chat）**：池 + 选择器承担更多工作；`maxTokens 900`。**强模型（reasoner）**：`steps` 回答解析成结构化六步（Step2 列/过滤、Step3 变换、Step4 通道、Step5 隐式通道、Step6 隐式变换）并直接作为 `pool` 的先验（`Steps` 已解析则无需额外调用）；`maxTokens 2600`。
 
 ### 4.11 成本与 token 控制（可预计、可控制）
