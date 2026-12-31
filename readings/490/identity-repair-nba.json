@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-identity-repair-graph",
+  "mechanism": "cypher-node-identity-restoration",
+  "arm": "official-zero-shot-node-identity-restoration",
+  "graph": "nba",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 12,
+  "changed": 12,
+  "fixed": 7,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "0057ca47-ddfa-410f-9634-a4400849ee20",
+      "query": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Orlando Magic'}) WHERE r.end_year IS NULL RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Orlando Magic'}) WHERE r.end_year IS NULL WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "3043b730-ff1a-4ecc-9970-aed55ba7512e",
+      "query": "MATCH (p:Player {name: 'Elfrid Payton'})-[:playsFor]->(t:Team) WHERE (p)-[:playsFor]->(t) AND NOT EXISTS { MATCH (p)-[r:playsFor]->(t) WHERE r.end_year IS NOT NULL } RETURN DISTINCT t.name",
+      "repaired": "MATCH (p:Player {name: 'Elfrid Payton'})-[:playsFor]->(t:Team) WHERE (p)-[:playsFor]->(t) AND NOT EXISTS { MATCH (p)-[r:playsFor]->(t) WHERE r.end_year IS NOT NULL } WITH DISTINCT t RETURN t.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "452aab89-80b8-4b69-8d1a-4cbfd98dc024",
+      "query": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Atlanta Hawks'}) WHERE r.end_year IS NULL RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Atlanta Hawks'}) WHERE r.end_year IS NULL WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "4615e1e9-a9be-49ac-8aee-0085570c7a7a",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position)<-[:playsPosition]-(b:Player {name: 'Buck Williams'}) WHERE p.mass_kg <= 130 RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(pos:Position)<-[:playsPosition]-(b:Player {name: 'Buck Williams'}) WHERE p.mass_kg <= 130 WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "50d44b7a-64e6-49f6-8ba2-602c29e3ef9e",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Utah Jazz'}) WHERE p.date_of_birth = date('1978-02-28') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Utah Jazz'}) WHERE p.date_of_birth = date('1978-02-28') WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "543ea313-3750-42a7-b6cd-415cfc19469b",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Los Angeles Clippers'}) OPTIONAL MATCH (p)-[:receivesAward]->(a:Award) RETURN p.name, count(DISTINCT a)",
+      "repaired": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Los Angeles Clippers'}) OPTIONAL MATCH (p)-[:receivesAward]->(a:Award) WITH p, count(DISTINCT a) AS _agg0 RETURN p.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "5d04cdc7-8f1b-4d57-b469-d601bdc9806a",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division {name: 'Central Division'}) RETURN p.name, count(DISTINCT t)",
+      "repaired": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division {name: 'Central Division'}) WITH p, count(DISTINCT t) AS _agg0 RETURN p.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "a0e95770-7dad-49a3-ba30-8be6b9e09c4c",
+      "query": "MATCH (p:Player)-[:playsFor]->(:Team {name: 'Denver Nuggets'}) WHERE NOT 'Tyler Junior College' IN p.schools_attended RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:playsFor]->(:Team {name: 'Denver Nuggets'}) WHERE NOT 'Tyler Junior College' IN p.schools_attended WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "b08c1bf4-6125-4e60-b895-46488a92ab2c",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Houston Rockets'}) OPTIONAL MATCH (p)-[:receivesAward]->(a:Award) RETURN DISTINCT p.name, count(DISTINCT a) AS award_count",
+      "repaired": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Houston Rockets'}) OPTIONAL MATCH (p)-[:receivesAward]->(a:Award) WITH p, count(DISTINCT a) AS award_count RETURN p.name, award_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "b36d681d-2911-4d69-8e69-d03cb5570de8",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division {name: \"Pacific Division\"}) RETURN p.name, COUNT(DISTINCT t) AS team_count",
+      "repaired": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division {name: \"Pacific Division\"}) WITH p, COUNT(DISTINCT t) AS team_count RETURN p.name, team_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d332a07b-c0a7-4b9c-985d-e1aedfffc886",
+      "query": "MATCH (p:Player)-[:draftedBy]->(t:Team)-[:hasHomeVenue]->(v:Venue {name: 'Hy-Vee Arena'}) WHERE p.date_of_birth < date('1950-01-22') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:draftedBy]->(t:Team)-[:hasHomeVenue]->(v:Venue {name: 'Hy-Vee Arena'}) WHERE p.date_of_birth < date('1950-01-22') WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "ddea610c-00bc-444c-85b0-a5b15b93ac4c",
+      "query": "MATCH (d:Division {name: 'Atlantic Division'})<-[:partOfDivision]-(t:Team)-[:hasHomeVenue]->(v:Venue) RETURN DISTINCT v.name",
+      "repaired": "MATCH (d:Division {name: 'Atlantic Division'})<-[:partOfDivision]-(t:Team)-[:hasHomeVenue]->(v:Venue) WITH DISTINCT v RETURN v.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

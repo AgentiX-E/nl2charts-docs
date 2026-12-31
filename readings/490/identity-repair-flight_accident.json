@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-identity-repair-graph",
+  "mechanism": "cypher-node-identity-restoration",
+  "arm": "official-zero-shot-node-identity-restoration",
+  "graph": "flight_accident",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 4,
+  "changed": 4,
+  "fixed": 2,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "0ef793f7-1a2d-4dc7-8b8d-0942c32c08c6",
+      "query": "MATCH (a1:FlightAccident {name: \"Avianca Flight 671\"})-[:departsFrom]->(ap:Airport)<-[:destinedFor]-(a2:FlightAccident) WHERE a2.date > date(\"1975-06-24\") RETURN DISTINCT a2.name",
+      "repaired": "MATCH (a1:FlightAccident {name: \"Avianca Flight 671\"})-[:departsFrom]->(ap:Airport)<-[:destinedFor]-(a2:FlightAccident) WHERE a2.date > date(\"1975-06-24\") WITH DISTINCT a2 RETURN a2.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "6a164c27-ce21-4dca-b45e-4ca02e9bbcbc",
+      "query": "MATCH (fa:FlightAccident)-[:departsFrom]->(a:Airport), (fa)-[:destinedFor]->(a) WHERE fa.date > date('1943-08-01') RETURN DISTINCT fa.name",
+      "repaired": "MATCH (fa:FlightAccident)-[:departsFrom]->(a:Airport), (fa)-[:destinedFor]->(a) WHERE fa.date > date('1943-08-01') WITH DISTINCT fa RETURN fa.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "93567b31-fda0-4b63-a0dc-abe3da0ce29c",
+      "query": "MATCH (o:Operator) RETURN DISTINCT o.name",
+      "repaired": "MATCH (o:Operator) WITH DISTINCT o RETURN o.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d431f2e3-a1a1-4706-952e-e4e29853442f",
+      "query": "MATCH (a:Airport) RETURN DISTINCT a.name",
+      "repaired": "MATCH (a:Airport) WITH DISTINCT a RETURN a.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

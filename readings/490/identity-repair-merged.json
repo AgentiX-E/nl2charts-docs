@@ -1,0 +1,1922 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-identity-repair-merged",
+  "mechanism": "cypher-node-identity-restoration",
+  "arm": "official-zero-shot-node-identity-restoration",
+  "graphs": [
+    "movie",
+    "politics",
+    "fictional_character",
+    "geography",
+    "company",
+    "nba",
+    "flight_accident"
+  ],
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 153,
+  "changed": 153,
+  "fixed": 86,
+  "passAfter": 1698,
+  "accuracyPercent": 72.3169,
+  "deltaPp": 3.6627,
+  "p": 2.5849394142282195e-26,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "004e347b-3209-4606-b2be-9536d407897b",
+      "query": "MATCH (m:Movie)-[:hasCastMember]->(p:Person), (m)-[:directedBy]->(p) WHERE NOT 'Honolulu Zoo' IN m.filming_location RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:hasCastMember]->(p:Person), (m)-[:directedBy]->(p) WHERE NOT 'Honolulu Zoo' IN m.filming_location WITH DISTINCT m RETURN m.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "0fe76a86-d9e1-4ace-8d8d-1b1e96009306",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(c:Country {name: 'Turkey'}) RETURN DISTINCT m.name, m.original_language",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(c:Country {name: 'Turkey'}) WITH DISTINCT m RETURN m.name, m.original_language",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "18ea513a-6655-4dce-8f47-f0f482003813",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Switzerland'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) RETURN m.name, count(DISTINCT d)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Switzerland'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) WITH m, count(DISTINCT d) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "19660635-10ac-4a3a-ae70-21be9477b34e",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Spain'}), (m)-[:hasGenre]->(g:Genre) RETURN g.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Spain'}), (m)-[:hasGenre]->(g:Genre) WITH g, count(DISTINCT m) AS _agg0 RETURN g.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "1c525fb7-39d6-49fa-9bce-70f084bade3d",
+      "query": "MATCH (p:Person)<-[:writtenBy]-(m:Movie)-[:hasCastMember]->(p) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:writtenBy]-(m:Movie)-[:hasCastMember]->(p) WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "2ac169ba-4f99-4d1f-9a97-101fe37f9d91",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Turkey'}), (m)-[:hasCastMember]->(p:Person) RETURN p.name, count(DISTINCT m) AS movie_count",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Turkey'}), (m)-[:hasCastMember]->(p:Person) WITH p, count(DISTINCT m) AS movie_count RETURN p.name, movie_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "2d02ec00-deba-4fa3-a911-445c1dd0d4d9",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(c:Country {name: 'Turkey'}) RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(c:Country {name: 'Turkey'}) WITH DISTINCT m RETURN m.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "30d3b77b-1f22-44a3-81d6-d13b3f615d8e",
+      "query": "MATCH (m:Movie)-[:receivesAward]->(:Award) RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:receivesAward]->(:Award) WITH DISTINCT m RETURN m.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "41100654-adf8-4a93-a016-b7a8e765a4ec",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Germany'}), (m)-[:hasGenre]->(g:Genre) RETURN DISTINCT g.name",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Germany'}), (m)-[:hasGenre]->(g:Genre) WITH DISTINCT g RETURN g.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "47231728-d254-4ddb-a877-f45e77b98d02",
+      "query": "MATCH (g:Genre) RETURN DISTINCT g.name",
+      "repaired": "MATCH (g:Genre) WITH DISTINCT g RETURN g.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "4c465de9-07c6-450d-86c7-d30a0beb714a",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Australia'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) RETURN m.name, count(DISTINCT d)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Australia'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) WITH m, count(DISTINCT d) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "4ed51cb4-74ef-4fdb-a806-6bb183e38f99",
+      "query": "MATCH (m:Movie)-[:receivesAward]->(a:Award {name: \"Satellite Award for Best Original Score\"}), (m)-[:hasCastMember]->(p:Person) RETURN p.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:receivesAward]->(a:Award {name: \"Satellite Award for Best Original Score\"}), (m)-[:hasCastMember]->(p:Person) WITH p, count(DISTINCT m) AS _agg0 RETURN p.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "5cc06786-edd4-4ca2-80c9-9cade85c645b",
+      "query": "MATCH (f:FilmSeries) RETURN DISTINCT f.name",
+      "repaired": "MATCH (f:FilmSeries) WITH DISTINCT f RETURN f.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "63dd0415-b82e-4631-9d95-b717962eacd7",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Norway'}) OPTIONAL MATCH (m)-[:hasCastMember]->(p:Person) RETURN m.name, count(DISTINCT p)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Norway'}) OPTIONAL MATCH (m)-[:hasCastMember]->(p:Person) WITH m, count(DISTINCT p) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "72f89407-4458-4641-ad47-0e4eb30eba90",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Denmark'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) RETURN m.name, count(DISTINCT w)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Denmark'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) WITH m, count(DISTINCT w) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "8d2fd674-6a48-43c6-a7f8-509b017dce20",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Netherlands'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) RETURN m.name, count(DISTINCT w)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Netherlands'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) WITH m, count(DISTINCT w) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "9d5e5971-fe77-48a4-b982-ad852352386a",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'India'}) OPTIONAL MATCH (m)-[:hasGenre]->(g:Genre) RETURN m.name, count(DISTINCT g)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'India'}) OPTIONAL MATCH (m)-[:hasGenre]->(g:Genre) WITH m, count(DISTINCT g) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "d15a97ff-51c4-4f99-9d03-ce345acd4881",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Denmark'}) OPTIONAL MATCH (m)-[:hasGenre]->(g:Genre) RETURN m.name, count(DISTINCT g)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Denmark'}) OPTIONAL MATCH (m)-[:hasGenre]->(g:Genre) WITH m, count(DISTINCT g) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "d50d36de-417a-444f-b632-ee44045c2fb4",
+      "query": "MATCH (m:Movie)-[:producedBy]->(:ProductionCompany {name: 'Saturn Films'}), (m)-[:writtenBy]->(p:Person) RETURN DISTINCT p.name, p.date_of_death",
+      "repaired": "MATCH (m:Movie)-[:producedBy]->(:ProductionCompany {name: 'Saturn Films'}), (m)-[:writtenBy]->(p:Person) WITH DISTINCT p RETURN p.name, p.date_of_death",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "dafa22ab-f1dc-40af-897c-95c21fe9b059",
+      "query": "MATCH (m:Movie)-[:producedBy]->(p:ProductionCompany {name: 'Legendary Pictures'}) OPTIONAL MATCH (m)-[:hasCastMember]->(c:Person) RETURN m.name, count(DISTINCT c)",
+      "repaired": "MATCH (m:Movie)-[:producedBy]->(p:ProductionCompany {name: 'Legendary Pictures'}) OPTIONAL MATCH (m)-[:hasCastMember]->(c:Person) WITH m, count(DISTINCT c) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "db6fa8b9-51f2-4935-8d53-4612838a0571",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Sweden'}) OPTIONAL MATCH (m)-[:hasCastMember]->(p:Person) RETURN m.name, count(DISTINCT p)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Sweden'}) OPTIONAL MATCH (m)-[:hasCastMember]->(p:Person) WITH m, count(DISTINCT p) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "e5ea95a0-3fee-4dea-971b-e514457dd017",
+      "query": "MATCH (a:Award) RETURN DISTINCT a.name",
+      "repaired": "MATCH (a:Award) WITH DISTINCT a RETURN a.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "ebf8f3ae-18a5-466b-8015-b7c7035ff2d0",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Belgium'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) RETURN m.name, count(DISTINCT w)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Belgium'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) WITH m, count(DISTINCT w) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "f1ffb6d4-ed69-426b-bd06-5c0c2ce71d9b",
+      "query": "MATCH (m:Movie)-[:partOfSeries]->(:FilmSeries) WHERE NOT 'German' IN m.original_language RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:partOfSeries]->(:FilmSeries) WHERE NOT 'German' IN m.original_language WITH DISTINCT m RETURN m.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "f3b7da1d-e7c1-4f9c-ac7e-d46718ed685a",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Austria'}), (m)-[:directedBy]->(p:Person) RETURN p.name, count(DISTINCT m) AS film_count",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Austria'}), (m)-[:directedBy]->(p:Person) WITH p, count(DISTINCT m) AS film_count RETURN p.name, film_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "movie"
+    },
+    {
+      "qid": "42ed99bc-a6b6-49f8-bc78-bb60c1e4b48d",
+      "query": "MATCH (pp:PoliticalParty)-[:operatesIn]->(c:Country {name: 'France'}) OPTIONAL MATCH (pp)-[:foundedBy]->(p:Politician) RETURN pp.name, count(DISTINCT p)",
+      "repaired": "MATCH (pp:PoliticalParty)-[:operatesIn]->(c:Country {name: 'France'}) OPTIONAL MATCH (pp)-[:foundedBy]->(p:Politician) WITH pp, count(DISTINCT p) AS _agg0 RETURN pp.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "7460c180-f380-4886-968b-a6b06930c065",
+      "query": "MATCH (p:Position)-[:leads]->(g:GovernmentOrganization {name: \"Ministry of the Environment\"}) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Position)-[:leads]->(g:GovernmentOrganization {name: \"Ministry of the Environment\"}) WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "8702956e-26c3-42c1-b94b-fe740615f6a7",
+      "query": "MATCH (p:PoliticalParty)-[:foundedBy]->(pol:Politician), (p)-[:headedBy]->(pol) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:PoliticalParty)-[:foundedBy]->(pol:Politician), (p)-[:headedBy]->(pol) WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "870a8ac1-73b6-4e60-8222-947a978d402b",
+      "query": "MATCH (p:Politician {name: \"Geneviève Darrieussecq\"})-[:holdsPosition]->(pos:Position) WHERE pos.end_year IS NULL OR pos.end_year >= date().year RETURN DISTINCT pos.name",
+      "repaired": "MATCH (p:Politician {name: \"Geneviève Darrieussecq\"})-[:holdsPosition]->(pos:Position) WHERE pos.end_year IS NULL OR pos.end_year >= date().year WITH DISTINCT pos RETURN pos.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "9cc9a70d-62c0-4320-bc63-8ec905245cd9",
+      "query": "MATCH (g:GovernmentOrganization)-[:belongsTo]->(c:Country {name: 'Romania'}) RETURN DISTINCT g.name",
+      "repaired": "MATCH (g:GovernmentOrganization)-[:belongsTo]->(c:Country {name: 'Romania'}) WITH DISTINCT g RETURN g.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "a95a26cc-1f13-4a20-ab02-857845393ed0",
+      "query": "MATCH (pp:PoliticalParty)-[:operatesIn]->(c:Country {name: 'Sri Lanka'}) OPTIONAL MATCH (p:Politician)-[:memberOf]->(pp) RETURN pp.name, count(DISTINCT p)",
+      "repaired": "MATCH (pp:PoliticalParty)-[:operatesIn]->(c:Country {name: 'Sri Lanka'}) OPTIONAL MATCH (p:Politician)-[:memberOf]->(pp) WITH pp, count(DISTINCT p) AS _agg0 RETURN pp.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "b5fe8c80-d2af-4962-a8de-d5b0ab9a29ba",
+      "query": "MATCH (p:PoliticalParty)-[:foundedBy]->(pol:Politician), (p)-[:headedBy]->(pol) WHERE p.founding_date = date('2017-09-29') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:PoliticalParty)-[:foundedBy]->(pol:Politician), (p)-[:headedBy]->(pol) WHERE p.founding_date = date('2017-09-29') WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "politics"
+    },
+    {
+      "qid": "c5f189e7-f30a-4446-80eb-921466238daa",
+      "query": "MATCH (p:Politician)-[:memberOf]->(pp:PoliticalParty {name: \"Party of Regions\"}) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Politician)-[:memberOf]->(pp:PoliticalParty {name: \"Party of Regions\"}) WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "d8ecca80-e5a5-487c-967e-5812fb90a3d4",
+      "query": "MATCH (p:Politician {name: 'Sandro Pertini'})<-[:hasHeadOfState]-(c:Country)<-[:operatesIn]-(pp:PoliticalParty) RETURN DISTINCT pp.name",
+      "repaired": "MATCH (p:Politician {name: 'Sandro Pertini'})<-[:hasHeadOfState]-(c:Country)<-[:operatesIn]-(pp:PoliticalParty) WITH DISTINCT pp RETURN pp.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "politics"
+    },
+    {
+      "qid": "02f3276d-227b-4537-9df3-ccd260117722",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (s:Character)-[:hasStudent]->(k), (s)-[:hasStudent]->(subhuti:Character {name: \"Subhuti\"}) RETURN DISTINCT c.gender",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character), (s:Character)-[:hasStudent]->(k), (s)-[:hasStudent]->(subhuti:Character {name: \"Subhuti\"}) WITH DISTINCT c RETURN c.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "075d3701-4c76-442a-94fa-8b5a818b9bc5",
+      "query": "MATCH (c:Character)-[:killedBy]->(p:Character), (c)-[:hasSpouse]->(p) WHERE NOT 'Han' IN c.country_of_citizenship RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(p:Character), (c)-[:hasSpouse]->(p) WHERE NOT 'Han' IN c.country_of_citizenship WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "09d172d7-9970-42cc-86de-5b14da7420e7",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (c)-[:hasSpouse]->(k) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character), (c)-[:hasSpouse]->(k) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "1283fa34-82bb-4c54-b1a3-aa4520611a36",
+      "query": "MATCH (c:Character)-[:hasStudent]->(t:Character) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:hasStudent]->(t:Character) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "12a7f822-9177-435e-a36d-ec7f76a462c6",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (c)-[:hasStudent]->(s:Character) RETURN c.name, count(DISTINCT s)",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (c)-[:hasStudent]->(s:Character) WITH c, count(DISTINCT s) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "197a8a64-9c77-4d0d-bf13-df25e7b4727e",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasFather]->(c) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasFather]->(c) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "1df29512-c6e9-4076-b12b-3d733febc868",
+      "query": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Kingsguard'}) OPTIONAL MATCH (c)-[:killedBy]->(k:Character) RETURN c.name, count(DISTINCT k)",
+      "repaired": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Kingsguard'}) OPTIONAL MATCH (c)-[:killedBy]->(k:Character) WITH c, count(DISTINCT k) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "1e96876f-cd9a-4031-9f7d-e8a7d341a8e0",
+      "query": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Marauders'}) OPTIONAL MATCH (c)-[:killedBy]->(k:Character) RETURN c.name, count(DISTINCT k)",
+      "repaired": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Marauders'}) OPTIONAL MATCH (c)-[:killedBy]->(k:Character) WITH c, count(DISTINCT k) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "207d7f3c-20b6-47cb-a7cd-b7b601ee5397",
+      "query": "MATCH (f:Character)-[:hasFather]->(c1:Character {name: 'Rhaelle Targaryen'}), (f)-[:hasFather]->(c2:Character {name: 'Shaera Targaryen'}) RETURN DISTINCT f.name, f.country_of_citizenship",
+      "repaired": "MATCH (f:Character)-[:hasFather]->(c1:Character {name: 'Rhaelle Targaryen'}), (f)-[:hasFather]->(c2:Character {name: 'Shaera Targaryen'}) WITH DISTINCT f RETURN f.name, f.country_of_citizenship",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "277ebff9-2c5d-4489-a183-56a44bf1fc90",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character) RETURN DISTINCT c.name, c.creator",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character) WITH DISTINCT c RETURN c.name, c.creator",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "2817af09-4399-4db4-afdc-ed8abb314858",
+      "query": "MATCH (father:Character)-[:hasFather]->(child:Character), (child)-[:killedBy]->(father) RETURN DISTINCT father.name, father.birth_name",
+      "repaired": "MATCH (father:Character)-[:hasFather]->(child:Character), (child)-[:killedBy]->(father) WITH DISTINCT father RETURN father.name, father.birth_name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "2b28c382-7c5c-4a1f-add2-b6bec408ae3e",
+      "query": "MATCH (c:Character)-[:hasFather]->(f:Character {name: 'Azazel'}), (c)-[:hasFather]->(n:Character {name: 'Nocturne'}) RETURN DISTINCT c.name, c.occupation",
+      "repaired": "MATCH (c:Character)-[:hasFather]->(f:Character {name: 'Azazel'}), (c)-[:hasFather]->(n:Character {name: 'Nocturne'}) WITH DISTINCT c RETURN c.name, c.occupation",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "31de122b-70a2-492e-8d8f-f9494801a798",
+      "query": "MATCH (father:Character)-[:hasFather]->(child:Character)-[:bornIn]->(loc:Location {name: 'Pyke'}) RETURN father.name, count(DISTINCT child)",
+      "repaired": "MATCH (father:Character)-[:hasFather]->(child:Character)-[:bornIn]->(loc:Location {name: 'Pyke'}) WITH father, count(DISTINCT child) AS _agg0 RETURN father.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "3273de86-a1a7-4ec1-bb1e-7f2b5f06ab31",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasFather]->(f:Character), (c)-[:hasFather]->(f) RETURN DISTINCT c.name, c.birth_name",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasFather]->(f:Character), (c)-[:hasFather]->(f) WITH DISTINCT c RETURN c.name, c.birth_name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "35c87df9-0418-4574-a7ec-4ecbb1b1ed7c",
+      "query": "MATCH (t:Character {name: 'Six-Eared Macaque'})<-[:killedBy]-(s:Character)<-[:hasStudent]-(c:Character) RETURN c.name, count(DISTINCT s)",
+      "repaired": "MATCH (t:Character {name: 'Six-Eared Macaque'})<-[:killedBy]-(s:Character)<-[:hasStudent]-(c:Character) WITH c, count(DISTINCT s) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "36b9df76-ecbb-4b1e-af87-cb0107379e7f",
+      "query": "MATCH (killer:Character)-[:killedBy]->(victim:Character), (killer)-[:hasStudent]->(victim) RETURN DISTINCT killer.name, killer.gender",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(victim:Character), (killer)-[:hasStudent]->(victim) WITH DISTINCT killer RETURN killer.name, killer.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "39583118-e09c-4862-8712-fa44983386e5",
+      "query": "MATCH (c:Character)-[:hasFather]->(f:Character) WHERE 'United States of America' IN f.country_of_citizenship RETURN DISTINCT f.name",
+      "repaired": "MATCH (c:Character)-[:hasFather]->(f:Character) WHERE 'United States of America' IN f.country_of_citizenship WITH DISTINCT f RETURN f.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "4a9d6bd9-fcbb-45ee-a95f-3fec1b8de314",
+      "query": "MATCH (c:Character)-[:hasSpouse]->(m:Character {name: 'Milla Donovan'}), (c)-[:hasStudent]->(s:Character {name: 'Stick'}) RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (c:Character)-[:hasSpouse]->(m:Character {name: 'Milla Donovan'}), (c)-[:hasStudent]->(s:Character {name: 'Stick'}) WITH DISTINCT c RETURN c.name, c.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "5a703e5c-8b2e-4d91-99c7-c99746ab9b94",
+      "query": "MATCH (c:Character)-[:bornIn]->(l:Location) RETURN DISTINCT l.name",
+      "repaired": "MATCH (c:Character)-[:bornIn]->(l:Location) WITH DISTINCT l RETURN l.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "5d204b48-5ce0-4d51-a664-bd868789bce2",
+      "query": "MATCH (c:Character)-[:memberOf]->(:Organization {name: 'X-Men'}), (c)-[:hasMother]->(:Character {name: 'Wolfsbane'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:memberOf]->(:Organization {name: 'X-Men'}), (c)-[:hasMother]->(:Character {name: 'Wolfsbane'}) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "6a90777b-5fad-4361-acb4-c46f3bfd5794",
+      "query": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: 'Lü Xiang'}) RETURN DISTINCT killer.name",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: 'Lü Xiang'}) WITH DISTINCT killer RETURN killer.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "6ae20ffc-ea3e-4016-b23b-f5ef993a143d",
+      "query": "MATCH (c:Character)-[:hasStudent]->(s:Character)-[:killedBy]->(c) RETURN DISTINCT c.name, c.occupation",
+      "repaired": "MATCH (c:Character)-[:hasStudent]->(s:Character)-[:killedBy]->(c) WITH DISTINCT c RETURN c.name, c.occupation",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "75487975-4100-4ed0-bc1b-c5dde0bcf230",
+      "query": "MATCH (killer:Character)-[:killedBy]->(joffrey:Character {name: \"Joffrey Baratheon\"}), (killer)-[:hasSpouse]->(lysa:Character {name: \"Lysa Arryn\"}) RETURN DISTINCT killer.name",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(joffrey:Character {name: \"Joffrey Baratheon\"}), (killer)-[:hasSpouse]->(lysa:Character {name: \"Lysa Arryn\"}) WITH DISTINCT killer RETURN killer.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "793d39b0-6b46-48a1-8aef-aefa252a64a2",
+      "query": "MATCH (c:Character)-[:hasSpouse]->(s:Character {name: 'Lady Li'}), (c)-[:killedBy]->(k:Character {name: 'Zhong Jin'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:hasSpouse]->(s:Character {name: 'Lady Li'}), (c)-[:killedBy]->(k:Character {name: 'Zhong Jin'}) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "7aa7f558-2c97-4d7e-b2bc-881726a4ac59",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character)-[:hasFather]->(f:Character {name: 'Stannis Baratheon'}) RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character)-[:hasFather]->(f:Character {name: 'Stannis Baratheon'}) WITH DISTINCT c RETURN c.name, c.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "8fd2bcd1-50d1-4193-938a-326fb83cf2b8",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasStudent]->(c) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasStudent]->(c) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "96775e2e-7f2b-46b8-af84-a9e489e46072",
+      "query": "MATCH (killer:Character)-[:killedBy]->(lysa:Character {name: \"Lysa Arryn\"}), (killer)-[:diedIn]->(loc:Location) RETURN DISTINCT loc.name",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(lysa:Character {name: \"Lysa Arryn\"}), (killer)-[:diedIn]->(loc:Location) WITH DISTINCT loc RETURN loc.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "9987a0e1-1b1e-4130-881c-1c78355aef08",
+      "query": "MATCH (t:Character {name: 'Yuno Gasai'})-[:hasStudent]->(c:Character) RETURN DISTINCT c.name, c.occupation",
+      "repaired": "MATCH (t:Character {name: 'Yuno Gasai'})-[:hasStudent]->(c:Character) WITH DISTINCT c RETURN c.name, c.occupation",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "9bb1fbe3-f3b9-40c0-b4b8-8fb02aa518b7",
+      "query": "MATCH (o:Organization) RETURN DISTINCT o.name",
+      "repaired": "MATCH (o:Organization) WITH DISTINCT o RETURN o.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "a9d8e736-6348-400c-bb15-6a5de9975f4f",
+      "query": "MATCH (l:Location) RETURN DISTINCT l.name",
+      "repaired": "MATCH (l:Location) WITH DISTINCT l RETURN l.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "b3235e14-99b4-49bf-8d9e-d69c33d3fca0",
+      "query": "MATCH (killer:Character)-[:killedBy]->(victim:Character), (killer)-[:hasStudent]->(victim) RETURN DISTINCT killer.name",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(victim:Character), (killer)-[:hasStudent]->(victim) WITH DISTINCT killer RETURN killer.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "b47f4ce6-bb96-4663-b449-8ff3d8114b83",
+      "query": "MATCH (c:Character)-[:bornIn]->(:Location {name: 'Riverrun'}), (c)-[:killedBy]->(k:Character {name: 'Jon Arryn'}) RETURN DISTINCT c.name, c.birth_name",
+      "repaired": "MATCH (c:Character)-[:bornIn]->(:Location {name: 'Riverrun'}), (c)-[:killedBy]->(k:Character {name: 'Jon Arryn'}) WITH DISTINCT c RETURN c.name, c.birth_name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "bb687968-e32c-464c-9619-c7ac3ba10ed4",
+      "query": "MATCH (c:Character)-[:hasSpouse]->(p:Character), (c)-[:killedBy]->(p) RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (c:Character)-[:hasSpouse]->(p:Character), (c)-[:killedBy]->(p) WITH DISTINCT c RETURN c.name, c.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "bd06629b-c699-42f1-91d3-866ac3f34d36",
+      "query": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: \"Jiao Bing\"}) RETURN DISTINCT killer.name",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: \"Jiao Bing\"}) WITH DISTINCT killer RETURN killer.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "bda7e832-edaf-4b74-b699-455ca4e6e052",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (t:Character)-[:hasStudent]->(c) RETURN c.name, count(DISTINCT t) AS teacher_count",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (t:Character)-[:hasStudent]->(c) WITH c, count(DISTINCT t) AS teacher_count RETURN c.name, teacher_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "be44226e-0ce6-4b9d-8638-aa24d63d4531",
+      "query": "MATCH (t:Character {name: 'Zhu Bajie'})-[:hasStudent]->(c:Character) RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (t:Character {name: 'Zhu Bajie'})-[:hasStudent]->(c:Character) WITH DISTINCT c RETURN c.name, c.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "c41a19d4-95f2-4668-bbe9-e0b528b27eed",
+      "query": "MATCH (c:Character)-[:killedBy]->(v:Character)-[:memberOf]->(o:Organization {name: 'Excalibur'}) RETURN DISTINCT c.name, c.birth_name",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(v:Character)-[:memberOf]->(o:Organization {name: 'Excalibur'}) WITH DISTINCT c RETURN c.name, c.birth_name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "c710d5e0-183e-4deb-ae3b-bf5bc83bc266",
+      "query": "MATCH (s:Character)-[:hasStudent]->(t:Character), (t)-[:killedBy]->(s) RETURN DISTINCT s.name, s.creator",
+      "repaired": "MATCH (s:Character)-[:hasStudent]->(t:Character), (t)-[:killedBy]->(s) WITH DISTINCT s RETURN s.name, s.creator",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "c7ab146f-580e-4bfb-a012-a8f0ffcb1925",
+      "query": "MATCH (c:Character)-[:hasSpouse]->(:Character) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:hasSpouse]->(:Character) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "c8fdd8f6-bb90-4040-b37c-7583ae325d6e",
+      "query": "MATCH (c:Character)-[:hasFather]->(f:Character) RETURN DISTINCT f.name",
+      "repaired": "MATCH (c:Character)-[:hasFather]->(f:Character) WITH DISTINCT f RETURN f.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "d0c68946-267c-4ff1-9924-2436779c3975",
+      "query": "MATCH (c:Character)-[:hasFather]->(child:Character)-[:hasMother]->(mother:Character {name: \"Lady Wang\"}) RETURN DISTINCT c.name, c.creator",
+      "repaired": "MATCH (c:Character)-[:hasFather]->(child:Character)-[:hasMother]->(mother:Character {name: \"Lady Wang\"}) WITH DISTINCT c RETURN c.name, c.creator",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "d17121c1-6577-4d89-92f7-bc135c8099aa",
+      "query": "MATCH (org:Organization {name: 'Defenders'})<-[:memberOf]-(child:Character)<-[:hasMother]-(mother:Character) RETURN mother.name, count(DISTINCT child)",
+      "repaired": "MATCH (org:Organization {name: 'Defenders'})<-[:memberOf]-(child:Character)<-[:hasMother]-(mother:Character) WITH mother, count(DISTINCT child) AS _agg0 RETURN mother.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "d5554f22-cf6d-4219-ac4f-e1fd3e2b2ca9",
+      "query": "MATCH (f:Character {name: 'Li Jing'})-[:hasFather]->(c:Character) OPTIONAL MATCH (t:Character)-[:hasStudent]->(c) RETURN c.name, count(DISTINCT t)",
+      "repaired": "MATCH (f:Character {name: 'Li Jing'})-[:hasFather]->(c:Character) OPTIONAL MATCH (t:Character)-[:hasStudent]->(c) WITH c, count(DISTINCT t) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "d5f95ecc-c522-4ec6-be6e-e2ef1d745b54",
+      "query": "MATCH (s:Character {name: 'Stick'})-[:hasStudent]->(c:Character)<-[:hasMother]-(m:Character) RETURN DISTINCT m.name",
+      "repaired": "MATCH (s:Character {name: 'Stick'})-[:hasStudent]->(c:Character)<-[:hasMother]-(m:Character) WITH DISTINCT m RETURN m.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "d9e3b160-a3fa-4da1-9ee0-335f69ed384d",
+      "query": "MATCH (killer:Character)-[:killedBy]->(victim:Character) WHERE NOT 'terrorist' IN killer.occupation RETURN DISTINCT killer.name",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(victim:Character) WHERE NOT 'terrorist' IN killer.occupation WITH DISTINCT killer RETURN killer.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "da6f872a-5775-4f80-aa58-d2d96425708e",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (c)-[:killedBy]->(v:Character) RETURN c.name, count(DISTINCT v)",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (c)-[:killedBy]->(v:Character) WITH c, count(DISTINCT v) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "dcfd6e27-da6c-404e-abf6-7be9a7f9f573",
+      "query": "MATCH (killer:Character)-[:killedBy]->(karen:Character {name: \"Karen Page\"}), (killer)-[:memberOf]->(org:Organization) RETURN org.name, count(DISTINCT killer)",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(karen:Character {name: \"Karen Page\"}), (killer)-[:memberOf]->(org:Organization) WITH org, count(DISTINCT killer) AS _agg0 RETURN org.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "dd71c7fc-c4a9-46a6-a262-b531b016baff",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Futuramaverse'}) OPTIONAL MATCH (c)-[:memberOf]->(o:Organization) RETURN c.name, count(DISTINCT o)",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Futuramaverse'}) OPTIONAL MATCH (c)-[:memberOf]->(o:Organization) WITH c, count(DISTINCT o) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "dfbddc16-43f3-4a81-a5eb-a09136affe89",
+      "query": "MATCH (t:Character)-[:hasStudent]->(s:Character), (s)-[:killedBy]->(t) RETURN DISTINCT s.name",
+      "repaired": "MATCH (t:Character)-[:hasStudent]->(s:Character), (s)-[:killedBy]->(t) WITH DISTINCT s RETURN s.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "e4d228a0-da0c-42f4-b175-afe24673db8b",
+      "query": "MATCH (c:Character)-[:diedIn]->(:Location) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:diedIn]->(:Location) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "e702f5e2-c0c5-4dd3-88cb-74595ec52ca3",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}), (c)-[:hasSpouse]->(:Character {name: 'Red Guardian'}) RETURN DISTINCT c.name, c.creator",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}), (c)-[:hasSpouse]->(:Character {name: 'Red Guardian'}) WITH DISTINCT c RETURN c.name, c.creator",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "ea4bcc71-4a4a-4158-8620-489cab5d0d30",
+      "query": "MATCH (father:Character)-[:hasFather]->(child:Character)-[:bornIn]->(loc:Location {name: 'The Riverlands'}) RETURN DISTINCT father.name",
+      "repaired": "MATCH (father:Character)-[:hasFather]->(child:Character)-[:bornIn]->(loc:Location {name: 'The Riverlands'}) WITH DISTINCT father RETURN father.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "ea560118-3422-46b7-a0d5-3ba3b0ff4ec8",
+      "query": "MATCH (teacher:Character)-[:hasStudent]->(student:Character)-[:killedBy]->(baigujing:Character {name: 'Baigujing'}) RETURN teacher.name, count(DISTINCT student)",
+      "repaired": "MATCH (teacher:Character)-[:hasStudent]->(student:Character)-[:killedBy]->(baigujing:Character {name: 'Baigujing'}) WITH teacher, count(DISTINCT student) AS _agg0 RETURN teacher.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "ee96c44b-7d20-4f65-96b8-5e15d52a0529",
+      "query": "MATCH (c:Character)-[:bornIn]->(:Location {name: 'Dragonstone'}) OPTIONAL MATCH (child:Character)-[:hasFather]->(c) RETURN c.name, count(DISTINCT child)",
+      "repaired": "MATCH (c:Character)-[:bornIn]->(:Location {name: 'Dragonstone'}) OPTIONAL MATCH (child:Character)-[:hasFather]->(c) WITH c, count(DISTINCT child) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "f1874a9f-a94e-477c-a929-ef5976cbb335",
+      "query": "MATCH (c:Character)-[:hasSpouse]->(:Character) RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (c:Character)-[:hasSpouse]->(:Character) WITH DISTINCT c RETURN c.name, c.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "f95bd793-a03e-4889-8a4b-2d87775b2f7f",
+      "query": "MATCH (c:Character)-[:diedIn]->(:Location {name: 'Winterfell'}), (c)-[:killedBy]->(v:Character {name: 'Alester Florent'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:diedIn]->(:Location {name: 'Winterfell'}), (c)-[:killedBy]->(v:Character {name: 'Alester Florent'}) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "fa166d06-6c80-41e6-b208-cb8f4e28140a",
+      "query": "MATCH (c:Character)-[:diedIn]->(l:Location) RETURN DISTINCT l.name",
+      "repaired": "MATCH (c:Character)-[:diedIn]->(l:Location) WITH DISTINCT l RETURN l.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "fa1aad77-5c18-4cad-95f1-efa31f2e3d9f",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (c)-[:memberOf]->(o:Organization) RETURN c.name AS character, count(DISTINCT o) AS organization_count",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (c)-[:memberOf]->(o:Organization) WITH c, count(DISTINCT o) AS organization_count RETURN c.name AS character, organization_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "fc1ea19c-4a5b-45d9-9adf-19747ef82c36",
+      "query": "MATCH (jw:Character {name: 'Jeyne Westerling'})<-[:hasSpouse]-(spouse:Character)<-[:killedBy]-(killer:Character) RETURN killer.name, count(DISTINCT spouse)",
+      "repaired": "MATCH (jw:Character {name: 'Jeyne Westerling'})<-[:hasSpouse]-(spouse:Character)<-[:killedBy]-(killer:Character) WITH killer, count(DISTINCT spouse) AS _agg0 RETURN killer.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "fe477213-9ae0-44bb-bd31-a32dd9f7365b",
+      "query": "MATCH (c:Character)-[:hasMother]->(:Character) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:hasMother]->(:Character) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "fictional_character"
+    },
+    {
+      "qid": "05f2b3fb-81dd-4f7f-931c-6f6c54c4574e",
+      "query": "MATCH (d:DrainageBasin)-[:locatedIn]->(c:Country {name: 'Chile'}) OPTIONAL MATCH (l:Lake)-[:partOf]->(d) RETURN d.name, count(DISTINCT l)",
+      "repaired": "MATCH (d:DrainageBasin)-[:locatedIn]->(c:Country {name: 'Chile'}) OPTIONAL MATCH (l:Lake)-[:partOf]->(d) WITH d, count(DISTINCT l) AS _agg0 RETURN d.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "07ecc63b-94f5-45b2-9537-0f564e228380",
+      "query": "MATCH (c:Country)-[:locatedIn]->(:Continent {name: 'Europe'}) OPTIONAL MATCH (l:Lake)-[:locatedIn]->(c) RETURN c.name, count(DISTINCT l)",
+      "repaired": "MATCH (c:Country)-[:locatedIn]->(:Continent {name: 'Europe'}) OPTIONAL MATCH (l:Lake)-[:locatedIn]->(c) WITH c, count(DISTINCT l) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "13fc8202-e21c-47e0-b2b3-7da07d283649",
+      "query": "MATCH (r:River)-[:flowsInto]->(l:Lake) RETURN DISTINCT l.name, l.area_km2",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(l:Lake) WITH DISTINCT l RETURN l.name, l.area_km2",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "2c868b54-1d3c-4cb9-8574-09494890f1a7",
+      "query": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Yellow River Basin'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) RETURN r.name AS river, COUNT(DISTINCT c) AS country_count",
+      "repaired": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Yellow River Basin'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) WITH r, COUNT(DISTINCT c) AS country_count RETURN r.name AS river, country_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "453e3371-8b67-4c87-9630-706870f5599b",
+      "query": "MATCH (c:Country)-[:locatedIn]->(:Continent {name: 'Europe'}) OPTIONAL MATCH (d:DrainageBasin)-[:locatedIn]->(c) RETURN c.name, count(DISTINCT d)",
+      "repaired": "MATCH (c:Country)-[:locatedIn]->(:Continent {name: 'Europe'}) OPTIONAL MATCH (d:DrainageBasin)-[:locatedIn]->(c) WITH c, count(DISTINCT d) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "4c28238c-6fca-4243-aa0e-86f5394520f1",
+      "query": "MATCH (r:River)-[:flowsInto]->(l:Lake) RETURN DISTINCT l.name",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(l:Lake) WITH DISTINCT l RETURN l.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "54ecff59-235d-4183-b74d-27b2880266be",
+      "query": "MATCH (m:Mountain)-[:locatedIn]->(c:Country {name: 'Peru'}) RETURN DISTINCT c.name, c.capital",
+      "repaired": "MATCH (m:Mountain)-[:locatedIn]->(c:Country {name: 'Peru'}) WITH DISTINCT c RETURN c.name, c.capital",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "660282c8-1354-4435-b4a9-0b7c1286a724",
+      "query": "MATCH (c:Country {name: 'Canada'})<-[:locatedIn]-(l:Lake)-[:partOf]->(b:DrainageBasin) RETURN b.name, count(DISTINCT l)",
+      "repaired": "MATCH (c:Country {name: 'Canada'})<-[:locatedIn]-(l:Lake)-[:partOf]->(b:DrainageBasin) WITH b, count(DISTINCT l) AS _agg0 RETURN b.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "75d53e0a-7572-41fd-a682-90b5c03688ec",
+      "query": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Arctic Ocean'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) RETURN r.name AS river, count(DISTINCT c) AS country_count",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Arctic Ocean'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) WITH r, count(DISTINCT c) AS country_count RETURN r.name AS river, country_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "8b14ae44-657a-4aab-881c-050bebd2351f",
+      "query": "MATCH (l:Lake)-[:locatedIn]->(c:Country {name: 'Democratic Republic of the Congo'}) OPTIONAL MATCH (l)-[:partOf]->(db:DrainageBasin) RETURN l.name AS lake, count(DISTINCT db) AS drainage_basin_count",
+      "repaired": "MATCH (l:Lake)-[:locatedIn]->(c:Country {name: 'Democratic Republic of the Congo'}) OPTIONAL MATCH (l)-[:partOf]->(db:DrainageBasin) WITH l, count(DISTINCT db) AS drainage_basin_count RETURN l.name AS lake, drainage_basin_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "8eac1d22-1eb1-436b-8bdf-76fc58d5f7ef",
+      "query": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Atlantic Ocean'}) OPTIONAL MATCH (r2:River)-[:flowsInto]->(r) RETURN r.name, count(DISTINCT r2)",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Atlantic Ocean'}) OPTIONAL MATCH (r2:River)-[:flowsInto]->(r) WITH r, count(DISTINCT r2) AS _agg0 RETURN r.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "919d774a-197d-42ad-b0ed-dde4d0411833",
+      "query": "MATCH (d:DrainageBasin)<-[:partOf]-(r:River)-[:flowsInto]->(o:Ocean {name: 'Pacific Ocean'}) RETURN DISTINCT d.name, d.area_km2",
+      "repaired": "MATCH (d:DrainageBasin)<-[:partOf]-(r:River)-[:flowsInto]->(o:Ocean {name: 'Pacific Ocean'}) WITH DISTINCT d RETURN d.name, d.area_km2",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "a2910ebe-77ed-48ce-952c-5639de26d04a",
+      "query": "MATCH (r1:River {name: 'Bolshaya Taychinka'})-[:flowsInto]->(r2:River)<-[:flowsInto]-(r3:River) RETURN DISTINCT r3.name, r3.discharge_m3_s",
+      "repaired": "MATCH (r1:River {name: 'Bolshaya Taychinka'})-[:flowsInto]->(r2:River)<-[:flowsInto]-(r3:River) WITH DISTINCT r3 RETURN r3.name, r3.discharge_m3_s",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "ca1686be-d8b7-48ba-9249-b125ee8e7179",
+      "query": "MATCH (r1:River)-[:flowsThrough]->(c:Country {name: 'Democratic Republic of the Congo'}), (r2:River)-[:flowsInto]->(r1) RETURN DISTINCT r2.name",
+      "repaired": "MATCH (r1:River)-[:flowsThrough]->(c:Country {name: 'Democratic Republic of the Congo'}), (r2:River)-[:flowsInto]->(r1) WITH DISTINCT r2 RETURN r2.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "geography"
+    },
+    {
+      "qid": "d0f18ee6-250a-4e20-a2ac-b91581db6b92",
+      "query": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Arctic Ocean'}) RETURN DISTINCT r.name",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Arctic Ocean'}) WITH DISTINCT r RETURN r.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "da6cef8d-2ebb-4b41-a5c3-af6e485297cf",
+      "query": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Pacific Ocean'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) RETURN r.name, count(DISTINCT c)",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Pacific Ocean'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) WITH r, count(DISTINCT c) AS _agg0 RETURN r.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "f2ff594d-ebbd-4a28-afaf-6f8fca757015",
+      "query": "MATCH (m:Mountain {name: 'Chopicalqui'})-[:locatedIn]->(c:Country)<-[:locatedIn]-(l:Lake) WITH l.name AS lake, count(DISTINCT c) AS countryCount RETURN lake, countryCount",
+      "repaired": "MATCH (m:Mountain {name: 'Chopicalqui'})-[:locatedIn]->(c:Country)<-[:locatedIn]-(l:Lake) WITH l, l.name AS lake, count(DISTINCT c) AS countryCount RETURN lake, countryCount",
+      "rule": "with-aggregate-group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "f8396467-140b-4e81-ac07-2d100be3317a",
+      "query": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Ob Basin'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) RETURN r.name AS river, count(DISTINCT c) AS country_count",
+      "repaired": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Ob Basin'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) WITH r, count(DISTINCT c) AS country_count RETURN r.name AS river, country_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "geography"
+    },
+    {
+      "qid": "01fa1a43-2752-42bd-8e99-720b4e8204cf",
+      "query": "MATCH (c:Company)-[:hasCEO]->(p:Person {name: 'Makoto Uchida'}), (c)-[:subsidiaryOf]->(s:Company {name: 'Nissan New Zealand'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)-[:hasCEO]->(p:Person {name: 'Makoto Uchida'}), (c)-[:subsidiaryOf]->(s:Company {name: 'Nissan New Zealand'}) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "0ac2448e-578c-4999-becc-39991d78bc60",
+      "query": "MATCH (p:Person {name: 'Sandra Lerner'})<-[:foundedBy]-(c:Company)-[:subsidiaryOf]->(s:Company {name: 'Okena'}) RETURN DISTINCT c.name, c.launch_year",
+      "repaired": "MATCH (p:Person {name: 'Sandra Lerner'})<-[:foundedBy]-(c:Company)-[:subsidiaryOf]->(s:Company {name: 'Okena'}) WITH DISTINCT c RETURN c.name, c.launch_year",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "0f4fd088-c972-46f7-b024-93506e5b9579",
+      "query": "MATCH (p:Person)<-[:hasBoardMember]-(c:Company) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:hasBoardMember]-(c:Company) WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "13b5cb85-2166-4885-8bc1-90765e8291b3",
+      "query": "MATCH (c:Company)-[:subsidiaryOf]->(:Company {name: 'Sony Corporation of America'}), (c)-[:subsidiaryOf]->(:Company {name: 'Sony Music Entertainment (Norway) AS'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)-[:subsidiaryOf]->(:Company {name: 'Sony Corporation of America'}), (c)-[:subsidiaryOf]->(:Company {name: 'Sony Music Entertainment (Norway) AS'}) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "27b81596-acf4-4923-a8fd-fd778c96cb0d",
+      "query": "MATCH (c:Company {name: 'Seznam.cz'})-[:hasCEO]->(p:Person) WHERE p.date_of_birth = date('1974-02-07') RETURN DISTINCT p.name",
+      "repaired": "MATCH (c:Company {name: 'Seznam.cz'})-[:hasCEO]->(p:Person) WHERE p.date_of_birth = date('1974-02-07') WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "2929ac5c-8d9d-43eb-8576-d4a11c8888dc",
+      "query": "MATCH (c:Company)-[:subsidiaryOf]->(:Company) WHERE c.launch_year < 1868 RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)-[:subsidiaryOf]->(:Company) WHERE c.launch_year < 1868 WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "2de41510-aef6-4d3c-a90d-febc402f60ff",
+      "query": "MATCH (c:Company)-[:basedIn]->(:Country {name: \"Czech Republic\"}), (c)-[:hasCEO]->(p:Person) RETURN DISTINCT p.name",
+      "repaired": "MATCH (c:Company)-[:basedIn]->(:Country {name: \"Czech Republic\"}), (c)-[:hasCEO]->(p:Person) WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "3a178fc9-2d5b-4a69-b837-bb6fcb98ff4d",
+      "query": "MATCH (parent:Company)-[:subsidiaryOf]->(rr:Company {name: 'Rolls-Royce (Sweden)'}), (parent)-[:hasBoardMember]->(p:Person) RETURN DISTINCT p.name, p.place_of_birth",
+      "repaired": "MATCH (parent:Company)-[:subsidiaryOf]->(rr:Company {name: 'Rolls-Royce (Sweden)'}), (parent)-[:hasBoardMember]->(p:Person) WITH DISTINCT p RETURN p.name, p.place_of_birth",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "3ac487b6-9f39-4dfe-a5fa-78d54347c97f",
+      "query": "MATCH (c:Country) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Country) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "40b0f323-6204-440c-bbd2-fdfc49236cac",
+      "query": "MATCH (c:Company)-[:subsidiaryOf]->(:Company)-[:basedIn]->(:Country {name: 'Australia'}) RETURN DISTINCT c.name, c.launch_year",
+      "repaired": "MATCH (c:Company)-[:subsidiaryOf]->(:Company)-[:basedIn]->(:Country {name: 'Australia'}) WITH DISTINCT c RETURN c.name, c.launch_year",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "414df7ab-7e3f-4eda-9621-30d922b3e9ac",
+      "query": "MATCH (c:Company)-[:operatesIn]->(i:Industry)<-[:operatesIn]-(b:Company {name: 'Bardel Entertainment'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(i:Industry)<-[:operatesIn]-(b:Company {name: 'Bardel Entertainment'}) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "508e08bb-21b7-48b5-b298-447bdf08c7f9",
+      "query": "MATCH (c:Company)-[:basedIn]->(:Country {name: 'Australia'}) OPTIONAL MATCH (c)-[:hasCEO]->(p:Person) RETURN c.name, count(DISTINCT p)",
+      "repaired": "MATCH (c:Company)-[:basedIn]->(:Country {name: 'Australia'}) OPTIONAL MATCH (c)-[:hasCEO]->(p:Person) WITH c, count(DISTINCT p) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "863ed1a1-cdde-40f9-b3e7-8b8e00532cd2",
+      "query": "MATCH (p:Person)<-[:hasBoardMember]-(c:Company)-[:basedIn]->(co:Country {name: 'Czech Republic'}) RETURN p.name, count(DISTINCT c)",
+      "repaired": "MATCH (p:Person)<-[:hasBoardMember]-(c:Company)-[:basedIn]->(co:Country {name: 'Czech Republic'}) WITH p, count(DISTINCT c) AS _agg0 RETURN p.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "87cf03a4-3c75-4ead-80c5-33ca0665c77b",
+      "query": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"phonographic industry\"}) OPTIONAL MATCH (c)-[:hasCEO]->(p:Person) RETURN c.name, count(DISTINCT p)",
+      "repaired": "MATCH (c:Company)-[:operatesIn]->(:Industry {name: \"phonographic industry\"}) OPTIONAL MATCH (c)-[:hasCEO]->(p:Person) WITH c, count(DISTINCT p) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "9f6ad178-b6e1-465a-b74b-8b09eada5392",
+      "query": "MATCH (i:Industry) RETURN DISTINCT i.name",
+      "repaired": "MATCH (i:Industry) WITH DISTINCT i RETURN i.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "a0890037-fe8c-4f32-9047-e9208deac1a1",
+      "query": "MATCH (c:Company)-[:subsidiaryOf]->(s:Company)-[:operatesIn]->(i:Industry {name: \"metal industry\"}) RETURN c.name, count(DISTINCT s)",
+      "repaired": "MATCH (c:Company)-[:subsidiaryOf]->(s:Company)-[:operatesIn]->(i:Industry {name: \"metal industry\"}) WITH c, count(DISTINCT s) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "a48a7b03-22d5-47bc-8474-07da46092b4a",
+      "query": "MATCH (c:Company)-[:subsidiaryOf]->(s:Company {name: 'Lampiris'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)-[:subsidiaryOf]->(s:Company {name: 'Lampiris'}) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "b320b0cc-708c-448c-bcaa-350614681b46",
+      "query": "MATCH (c:Company)-[:subsidiaryOf]->(:Company) WHERE c.launch_year < 1907 RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)-[:subsidiaryOf]->(:Company) WHERE c.launch_year < 1907 WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "ba17b87a-7866-4845-8e62-497992ad0611",
+      "query": "MATCH (p:Person)<-[:hasCEO]-(:Company), (p)<-[:foundedBy]-(:Company) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:hasCEO]-(:Company), (p)<-[:foundedBy]-(:Company) WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "bbbf6cf5-5092-4944-b4bb-68d88bd4c7f7",
+      "query": "MATCH (c:Company)-[:basedIn]->(:Country {name: \"Republic of Ireland\"}) OPTIONAL MATCH (c)-[:operatesIn]->(i:Industry) RETURN c.name, count(DISTINCT i)",
+      "repaired": "MATCH (c:Company)-[:basedIn]->(:Country {name: \"Republic of Ireland\"}) OPTIONAL MATCH (c)-[:operatesIn]->(i:Industry) WITH c, count(DISTINCT i) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "c626da0a-e50e-4baf-b32e-699e46c4f9c2",
+      "query": "MATCH (p:Person) WHERE p.date_of_birth > date('1962-04-21') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person) WHERE p.date_of_birth > date('1962-04-21') WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "d6aa121b-59b4-4892-a087-d5806cacf86a",
+      "query": "MATCH (c:Company)-[:basedIn]->(:Country {name: 'Russia'}) OPTIONAL MATCH (c)-[:hasBoardMember]->(p:Person) RETURN c.name, count(DISTINCT p)",
+      "repaired": "MATCH (c:Company)-[:basedIn]->(:Country {name: 'Russia'}) OPTIONAL MATCH (c)-[:hasBoardMember]->(p:Person) WITH c, count(DISTINCT p) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "d8da9215-fcc1-447d-8750-5b27abe69f5b",
+      "query": "MATCH (c:Company)-[:basedIn]->(:Country {name: 'United States of America'}) OPTIONAL MATCH (s:Company)-[:subsidiaryOf]->(c) RETURN c.name, count(DISTINCT s)",
+      "repaired": "MATCH (c:Company)-[:basedIn]->(:Country {name: 'United States of America'}) OPTIONAL MATCH (s:Company)-[:subsidiaryOf]->(c) WITH c, count(DISTINCT s) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "company"
+    },
+    {
+      "qid": "dac46171-f5ec-4da4-9b64-b16c50231cd5",
+      "query": "MATCH (c:Company)-[:subsidiaryOf]->(s:Company {name: 'Novo Nordisk (Germany)'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Company)-[:subsidiaryOf]->(s:Company {name: 'Novo Nordisk (Germany)'}) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "f341a916-bdf5-4093-884b-2411fc06f4c8",
+      "query": "MATCH (c:Company)-[:subsidiaryOf]->(s:Company)-[:operatesIn]->(i:Industry {name: \"human resource management\"}) RETURN DISTINCT c.name, c.launch_year",
+      "repaired": "MATCH (c:Company)-[:subsidiaryOf]->(s:Company)-[:operatesIn]->(i:Industry {name: \"human resource management\"}) WITH DISTINCT c RETURN c.name, c.launch_year",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "company"
+    },
+    {
+      "qid": "0057ca47-ddfa-410f-9634-a4400849ee20",
+      "query": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Orlando Magic'}) WHERE r.end_year IS NULL RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Orlando Magic'}) WHERE r.end_year IS NULL WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "nba"
+    },
+    {
+      "qid": "3043b730-ff1a-4ecc-9970-aed55ba7512e",
+      "query": "MATCH (p:Player {name: 'Elfrid Payton'})-[:playsFor]->(t:Team) WHERE (p)-[:playsFor]->(t) AND NOT EXISTS { MATCH (p)-[r:playsFor]->(t) WHERE r.end_year IS NOT NULL } RETURN DISTINCT t.name",
+      "repaired": "MATCH (p:Player {name: 'Elfrid Payton'})-[:playsFor]->(t:Team) WHERE (p)-[:playsFor]->(t) AND NOT EXISTS { MATCH (p)-[r:playsFor]->(t) WHERE r.end_year IS NOT NULL } WITH DISTINCT t RETURN t.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "nba"
+    },
+    {
+      "qid": "452aab89-80b8-4b69-8d1a-4cbfd98dc024",
+      "query": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Atlanta Hawks'}) WHERE r.end_year IS NULL RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[r:playsFor]->(t:Team {name: 'Atlanta Hawks'}) WHERE r.end_year IS NULL WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "property-mismatch"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "nba"
+    },
+    {
+      "qid": "4615e1e9-a9be-49ac-8aee-0085570c7a7a",
+      "query": "MATCH (p:Player)-[:playsPosition]->(pos:Position)<-[:playsPosition]-(b:Player {name: 'Buck Williams'}) WHERE p.mass_kg <= 130 RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:playsPosition]->(pos:Position)<-[:playsPosition]-(b:Player {name: 'Buck Williams'}) WHERE p.mass_kg <= 130 WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "50d44b7a-64e6-49f6-8ba2-602c29e3ef9e",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Utah Jazz'}) WHERE p.date_of_birth = date('1978-02-28') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Utah Jazz'}) WHERE p.date_of_birth = date('1978-02-28') WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "nba"
+    },
+    {
+      "qid": "543ea313-3750-42a7-b6cd-415cfc19469b",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Los Angeles Clippers'}) OPTIONAL MATCH (p)-[:receivesAward]->(a:Award) RETURN p.name, count(DISTINCT a)",
+      "repaired": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Los Angeles Clippers'}) OPTIONAL MATCH (p)-[:receivesAward]->(a:Award) WITH p, count(DISTINCT a) AS _agg0 RETURN p.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "5d04cdc7-8f1b-4d57-b469-d601bdc9806a",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division {name: 'Central Division'}) RETURN p.name, count(DISTINCT t)",
+      "repaired": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division {name: 'Central Division'}) WITH p, count(DISTINCT t) AS _agg0 RETURN p.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "a0e95770-7dad-49a3-ba30-8be6b9e09c4c",
+      "query": "MATCH (p:Player)-[:playsFor]->(:Team {name: 'Denver Nuggets'}) WHERE NOT 'Tyler Junior College' IN p.schools_attended RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:playsFor]->(:Team {name: 'Denver Nuggets'}) WHERE NOT 'Tyler Junior College' IN p.schools_attended WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "b08c1bf4-6125-4e60-b895-46488a92ab2c",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Houston Rockets'}) OPTIONAL MATCH (p)-[:receivesAward]->(a:Award) RETURN DISTINCT p.name, count(DISTINCT a) AS award_count",
+      "repaired": "MATCH (p:Player)-[:playsFor]->(t:Team {name: 'Houston Rockets'}) OPTIONAL MATCH (p)-[:receivesAward]->(a:Award) WITH p, count(DISTINCT a) AS award_count RETURN p.name, award_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "b36d681d-2911-4d69-8e69-d03cb5570de8",
+      "query": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division {name: \"Pacific Division\"}) RETURN p.name, COUNT(DISTINCT t) AS team_count",
+      "repaired": "MATCH (p:Player)-[:playsFor]->(t:Team)-[:partOfDivision]->(d:Division {name: \"Pacific Division\"}) WITH p, COUNT(DISTINCT t) AS team_count RETURN p.name, team_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "d332a07b-c0a7-4b9c-985d-e1aedfffc886",
+      "query": "MATCH (p:Player)-[:draftedBy]->(t:Team)-[:hasHomeVenue]->(v:Venue {name: 'Hy-Vee Arena'}) WHERE p.date_of_birth < date('1950-01-22') RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Player)-[:draftedBy]->(t:Team)-[:hasHomeVenue]->(v:Venue {name: 'Hy-Vee Arena'}) WHERE p.date_of_birth < date('1950-01-22') WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "nba"
+    },
+    {
+      "qid": "ddea610c-00bc-444c-85b0-a5b15b93ac4c",
+      "query": "MATCH (d:Division {name: 'Atlantic Division'})<-[:partOfDivision]-(t:Team)-[:hasHomeVenue]->(v:Venue) RETURN DISTINCT v.name",
+      "repaired": "MATCH (d:Division {name: 'Atlantic Division'})<-[:partOfDivision]-(t:Team)-[:hasHomeVenue]->(v:Venue) WITH DISTINCT v RETURN v.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "nba"
+    },
+    {
+      "qid": "0ef793f7-1a2d-4dc7-8b8d-0942c32c08c6",
+      "query": "MATCH (a1:FlightAccident {name: \"Avianca Flight 671\"})-[:departsFrom]->(ap:Airport)<-[:destinedFor]-(a2:FlightAccident) WHERE a2.date > date(\"1975-06-24\") RETURN DISTINCT a2.name",
+      "repaired": "MATCH (a1:FlightAccident {name: \"Avianca Flight 671\"})-[:departsFrom]->(ap:Airport)<-[:destinedFor]-(a2:FlightAccident) WHERE a2.date > date(\"1975-06-24\") WITH DISTINCT a2 RETURN a2.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "flight_accident"
+    },
+    {
+      "qid": "6a164c27-ce21-4dca-b45e-4ca02e9bbcbc",
+      "query": "MATCH (fa:FlightAccident)-[:departsFrom]->(a:Airport), (fa)-[:destinedFor]->(a) WHERE fa.date > date('1943-08-01') RETURN DISTINCT fa.name",
+      "repaired": "MATCH (fa:FlightAccident)-[:departsFrom]->(a:Airport), (fa)-[:destinedFor]->(a) WHERE fa.date > date('1943-08-01') WITH DISTINCT fa RETURN fa.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong",
+      "graph": "flight_accident"
+    },
+    {
+      "qid": "93567b31-fda0-4b63-a0dc-abe3da0ce29c",
+      "query": "MATCH (o:Operator) RETURN DISTINCT o.name",
+      "repaired": "MATCH (o:Operator) WITH DISTINCT o RETURN o.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "flight_accident"
+    },
+    {
+      "qid": "d431f2e3-a1a1-4706-952e-e4e29853442f",
+      "query": "MATCH (a:Airport) RETURN DISTINCT a.name",
+      "repaired": "MATCH (a:Airport) WITH DISTINCT a RETURN a.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed",
+      "graph": "flight_accident"
+    }
+  ]
+}

@@ -1,0 +1,718 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-identity-repair-graph",
+  "mechanism": "cypher-node-identity-restoration",
+  "arm": "official-zero-shot-node-identity-restoration",
+  "graph": "fictional_character",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 60,
+  "changed": 60,
+  "fixed": 17,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "02f3276d-227b-4537-9df3-ccd260117722",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (s:Character)-[:hasStudent]->(k), (s)-[:hasStudent]->(subhuti:Character {name: \"Subhuti\"}) RETURN DISTINCT c.gender",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character), (s:Character)-[:hasStudent]->(k), (s)-[:hasStudent]->(subhuti:Character {name: \"Subhuti\"}) WITH DISTINCT c RETURN c.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "075d3701-4c76-442a-94fa-8b5a818b9bc5",
+      "query": "MATCH (c:Character)-[:killedBy]->(p:Character), (c)-[:hasSpouse]->(p) WHERE NOT 'Han' IN c.country_of_citizenship RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(p:Character), (c)-[:hasSpouse]->(p) WHERE NOT 'Han' IN c.country_of_citizenship WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "09d172d7-9970-42cc-86de-5b14da7420e7",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (c)-[:hasSpouse]->(k) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character), (c)-[:hasSpouse]->(k) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "1283fa34-82bb-4c54-b1a3-aa4520611a36",
+      "query": "MATCH (c:Character)-[:hasStudent]->(t:Character) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:hasStudent]->(t:Character) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "12a7f822-9177-435e-a36d-ec7f76a462c6",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (c)-[:hasStudent]->(s:Character) RETURN c.name, count(DISTINCT s)",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(u:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (c)-[:hasStudent]->(s:Character) WITH c, count(DISTINCT s) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "197a8a64-9c77-4d0d-bf13-df25e7b4727e",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasFather]->(c) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasFather]->(c) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "1df29512-c6e9-4076-b12b-3d733febc868",
+      "query": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Kingsguard'}) OPTIONAL MATCH (c)-[:killedBy]->(k:Character) RETURN c.name, count(DISTINCT k)",
+      "repaired": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Kingsguard'}) OPTIONAL MATCH (c)-[:killedBy]->(k:Character) WITH c, count(DISTINCT k) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "1e96876f-cd9a-4031-9f7d-e8a7d341a8e0",
+      "query": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Marauders'}) OPTIONAL MATCH (c)-[:killedBy]->(k:Character) RETURN c.name, count(DISTINCT k)",
+      "repaired": "MATCH (c:Character)-[:memberOf]->(o:Organization {name: 'Marauders'}) OPTIONAL MATCH (c)-[:killedBy]->(k:Character) WITH c, count(DISTINCT k) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "207d7f3c-20b6-47cb-a7cd-b7b601ee5397",
+      "query": "MATCH (f:Character)-[:hasFather]->(c1:Character {name: 'Rhaelle Targaryen'}), (f)-[:hasFather]->(c2:Character {name: 'Shaera Targaryen'}) RETURN DISTINCT f.name, f.country_of_citizenship",
+      "repaired": "MATCH (f:Character)-[:hasFather]->(c1:Character {name: 'Rhaelle Targaryen'}), (f)-[:hasFather]->(c2:Character {name: 'Shaera Targaryen'}) WITH DISTINCT f RETURN f.name, f.country_of_citizenship",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "277ebff9-2c5d-4489-a183-56a44bf1fc90",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character) RETURN DISTINCT c.name, c.creator",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character) WITH DISTINCT c RETURN c.name, c.creator",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "2817af09-4399-4db4-afdc-ed8abb314858",
+      "query": "MATCH (father:Character)-[:hasFather]->(child:Character), (child)-[:killedBy]->(father) RETURN DISTINCT father.name, father.birth_name",
+      "repaired": "MATCH (father:Character)-[:hasFather]->(child:Character), (child)-[:killedBy]->(father) WITH DISTINCT father RETURN father.name, father.birth_name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "2b28c382-7c5c-4a1f-add2-b6bec408ae3e",
+      "query": "MATCH (c:Character)-[:hasFather]->(f:Character {name: 'Azazel'}), (c)-[:hasFather]->(n:Character {name: 'Nocturne'}) RETURN DISTINCT c.name, c.occupation",
+      "repaired": "MATCH (c:Character)-[:hasFather]->(f:Character {name: 'Azazel'}), (c)-[:hasFather]->(n:Character {name: 'Nocturne'}) WITH DISTINCT c RETURN c.name, c.occupation",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "31de122b-70a2-492e-8d8f-f9494801a798",
+      "query": "MATCH (father:Character)-[:hasFather]->(child:Character)-[:bornIn]->(loc:Location {name: 'Pyke'}) RETURN father.name, count(DISTINCT child)",
+      "repaired": "MATCH (father:Character)-[:hasFather]->(child:Character)-[:bornIn]->(loc:Location {name: 'Pyke'}) WITH father, count(DISTINCT child) AS _agg0 RETURN father.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "3273de86-a1a7-4ec1-bb1e-7f2b5f06ab31",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasFather]->(f:Character), (c)-[:hasFather]->(f) RETURN DISTINCT c.name, c.birth_name",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasFather]->(f:Character), (c)-[:hasFather]->(f) WITH DISTINCT c RETURN c.name, c.birth_name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "35c87df9-0418-4574-a7ec-4ecbb1b1ed7c",
+      "query": "MATCH (t:Character {name: 'Six-Eared Macaque'})<-[:killedBy]-(s:Character)<-[:hasStudent]-(c:Character) RETURN c.name, count(DISTINCT s)",
+      "repaired": "MATCH (t:Character {name: 'Six-Eared Macaque'})<-[:killedBy]-(s:Character)<-[:hasStudent]-(c:Character) WITH c, count(DISTINCT s) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "36b9df76-ecbb-4b1e-af87-cb0107379e7f",
+      "query": "MATCH (killer:Character)-[:killedBy]->(victim:Character), (killer)-[:hasStudent]->(victim) RETURN DISTINCT killer.name, killer.gender",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(victim:Character), (killer)-[:hasStudent]->(victim) WITH DISTINCT killer RETURN killer.name, killer.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "39583118-e09c-4862-8712-fa44983386e5",
+      "query": "MATCH (c:Character)-[:hasFather]->(f:Character) WHERE 'United States of America' IN f.country_of_citizenship RETURN DISTINCT f.name",
+      "repaired": "MATCH (c:Character)-[:hasFather]->(f:Character) WHERE 'United States of America' IN f.country_of_citizenship WITH DISTINCT f RETURN f.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "4a9d6bd9-fcbb-45ee-a95f-3fec1b8de314",
+      "query": "MATCH (c:Character)-[:hasSpouse]->(m:Character {name: 'Milla Donovan'}), (c)-[:hasStudent]->(s:Character {name: 'Stick'}) RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (c:Character)-[:hasSpouse]->(m:Character {name: 'Milla Donovan'}), (c)-[:hasStudent]->(s:Character {name: 'Stick'}) WITH DISTINCT c RETURN c.name, c.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "5a703e5c-8b2e-4d91-99c7-c99746ab9b94",
+      "query": "MATCH (c:Character)-[:bornIn]->(l:Location) RETURN DISTINCT l.name",
+      "repaired": "MATCH (c:Character)-[:bornIn]->(l:Location) WITH DISTINCT l RETURN l.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "5d204b48-5ce0-4d51-a664-bd868789bce2",
+      "query": "MATCH (c:Character)-[:memberOf]->(:Organization {name: 'X-Men'}), (c)-[:hasMother]->(:Character {name: 'Wolfsbane'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:memberOf]->(:Organization {name: 'X-Men'}), (c)-[:hasMother]->(:Character {name: 'Wolfsbane'}) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "6a90777b-5fad-4361-acb4-c46f3bfd5794",
+      "query": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: 'Lü Xiang'}) RETURN DISTINCT killer.name",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: 'Lü Xiang'}) WITH DISTINCT killer RETURN killer.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "6ae20ffc-ea3e-4016-b23b-f5ef993a143d",
+      "query": "MATCH (c:Character)-[:hasStudent]->(s:Character)-[:killedBy]->(c) RETURN DISTINCT c.name, c.occupation",
+      "repaired": "MATCH (c:Character)-[:hasStudent]->(s:Character)-[:killedBy]->(c) WITH DISTINCT c RETURN c.name, c.occupation",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "75487975-4100-4ed0-bc1b-c5dde0bcf230",
+      "query": "MATCH (killer:Character)-[:killedBy]->(joffrey:Character {name: \"Joffrey Baratheon\"}), (killer)-[:hasSpouse]->(lysa:Character {name: \"Lysa Arryn\"}) RETURN DISTINCT killer.name",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(joffrey:Character {name: \"Joffrey Baratheon\"}), (killer)-[:hasSpouse]->(lysa:Character {name: \"Lysa Arryn\"}) WITH DISTINCT killer RETURN killer.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "793d39b0-6b46-48a1-8aef-aefa252a64a2",
+      "query": "MATCH (c:Character)-[:hasSpouse]->(s:Character {name: 'Lady Li'}), (c)-[:killedBy]->(k:Character {name: 'Zhong Jin'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:hasSpouse]->(s:Character {name: 'Lady Li'}), (c)-[:killedBy]->(k:Character {name: 'Zhong Jin'}) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "7aa7f558-2c97-4d7e-b2bc-881726a4ac59",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character)-[:hasFather]->(f:Character {name: 'Stannis Baratheon'}) RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character)-[:hasFather]->(f:Character {name: 'Stannis Baratheon'}) WITH DISTINCT c RETURN c.name, c.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "8fd2bcd1-50d1-4193-938a-326fb83cf2b8",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasStudent]->(c) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasStudent]->(c) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "96775e2e-7f2b-46b8-af84-a9e489e46072",
+      "query": "MATCH (killer:Character)-[:killedBy]->(lysa:Character {name: \"Lysa Arryn\"}), (killer)-[:diedIn]->(loc:Location) RETURN DISTINCT loc.name",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(lysa:Character {name: \"Lysa Arryn\"}), (killer)-[:diedIn]->(loc:Location) WITH DISTINCT loc RETURN loc.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "9987a0e1-1b1e-4130-881c-1c78355aef08",
+      "query": "MATCH (t:Character {name: 'Yuno Gasai'})-[:hasStudent]->(c:Character) RETURN DISTINCT c.name, c.occupation",
+      "repaired": "MATCH (t:Character {name: 'Yuno Gasai'})-[:hasStudent]->(c:Character) WITH DISTINCT c RETURN c.name, c.occupation",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "9bb1fbe3-f3b9-40c0-b4b8-8fb02aa518b7",
+      "query": "MATCH (o:Organization) RETURN DISTINCT o.name",
+      "repaired": "MATCH (o:Organization) WITH DISTINCT o RETURN o.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "a9d8e736-6348-400c-bb15-6a5de9975f4f",
+      "query": "MATCH (l:Location) RETURN DISTINCT l.name",
+      "repaired": "MATCH (l:Location) WITH DISTINCT l RETURN l.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "b3235e14-99b4-49bf-8d9e-d69c33d3fca0",
+      "query": "MATCH (killer:Character)-[:killedBy]->(victim:Character), (killer)-[:hasStudent]->(victim) RETURN DISTINCT killer.name",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(victim:Character), (killer)-[:hasStudent]->(victim) WITH DISTINCT killer RETURN killer.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "b47f4ce6-bb96-4663-b449-8ff3d8114b83",
+      "query": "MATCH (c:Character)-[:bornIn]->(:Location {name: 'Riverrun'}), (c)-[:killedBy]->(k:Character {name: 'Jon Arryn'}) RETURN DISTINCT c.name, c.birth_name",
+      "repaired": "MATCH (c:Character)-[:bornIn]->(:Location {name: 'Riverrun'}), (c)-[:killedBy]->(k:Character {name: 'Jon Arryn'}) WITH DISTINCT c RETURN c.name, c.birth_name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "bb687968-e32c-464c-9619-c7ac3ba10ed4",
+      "query": "MATCH (c:Character)-[:hasSpouse]->(p:Character), (c)-[:killedBy]->(p) RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (c:Character)-[:hasSpouse]->(p:Character), (c)-[:killedBy]->(p) WITH DISTINCT c RETURN c.name, c.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "bd06629b-c699-42f1-91d3-866ac3f34d36",
+      "query": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: \"Jiao Bing\"}) RETURN DISTINCT killer.name",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(victim:Character {name: \"Jiao Bing\"}) WITH DISTINCT killer RETURN killer.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "bda7e832-edaf-4b74-b699-455ca4e6e052",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (t:Character)-[:hasStudent]->(c) RETURN c.name, count(DISTINCT t) AS teacher_count",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (t:Character)-[:hasStudent]->(c) WITH c, count(DISTINCT t) AS teacher_count RETURN c.name, teacher_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "be44226e-0ce6-4b9d-8638-aa24d63d4531",
+      "query": "MATCH (t:Character {name: 'Zhu Bajie'})-[:hasStudent]->(c:Character) RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (t:Character {name: 'Zhu Bajie'})-[:hasStudent]->(c:Character) WITH DISTINCT c RETURN c.name, c.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "c41a19d4-95f2-4668-bbe9-e0b528b27eed",
+      "query": "MATCH (c:Character)-[:killedBy]->(v:Character)-[:memberOf]->(o:Organization {name: 'Excalibur'}) RETURN DISTINCT c.name, c.birth_name",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(v:Character)-[:memberOf]->(o:Organization {name: 'Excalibur'}) WITH DISTINCT c RETURN c.name, c.birth_name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "c710d5e0-183e-4deb-ae3b-bf5bc83bc266",
+      "query": "MATCH (s:Character)-[:hasStudent]->(t:Character), (t)-[:killedBy]->(s) RETURN DISTINCT s.name, s.creator",
+      "repaired": "MATCH (s:Character)-[:hasStudent]->(t:Character), (t)-[:killedBy]->(s) WITH DISTINCT s RETURN s.name, s.creator",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "c7ab146f-580e-4bfb-a012-a8f0ffcb1925",
+      "query": "MATCH (c:Character)-[:hasSpouse]->(:Character) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:hasSpouse]->(:Character) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "c8fdd8f6-bb90-4040-b37c-7583ae325d6e",
+      "query": "MATCH (c:Character)-[:hasFather]->(f:Character) RETURN DISTINCT f.name",
+      "repaired": "MATCH (c:Character)-[:hasFather]->(f:Character) WITH DISTINCT f RETURN f.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d0c68946-267c-4ff1-9924-2436779c3975",
+      "query": "MATCH (c:Character)-[:hasFather]->(child:Character)-[:hasMother]->(mother:Character {name: \"Lady Wang\"}) RETURN DISTINCT c.name, c.creator",
+      "repaired": "MATCH (c:Character)-[:hasFather]->(child:Character)-[:hasMother]->(mother:Character {name: \"Lady Wang\"}) WITH DISTINCT c RETURN c.name, c.creator",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "d17121c1-6577-4d89-92f7-bc135c8099aa",
+      "query": "MATCH (org:Organization {name: 'Defenders'})<-[:memberOf]-(child:Character)<-[:hasMother]-(mother:Character) RETURN mother.name, count(DISTINCT child)",
+      "repaired": "MATCH (org:Organization {name: 'Defenders'})<-[:memberOf]-(child:Character)<-[:hasMother]-(mother:Character) WITH mother, count(DISTINCT child) AS _agg0 RETURN mother.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "d5554f22-cf6d-4219-ac4f-e1fd3e2b2ca9",
+      "query": "MATCH (f:Character {name: 'Li Jing'})-[:hasFather]->(c:Character) OPTIONAL MATCH (t:Character)-[:hasStudent]->(c) RETURN c.name, count(DISTINCT t)",
+      "repaired": "MATCH (f:Character {name: 'Li Jing'})-[:hasFather]->(c:Character) OPTIONAL MATCH (t:Character)-[:hasStudent]->(c) WITH c, count(DISTINCT t) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "d5f95ecc-c522-4ec6-be6e-e2ef1d745b54",
+      "query": "MATCH (s:Character {name: 'Stick'})-[:hasStudent]->(c:Character)<-[:hasMother]-(m:Character) RETURN DISTINCT m.name",
+      "repaired": "MATCH (s:Character {name: 'Stick'})-[:hasStudent]->(c:Character)<-[:hasMother]-(m:Character) WITH DISTINCT m RETURN m.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "d9e3b160-a3fa-4da1-9ee0-335f69ed384d",
+      "query": "MATCH (killer:Character)-[:killedBy]->(victim:Character) WHERE NOT 'terrorist' IN killer.occupation RETURN DISTINCT killer.name",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(victim:Character) WHERE NOT 'terrorist' IN killer.occupation WITH DISTINCT killer RETURN killer.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "da6f872a-5775-4f80-aa58-d2d96425708e",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (c)-[:killedBy]->(v:Character) RETURN c.name, count(DISTINCT v)",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (c)-[:killedBy]->(v:Character) WITH c, count(DISTINCT v) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "dcfd6e27-da6c-404e-abf6-7be9a7f9f573",
+      "query": "MATCH (killer:Character)-[:killedBy]->(karen:Character {name: \"Karen Page\"}), (killer)-[:memberOf]->(org:Organization) RETURN org.name, count(DISTINCT killer)",
+      "repaired": "MATCH (killer:Character)-[:killedBy]->(karen:Character {name: \"Karen Page\"}), (killer)-[:memberOf]->(org:Organization) WITH org, count(DISTINCT killer) AS _agg0 RETURN org.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "dd71c7fc-c4a9-46a6-a262-b531b016baff",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Futuramaverse'}) OPTIONAL MATCH (c)-[:memberOf]->(o:Organization) RETURN c.name, count(DISTINCT o)",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Futuramaverse'}) OPTIONAL MATCH (c)-[:memberOf]->(o:Organization) WITH c, count(DISTINCT o) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "dfbddc16-43f3-4a81-a5eb-a09136affe89",
+      "query": "MATCH (t:Character)-[:hasStudent]->(s:Character), (s)-[:killedBy]->(t) RETURN DISTINCT s.name",
+      "repaired": "MATCH (t:Character)-[:hasStudent]->(s:Character), (s)-[:killedBy]->(t) WITH DISTINCT s RETURN s.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "e4d228a0-da0c-42f4-b175-afe24673db8b",
+      "query": "MATCH (c:Character)-[:diedIn]->(:Location) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:diedIn]->(:Location) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "e702f5e2-c0c5-4dd3-88cb-74595ec52ca3",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}), (c)-[:hasSpouse]->(:Character {name: 'Red Guardian'}) RETURN DISTINCT c.name, c.creator",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}), (c)-[:hasSpouse]->(:Character {name: 'Red Guardian'}) WITH DISTINCT c RETURN c.name, c.creator",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "ea4bcc71-4a4a-4158-8620-489cab5d0d30",
+      "query": "MATCH (father:Character)-[:hasFather]->(child:Character)-[:bornIn]->(loc:Location {name: 'The Riverlands'}) RETURN DISTINCT father.name",
+      "repaired": "MATCH (father:Character)-[:hasFather]->(child:Character)-[:bornIn]->(loc:Location {name: 'The Riverlands'}) WITH DISTINCT father RETURN father.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "ea560118-3422-46b7-a0d5-3ba3b0ff4ec8",
+      "query": "MATCH (teacher:Character)-[:hasStudent]->(student:Character)-[:killedBy]->(baigujing:Character {name: 'Baigujing'}) RETURN teacher.name, count(DISTINCT student)",
+      "repaired": "MATCH (teacher:Character)-[:hasStudent]->(student:Character)-[:killedBy]->(baigujing:Character {name: 'Baigujing'}) WITH teacher, count(DISTINCT student) AS _agg0 RETURN teacher.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "ee96c44b-7d20-4f65-96b8-5e15d52a0529",
+      "query": "MATCH (c:Character)-[:bornIn]->(:Location {name: 'Dragonstone'}) OPTIONAL MATCH (child:Character)-[:hasFather]->(c) RETURN c.name, count(DISTINCT child)",
+      "repaired": "MATCH (c:Character)-[:bornIn]->(:Location {name: 'Dragonstone'}) OPTIONAL MATCH (child:Character)-[:hasFather]->(c) WITH c, count(DISTINCT child) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "f1874a9f-a94e-477c-a929-ef5976cbb335",
+      "query": "MATCH (c:Character)-[:hasSpouse]->(:Character) RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (c:Character)-[:hasSpouse]->(:Character) WITH DISTINCT c RETURN c.name, c.gender",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "f95bd793-a03e-4889-8a4b-2d87775b2f7f",
+      "query": "MATCH (c:Character)-[:diedIn]->(:Location {name: 'Winterfell'}), (c)-[:killedBy]->(v:Character {name: 'Alester Florent'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:diedIn]->(:Location {name: 'Winterfell'}), (c)-[:killedBy]->(v:Character {name: 'Alester Florent'}) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "fa166d06-6c80-41e6-b208-cb8f4e28140a",
+      "query": "MATCH (c:Character)-[:diedIn]->(l:Location) RETURN DISTINCT l.name",
+      "repaired": "MATCH (c:Character)-[:diedIn]->(l:Location) WITH DISTINCT l RETURN l.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "fa1aad77-5c18-4cad-95f1-efa31f2e3d9f",
+      "query": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (c)-[:memberOf]->(o:Organization) RETURN c.name AS character, count(DISTINCT o) AS organization_count",
+      "repaired": "MATCH (c:Character)-[:fromUniverse]->(:FictionalUniverse {name: 'Marvel Universe'}) OPTIONAL MATCH (c)-[:memberOf]->(o:Organization) WITH c, count(DISTINCT o) AS organization_count RETURN c.name AS character, organization_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "fc1ea19c-4a5b-45d9-9adf-19747ef82c36",
+      "query": "MATCH (jw:Character {name: 'Jeyne Westerling'})<-[:hasSpouse]-(spouse:Character)<-[:killedBy]-(killer:Character) RETURN killer.name, count(DISTINCT spouse)",
+      "repaired": "MATCH (jw:Character {name: 'Jeyne Westerling'})<-[:hasSpouse]-(spouse:Character)<-[:killedBy]-(killer:Character) WITH killer, count(DISTINCT spouse) AS _agg0 RETURN killer.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "fe477213-9ae0-44bb-bd31-a32dd9f7365b",
+      "query": "MATCH (c:Character)-[:hasMother]->(:Character) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:hasMother]->(:Character) WITH DISTINCT c RETURN c.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

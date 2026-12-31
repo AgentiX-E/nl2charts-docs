@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-identity-repair-graph",
+  "mechanism": "cypher-node-identity-restoration",
+  "arm": "official-zero-shot-node-identity-restoration",
+  "graph": "movie",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 25,
+  "changed": 25,
+  "fixed": 25,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "004e347b-3209-4606-b2be-9536d407897b",
+      "query": "MATCH (m:Movie)-[:hasCastMember]->(p:Person), (m)-[:directedBy]->(p) WHERE NOT 'Honolulu Zoo' IN m.filming_location RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:hasCastMember]->(p:Person), (m)-[:directedBy]->(p) WHERE NOT 'Honolulu Zoo' IN m.filming_location WITH DISTINCT m RETURN m.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "0fe76a86-d9e1-4ace-8d8d-1b1e96009306",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(c:Country {name: 'Turkey'}) RETURN DISTINCT m.name, m.original_language",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(c:Country {name: 'Turkey'}) WITH DISTINCT m RETURN m.name, m.original_language",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "18ea513a-6655-4dce-8f47-f0f482003813",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Switzerland'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) RETURN m.name, count(DISTINCT d)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Switzerland'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) WITH m, count(DISTINCT d) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "19660635-10ac-4a3a-ae70-21be9477b34e",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Spain'}), (m)-[:hasGenre]->(g:Genre) RETURN g.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Spain'}), (m)-[:hasGenre]->(g:Genre) WITH g, count(DISTINCT m) AS _agg0 RETURN g.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "1c525fb7-39d6-49fa-9bce-70f084bade3d",
+      "query": "MATCH (p:Person)<-[:writtenBy]-(m:Movie)-[:hasCastMember]->(p) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:writtenBy]-(m:Movie)-[:hasCastMember]->(p) WITH DISTINCT p RETURN p.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "2ac169ba-4f99-4d1f-9a97-101fe37f9d91",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Turkey'}), (m)-[:hasCastMember]->(p:Person) RETURN p.name, count(DISTINCT m) AS movie_count",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Turkey'}), (m)-[:hasCastMember]->(p:Person) WITH p, count(DISTINCT m) AS movie_count RETURN p.name, movie_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "2d02ec00-deba-4fa3-a911-445c1dd0d4d9",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(c:Country {name: 'Turkey'}) RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(c:Country {name: 'Turkey'}) WITH DISTINCT m RETURN m.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "30d3b77b-1f22-44a3-81d6-d13b3f615d8e",
+      "query": "MATCH (m:Movie)-[:receivesAward]->(:Award) RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:receivesAward]->(:Award) WITH DISTINCT m RETURN m.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "41100654-adf8-4a93-a016-b7a8e765a4ec",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Germany'}), (m)-[:hasGenre]->(g:Genre) RETURN DISTINCT g.name",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Germany'}), (m)-[:hasGenre]->(g:Genre) WITH DISTINCT g RETURN g.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "47231728-d254-4ddb-a877-f45e77b98d02",
+      "query": "MATCH (g:Genre) RETURN DISTINCT g.name",
+      "repaired": "MATCH (g:Genre) WITH DISTINCT g RETURN g.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "4c465de9-07c6-450d-86c7-d30a0beb714a",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Australia'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) RETURN m.name, count(DISTINCT d)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Australia'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) WITH m, count(DISTINCT d) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "4ed51cb4-74ef-4fdb-a806-6bb183e38f99",
+      "query": "MATCH (m:Movie)-[:receivesAward]->(a:Award {name: \"Satellite Award for Best Original Score\"}), (m)-[:hasCastMember]->(p:Person) RETURN p.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:receivesAward]->(a:Award {name: \"Satellite Award for Best Original Score\"}), (m)-[:hasCastMember]->(p:Person) WITH p, count(DISTINCT m) AS _agg0 RETURN p.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "5cc06786-edd4-4ca2-80c9-9cade85c645b",
+      "query": "MATCH (f:FilmSeries) RETURN DISTINCT f.name",
+      "repaired": "MATCH (f:FilmSeries) WITH DISTINCT f RETURN f.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "63dd0415-b82e-4631-9d95-b717962eacd7",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Norway'}) OPTIONAL MATCH (m)-[:hasCastMember]->(p:Person) RETURN m.name, count(DISTINCT p)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Norway'}) OPTIONAL MATCH (m)-[:hasCastMember]->(p:Person) WITH m, count(DISTINCT p) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "72f89407-4458-4641-ad47-0e4eb30eba90",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Denmark'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) RETURN m.name, count(DISTINCT w)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Denmark'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) WITH m, count(DISTINCT w) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "8d2fd674-6a48-43c6-a7f8-509b017dce20",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Netherlands'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) RETURN m.name, count(DISTINCT w)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Netherlands'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) WITH m, count(DISTINCT w) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "9d5e5971-fe77-48a4-b982-ad852352386a",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'India'}) OPTIONAL MATCH (m)-[:hasGenre]->(g:Genre) RETURN m.name, count(DISTINCT g)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'India'}) OPTIONAL MATCH (m)-[:hasGenre]->(g:Genre) WITH m, count(DISTINCT g) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d15a97ff-51c4-4f99-9d03-ce345acd4881",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Denmark'}) OPTIONAL MATCH (m)-[:hasGenre]->(g:Genre) RETURN m.name, count(DISTINCT g)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Denmark'}) OPTIONAL MATCH (m)-[:hasGenre]->(g:Genre) WITH m, count(DISTINCT g) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d50d36de-417a-444f-b632-ee44045c2fb4",
+      "query": "MATCH (m:Movie)-[:producedBy]->(:ProductionCompany {name: 'Saturn Films'}), (m)-[:writtenBy]->(p:Person) RETURN DISTINCT p.name, p.date_of_death",
+      "repaired": "MATCH (m:Movie)-[:producedBy]->(:ProductionCompany {name: 'Saturn Films'}), (m)-[:writtenBy]->(p:Person) WITH DISTINCT p RETURN p.name, p.date_of_death",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "dafa22ab-f1dc-40af-897c-95c21fe9b059",
+      "query": "MATCH (m:Movie)-[:producedBy]->(p:ProductionCompany {name: 'Legendary Pictures'}) OPTIONAL MATCH (m)-[:hasCastMember]->(c:Person) RETURN m.name, count(DISTINCT c)",
+      "repaired": "MATCH (m:Movie)-[:producedBy]->(p:ProductionCompany {name: 'Legendary Pictures'}) OPTIONAL MATCH (m)-[:hasCastMember]->(c:Person) WITH m, count(DISTINCT c) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "db6fa8b9-51f2-4935-8d53-4612838a0571",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Sweden'}) OPTIONAL MATCH (m)-[:hasCastMember]->(p:Person) RETURN m.name, count(DISTINCT p)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Sweden'}) OPTIONAL MATCH (m)-[:hasCastMember]->(p:Person) WITH m, count(DISTINCT p) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "e5ea95a0-3fee-4dea-971b-e514457dd017",
+      "query": "MATCH (a:Award) RETURN DISTINCT a.name",
+      "repaired": "MATCH (a:Award) WITH DISTINCT a RETURN a.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "ebf8f3ae-18a5-466b-8015-b7c7035ff2d0",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Belgium'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) RETURN m.name, count(DISTINCT w)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Belgium'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) WITH m, count(DISTINCT w) AS _agg0 RETURN m.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "f1ffb6d4-ed69-426b-bd06-5c0c2ce71d9b",
+      "query": "MATCH (m:Movie)-[:partOfSeries]->(:FilmSeries) WHERE NOT 'German' IN m.original_language RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:partOfSeries]->(:FilmSeries) WHERE NOT 'German' IN m.original_language WITH DISTINCT m RETURN m.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "f3b7da1d-e7c1-4f9c-ac7e-d46718ed685a",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Austria'}), (m)-[:directedBy]->(p:Person) RETURN p.name, count(DISTINCT m) AS film_count",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Austria'}), (m)-[:directedBy]->(p:Person) WITH p, count(DISTINCT m) AS film_count RETURN p.name, film_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}

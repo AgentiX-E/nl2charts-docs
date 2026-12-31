@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-identity-repair-graph",
+  "mechanism": "cypher-node-identity-restoration",
+  "arm": "official-zero-shot-node-identity-restoration",
+  "graph": "geography",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 18,
+  "changed": 18,
+  "fixed": 16,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "05f2b3fb-81dd-4f7f-931c-6f6c54c4574e",
+      "query": "MATCH (d:DrainageBasin)-[:locatedIn]->(c:Country {name: 'Chile'}) OPTIONAL MATCH (l:Lake)-[:partOf]->(d) RETURN d.name, count(DISTINCT l)",
+      "repaired": "MATCH (d:DrainageBasin)-[:locatedIn]->(c:Country {name: 'Chile'}) OPTIONAL MATCH (l:Lake)-[:partOf]->(d) WITH d, count(DISTINCT l) AS _agg0 RETURN d.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "07ecc63b-94f5-45b2-9537-0f564e228380",
+      "query": "MATCH (c:Country)-[:locatedIn]->(:Continent {name: 'Europe'}) OPTIONAL MATCH (l:Lake)-[:locatedIn]->(c) RETURN c.name, count(DISTINCT l)",
+      "repaired": "MATCH (c:Country)-[:locatedIn]->(:Continent {name: 'Europe'}) OPTIONAL MATCH (l:Lake)-[:locatedIn]->(c) WITH c, count(DISTINCT l) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "13fc8202-e21c-47e0-b2b3-7da07d283649",
+      "query": "MATCH (r:River)-[:flowsInto]->(l:Lake) RETURN DISTINCT l.name, l.area_km2",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(l:Lake) WITH DISTINCT l RETURN l.name, l.area_km2",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "2c868b54-1d3c-4cb9-8574-09494890f1a7",
+      "query": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Yellow River Basin'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) RETURN r.name AS river, COUNT(DISTINCT c) AS country_count",
+      "repaired": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Yellow River Basin'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) WITH r, COUNT(DISTINCT c) AS country_count RETURN r.name AS river, country_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "453e3371-8b67-4c87-9630-706870f5599b",
+      "query": "MATCH (c:Country)-[:locatedIn]->(:Continent {name: 'Europe'}) OPTIONAL MATCH (d:DrainageBasin)-[:locatedIn]->(c) RETURN c.name, count(DISTINCT d)",
+      "repaired": "MATCH (c:Country)-[:locatedIn]->(:Continent {name: 'Europe'}) OPTIONAL MATCH (d:DrainageBasin)-[:locatedIn]->(c) WITH c, count(DISTINCT d) AS _agg0 RETURN c.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "4c28238c-6fca-4243-aa0e-86f5394520f1",
+      "query": "MATCH (r:River)-[:flowsInto]->(l:Lake) RETURN DISTINCT l.name",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(l:Lake) WITH DISTINCT l RETURN l.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "54ecff59-235d-4183-b74d-27b2880266be",
+      "query": "MATCH (m:Mountain)-[:locatedIn]->(c:Country {name: 'Peru'}) RETURN DISTINCT c.name, c.capital",
+      "repaired": "MATCH (m:Mountain)-[:locatedIn]->(c:Country {name: 'Peru'}) WITH DISTINCT c RETURN c.name, c.capital",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "660282c8-1354-4435-b4a9-0b7c1286a724",
+      "query": "MATCH (c:Country {name: 'Canada'})<-[:locatedIn]-(l:Lake)-[:partOf]->(b:DrainageBasin) RETURN b.name, count(DISTINCT l)",
+      "repaired": "MATCH (c:Country {name: 'Canada'})<-[:locatedIn]-(l:Lake)-[:partOf]->(b:DrainageBasin) WITH b, count(DISTINCT l) AS _agg0 RETURN b.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "75d53e0a-7572-41fd-a682-90b5c03688ec",
+      "query": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Arctic Ocean'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) RETURN r.name AS river, count(DISTINCT c) AS country_count",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Arctic Ocean'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) WITH r, count(DISTINCT c) AS country_count RETURN r.name AS river, country_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "8b14ae44-657a-4aab-881c-050bebd2351f",
+      "query": "MATCH (l:Lake)-[:locatedIn]->(c:Country {name: 'Democratic Republic of the Congo'}) OPTIONAL MATCH (l)-[:partOf]->(db:DrainageBasin) RETURN l.name AS lake, count(DISTINCT db) AS drainage_basin_count",
+      "repaired": "MATCH (l:Lake)-[:locatedIn]->(c:Country {name: 'Democratic Republic of the Congo'}) OPTIONAL MATCH (l)-[:partOf]->(db:DrainageBasin) WITH l, count(DISTINCT db) AS drainage_basin_count RETURN l.name AS lake, drainage_basin_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "8eac1d22-1eb1-436b-8bdf-76fc58d5f7ef",
+      "query": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Atlantic Ocean'}) OPTIONAL MATCH (r2:River)-[:flowsInto]->(r) RETURN r.name, count(DISTINCT r2)",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Atlantic Ocean'}) OPTIONAL MATCH (r2:River)-[:flowsInto]->(r) WITH r, count(DISTINCT r2) AS _agg0 RETURN r.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "919d774a-197d-42ad-b0ed-dde4d0411833",
+      "query": "MATCH (d:DrainageBasin)<-[:partOf]-(r:River)-[:flowsInto]->(o:Ocean {name: 'Pacific Ocean'}) RETURN DISTINCT d.name, d.area_km2",
+      "repaired": "MATCH (d:DrainageBasin)<-[:partOf]-(r:River)-[:flowsInto]->(o:Ocean {name: 'Pacific Ocean'}) WITH DISTINCT d RETURN d.name, d.area_km2",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "a2910ebe-77ed-48ce-952c-5639de26d04a",
+      "query": "MATCH (r1:River {name: 'Bolshaya Taychinka'})-[:flowsInto]->(r2:River)<-[:flowsInto]-(r3:River) RETURN DISTINCT r3.name, r3.discharge_m3_s",
+      "repaired": "MATCH (r1:River {name: 'Bolshaya Taychinka'})-[:flowsInto]->(r2:River)<-[:flowsInto]-(r3:River) WITH DISTINCT r3 RETURN r3.name, r3.discharge_m3_s",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "ca1686be-d8b7-48ba-9249-b125ee8e7179",
+      "query": "MATCH (r1:River)-[:flowsThrough]->(c:Country {name: 'Democratic Republic of the Congo'}), (r2:River)-[:flowsInto]->(r1) RETURN DISTINCT r2.name",
+      "repaired": "MATCH (r1:River)-[:flowsThrough]->(c:Country {name: 'Democratic Republic of the Congo'}), (r2:River)-[:flowsInto]->(r1) WITH DISTINCT r2 RETURN r2.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "d0f18ee6-250a-4e20-a2ac-b91581db6b92",
+      "query": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Arctic Ocean'}) RETURN DISTINCT r.name",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Arctic Ocean'}) WITH DISTINCT r RETURN r.name",
+      "rule": "with-distinct-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "da6cef8d-2ebb-4b41-a5c3-af6e485297cf",
+      "query": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Pacific Ocean'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) RETURN r.name, count(DISTINCT c)",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(o:Ocean {name: 'Pacific Ocean'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) WITH r, count(DISTINCT c) AS _agg0 RETURN r.name, _agg0",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "f2ff594d-ebbd-4a28-afaf-6f8fca757015",
+      "query": "MATCH (m:Mountain {name: 'Chopicalqui'})-[:locatedIn]->(c:Country)<-[:locatedIn]-(l:Lake) WITH l.name AS lake, count(DISTINCT c) AS countryCount RETURN lake, countryCount",
+      "repaired": "MATCH (m:Mountain {name: 'Chopicalqui'})-[:locatedIn]->(c:Country)<-[:locatedIn]-(l:Lake) WITH l, l.name AS lake, count(DISTINCT c) AS countryCount RETURN lake, countryCount",
+      "rule": "with-aggregate-group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "f8396467-140b-4e81-ac07-2d100be3317a",
+      "query": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Ob Basin'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) RETURN r.name AS river, count(DISTINCT c) AS country_count",
+      "repaired": "MATCH (r:River)-[:partOf]->(b:DrainageBasin {name: 'Ob Basin'}) OPTIONAL MATCH (r)-[:flowsThrough]->(c:Country) WITH r, count(DISTINCT c) AS country_count RETURN r.name AS river, country_count",
+      "rule": "group-by-node",
+      "features": [
+        "identity-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}
