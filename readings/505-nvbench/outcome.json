@@ -1,0 +1,174 @@
+{
+  "round": 505,
+  "date": "2027-01-01",
+  "scope": "nvbench2-gvs-fitted-policy-zero-call",
+  "spendCny": 0,
+  "cumulativePaidCny": 7.1759,
+  "status": "zero-call; no published reading changed; fitted policy closed below dev bar",
+  "mainRepo": {
+    "files": [
+      "eval/nvbench2/core/policy.ts",
+      "eval/nvbench2/fit-gvs.ts",
+      "eval/nvbench2/replay-gvs.ts",
+      "test/nvbench2-policy.test.ts",
+      "test/nvbench2-fit-gvs.test.ts",
+      "test/nvbench2-replay-gvs.test.ts",
+      "test/bird-slice-rebucket.test.ts",
+      "test/prearms.test.ts",
+      "package.json",
+      "docs/design/nvbench2-gvs-preregistration.md",
+      "docs/benchmarks.md",
+      "CHANGELOG.md",
+      "eval/baseline/closed-levers.json",
+      "eval/prearms/designs.json",
+      "eval/coverage-ledger.json"
+    ]
+  },
+  "tests": {
+    "nvbench2Files": 36,
+    "nvbench2Tests": 729,
+    "newFilesCoverage": "100/100/100/100 on eval/nvbench2/core/policy.ts and eval/nvbench2/fit-gvs.ts; replay-gvs remains 100/100/100/100",
+    "evalSuite": "573 files, 14,534 passed, 38 skipped; coverage 99.72% lines/statements, 99.93% functions, 98.87% branches; ledger 328 files, 326 meet 95% on all four dimensions"
+  },
+  "fit": {
+    "artifact": "deepseek-chat-dev 15033365825",
+    "rows": 3348,
+    "positives": 865,
+    "folds": 5,
+    "goldPrior": 3,
+    "weights": {
+      "bias": 4.1154152389478025,
+      "grounding": -0.025459724762995833,
+      "typeCompat": 9.40431031876304e-22,
+      "rolePrior": -7.041083493825118,
+      "cueAgreement": 0.45032497029407254,
+      "modelSupport": 2.514115904116968
+    },
+    "calibrator": {
+      "kind": "platt",
+      "slope": 0.9738593584428904,
+      "intercept": -0.0265975282298926
+    },
+    "oofLogLoss": {
+      "platt": 0.5076745119727508,
+      "isotonic": 0.5930575580700467
+    },
+    "chosenCalibrator": "platt",
+    "chosenRoster": "preserve"
+  },
+  "rosterReadout": {
+    "note": "chat-dev is out-of-fold (fold weights + frozen calibration); reasoner dev is the untouched confirm arm; chat test was read once after the roster was frozen and is exploratory",
+    "full": {
+      "chatDev": {
+        "baselineF13": 0.3196,
+        "gvsF13": 0.2852,
+        "deltaPp": -3.44,
+        "ci95Pp": [
+          -4.65,
+          -2.28
+        ]
+      },
+      "reasonerDev": {
+        "baselineF13": 0.3526,
+        "gvsF13": 0.3206,
+        "deltaPp": -3.2,
+        "ci95Pp": [
+          -4.19,
+          -2.22
+        ]
+      }
+    },
+    "preserve": {
+      "chatDev": {
+        "baselineF13": 0.3196,
+        "gvsF13": 0.3239,
+        "deltaPp": 0.43,
+        "ci95Pp": [
+          0.11,
+          0.78
+        ],
+        "mcnemarP": 1.0,
+        "discordant": {
+          "baselineOnly": 1,
+          "gvsOnly": 1
+        }
+      },
+      "reasonerDev": {
+        "baselineF13": 0.3526,
+        "gvsF13": 0.3547,
+        "deltaPp": 0.2,
+        "ci95Pp": [
+          -0.19,
+          0.64
+        ],
+        "mcnemarP": 0.5,
+        "discordant": {
+          "baselineOnly": 0,
+          "gvsOnly": 2
+        }
+      },
+      "chatTestExploratory": {
+        "baselineF13": 0.3302,
+        "gvsF13": 0.3331,
+        "deltaPp": 0.29,
+        "ci95Pp": [
+          -0.03,
+          0.66
+        ],
+        "mcnemarP": 1.0,
+        "discordant": {
+          "baselineOnly": 1,
+          "gvsOnly": 2
+        }
+      }
+    },
+    "preservePruned": "identical to preserve because fitted modelSupport +2.514 > 0"
+  },
+  "shape": {
+    "chatDev": {
+      "chartsBaseline": 2132,
+      "chartsGvs": 2057,
+      "duplicateBaseline": 33,
+      "duplicateGvs": 10,
+      "malformedBaseline": 0,
+      "malformedGvs": 0
+    },
+    "reasonerDev": {
+      "chartsBaseline": 1612,
+      "chartsGvs": 1605,
+      "duplicateBaseline": 0,
+      "duplicateGvs": 0,
+      "malformedBaseline": 0,
+      "malformedGvs": 0
+    },
+    "chatTest": {
+      "chartsBaseline": 2124,
+      "chartsGvs": 2057,
+      "duplicateBaseline": 76,
+      "duplicateGvs": 29,
+      "malformedBaseline": 0,
+      "malformedGvs": 0
+    }
+  },
+  "decision": {
+    "candidate": "nvbench2-gvs-fitted-policy",
+    "verdict": "closed (dev bar failed on both dev arms)",
+    "recordedIn": "eval/baseline/closed-levers.json",
+    "closedLevers": "29/29",
+    "nextCandidate": "gvs-embedding-refit",
+    "preregistration": "docs/design/nvbench2-gvs-preregistration.md sections 6-7",
+    "note": "the five features barely discriminate pool hits (modelSupport +2.51 is the only positive weight); the pool oracle 62.27/65.47/58.32 hit@3 is unreachable by rescoring them"
+  },
+  "evidence": {
+    "policy": "readings/505-nvbench/fitted-policy.json",
+    "report": "readings/505-nvbench/fit-report.json"
+  },
+  "maintenance": [
+    "prearm register evidence digest refreshed for closed-levers.json (29 levers)",
+    "bird-slice-rebucket and prearms tests updated to the 29-lever registry"
+  ],
+  "next": [
+    "R506 gvs-embedding-refit on GitHub Runner with Zhipu embedding-3 (fit and replay, < CNY 1 per split); requires fit-gvs embedding flag and a replay workflow",
+    "if closed, candidate-side features (per-source calibration, schema-role compatibility, question-to-chart lexical support) instead of selector tuning"
+  ]
+}

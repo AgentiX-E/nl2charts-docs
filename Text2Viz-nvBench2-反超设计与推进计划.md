@@ -576,3 +576,23 @@ R502 ─┬─ R503 ─────────────┐
 2. **权重与校准只在 dev 内拟合**（5 折按题），冻结后才允许碰 test；评分的 logistic 输出不得直接当 q。
 3. **保留模型图优先**的候选策略（不替换已验证的模型图）与去掉无正权重来源（`swap`/`transform`）作为同轮零调用定价的两个候选。
 4. **embedding 只在 Runner 用智谱 `embedding-3`** 评测（本地无 key 时 `hash` 仅作确定性夹具，不能当语义证据）；`NVBENCH2_EMBEDDING=off|hash|zhipu|auto`。
+
+
+---
+
+## 14. R505 结果与下一候选 `gvs-embedding-refit` 预注册（round 505，零调用）
+
+**一、交付。** `eval/nvbench2/core/policy.ts`（IRLS logistic 拟合、Platt/等渗校准、`q·(1−overlap) > F1_current/2` 停止规则、preserve 名单、JSON 策略校验）、`eval/nvbench2/fit-gvs.ts`（`pnpm bench:nvbench2:fit-gvs`：chat-dev 内 5 折拟合 3,348 行 / 865 正例，dev 两臂定价三名单，冻结后才读一次 chat test）、`replay-gvs.ts --policy` 路径；两新文件四维 100/100/100/100。
+
+**二、读数（零调用，Platt 校准胜出 0.5077 vs 0.5931）。**
+
+| 名单 | chat-dev OOF | reasoner dev | dev 均值 |
+| --- | ---: | ---: | ---: |
+| full | 31.96→28.52（−3.44pp，CI [−4.65,−2.28]） | 35.26→32.06（−3.20pp，CI [−4.19,−2.22]） | −3.32pp |
+| preserve | 31.96→32.39（+0.43pp，CI [0.11,0.78]，p=1.0） | 35.26→35.47（+0.20pp，CI [−0.19,0.64]，p=0.5） | +0.32pp |
+| preserve-pruned | 同 preserve | 同 preserve | +0.32pp |
+
+chat test 探索性读数：33.02→33.31（+0.29pp，CI [−0.03,0.66]，不一致 1/2，p=1.0）；形状更干净（chat dev 重复字段 33→10、图表 2,132→2,057；test 重复字段 76→29；0 malformed）。dev 门槛失败 → 关闭 `nvbench2-gvs-fitted-policy`（29/29）。根因：五特征区分度弱（modelSupport +2.51 为唯一正权重，grounding −0.03、rolePrior −7.04），池 oracle 无法靠重排五特征达到。
+
+**三、下一候选预注册（§7）。** `gvs-embedding-refit`：同协议改用智谱 `embedding-3` 接地，在 Runner 上拟合与三名单定价（`NVBENCH2_EMBEDDING=zhipu`，缓存 + 429 退避，< ¥1/split）；门禁不变（reasoner dev ≥+2.0pp、CI 下界 >0、p<0.05；chat-dev OOF ≥0；chat test 探索性 ≥+1.0pp；0 malformed、重复字段不升）；若关闭则转候选侧新特征（分来源校准、schema-角色兼容、问题-图表词法支持），不再调选择器。本轮 **¥0**，累计付费 **¥7.1759**。
+

@@ -1,0 +1,30 @@
+{
+  "weights": {
+    "bias": 4.1154152389478025,
+    "grounding": -0.025459724762995833,
+    "typeCompat": 9.40431031876304e-22,
+    "rolePrior": -7.041083493825118,
+    "cueAgreement": 0.45032497029407254,
+    "modelSupport": 2.514115904116968
+  },
+  "calibrator": {
+    "kind": "platt",
+    "slope": 0.9738593584428904,
+    "intercept": -0.0265975282298926
+  },
+  "preserveModelOrder": true,
+  "dropSources": [],
+  "goldCountPrior": 3,
+  "fit": {
+    "artifact": "/tmp/nvarts/chat-dev-rank/nvbench2-arm.json",
+    "roster": "preserve",
+    "rows": 3348,
+    "positives": 865,
+    "folds": 5,
+    "oofLogLoss": {
+      "platt": 0.5076745119727508,
+      "isotonic": 0.5930575580700467
+    },
+    "chosenCalibrator": "platt"
+  }
+}
