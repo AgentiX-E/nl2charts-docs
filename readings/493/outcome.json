@@ -1,0 +1,119 @@
+{
+  "round": 493,
+  "date": "2026-12-31",
+  "tool": "eval/graph/repair-stack.ts",
+  "command": "pnpm bench:graph:repair-stack --graph <graph> --merged <round-487 merged report> --corpus test.json --out repair-stack-<graph>.json; merge with --merge",
+  "arm": "official-zero-shot-composed-repair-pass",
+  "parentArm": "official-zero-shot-neo4j-deepseek-chat",
+  "parentRun": 52907874133,
+  "model": null,
+  "calls": "0 model calls; read-only property-distinct and EXISTS probes plus one execution of each fired rewrite on the evaluation Neo4j 5.26-community store",
+  "status": "exploratory",
+  "registeredBar": null,
+  "verdict": null,
+  "workflow": "graph-repair-stack.yml",
+  "run": 52941617634,
+  "commit": "a316c43",
+  "mainCiRun": 52941612946,
+  "conclusion": "success",
+  "stages": [
+    {
+      "stage": "literal-grounding",
+      "sourceRound": 489,
+      "fired": 135,
+      "fixed": 79
+    },
+    {
+      "stage": "identity-restoration",
+      "sourceRound": "490/491",
+      "fired": 396,
+      "fixed": 110
+    },
+    {
+      "stage": "direction-orientation",
+      "sourceRound": 492,
+      "fired": 160,
+      "fixed": 75
+    },
+    {
+      "stage": "union-aggregate-collapse",
+      "sourceRound": 493,
+      "fired": 52,
+      "fixed": 46
+    }
+  ],
+  "selected": 736,
+  "rewritten": 595,
+  "fixed": 310,
+  "stillWrong": 284,
+  "engineError": 1,
+  "unchanged": 141,
+  "passAfter": 1922,
+  "accuracyPercent": 81.8569,
+  "deltaPp": 13.2027,
+  "mcnemarP": 9.588073174409803e-94,
+  "costCny": 0,
+  "perGraph": {
+    "company": {
+      "failures": 119,
+      "rewritten": 102,
+      "fixed": 48,
+      "baselinePercent": 65.71,
+      "afterPercent": 79.54
+    },
+    "fictional_character": {
+      "failures": 152,
+      "rewritten": 129,
+      "fixed": 74,
+      "baselinePercent": 60.52,
+      "afterPercent": 79.74
+    },
+    "flight_accident": {
+      "failures": 26,
+      "rewritten": 14,
+      "fixed": 7,
+      "baselinePercent": 86.24,
+      "afterPercent": 89.95
+    },
+    "geography": {
+      "failures": 122,
+      "rewritten": 96,
+      "fixed": 61,
+      "baselinePercent": 66.67,
+      "afterPercent": 83.33
+    },
+    "movie": {
+      "failures": 109,
+      "rewritten": 80,
+      "fixed": 40,
+      "baselinePercent": 72.82,
+      "afterPercent": 82.79
+    },
+    "nba": {
+      "failures": 88,
+      "rewritten": 68,
+      "fixed": 41,
+      "baselinePercent": 67.41,
+      "afterPercent": 82.59
+    },
+    "politics": {
+      "failures": 120,
+      "rewritten": 106,
+      "fixed": 39,
+      "baselinePercent": 69.23,
+      "afterPercent": 79.23
+    }
+  },
+  "tests": {
+    "file": "test/graph-repair-stack.test.ts",
+    "count": 28,
+    "coverage": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100
+    }
+  },
+  "spendCny": 0,
+  "cumulativePaidCny": 7.1759
+}

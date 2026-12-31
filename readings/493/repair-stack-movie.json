@@ -1,0 +1,1643 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-repair-stack-graph",
+  "mechanism": "cypher-composed-zero-call-repair",
+  "arm": "official-zero-shot-composed-repair-pass",
+  "graph": "movie",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 109,
+  "changed": 80,
+  "fixed": 40,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "004e347b-3209-4606-b2be-9536d407897b",
+      "query": "MATCH (m:Movie)-[:hasCastMember]->(p:Person), (m)-[:directedBy]->(p) WHERE NOT 'Honolulu Zoo' IN m.filming_location RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:hasCastMember]->(p:Person), (m)-[:directedBy]->(p) WHERE NOT 'Honolulu Zoo' IN m.filming_location WITH DISTINCT m RETURN m.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "00a3fbdb-2237-48e6-9e10-5efb0f4cbbad",
+      "query": "MATCH (m1:Movie)-[:releasedIn]->(c1:Country) WHERE m1.name = 'A Star Is Born' WITH collect(DISTINCT c1.name) AS c1s MATCH (m2:Movie)-[:originatesFrom]->(c2:Country) WHERE m2.name = 'Dead Poets Society' WITH c1s, collect(DISTINCT c2.name) AS c2s RETURN size(apoc.coll.toSet(c1s + c2s)) AS count",
+      "repaired": "MATCH (m1:Movie)-[:releasedIn]->(c1:Country) WHERE m1.name = 'A Star Is Born' WITH collect(DISTINCT c1.name) AS c1s MATCH (m2:Movie)-[:originatesFrom]->(c2:Country) WHERE m2.name = 'Dead Poets Society' WITH c1s, collect(DISTINCT c2.name) AS c2s RETURN size(apoc.coll.toSet(c1s + c2s)) AS count",
+      "bucket": "union-omitted",
+      "features": [
+        "union-omitted",
+        "extra-where-filter",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "0421178a-370a-48b5-8f42-c45a7fc57b45",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Switzerland'}) WHERE EXISTS { (m)-[:hasGenre]->(:Genre {name: 'Novel'}) } RETURN DISTINCT m.name, m.filming_location",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Switzerland'}) WHERE EXISTS { (m)-[:hasGenre]->(:Genre {name: 'novel'}) } WITH DISTINCT m RETURN m.name, m.filming_location",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stages": [
+        "literal-grounding",
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "0431ec1b-11b2-498d-b8de-b8a56c6883a3",
+      "query": "MATCH (m:Movie {name: 'The Bourne Supremacy'})-[:producedBy]->(pc:ProductionCompany)<-[:producedBy]-(m2:Movie) WHERE m2.global_box_office_usd IS NOT NULL RETURN avg(m2.global_box_office_usd)",
+      "repaired": "MATCH (m:Movie {name: 'The Bourne Supremacy'})-[:producedBy]->(pc:ProductionCompany)<-[:producedBy]-(m2:Movie) WHERE m2.global_box_office_usd IS NOT NULL RETURN avg(m2.global_box_office_usd)",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "distinct-omitted",
+        "preagg-distinct-missing"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "073fde24-1e54-4751-86ab-b816bc16a32c",
+      "query": "MATCH (m:Movie {name: 'Spider-Man: Homecoming'})-[:partOfSeries]->(fs:FilmSeries)<-[:partOfSeries]-(m2:Movie) RETURN fs.name, count(DISTINCT m2)",
+      "repaired": "MATCH (m:Movie {name: 'Spider-Man: Homecoming'})-[:partOfSeries]->(fs:FilmSeries)<-[:partOfSeries]-(m2:Movie) WITH fs, count(DISTINCT m2) AS _agg0 RETURN fs.name, _agg0",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "095156aa-3624-45d4-a196-645017c5110f",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"boxing\"}), (m)-[:hasCastMember]->(p:Person) RETURN p.name, count(DISTINCT m) AS boxing_films ORDER BY boxing_films DESC",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'boxing film'}), (m)-[:hasCastMember]->(p:Person) WITH p, count(DISTINCT m) AS boxing_films RETURN p.name, boxing_films",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-order-limit",
+        "identity-collapse"
+      ],
+      "stages": [
+        "literal-grounding",
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "0fe76a86-d9e1-4ace-8d8d-1b1e96009306",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(c:Country {name: 'Turkey'}) RETURN DISTINCT m.name, m.original_language",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(c:Country {name: 'Turkey'}) WITH DISTINCT m RETURN m.name, m.original_language",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "110312ee-1a71-43d0-bb26-2c5ddf5ffd81",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'superhero'}), (m)-[:partOfSeries]->(:FilmSeries {name: 'Superman'}) RETURN min(m.global_box_office_usd)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'superhero film'}), (m)-[:partOfSeries]->(:FilmSeries {name: 'Superman in film'}) RETURN min(m.global_box_office_usd)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "distinct-omitted",
+        "preagg-distinct-missing"
+      ],
+      "stages": [
+        "literal-grounding"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "12d7b5ed-4d14-4ce7-9f57-370041c3c933",
+      "query": "MATCH (m:Movie) WHERE EXISTS { MATCH (m)-[:producedBy]->(:ProductionCompany {name: '1492 Pictures'}) } OR EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'comedy-drama'}) } RETURN count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie) WHERE EXISTS { MATCH (m)-[:producedBy]->(:ProductionCompany {name: '1492 Pictures'}) } OR EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'comedy drama'}) } RETURN count(DISTINCT m)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "union-omitted",
+        "extra-where-filter",
+        "count-distinct-shape",
+        "preagg-distinct-missing"
+      ],
+      "stages": [
+        "literal-grounding"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "17dfa1bd-d76c-4689-9e84-68c4d19b05b3",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'France'}) RETURN count(DISTINCT m) AS count UNION MATCH (m:Movie)-[r:receivesAward]->(:Award {name: 'Independent Spirit Award for Best Male Lead'}) RETURN count(DISTINCT m) AS count",
+      "repaired": "CALL { MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'France'}) RETURN DISTINCT m AS n UNION MATCH (m:Movie)-[r:receivesAward]->(:Award {name: 'Independent Spirit Award for Best Male Lead'}) RETURN DISTINCT m AS n } RETURN count(n)",
+      "bucket": "union-aggregate-flattened",
+      "features": [
+        "union-aggregate-flattened",
+        "count-distinct-shape",
+        "preagg-distinct-missing"
+      ],
+      "stages": [
+        "union-aggregate-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "18ea513a-6655-4dce-8f47-f0f482003813",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Switzerland'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) RETURN m.name, count(DISTINCT d)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Switzerland'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) WITH m, count(DISTINCT d) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "19660635-10ac-4a3a-ae70-21be9477b34e",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Spain'}), (m)-[:hasGenre]->(g:Genre) RETURN g.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Spain'}), (m)-[:hasGenre]->(g:Genre) WITH g, count(DISTINCT m) AS _agg0 RETURN g.name, _agg0",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "1c525fb7-39d6-49fa-9bce-70f084bade3d",
+      "query": "MATCH (p:Person)<-[:writtenBy]-(m:Movie)-[:hasCastMember]->(p) RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:writtenBy]-(m:Movie)-[:hasCastMember]->(p) WITH DISTINCT p RETURN p.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "1ca83069-a9b6-4c47-bcf2-acfd579b190b",
+      "query": "MATCH (m:Movie)-[:hasCastMember]->(p:Person {name: 'Anatoly Sagalevich'}) RETURN DISTINCT m.name UNION MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: 'Academy Award for Best Costume Design'}) RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:hasCastMember]->(p:Person {name: 'Anatoly Sagalevich'}) RETURN DISTINCT m.name UNION MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: 'Academy Award for Best Costume Design'}) RETURN DISTINCT m.name",
+      "bucket": "union-rows-flattened",
+      "features": [
+        "union-rows-flattened",
+        "identity-collapse"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "1d26a2d1-520e-445f-8a46-874a1f58f206",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'adventure'}), (m)-[:hasCastMember]->(:Person {name: 'Gemma Arterton'}) RETURN DISTINCT m.name, m.filming_location",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'adventure'}), (m)-[:hasCastMember]->(:Person {name: 'Gemma Arterton'}) WITH DISTINCT m RETURN m.name, m.filming_location",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "1ece1296-4940-4dc5-8468-8b5e6df7bc95",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"musical\"}), (m)-[:receivesAward]->(a:Award) RETURN count(DISTINCT a)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"musical\"}), (m)-[:receivesAward]->(a:Award) RETURN count(DISTINCT a)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "preagg-distinct-missing"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "23bcc7ef-1c73-401d-b8fc-3a224c33b35b",
+      "query": "MATCH (jp:Movie {name: 'Jurassic Park'})-[:hasGenre]->(g:Genre)<-[:hasGenre]-(m:Movie) WHERE m.name <> 'Jurassic Park' RETURN avg(m.global_box_office_usd)",
+      "repaired": "MATCH (jp:Movie {name: 'Jurassic Park'})-[:hasGenre]->(g:Genre)<-[:hasGenre]-(m:Movie) WHERE m.name <> 'Jurassic Park' RETURN avg(m.global_box_office_usd)",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "distinct-omitted",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "24ce50a1-0f69-487e-a1aa-da7f3a8f6031",
+      "query": "MATCH (m:Movie)-[:directedBy]->(p:Person {name: 'Brad Bird'}) RETURN DISTINCT m.name UNION MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'United States of America'}) RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:directedBy]->(p:Person {name: 'Brad Bird'}) RETURN DISTINCT m.name UNION MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'United States of America'}) RETURN DISTINCT m.name",
+      "bucket": "union-rows-flattened",
+      "features": [
+        "union-rows-flattened",
+        "identity-collapse"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "2ac169ba-4f99-4d1f-9a97-101fe37f9d91",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Turkey'}), (m)-[:hasCastMember]->(p:Person) RETURN p.name, count(DISTINCT m) AS movie_count",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Turkey'}), (m)-[:hasCastMember]->(p:Person) WITH p, count(DISTINCT m) AS movie_count RETURN p.name, movie_count",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "2b5c45b1-9584-4b6f-8d78-1bdd3cd73f25",
+      "query": "MATCH (m:Movie)-[:hasCastMember|writtenBy]->(p:Person) WHERE (type(rel) = 'hasCastMember' AND p.name = 'Jennifer Stafford') OR (type(rel) = 'writtenBy' AND p.name = 'Rick Jaffa') RETURN count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:hasCastMember|writtenBy]->(p:Person) WHERE (type(rel) = 'hasCastMember' AND p.name = 'Jennifer Stafford') OR (type(rel) = 'writtenBy' AND p.name = 'Rick Jaffa') RETURN count(DISTINCT m)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "union-omitted",
+        "extra-where-filter",
+        "count-distinct-shape",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "2d02ec00-deba-4fa3-a911-445c1dd0d4d9",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(c:Country {name: 'Turkey'}) RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(c:Country {name: 'Turkey'}) WITH DISTINCT m RETURN m.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "2eed0a89-959c-496f-82f9-cdf75c5e26b6",
+      "query": "MATCH (fs:FilmSeries) RETURN count(DISTINCT fs.name)",
+      "repaired": "MATCH (fs:FilmSeries) RETURN count(DISTINCT fs.name)",
+      "bucket": "property-mismatch",
+      "features": [
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "2ef8a9f6-d05e-422a-921a-749508d68ab8",
+      "query": "MATCH (m:Movie) WHERE (EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'Action'}) } AND EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'Thriller'}) }) OR EXISTS { MATCH (m)-[:producedBy]->(:ProductionCompany {name: 'Eon Productions'}) } RETURN count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie) WHERE (EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'Action'}) } AND EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'thriller'}) }) OR EXISTS { MATCH (m)-[:producedBy]->(:ProductionCompany {name: 'Eon Productions'}) } RETURN count(DISTINCT m)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "union-omitted",
+        "extra-where-filter",
+        "count-distinct-shape",
+        "preagg-distinct-missing"
+      ],
+      "stages": [
+        "literal-grounding"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "2f69c49f-df8e-41f3-ba02-5a81b9d4be69",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Denny Martin Flinn', 'Patrick Swayze'] RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "repaired": "MATCH (p:Person) WHERE p.name IN ['Denny Martin Flinn', 'Patrick Swayze'] RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "bucket": "case-omitted",
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "2fc84693-a3e6-4463-860a-a7d6e787c75e",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'Thriller'}) MATCH (m)-[r:hasCastMember]->(p:Person) RETURN m.name, count(DISTINCT p)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'thriller'}) MATCH (m)-[r:hasCastMember]->(p:Person) WITH m, count(DISTINCT p) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "optional-omitted",
+        "identity-collapse"
+      ],
+      "stages": [
+        "literal-grounding",
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "30d3b77b-1f22-44a3-81d6-d13b3f615d8e",
+      "query": "MATCH (m:Movie)-[:receivesAward]->(:Award) RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:receivesAward]->(:Award) WITH DISTINCT m RETURN m.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "31e31b5a-bf54-46f4-87ad-89f7f87dddb0",
+      "query": "MATCH (m1:Movie {name: \"Schindler's List\"})-[:directedBy]->(p1:Person) RETURN count(DISTINCT p1.name) AS count UNION MATCH (m2:Movie {name: \"Men in Black\"})-[:hasCastMember]->(p2:Person) RETURN count(DISTINCT p2.name) AS count",
+      "repaired": "CALL { MATCH (m1:Movie {name: \"Schindler's List\"})-[:directedBy]->(p1:Person) RETURN DISTINCT p1 AS n UNION MATCH (m2:Movie {name: \"Men in Black\"})-[:hasCastMember]->(p2:Person) RETURN DISTINCT p2 AS n } RETURN count(n)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "union-aggregate-flattened",
+        "count-distinct-shape",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stages": [
+        "union-aggregate-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "31fd7e4c-b6e5-4938-a23b-2cea6e37754d",
+      "query": "MATCH (m:Movie)-[:hasCastMember]->(p:Person), (m)-[:writtenBy]->(p) RETURN DISTINCT p.country_of_citizenship",
+      "repaired": "MATCH (m:Movie)-[:hasCastMember]->(p:Person), (m)-[:writtenBy]->(p) WITH DISTINCT p RETURN p.country_of_citizenship",
+      "bucket": "unwind-omitted",
+      "features": [
+        "unwind-omitted",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "3231b9a9-ec4e-4ed5-8cf8-7ca8465d9232",
+      "query": "MATCH (m:Movie)-[:directedBy]->(p:Person {name: \"The Big Short\"})<-[:writtenBy]-(m2:Movie) RETURN DISTINCT m2.name",
+      "repaired": "MATCH (m:Movie)-[:directedBy]->(p:Person {name: \"The Big Short\"})<-[:writtenBy]-(m2:Movie) WITH DISTINCT m2 RETURN m2.name",
+      "bucket": "entity-role-mismatch",
+      "features": [
+        "entity-role-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "34646f11-80a5-4347-9aa4-6367041c3afa",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(g:Genre {name: 'epic'}), (m)-[:releasedIn]->(c:Country) RETURN c.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(g:Genre {name: 'epic'}), (m)-[:releasedIn]->(c:Country) WITH c, count(DISTINCT m) AS _agg0 RETURN c.name, _agg0",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "35e3e23c-72dc-4074-993d-8385c9aa3dd1",
+      "query": "MATCH (m:Movie) WHERE m.name IN ['Jerry Maguire', 'Dead Poets Society'] RETURN m.name, m.global_box_office_usd ORDER BY m.global_box_office_usd DESC LIMIT 1",
+      "repaired": "MATCH (m:Movie) WHERE m.name IN ['Jerry Maguire', 'Dead Poets Society'] RETURN m.name, m.global_box_office_usd ORDER BY m.global_box_office_usd DESC LIMIT 1",
+      "bucket": "case-omitted",
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "3742dfc9-a326-47df-a310-a74fb0787eeb",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Israel'}) RETURN DISTINCT m.name ORDER BY m.runtime_minute DESC",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Israel'}) WITH DISTINCT m RETURN m.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "3768f097-4fb6-4238-a6d6-4b4dad7ec11a",
+      "query": "MATCH (p:Person)-[:writtenBy]-(m:Movie)-[:writtenBy]-(tony:Person {name: 'Tony Mendez'}) WHERE p <> tony RETURN DISTINCT p.name, p.date_of_death ORDER BY p.date_of_death DESC",
+      "repaired": "MATCH (p:Person)<-[:writtenBy]-(m:Movie)<-[:writtenBy]-(tony:Person {name: 'Tony Mendez'}) WHERE p <> tony WITH DISTINCT p RETURN p.name, p.date_of_death",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "extra-where-filter",
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration",
+        "direction-orientation"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "378cbece-fd8d-42a8-9592-85b32444a9c8",
+      "query": "MATCH (m:Movie)-[:releasedIn|originatesFrom]->(c:Country) WHERE c.name IN ['Czech Republic', 'Japan'] RETURN count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn|originatesFrom]->(c:Country) WHERE c.name IN ['Czech Republic', 'Japan'] RETURN count(DISTINCT m)",
+      "bucket": "union-omitted",
+      "features": [
+        "union-omitted",
+        "extra-where-filter",
+        "count-distinct-shape",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "379900c1-bfb7-483c-b6a9-fe92f446a3da",
+      "query": "MATCH (p:Person)-[:writtenBy]-(m:Movie)-[:hasCastMember]-(p) RETURN DISTINCT p.country_of_citizenship",
+      "repaired": "MATCH (p:Person)<-[:writtenBy]-(m:Movie)-[:hasCastMember]->(p) WITH DISTINCT p RETURN p.country_of_citizenship",
+      "bucket": "unwind-omitted",
+      "features": [
+        "unwind-omitted",
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration",
+        "direction-orientation"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "3e16adc1-d9d6-4bc8-9774-800e6508a4fd",
+      "query": "MATCH (m1:Movie {name: 'Spider-Man 3'})-[:hasCastMember]->(p:Person)<-[:hasCastMember]-(m2:Movie) WHERE m1 <> m2 RETURN m2.name, count(DISTINCT p) AS shared_cast_members",
+      "repaired": "MATCH (m1:Movie {name: 'Spider-Man 3'})-[:hasCastMember]->(p:Person)<-[:hasCastMember]-(m2:Movie) WHERE m1 <> m2 WITH m2, count(DISTINCT p) AS shared_cast_members RETURN m2.name, shared_cast_members",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "3e5151d1-e4cd-416e-a012-b1fb16606624",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country) WHERE c.name IN ['Tajikistan', 'Spain'] RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(c:Country) WHERE c.name IN ['Tajikistan', 'Spain'] WITH DISTINCT m RETURN m.name",
+      "bucket": "union-omitted",
+      "features": [
+        "union-omitted",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "404f6dac-b32b-4761-b3bd-3996c36bd535",
+      "query": "MATCH (a:Person {name: 'David Zayas'}), (b:Person {name: 'Dylan Bruno'}) RETURN a.name, a.date_of_birth, b.name, b.date_of_birth, CASE WHEN a.date_of_birth > b.date_of_birth THEN a.name ELSE b.name END AS younger",
+      "repaired": "MATCH (a:Person {name: 'David Zayas'}), (b:Person {name: 'Dylan Bruno'}) RETURN a.name, a.date_of_birth, b.name, b.date_of_birth, CASE WHEN a.date_of_birth > b.date_of_birth THEN a.name ELSE b.name END AS younger",
+      "bucket": "return-shape-mismatch",
+      "features": [
+        "return-shape-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "40794d82-f9d3-427c-b385-0318a39ed9ae",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Victor Spinetti', 'Joan Potau'] RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "repaired": "MATCH (p:Person) WHERE p.name IN ['Victor Spinetti', 'Joan Potau'] RETURN p.name, p.date_of_death ORDER BY p.date_of_death DESC LIMIT 1",
+      "bucket": "case-omitted",
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "41100654-adf8-4a93-a016-b7a8e765a4ec",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Germany'}), (m)-[:hasGenre]->(g:Genre) RETURN DISTINCT g.name",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Germany'}), (m)-[:hasGenre]->(g:Genre) WITH DISTINCT g RETURN g.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "456086ea-9107-4db3-a50e-627f6b07c398",
+      "query": "MATCH (p:Person {name: 'Dean Norris'})<-[:hasCastMember]-(m:Movie)-[:receivesAward]->(a:Award {name: 'Grand Prix du Festival de Deauville'}) RETURN DISTINCT m.name, m.runtime_minute",
+      "repaired": "MATCH (p:Person {name: 'Dean Norris'})<-[:hasCastMember]-(m:Movie)-[:receivesAward]->(a:Award {name: 'Grand prix du Festival de Deauville'}) RETURN DISTINCT m.name, m.runtime_minute",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "literal-grounding"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "47231728-d254-4ddb-a877-f45e77b98d02",
+      "query": "MATCH (g:Genre) RETURN DISTINCT g.name",
+      "repaired": "MATCH (g:Genre) WITH DISTINCT g RETURN g.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "478797ba-4f44-4e4f-9bd0-4eb2e5aa7ee0",
+      "query": "MATCH (m:Movie) WHERE EXISTS { MATCH (m)-[:hasCastMember]->(:Person {name: 'Billy Connolly'}) } OR EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'comedy'}) } RETURN count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie) WHERE EXISTS { MATCH (m)-[:hasCastMember]->(:Person {name: 'Billy Connolly'}) } OR EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'comedy'}) } RETURN count(DISTINCT m)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "union-omitted",
+        "extra-where-filter",
+        "count-distinct-shape",
+        "preagg-distinct-missing"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "4c1bc1ba-6a9b-4bd2-aa41-4958f4850b4c",
+      "query": "MATCH (p:Person)-[r:hasCastMember]->(m:Movie {name: 'Django Unchained'}) WHERE p.place_of_birth = 'Flat Creek' RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[r:hasCastMember]-(m:Movie {name: 'Django Unchained'}) WHERE p.place_of_birth = 'Flat Creek' WITH DISTINCT p RETURN p.name",
+      "bucket": "relationship-reversed",
+      "features": [
+        "relationship-reversed",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration",
+        "direction-orientation"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "4c465de9-07c6-450d-86c7-d30a0beb714a",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Australia'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) RETURN m.name, count(DISTINCT d)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Australia'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) WITH m, count(DISTINCT d) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "4e12ff81-53b4-4536-8bc1-76af5cc385a5",
+      "query": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"National Society of Film Critics Award for Best Screenplay\"}) RETURN DISTINCT m.name ORDER BY m.global_box_office_usd DESC",
+      "repaired": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"National Society of Film Critics Award for Best Screenplay\"}) WITH DISTINCT m RETURN m.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "4ed51cb4-74ef-4fdb-a806-6bb183e38f99",
+      "query": "MATCH (m:Movie)-[:receivesAward]->(a:Award {name: \"Satellite Award for Best Original Score\"}), (m)-[:hasCastMember]->(p:Person) RETURN p.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:receivesAward]->(a:Award {name: \"Satellite Award for Best Original Score\"}), (m)-[:hasCastMember]->(p:Person) WITH p, count(DISTINCT m) AS _agg0 RETURN p.name, _agg0",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "4f58c7d2-088d-4cf9-87fe-a1a863948515",
+      "query": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"Gaudí Award for Best Supporting Actress\"}) RETURN DISTINCT m.name, m.filming_location",
+      "repaired": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"Gaudí Award for Best Supporting Actress\"}) WITH DISTINCT m RETURN m.name, m.filming_location",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "51b7cc57-6240-4fc0-8721-0657943f7f3b",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"documentary\"}), (m)-[:directedBy]->(:Person {name: \"Allie Light\"}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"documentary\"}), (m)-[:directedBy]->(:Person {name: \"Allie Light\"}) WITH DISTINCT m RETURN m.name, m.global_box_office_usd",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "573c0103-5018-4bac-b9c6-5a913fea2f92",
+      "query": "MATCH (m:Movie)-[:writtenBy|hasCastMember]->(p:Person) WHERE (type(rel) = 'writtenBy' AND p.name = 'David Twohy') OR (type(rel) = 'hasCastMember' AND p.name = 'Andreas Katsulas') RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:writtenBy|hasCastMember]->(p:Person) WHERE (type(rel) = 'writtenBy' AND p.name = 'David Twohy') OR (type(rel) = 'hasCastMember' AND p.name = 'Andreas Katsulas') WITH DISTINCT m RETURN m.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "union-omitted",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "Variable `rel` not defined (line 1, column 68 (offset: 67))\n\"MATCH (m:Movie)-[:writtenBy|hasCastMember]->(p:Person) WHERE (type(rel) = 'writtenBy' AND p.name = 'David Twohy') OR (type(rel) = 'hasCastMember' AND p.name = 'Andreas Katsulas') WITH DISTINCT m RETURN m.name\"\n                                                                    ^"
+    },
+    {
+      "qid": "5cc06786-edd4-4ca2-80c9-9cade85c645b",
+      "query": "MATCH (f:FilmSeries) RETURN DISTINCT f.name",
+      "repaired": "MATCH (f:FilmSeries) WITH DISTINCT f RETURN f.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "5eed37c1-f900-4b6f-ae9c-de91e1e508c8",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country), (m)-[:producedBy]->(p:ProductionCompany) WHERE p.country = c.name RETURN m.name ORDER BY m.runtime_minute ASC LIMIT 1",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(c:Country), (m)-[:producedBy]->(p:ProductionCompany) WHERE p.country = c.name RETURN m.name ORDER BY m.runtime_minute ASC LIMIT 1",
+      "bucket": "relationship-type-mismatch",
+      "features": [
+        "relationship-type-mismatch",
+        "extra-where-filter",
+        "distinct-omitted",
+        "identity-collapse",
+        "property-mismatch",
+        "label-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "5f5e0e69-ec30-4b50-85ed-b4442ad092fb",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'Animation'}), (m)-[:directedBy]->(:Person {name: 'Joel Crawford'}) RETURN DISTINCT m.name, m.original_language",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'Animation'}), (m)-[:directedBy]->(:Person {name: 'Joel Crawford'}) WITH DISTINCT m RETURN m.name, m.original_language",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "62e7ddcc-c796-420a-b117-7aa45ab990c9",
+      "query": "MATCH (m:Movie)-[:directedBy]->(p:Person)<-[:directedBy]-(m2:Movie) WHERE m.name = 'The Matrix Reloaded' RETURN DISTINCT m2.name ORDER BY m2.runtime_minute ASC",
+      "repaired": "MATCH (m:Movie)-[:directedBy]->(p:Person)<-[:directedBy]-(m2:Movie) WHERE m.name = 'The Matrix Reloaded' WITH DISTINCT m2 RETURN m2.name",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "63dd0415-b82e-4631-9d95-b717962eacd7",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Norway'}) OPTIONAL MATCH (m)-[:hasCastMember]->(p:Person) RETURN m.name, count(DISTINCT p)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(c:Country {name: 'Norway'}) OPTIONAL MATCH (m)-[:hasCastMember]->(p:Person) WITH m, count(DISTINCT p) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "64b2de85-c076-4a9d-afe8-587a69451cbc",
+      "query": "MATCH (m:Movie)-[:partOfSeries]->(s:FilmSeries) WHERE s.name = 'The Hobbit' AND m.global_box_office_usd < 960000000 RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:partOfSeries]->(s:FilmSeries) WHERE s.name = 'The Hobbit trilogy' AND m.global_box_office_usd < 960000000 RETURN DISTINCT m.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "literal-grounding"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "683e11b9-19e9-46b1-8b39-fa9ee6a7e008",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'fantasy'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) RETURN m.name, count(DISTINCT d)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'fantasy'}) OPTIONAL MATCH (m)-[:directedBy]->(d:Person) WITH m, count(DISTINCT d) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "71c744a2-45a5-4683-9578-7c393dfa970d",
+      "query": "MATCH (m:Movie) WHERE (m)-[:receivesAward]->(:Award {name: 'Academy Award for Best Cinematography'}) OR (m)-[:hasGenre]->(:Genre {name: 'Fantasy'}) RETURN count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie) WHERE (m)-[:receivesAward]->(:Award {name: 'Academy Award for Best Cinematography'}) OR (m)-[:hasGenre]->(:Genre {name: 'fantasy'}) RETURN count(DISTINCT m)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "union-omitted",
+        "extra-where-filter",
+        "count-distinct-shape",
+        "preagg-distinct-missing"
+      ],
+      "stages": [
+        "literal-grounding"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "72f89407-4458-4641-ad47-0e4eb30eba90",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Denmark'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) RETURN m.name, count(DISTINCT w)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Denmark'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) WITH m, count(DISTINCT w) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "7378325c-219d-4980-8aab-f8c84274ab60",
+      "query": "MATCH (m:Movie)-[:writtenBy]->(p:Person {name: \"Josh Friedman\"}), (m)-[:hasGenre]->(g:Genre {name: \"science fiction\"}) WHERE \"Na'vi\" IN m.original_language RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:writtenBy]->(p:Person {name: \"Josh Friedman\"}), (m)-[:hasGenre]->(g:Genre {name: \"science fiction\"}) WHERE \"Na'vi\" IN m.original_language WITH DISTINCT m RETURN m.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "769956fc-22b8-4efb-83cc-8c64c55b1927",
+      "query": "MATCH (m:Movie)-[:partOfSeries]->(fs:FilmSeries {name: 'Walt Disney Animation Studios'}) MATCH (m)-[:releasedIn]->(c:Country) RETURN m.name, count(DISTINCT c)",
+      "repaired": "MATCH (m:Movie)-[:partOfSeries]->(fs:FilmSeries {name: 'Walt Disney Animation Studios film'}) MATCH (m)-[:releasedIn]->(c:Country) RETURN m.name, count(DISTINCT c)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "optional-omitted",
+        "identity-collapse"
+      ],
+      "stages": [
+        "literal-grounding"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "7de97cdc-09af-411e-aa9c-ed092a8ba940",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"science fiction\"}), (m)-[:hasCastMember]->(p:Person {name: \"M.C. Gainey\"}) RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"science fiction\"}), (m)-[:hasCastMember]->(p:Person {name: \"M.C. Gainey\"}) WITH DISTINCT m RETURN m.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "7e3169b9-2699-4bcc-aa01-a28062f43025",
+      "query": "MATCH (m:Movie)-[:directedBy]->(p:Person), (m)-[:hasCastMember]->(p) RETURN max(p.date_of_birth.year) AS latest_birth_year",
+      "repaired": "MATCH (m:Movie)-[:directedBy]->(p:Person), (m)-[:hasCastMember]->(p) RETURN max(p.date_of_birth.year) AS latest_birth_year",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "preagg-distinct-missing"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "8028ae5c-041e-44d0-989a-9664d6a1d202",
+      "query": "MATCH (g:Genre) RETURN count(DISTINCT g.name)",
+      "repaired": "MATCH (g:Genre) RETURN count(DISTINCT g.name)",
+      "bucket": "property-mismatch",
+      "features": [
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "80edc73a-144b-42a5-a190-18c01f92eefc",
+      "query": "MATCH (m:Movie)-[:partOfSeries]->(s:FilmSeries {name: \"Bourne\"}), (m)-[:writtenBy]->(p:Person) RETURN DISTINCT p.name ORDER BY p.date_of_birth ASC",
+      "repaired": "MATCH (m:Movie)-[:partOfSeries]->(s:FilmSeries {name: \"Bourne\"}), (m)-[:writtenBy]->(p:Person) WITH DISTINCT p RETURN p.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "8163f80b-8323-4300-9697-1910ded21b18",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'Action'}), (m)-[:producedBy]->(:ProductionCompany {name: 'Relativity Media'}) RETURN DISTINCT m.name, m.original_language",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'Action'}), (m)-[:producedBy]->(:ProductionCompany {name: 'Relativity Media'}) WITH DISTINCT m RETURN m.name, m.original_language",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "83960278-ac3e-487c-9b35-de05556bbf50",
+      "query": "MATCH (m1:Movie {name: 'The Fighter'})-[:releasedIn]->(c:Country)<-[:releasedIn]-(m2:Movie) WHERE m2.name <> 'The Fighter' RETURN m2.name ORDER BY m2.global_box_office_usd DESC LIMIT 1",
+      "repaired": "MATCH (m1:Movie {name: 'The Fighter'})-[:releasedIn]->(c:Country)<-[:releasedIn]-(m2:Movie) WHERE m2.name <> 'The Fighter' RETURN m2.name ORDER BY m2.global_box_office_usd DESC LIMIT 1",
+      "bucket": "relationship-type-mismatch",
+      "features": [
+        "relationship-type-mismatch",
+        "extra-where-filter",
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "8519e7c8-f2d4-45a2-8e18-80f24c003e6c",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(c:Country)<-[:originatesFrom]-(m) RETURN DISTINCT m.filming_location",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(c:Country)<-[:originatesFrom]-(m) WITH DISTINCT m RETURN m.filming_location",
+      "bucket": "unwind-omitted",
+      "features": [
+        "unwind-omitted",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "861aace7-0d68-466a-91f3-73d3818318f6",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Australia'}) RETURN count(DISTINCT m) UNION MATCH (m:Movie)-[:producedBy]->(:ProductionCompany {name: 'Bazmark'}) RETURN count(DISTINCT m)",
+      "repaired": "CALL { MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Australia'}) RETURN DISTINCT m AS n UNION MATCH (m:Movie)-[:producedBy]->(:ProductionCompany {name: 'Bazmark'}) RETURN DISTINCT m AS n } RETURN count(n)",
+      "bucket": "union-aggregate-flattened",
+      "features": [
+        "union-aggregate-flattened",
+        "count-distinct-shape",
+        "preagg-distinct-missing"
+      ],
+      "stages": [
+        "union-aggregate-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "87c89366-dbaa-4ca8-8073-a9e7e193ffec",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"adventure\"}), (m)-[r:receivesAward]->(:Award {name: \"BAFTA Award for Best Production Design\"}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"adventure\"}), (m)-[r:receivesAward]->(:Award {name: \"BAFTA Award for Best Production Design\"}) WITH DISTINCT m RETURN m.name, m.global_box_office_usd",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "8d2fd674-6a48-43c6-a7f8-509b017dce20",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Netherlands'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) RETURN m.name, count(DISTINCT w)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Netherlands'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) WITH m, count(DISTINCT w) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "90b2cef8-8928-4f08-8bdd-62b294c957ee",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"vampire\"}), (m)-[:originatesFrom]->(:Country {name: \"United States\"}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"vampire\"}), (m)-[:originatesFrom]->(:Country {name: 'United States of America'}) WITH DISTINCT m RETURN m.name, m.global_box_office_usd",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "literal-grounding",
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "969caa9b-ff53-48e3-9ad4-0485bfc00013",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'comedy drama'}) MATCH (m)-[r:hasCastMember]->(p:Person) RETURN m.name, count(DISTINCT p)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'comedy drama'}) MATCH (m)-[r:hasCastMember]->(p:Person) WITH m, count(DISTINCT p) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "976b7742-8845-4968-a726-44fa0bf7201e",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(g:Genre {name: \"road movie\"})-[:producedBy]->(c:Country) RETURN count(DISTINCT c.name)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(g:Genre {name: \"road movie\"})-[:producedBy]->(c:Country) RETURN count(DISTINCT c.name)",
+      "bucket": "relationship-type-mismatch",
+      "features": [
+        "relationship-type-mismatch",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "9d5e5971-fe77-48a4-b982-ad852352386a",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'India'}) OPTIONAL MATCH (m)-[:hasGenre]->(g:Genre) RETURN m.name, count(DISTINCT g)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'India'}) OPTIONAL MATCH (m)-[:hasGenre]->(g:Genre) WITH m, count(DISTINCT g) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "a027d938-2227-4303-b1db-85ad130e7872",
+      "query": "MATCH (m:Movie)-[:writtenBy|hasCastMember]->(p:Person) WHERE m.name IN ['Rocky Balboa', 'Creed'] RETURN DISTINCT p.name",
+      "repaired": "MATCH (m:Movie)-[:writtenBy|hasCastMember]->(p:Person) WHERE m.name IN ['Rocky Balboa', 'Creed'] WITH DISTINCT p RETURN p.name",
+      "bucket": "union-omitted",
+      "features": [
+        "union-omitted",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "a765cfb6-a3aa-4fe0-8e77-b01eb6702e1a",
+      "query": "MATCH (p:ProductionCompany) RETURN count(DISTINCT p.name)",
+      "repaired": "MATCH (p:ProductionCompany) RETURN count(DISTINCT p.name)",
+      "bucket": "property-mismatch",
+      "features": [
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "a7fe2c9f-ea70-4570-8189-2437ec3b4c81",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'Independent'}), (m)-[:writtenBy]->(p:Person) RETURN p.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'independent film'}), (m)-[:writtenBy]->(p:Person) WITH p, count(DISTINCT m) AS _agg0 RETURN p.name, _agg0",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "literal-grounding",
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "aa645272-0f65-4eb1-bb15-e3d62fb67f2a",
+      "query": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"Gaudí Award for Best Supporting Actress\"}) RETURN DISTINCT m.name, m.global_box_office_usd",
+      "repaired": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"Gaudí Award for Best Supporting Actress\"}) WITH DISTINCT m RETURN m.name, m.global_box_office_usd",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "b0200691-b498-420f-9331-a30013b5d6a9",
+      "query": "MATCH (m:Movie) WHERE m.name IN ['Spectre', 'The Lost World: Jurassic Park'] RETURN m.name, m.global_box_office_usd ORDER BY m.global_box_office_usd DESC LIMIT 1",
+      "repaired": "MATCH (m:Movie) WHERE m.name IN ['Spectre', 'The Lost World: Jurassic Park'] RETURN m.name, m.global_box_office_usd ORDER BY m.global_box_office_usd DESC LIMIT 1",
+      "bucket": "case-omitted",
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "b1d36033-a3b8-4bc4-a779-3e8e5e4abbdd",
+      "query": "MATCH (m:Movie)-[:originatesFrom|releasedIn]->(c:Country) WHERE c.name IN ['Taiwan', 'Estonia'] RETURN count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom|releasedIn]->(c:Country) WHERE c.name IN ['Taiwan', 'Estonia'] RETURN count(DISTINCT m)",
+      "bucket": "union-omitted",
+      "features": [
+        "union-omitted",
+        "extra-where-filter",
+        "count-distinct-shape",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "b22f3fce-c1c8-4a45-8a90-94358df0415d",
+      "query": "MATCH (p:Person) WHERE p.name IN ['Michael France', 'Tom Wu'] RETURN p.name, p.date_of_birth ORDER BY p.date_of_birth DESC LIMIT 1",
+      "repaired": "MATCH (p:Person) WHERE p.name IN ['Michael France', 'Tom Wu'] RETURN p.name, p.date_of_birth ORDER BY p.date_of_birth DESC LIMIT 1",
+      "bucket": "case-omitted",
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "ccc9dab0-13d3-4fe0-99d8-cb092bf65081",
+      "query": "MATCH (p:Person {name: 'David Warner'})<-[:hasCastMember]-(m:Movie)-[:hasGenre]->(g:Genre) RETURN m.name, count(DISTINCT g)",
+      "repaired": "MATCH (p:Person {name: 'David Warner'})<-[:hasCastMember]-(m:Movie)-[:hasGenre]->(g:Genre) WITH m, count(DISTINCT g) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "cd3b2a45-e2fd-454d-8f1b-79415b1022e0",
+      "query": "MATCH (m:Movie)-[:writtenBy]->(p:Person {name: 'Dreamgirls'})<-[:directedBy]-(m2:Movie) RETURN m2.name, count(DISTINCT p)",
+      "repaired": "MATCH (m:Movie)-[:writtenBy]->(p:Person {name: 'Dreamgirls'})<-[:directedBy]-(m2:Movie) WITH m2, count(DISTINCT p) AS _agg0 RETURN m2.name, _agg0",
+      "bucket": "entity-role-mismatch",
+      "features": [
+        "entity-role-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "d15a97ff-51c4-4f99-9d03-ce345acd4881",
+      "query": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Denmark'}) OPTIONAL MATCH (m)-[:hasGenre]->(g:Genre) RETURN m.name, count(DISTINCT g)",
+      "repaired": "MATCH (m:Movie)-[:releasedIn]->(:Country {name: 'Denmark'}) OPTIONAL MATCH (m)-[:hasGenre]->(g:Genre) WITH m, count(DISTINCT g) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d423efdb-2fa2-4a56-a87f-1848951f35fc",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"pirate\"}), (m)-[:producedBy]->(p:ProductionCompany) RETURN p.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'pirate film'}), (m)-[:producedBy]->(p:ProductionCompany) RETURN p.name, count(DISTINCT m)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "literal-grounding"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d50d36de-417a-444f-b632-ee44045c2fb4",
+      "query": "MATCH (m:Movie)-[:producedBy]->(:ProductionCompany {name: 'Saturn Films'}), (m)-[:writtenBy]->(p:Person) RETURN DISTINCT p.name, p.date_of_death",
+      "repaired": "MATCH (m:Movie)-[:producedBy]->(:ProductionCompany {name: 'Saturn Films'}), (m)-[:writtenBy]->(p:Person) WITH DISTINCT p RETURN p.name, p.date_of_death",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d6867f5c-273c-46ed-9511-f2f27256607e",
+      "query": "MATCH (m:Movie)-[:hasCastMember]->(p:Person), (m)-[:directedBy]->(p) RETURN DISTINCT p.country_of_citizenship",
+      "repaired": "MATCH (m:Movie)-[:hasCastMember]->(p:Person), (m)-[:directedBy]->(p) WITH DISTINCT p RETURN p.country_of_citizenship",
+      "bucket": "unwind-omitted",
+      "features": [
+        "unwind-omitted",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "dafa22ab-f1dc-40af-897c-95c21fe9b059",
+      "query": "MATCH (m:Movie)-[:producedBy]->(p:ProductionCompany {name: 'Legendary Pictures'}) OPTIONAL MATCH (m)-[:hasCastMember]->(c:Person) RETURN m.name, count(DISTINCT c)",
+      "repaired": "MATCH (m:Movie)-[:producedBy]->(p:ProductionCompany {name: 'Legendary Pictures'}) OPTIONAL MATCH (m)-[:hasCastMember]->(c:Person) WITH m, count(DISTINCT c) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "db6fa8b9-51f2-4935-8d53-4612838a0571",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Sweden'}) OPTIONAL MATCH (m)-[:hasCastMember]->(p:Person) RETURN m.name, count(DISTINCT p)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Sweden'}) OPTIONAL MATCH (m)-[:hasCastMember]->(p:Person) WITH m, count(DISTINCT p) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "de1a6108-0520-4dde-bc77-bd9fa3c34e07",
+      "query": "MATCH (m:Movie)-[:directedBy]->(p:Person {name: 'George Lucas'}), (m)-[:partOfSeries]->(s:FilmSeries {name: 'Star Wars prequel trilogy'}) RETURN DISTINCT m.name ORDER BY m.runtime_minute ASC",
+      "repaired": "MATCH (m:Movie)-[:directedBy]->(p:Person {name: 'George Lucas'}), (m)-[:partOfSeries]->(s:FilmSeries {name: 'Star Wars prequel trilogy'}) WITH DISTINCT m RETURN m.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "dfe29560-5178-4ab0-b53e-014e32ce1f81",
+      "query": "MATCH (p:Person)-[:directedBy]-(m:Movie)-[:releasedIn]->(c:Country) WHERE p.date_of_death = date('2006-11-20') AND c.name = 'Canada' RETURN DISTINCT p.name",
+      "repaired": "MATCH (p:Person)<-[:directedBy]-(m:Movie)-[:releasedIn]->(c:Country) WHERE p.date_of_death = date('2006-11-20') AND c.name = 'Canada' WITH DISTINCT p RETURN p.name",
+      "bucket": "relationship-undirected",
+      "features": [
+        "relationship-undirected",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration",
+        "direction-orientation"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "e149c8ad-bcfe-43de-88c7-8f405095fba1",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'romance'}), (m)-[:receivesAward]->(a:Award) RETURN a.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'romance'}), (m)-[:receivesAward]->(a:Award) WITH a, count(DISTINCT m) AS _agg0 RETURN a.name, _agg0",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "e1735e49-5bd9-4ef2-9246-0c91497725e3",
+      "query": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"National Society of Film Critics Award for Best Screenplay\"}) RETURN DISTINCT m.name ORDER BY m.runtime_minute DESC",
+      "repaired": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"National Society of Film Critics Award for Best Screenplay\"}) WITH DISTINCT m RETURN m.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "e5ea95a0-3fee-4dea-971b-e514457dd017",
+      "query": "MATCH (a:Award) RETURN DISTINCT a.name",
+      "repaired": "MATCH (a:Award) WITH DISTINCT a RETURN a.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "ea0df7bc-3095-437f-926e-85a44c605aa7",
+      "query": "MATCH (m:Movie {name: 'Creed III'})-[:hasGenre]->(g:Genre)<-[:hasGenre]-(m2:Movie) WITH g, count(DISTINCT m2) AS movieCount RETURN g.name, movieCount",
+      "repaired": "MATCH (m:Movie {name: 'Creed III'})-[:hasGenre]->(g:Genre)<-[:hasGenre]-(m2:Movie) WITH g, count(DISTINCT m2) AS movieCount RETURN g.name, movieCount",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "ebf8f3ae-18a5-466b-8015-b7c7035ff2d0",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Belgium'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) RETURN m.name, count(DISTINCT w)",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Belgium'}) OPTIONAL MATCH (m)-[:writtenBy]->(w:Person) WITH m, count(DISTINCT w) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "ec82bd45-92ab-44a5-94ea-7831fca0bec3",
+      "query": "MATCH (m:Movie) WHERE EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'science fiction'}) } OR EXISTS { MATCH (m)-[:directedBy]->(:Person {name: 'Alfonso Cuarón'}) } RETURN count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie) WHERE EXISTS { MATCH (m)-[:hasGenre]->(:Genre {name: 'science fiction'}) } OR EXISTS { MATCH (m)-[:directedBy]->(:Person {name: 'Alfonso Cuarón'}) } RETURN count(DISTINCT m)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "union-omitted",
+        "extra-where-filter",
+        "count-distinct-shape",
+        "preagg-distinct-missing"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "eca9189c-ef0f-4d14-9153-d4ad413d7e42",
+      "query": "MATCH (m:Movie)-[r:receivesAward]->(a:Award) WHERE 'Jameson People\\'s Choice Award for Best Actor' IN r.winners WITH m, a RETURN a.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[r:receivesAward]->(a:Award) WHERE 'Jameson People\\'s Choice Award for Best Actor' IN r.winners WITH m, a RETURN a.name, count(DISTINCT m)",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "property-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "ed19e956-2766-4edc-b24e-62e5ce28e786",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: \"pirate\"})-[r:releasedIn]->(c:Country) RETURN m.name, count(DISTINCT c)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'pirate film'})-[r:releasedIn]->(c:Country) WITH m, count(DISTINCT c) AS _agg0 RETURN m.name, _agg0",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "optional-omitted",
+        "relationship-endpoint-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "literal-grounding",
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "f127c96f-5362-4643-a808-9f50c1149765",
+      "query": "MATCH (m:Movie)-[:writtenBy]->(p:Person)<-[:hasCastMember]-(m) RETURN DISTINCT m.name ORDER BY m.runtime_minute ASC",
+      "repaired": "MATCH (m:Movie)-[:writtenBy]->(p:Person)<-[:hasCastMember]-(m) WITH DISTINCT m RETURN m.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "f1ffb6d4-ed69-426b-bd06-5c0c2ce71d9b",
+      "query": "MATCH (m:Movie)-[:partOfSeries]->(:FilmSeries) WHERE NOT 'German' IN m.original_language RETURN DISTINCT m.name",
+      "repaired": "MATCH (m:Movie)-[:partOfSeries]->(:FilmSeries) WHERE NOT 'German' IN m.original_language WITH DISTINCT m RETURN m.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "f3871480-3819-4859-93aa-5a87284173a0",
+      "query": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: \"Sundance World Cinema Audience Award for Documentary\"}), (m)-[:releasedIn]->(c:Country) RETURN count(DISTINCT c.name)",
+      "repaired": "MATCH (m:Movie)-[r:receivesAward]->(a:Award {name: 'Sundance World Cinema Audience Award'}), (m)-[:releasedIn]->(c:Country) RETURN count(DISTINCT c.name)",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stages": [
+        "literal-grounding"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "f3b7da1d-e7c1-4f9c-ac7e-d46718ed685a",
+      "query": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Austria'}), (m)-[:directedBy]->(p:Person) RETURN p.name, count(DISTINCT m) AS film_count",
+      "repaired": "MATCH (m:Movie)-[:originatesFrom]->(:Country {name: 'Austria'}), (m)-[:directedBy]->(p:Person) WITH p, count(DISTINCT m) AS film_count RETURN p.name, film_count",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "f5dfc6da-9892-4782-8a40-787e1c1dfb8b",
+      "query": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'War'}), (m)-[:partOfSeries]->(s:FilmSeries) RETURN s.name, count(DISTINCT m)",
+      "repaired": "MATCH (m:Movie)-[:hasGenre]->(:Genre {name: 'War'}), (m)-[:partOfSeries]->(s:FilmSeries) WITH s, count(DISTINCT m) AS _agg0 RETURN s.name, _agg0",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stages": [
+        "identity-restoration"
+      ],
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "f65f5546-6bcc-4ec8-a950-20c309770088",
+      "query": "MATCH (a:Award) RETURN count(DISTINCT a.name)",
+      "repaired": "MATCH (a:Award) RETURN count(DISTINCT a.name)",
+      "bucket": "property-mismatch",
+      "features": [
+        "preagg-distinct-missing",
+        "property-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "f6767939-71a3-4032-b46a-b304b43ccf6d",
+      "query": "MATCH (m:Movie)-[:producedBy]->(pc:ProductionCompany), (m)-[:releasedIn]->(c:Country) WHERE pc.country = c.name WITH DISTINCT m, m.global_box_office_usd AS boxOffice ORDER BY boxOffice ASC LIMIT 1 RETURN m.name",
+      "repaired": "MATCH (m:Movie)-[:producedBy]->(pc:ProductionCompany), (m)-[:releasedIn]->(c:Country) WHERE pc.country = c.name WITH DISTINCT m, m.global_box_office_usd AS boxOffice ORDER BY boxOffice ASC LIMIT 1 RETURN m.name",
+      "bucket": "relationship-type-mismatch",
+      "features": [
+        "relationship-type-mismatch",
+        "extra-where-filter",
+        "identity-collapse",
+        "property-mismatch",
+        "label-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    },
+    {
+      "qid": "fe690ace-5a2b-406f-a50e-9006540147d6",
+      "query": "MATCH (m:Movie)-[:producedBy]->(:ProductionCompany {name: 'Imagine Entertainment'}) RETURN count(DISTINCT m) AS count UNION MATCH (m:Movie)-[r:receivesAward]->(:Award {name: 'Academy Award for Best Supporting Actress'}) RETURN count(DISTINCT m) AS count",
+      "repaired": "CALL { MATCH (m:Movie)-[:producedBy]->(:ProductionCompany {name: 'Imagine Entertainment'}) RETURN DISTINCT m AS n UNION MATCH (m:Movie)-[r:receivesAward]->(:Award {name: 'Academy Award for Best Supporting Actress'}) RETURN DISTINCT m AS n } RETURN count(n)",
+      "bucket": "union-aggregate-flattened",
+      "features": [
+        "union-aggregate-flattened",
+        "count-distinct-shape",
+        "preagg-distinct-missing"
+      ],
+      "stages": [
+        "union-aggregate-collapse"
+      ],
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "ffda78bf-7f61-49f8-8baa-fcf5fa7f22b8",
+      "query": "MATCH (m:Movie) WHERE m.name IN ['The Long Way Home', 'The Father'] RETURN m.name, m.runtime_minute ORDER BY m.runtime_minute DESC LIMIT 1",
+      "repaired": "MATCH (m:Movie) WHERE m.name IN ['The Long Way Home', 'The Father'] RETURN m.name, m.runtime_minute ORDER BY m.runtime_minute DESC LIMIT 1",
+      "bucket": "case-omitted",
+      "features": [
+        "case-omitted",
+        "extra-where-filter",
+        "extra-order-limit",
+        "return-shape-mismatch"
+      ],
+      "stages": [],
+      "fixed": false,
+      "reason": "unchanged"
+    }
+  ]
+}
