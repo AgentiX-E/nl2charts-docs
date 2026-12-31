@@ -1,0 +1,531 @@
+# Text2Viz / nvBench 2.0 反超设计与推进计划（round 502）
+
+> **结论先行。** nvBench 2.0 是本产品最大的 SOTA 差距：我方 dev 最优发货读数 **34.92 F1@3**（`deepseek-reasoner`，`count,corpus,corpus2,steps` + 发货约束 `count-group-color`），对官方 prompting baseline **58.96** 差 **24.04pp**，对训练型 SOTA **Step-Text2Vis 81.50** 差 **46.58pp**；而 dev 的 k=3 算术天花板是 **84.96**（SOTA 已用掉 95.9%）。根因不在"模型不认识列"——1,518 条预测里 **0 条**列名不存在于 schema；失败是**列的选择与摆位**：465 条首个分歧在 `field`，其中 **327 条（70.3%）**属于"另一条 gold 在别的通道用了这列（167）/ gold 在别的通道用了这列（151）/ 表里有而 gold 不用（138）/ 通道留空（9）"。本计划提出 **GVS（Generate–Verify–Select）** 三层训练免费 harness：一次付费调用不变，新增**候选池 → 意图接地+通道条件打分 → 四类验证 → F1@K 最优排序选择**，把"追加候选"改成"重排进前 k 个计分槽位"（本仓 r362 的 `schema-enumerate` −0.98pp 正是追加在三名之外）。第一阶段目标 dev reasoner **42–48**、chat **39–45**；第二阶段逼近/超过 58.96；81.50 属于需用户决策的训练分支。核心路径 **10 轮、6–8 小时、约 ¥56（区间 ¥50–65）**；全路径 **12 轮、¥95–150**。本轮零模型调用、¥0。
+
+- 文档范围：本文是 round 502 的设计与计划主文档；英文外部设计文档随实现轮（R505 起）进主仓 `docs/design/`。
+- 证据文件：`readings/502-nvbench/{outcome,sota-gap,mechanisms,plan}.json`。
+- 不改变任何已发布读数：官方协议 68.65%（Text2Cypher）、nvBench 34.92/36.54、Text2Vis 44.94%、BIRD 64.31% 全部冻结。
+
+---
+
+## 1. 坐标系：先纠正三处容易自欺的地方
+
+### 1.1 ceiling 是"指标算术性质"，不是候选池 oracle
+
+`eval/nvbench2/facts.ts` 的 `ceilingOf(size, k) = 2·min(k, size)/(k+size)`，按题平均。dev 的 gold 集大小分布为 2→311、3→169、4→158、5→112（共 2,321 条 gold，均值 3.095），因此：
+
+| k | dev 算术天花板 | 说明 |
+| ---: | ---: | --- |
+| 1 | 52.32 | 每题只计第一张图 |
+| 3 | **84.96** | 每题前三张图；SOTA 81.50 = 天花板的 **95.9%** |
+| 5 | 74.25 | precision 分母固定为 5 而 gold 均值 3.09，多出的槽位被指标本身惩罚 |
+
+这解释了两件此前容易误读的事：
+
+1. **`width`（ask=5）失败不是提示词问题，是 metric 问题**：多要两张，precision 分母变大，除非能命中不同 gold，否则 F1@3 必降（实测 chat dev 27.80 vs 28.12，完成 token +37%）。
+2. **`k=5 反而更差` 同源**：答案集宽度不是越大越好；正确做法是在 **k=3 内选对、排对**。
+
+另有一条判分事实决定排序策略：`judge.ts` 对每题只取 `predictions.slice(0, k)`。**顺序就是答案的一部分**；任何追加在第 3 张之后的候选对分数为零贡献。r362 的 `schema-enumerate` 加了 639 张图却 −0.98pp（CI [−1.34, −0.64]），原因正是"加在末尾"；`--max-added 1/2` 六个重放全部复现同一负值，证明不是 bug。
+
+### 1.2 我方已冻结读数（同一 judge，同 split）
+
+| 臂 | split | 模型 | 规则 | 未加约束 F1@3 | 加 `count-group-color` | 成本 |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| 发货（chat） | dev 750 | `deepseek-chat` | count, ranks, corpus, corpus2, steps | 28.20 | **31.96**（+3.76） | ¥2.82 |
+| 发货（reasoner） | dev 750 | `deepseek-reasoner` | count, corpus, corpus2, steps | 32.23 | **34.92**（+2.70） | ¥19.72 |
+| 发货（chat） | test 751 | `deepseek-chat` | 同上 | 30.51 | **33.02**（+2.51） | ¥2.85 |
+| 发货（reasoner） | test 751 | `deepseek-reasoner` | 同上 | 30.51（684 题计分） | **32.72**（+2.21）→ 补答 97 题后 **36.54** | ¥25.43 + ¥2.35 |
+
+`count+corpus+corpus2`（无 steps）在 dev 为 chat 22.39 / reasoner 31.07；`steps` 在 chat 值 +3.93pp、在 reasoner 只 +1.16pp 且未单独分离（分层规则集因此允许 chat 带 `ranks`、reasoner 不带）。
+
+### 1.3 SOTA 表与差距（dev，F1@3）
+
+| 系统 | 模型/训练 | F1@3 | 对 SOTA 差距 | 对 prompting baseline 差距 | 占天花板 84.96 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| **Step-Text2Vis**（Step-NL2VIS） | Qwen2.5-7B-Instruct + SFT(6,377) + Step-DPO(750 dev) | **81.50** | — | +22.49 | 95.9% |
+| Qwen3-235B-Step | prompted stepwise，训练免费 | 78.62 | −2.88 | +19.63 | 92.5% |
+| Qwen2.5-7B-SFT | 监督微调 | 75.79 | −5.71 | +16.80 | 89.2% |
+| Claude-3.5-Haiku | 直接提示 | 75.63 | −5.87 | +16.64 | 89.0% |
+| GPT-4o-Step | 逐步提示 | 60.78 | −20.72 | +1.79 | 71.5% |
+| GPT-4o | 直接提示（官方 prompting baseline） | 58.96 | −22.54 | — | 69.4% |
+| **nl2charts（reasoner，发货）** | 训练免费，DeepSeek | **34.92** | −46.58 | −24.04 | 41.1% |
+| **nl2charts（chat，发货）** | 训练免费，DeepSeek | **31.96** | −49.54 | −27.00 | 37.6% |
+
+**官方读数核验（2026-12-31）：** arXiv `2503.12880`（NeurIPS 2025 D&B）、官方站 `nvbench2.github.io`、仓库 `HKUSTDial/nvBench-2.0` 与 Benchmark Almanac 均未出现比 2025-03 更新的公开 SOTA；HF 无 Step-Text2Vis 权重。**不存在"再等等就有更大模型"的捷径，也不存在训练免费反超 SOTA 的已知公开路径**；但**追平 prompting baseline 58.96 在算术上可达**：从 34.92 到 58.96 需约 534 条新增命中，而仅 `field` 面可修 327 条、`channels` 面 238 条，合计 565 条（按每题每命中 ≈ +0.045pp 估算）。这是第一阶段设 58.96 为硬目标的依据。
+
+---
+
+## 2. 前沿文献与领军竞品源码研究（已逐条核实来源）
+
+### 2.1 官方 nvBench 2.0 的关键构造（已读源码）
+
+- 仓库结构：`code/{data_synthesis_pipeline,evaluation,model_finetune/{sft,step-dpo},prompt_experiment}`。
+- 数据是**反向生成**：从无歧义的种子可视化出发，把"列集/变换/通道/图型"替换为歧义节点（列用 ConceptNet 别名 + LLM 精化），再用 ASP 求解器枚举**全部有效解释**，生成 NL 查询与六步推理路径。**因此 gold 集本质是可枚举的**：一题多解来自"每个歧义节点 × 每个取值"的笛卡尔积；`corpus2` 机制（枚举剩余自由轴列）正是由此而来。
+- 六步 prompt：数据列与过滤 → 变换 → 图型 → 通道映射（含 dtype 矩阵）→ 补隐式通道 → 补隐式变换与过滤。
+- `sft/sft_template.py`：输入 `table_columns`、`column_examples`、`unique_value_counts`、`nl_query`；训练目标为 `<step_1>…<step_6>` 或纯 JSON。`sft.py` 用 Unsloth + TRL + PEFT/LoRA；`step-dpo/stepdpo_trainer.py` 改写 `DPOTrainer.tokenize_row` 做逐步偏好对。
+- `evaluation/evaluation.py`：逐题取前 i 个预测与 gold 做贪心一对一，计 Hit/Recall/Precision/F1@K；有 `normalize_chart_order`、`reverse_axes_if_needed`、`deep_compare_charts`。我方 `eval/nvbench2/judge.ts` 是它的移植（`diff.py` 直接 import 原实现对照），**不是仿写**。
+
+### 2.2 可复刻机制清单（训练免费，或训练分支单列）
+
+| # | 来源 | 机制（源码/论文可查） | 对本仓的对位 | 采用方式 |
+| --- | --- | --- | --- | --- |
+| 1 | nvBench 2.0（arXiv:2503.12880） | 六步结构化推理；gold 集由自由轴枚举构造 | `steps` 已有但只产出文本块；gold 集结构已知 | 六步答案**逐字段解析**并验证（DeepVIS 同源），不再只看 `STEPS:` 文本 |
+| 2 | DeepVIS（arXiv:2508.01700；`VICA-Lab-HKUST-GZ/DeepVIS`） | CoT 每步可检查、可修正；`nvBench-CoT` | `eval/nvbench2/core/verify.ts` | 每一步的中间答案成为验证器输入 |
+| 3 | RL-Text2Vis（arXiv:2601.04582；`vis-nlp/RL-Text2Vis`） | 奖励分解 `R=0.50R_text+0.25R_code+0.25R_vis`，`R_code=0.5I_exec+0.5I_intent` | 验证器与打分特征 | **只借两个可验证子项**（执行、意图），不借 GRPO |
+| 4 | PMVis / PMVisAgent（arXiv:2605.29692；`wxxv/PMVis`） | 三角色 + ReAct；四类工具：Syntax / Schema / SQL Executor / Intent Matcher | `core/verify.ts`、`exec-verify.ts` | 四类验证器全量复刻为训练免费工具；确定性修复优先，模型补调仅对验证失败样本 |
+| 5 | **RSIV-Harness**（arXiv:2610.35316） | **冻结 LLM 权重**，用失败轨迹递归改写 harness；anchor 检查 `V(H')≥(1−ε)B`、memory、edit budget、champion 回滚 | `eval/nvbench2/mine.ts` + `closed-levers.json` + MDE 门 | 把"零调用残差普查"自动化成候选挖掘，带保护记忆与回滚 |
+| 6 | nvAgent（arXiv:2502.05036；`geliang0114/nvAgent`） | Processor（模式解释/分类）→ Composer（sketch-and-fill 生成 VQL）→ Validator（执行引导 + 错误反馈修复） | `core/intent.ts` → `core/pool.ts` → `core/verify.ts` | 引入**中间表示**（ChartIntent）再编译成 Vega-Lite，验证发生在中间表示上 |
+| 7 | **MetaGround**（IEEE FAIR 2026；Zenodo 22162608，MIT，21.9 MB） | **已知可视化结构下的通道条件字段重排**（frozen parameters + runners） | `core/rank.ts` | 对已选通道，给每个通道维护有序字段候选，而不是一个字段 |
+| 8 | 中文期刊《自然语言查询的歧义识别与互补可视化生成》（2026-12-23 网络首发） | 双向语义匹配短语→字段；按字段类型/聚合算子/视觉编码打分；**质量加权覆盖增益**在固定预算下选互补图 | `core/rank.ts` 的集合选择 | 覆盖增益选槽；歧义短语触发"一图一解释"的槽位分配 |
+| 9 | 本仓 `eval/nvbench2/constraints.ts` 与 `packages/chart` | 闭式约束（`count-group-color` 已发货 +2.2~3.8pp） | 复用 | 验证器的确定性修复动作之一 |
+| 10 | VisCodeBench（arXiv:2611.02353）+ 本仓 `viscodebench-score.ts` | 执行/数据相似度评分，引擎已移植（13/13 oracle） | `exec-verify.ts` | 复用执行校验，不加依赖 |
+
+**不可比、不采信：** RL-Text2Vis 的 NVBench 1.0 结果是 1–5 Likert，不能与 F1@3 同表；中文论文的 77.7% 集合 F1 是 nvBench 2.0 + 1.0 混合集，只能当机制证据；Text2Vis / VisEval / nvBench 1.0 的输入观测与指标不同，按 ADR-147 禁止合并（我方 44.94% 与 34.92% 必须成对出现、分开声明）。
+
+### 2.3 从研究落成的五条设计结论
+
+1. **不要"加宽"，要"重排"**：`schema-enumerate` 的负结果 + `width` 的负结果 + ceiling 随 k 下降，三条证据指向同一结论——k=3 的槽位要用**高命中概率**的候选填满并排在前三。
+2. **失败是可验证的"摆位/覆盖"问题**，不是 schema linking 问题：`offSchema=0`。因此验证器与重排器是正确工具，提示词不是（三轮提示改动全在噪声内）。
+3. **gold 集是构造出来的**：一题多解 = 歧义节点的笛卡尔积，所以"按通道枚举候选 + 覆盖选择"比"让模型自由发挥"更接近数据生成过程。
+4. **模型仍是最大单一杠杆**（tier +9.82pp），但**不能靠提示词拿到**；下一步是让同一模型输出进入一个会**纠错**的管线（chosen 167/misplaced 151/unused 138）。
+5. **每一步都要能验证**：结构化步骤 → 验证器 → 确定性修复 → 只有验证器说"必须问模型"时才花第二次钱。
+
+---
+
+## 3. 根因量化（全部来自已冻结读数，未新花钱）
+
+### 3.1 `field` 面的 465 条：分类学而非数量
+
+`eval/nvbench2/metrics.json` 的 `arms.repairs`：1,518 条预测中 465 条首个分歧在列，其中——
+
+| 类 | 条数 | 含义 | 需要的机制 | 本计划对应 |
+| --- | ---: | --- | --- | --- |
+| `elsewhere` | 167 | 选了"同题另一条 gold 在同一通道"的列 | 通道内字段覆盖：把同角色候选排进槽位 | 意图接地 + 通道条件重排 + 覆盖选择 |
+| `misplaced` | 151 | 选对了列，但放在了另一条 gold 用的通道 | 通道-列匹配：类型矩阵 + 角色先验 + 置换候选 | 通道条件打分 + swap 候选 + 验证 |
+| `unused` | 138 | 选了表里有、任何 gold 都不用的列 | 意图接地降权 | grounding 分数 + 无证据扣分 |
+| `absent` | 9 | 该通道留空 | 补隐式通道（已有 `count-group-color` 的成功先例） | 验证器提示 + 补通道候选 |
+| `offSchema` | 0 | 列不存在于 schema | — | 无需 schema linking |
+
+**可修上界 327 条（70.3%）**。此外 `channels` 首错 238、`mark` 116、`aggregate` 34、`transform` 73（`basic` 复刻臂首错分布；发货臂同量级，见 `arms.repairs` 与 §4.9 的验证器设计）。
+
+### 3.2 每命中一图的边际价值
+
+对一题有 s 条 gold、输出 3 张图且匹配 m 条：`F1 = 2m/(3+s)`。按 dev 分布求期望：`E[2/(3+s)] = 0.3385`，除以 750 题得 **每多命中 1 张图 ≈ +0.045pp**（若模型只输出 2 张，precision 分母为 2，边际更高，约 +0.055pp）。由此：
+
+- 327 条全修 ≈ **+14.7pp**（上界，假设零回归）；
+- 按 **35–50%** 真实修复率 ≈ **+5.0~7.4pp**（第一阶段目标的依据）；
+- 从 34.92 到 58.96 需 **≈534 条**新增命中；`field`(327) + `channels`(238) = 565，说明 58.96 在算术上落在训练免费可达区间，但要求通道/摆位维度也高比例修复，因此列为第二阶段目标而非承诺。
+
+### 3.3 已关闭轴（不得重犯，来源 `eval/baseline/closed-levers.json` 与 `docs/benchmarks.md`）
+
+| 轴 | 实测结果 | 为何关闭（对我们的启发） |
+| --- | --- | --- |
+| `schema-enumerate` | reasoner dev **−0.98pp** [−1.34,−0.64]；chat dev −0.44；chat test −0.38 | 追加在三名之外，judge 只看 `slice(0,k)`；**机制必须参与排序而非追加** |
+| `width` ask=5 | chat dev 27.80（k=3）/27.70（k=5）对 28.12；3.85 图/题 | 多出的槽位靠低概率图填充，precision 降；**槽位质量 > 数量** |
+| `mirrors` | reasoner +0.34 [−0.31,0.99]；chat +0.08 [−0.54,0.67] | 盲目镜像花掉一个槽位；**只在打分确有优势时选镜像** |
+| `spread` | no-op | 96.8% 条目已引入新列，机制无约束对象 |
+| `ranks`（reasoner） | −0.23pp [−1.63,1.26]，prompt +42% | reasoner 已知唯一值数；分层规则保留 chat 用 |
+| `dtype`、`filter-literal-coercion`、`mark-from-encoding` | 未过 +2.0pp 门 | 提示层无效；闭式候选峰值 +0.29pp |
+| 三次提示改动（`spread`/`dtype`/`mirrors`） | 均未分离 | "提示可让模型枚举，不能让集合完整" |
+
+---
+
+## 4. 最高标准设计：GVS（Generate–Verify–Select）
+
+### 4.1 设计原则（10 条，任何实现不得违反）
+
+1. **一次付费调用不变**：主调用仍为 1 次/题；候选池与验证零 LLM 调用；补调只对"验证器判定的可修失败"且受预算守护。
+2. **排序即答案**：选择器输出**有序**前 k 个候选；绝不做"追加式"扩展。
+3. **gold 不可见**：核心类型不携带 gold 字段（与 `eval/text2vis/arbitrate.ts` 的 `Dispute` 同款类型级保证）；测试断言字段清单。
+4. **纯函数核心**：`core/*` 不读网络、不读时钟、不读随机数（显式 seed），可逐字节重放。
+5. **验证先于花钱**：schema/类型/意图校验零成本；只有 `verify` 返回 `needsModel` 才允许补调。
+6. **可解释与可审计**：每个候选带 `source`、特征向量、验证码、最终边际分。
+7. **供应商可注入**：LLM 走 `@agentix-e/nl2charts-ai` 的 `LlmProvider`；Embedding 走可注入接口（智谱 embedding-3 主、`@agentix-e/embed-code-node` 离线备）。
+8. **强弱分层**：chat 与 reasoner 共享一切核心，只在规则集（`ranks` 给 chat）与 `maxTokens` 分叉。
+9. **零成本先证伪**：每个机制先过 `replay-pool` 冻结重放，再预注册，再派发。
+10. **产品默认路径不变**：GVS 只进 `eval/nvbench2` 与 `packages/chart` 的 opt-in 接口；不改变产品零模型默认输出，除非另有发货读数。
+
+### 4.2 分层架构与子包布局
+
+```
+packages/chart/src/                  # L0 产品契约（既有）
+  constraints.ts                     #   count-group-color 等闭式约束（已发货）
+  dtypes.ts / chart-ir / lint        #   类型与编译（既有）
+        ▲ 被依赖（eval 只能 import，不得反向）
+eval/nvbench2/
+  core/                              # L1 纯函数核心（新，零网络/零密钥/零 gold）
+    types.ts                         #   Candidate / Encoding / GroundingEdge / Verdict / Scored
+    intent.ts                        #   问题切词、列提及、值命中、聚合/过滤/排序/变换线索、歧义短语
+    schema.ts                        #   列清单、dtype、唯一值数、样本值（复用 check.ts/dtypes.ts）
+    pool.ts                          #   候选池枚举（受控编辑 + 模型提案规范化 + 去重）
+    verify.ts                        #   四类验证器（schema/type/mark/aggregate/filter/grounding）
+    rank.ts                          #   特征、打分、覆盖增益集合选择、排序
+    signature.ts                     #   语义签名（去重与相似度）
+  providers/                         # L2 供应商适配（注入式）
+    llm.ts                           #   LlmProvider 工厂、超时/重试/限流/预算守卫（复用 ai 包）
+    embedding.ts                     #   Embedding 接口 + 智谱 embedding-3 + 离线 fallback + 磁盘缓存
+  pipeline/                          # L3 编排
+    gvs.ts                           #   runGvsCase：generate → pool → verify → rank → select → trace
+    repair-loop.ts                   #   验证失败驱动的确定性修复与（可选）补调
+    trace.ts                         #   每问题 trace 的序列化（可审计、可回放）
+  replay-pool.ts                     # L3 离线重放定价器（零调用，读冻结 artifact + 选择器）
+  grounding-probe.ts                 # L3 零调用可行性探针
+  exec-verify.ts                     # L3 执行验证（pandas worker，Runner）
+  mine.ts                            # L3 RSIV 式残差挖掘（零调用）
+  arm.ts                             # L4 编排入口（既有，逐步改为调用 L3）
+  metrics.json / compare.ts / budget.ts / judge.ts / facts.ts / residual.ts / ...
+test/                                # 与源文件同名的真实测试（无 mock）
+.github/workflows/nvbench2-*.yml     # 派发与检查
+eval/baseline/                       # 预注册、closed-levers、既有基线
+```
+
+依赖方向严格单向：`packages/chart` ← `core` ← `pipeline` ← `arm.ts`；`providers` 只被 `pipeline` 调用；`core` 不 import provider。仓库既有 layering 门禁必须通过。
+
+### 4.3 核心数据结构（TypeScript 草案）
+
+```ts
+export type FieldType = 'category' | 'quantitative' | 'temporal';
+
+export interface FieldRef { readonly name: string; readonly type: FieldType }
+
+/** One channel assignment a candidate proposes. */
+export interface ChannelSpec {
+  readonly field: string;                 // schema column name
+  readonly aggregate?: 'count' | 'sum' | 'mean' | 'min' | 'max';
+  readonly bin?: 'year' | 'month' | 'day';
+}
+
+export interface ChartCandidate {
+  readonly id: string;                    // deterministic: sha1(signature)
+  readonly source: 'model' | 'swap' | 'replace' | 'mirror' | 'add-channel' | 'aggregate' | 'transform' | 'filter';
+  readonly mark: string;                  // one of SPEC_MARKS
+  readonly encoding: Readonly<Record<string, ChannelSpec>>;
+  readonly transform?: readonly Record<string, unknown>[]; // filter/bin, canonical
+  readonly signature: string;             // semantic signature (dedupe / similarity)
+  readonly originRank?: number;           // position in the model's reply
+}
+
+export interface Mention {                 // evidence that the question talks about a column/value
+  readonly field: string;
+  readonly kind: 'exact-name' | 'token' | 'value' | 'alias' | 'embedding';
+  readonly score: number;                 // 0..1
+}
+
+export interface GroundingMap { readonly edges: ReadonlyArray<Mention>; readonly byField: ReadonlyMap<string, Mention[]> }
+
+export interface Verdict {
+  readonly ok: boolean;
+  readonly codes: readonly VerifyCode[];  // E_UNKNOWN_FIELD, E_TYPE_CHANNEL, E_MARK, E_FILTER_VALUE, W_UNGROUNDED, ...
+  readonly fixes: readonly Fix[];         // deterministic, applied without a model
+  readonly needsModel: boolean;
+}
+
+export interface Features {               // all names evidence-backed, all in [0,1]
+  readonly grounding: number;             // max evidence for the fields used
+  readonly typeCompat: number;            // hard 0/1 from dtype matrix
+  readonly rolePrior: number;             // gold-shape prior for (channel, type)
+  readonly cueAgreement: number;          // aggregate/filter/sort/mark cues matched
+  readonly modelSupport: number;          // 1 / rank if from the model's top-3
+  readonly novelty: number;               // 1 - max similarity to already selected
+}
+
+export interface Scored { readonly candidate: ChartCandidate; readonly p: number; readonly features: Features }
+
+export interface Selected {
+  readonly charts: readonly ChartCandidate[];   // ordered, length <= k, first k scored
+  readonly trace: readonly SelectedStep[];
+}
+```
+
+### 4.4 算法 1：意图接地（`core/intent.ts`）
+
+目的：把"问题说了什么"变成每个列的**证据**，修复 `unused` 138 与 `elsewhere` 167。
+
+1. 规范化问题：小写、保留数字与连字符、去停用词；抽出 n-gram（1–3）与数值/年份/引号串。
+2. 列名匹配：`exact-name`（归一化后整串命中）→ 1.0；`token`（列名 token 与问题 token 交集，Jaccard 折算）→ ≤0.8；`value`（问题里出现该列样本值/唯一值串，如 "comedy"）→ ≤0.9；`alias`（别名表：由列名派生，如 `Gross`→`World Gross`/`Local Gross`，词干/复数/下划线拆词）；可选 `embedding`（仅对**列名+问题短语**做余弦，智谱 embedding-3，结果缓存，成本可忽略；429 退避；离线 fallback 走 `@agentix-e/embed-code-node`）。
+3. 线索抽取：聚合（average/mean→mean，total/sum→sum，count/how many→count，highest/most→max/top-k）；过滤（"in [COMEDY, ACTION]"、"where"、"for [year]"、值命中）；时间/分箱（"by year"、"monthly"、"over time"→bin + line）；图型（trend→line、proportion/percentage→arc、distribution→boxplot、relationship→point；优先级低于类型矩阵）。
+4. 歧义检测：多个列同时具有高 grounding 且同角色（如 `World Gross`/`Local Gross`）→ 标 `ambiguous(field_group)`；问题省略主语（"the average author order"）→ 标 `ambiguous(missing_subject)`；"by X" 有多个 X 候选 → 标 `ambiguous(group_by)`。歧义标签用于**选槽**，不直接决定输出。
+
+测试要求：纯词法用例 ≥ 30 个（带连字符列名、单复数、缩写、数值、引号、非英文列名）；embedding 用**真实本地向量或固定缓存**，不用 mock 网络。
+
+### 4.5 算法 2：通道条件字段打分（MetaGround 复刻，`core/rank.ts`）
+
+对每个候选的每个 (channel c, field f)：
+
+```
+compat(c, f)   = dtype 矩阵：color ∈ {category}；size/theta ∈ {quantitative}；x ∈ {category,temporal,quantitative}；y ∈ {quantitative}（表驱动，与 dtypes.ts 同源；命中即硬过滤）
+rolePrior(c,f) = gold-shape 统计：color 类别 2583/2583、size 定量 156/156、theta 定量 521/521、x 聚合 0/3530 等（census 已入 metrics.json；先验取计数比而非拍脑袋）
+ground(f)      = max_{m∈byField[f]} m.score
+cue(c,f)       = 问题线索与 f 的匹配（聚合→y、分组→x/color、时间→x bin、值→filter）
+score(c,f)     = w1·ground(f) + w2·rolePrior(c,f) + w3·cue(c,f) + w4·usedScore(f) − w5·dupPenalty(c,f)
+```
+
+权重 `w` 存 `eval/baseline/nvbench2-gvs-weights.json`，由 `fit-weights.ts` 在 **dev 内部 5 折** 拟合（不碰 test），R506a 冻结。默认初始权重由 R503 探针统计给出（不先验拍数）：例如 w1 取"误选列中未被问题提及的比例"所对应的似然比。
+
+**直接回答 `misplaced` 151**：不给模型"一列一次机会"，而是给每个通道一个**有序候选列表**（top-3），由 `select` 决定谁进前三张图。
+
+### 4.6 算法 3：候选池枚举（`core/pool.ts`）
+
+输入：模型回复的 k 个图表（既有 1 次调用）+ 问题 + schema + `GroundingMap`。输出上限 `POOL_MAX = 24`（常量，测试锁死  ≤ 24 与去重后 ≤ 8 个同签名）。
+
+生成器（每个都是**受控编辑**，不是自由生成；全部零调用）：
+
+| 来源 | 编辑 | 目标桶 |
+| --- | --- | --- |
+| `model` | 原样保留（含顺序） | 全部 |
+| `add-channel` | 对 `y=count` 且问题点名了未用类别列 → 补 `color`（复用 `count-group-color`） | `absent` 9 |
+| `replace` | 把一张图的某字段换为同角色下一名接地候选（`x` 类目/时间、`y` 定量、`color` 类目） | `unused` 138 / `elsewhere` 167 |
+| `swap` | 同一图内两通道字段互换（仅当两字段都满足目标通道 dtype） | `misplaced` 151 |
+| `mirror` | `rect`/`point` 的 x↔y 镜像（**作为候选参与排序**，不再无条件追加） | `elsewhere`/`misplaced` 的转置族 |
+| `aggregate` | 按线索改聚合（count→sum/mean，或去掉无依据聚合） | `aggregate` 34 |
+| `transform` | 按线索补 filter/bin（值命中→`filter`；"by year"→bin） | `transform` 73 |
+| `filter` | 问题值命中未在图中过滤 → 补过滤；或过滤值改为同列值 | `filter` 族 |
+
+去重：`signature = normalize(mark) + sorted(channel:field:agg:bin) + canonical(transform)`。相似度 `sim(a,b) = Jaccard(原子集)`，原子 = `(channel|field|aggregate|filterLiteral)`。
+
+边界：池构建失败（schema 不匹配/解析失败）→ 返回原模型候选（保证不劣于基线）；**永不丢弃模型原候选中被验证通过的**。
+
+### 4.7 算法 4：验证器（`core/verify.ts` + `exec-verify.ts`）
+
+复刻 PMVisAgent 四工具，并借 RL-Text2Vis 的 `I_exec`/`I_intent`：
+
+| 验证器 | 检查 | 失败码 | 确定性修复 |
+| --- | --- | --- | --- |
+| Schema | mark ∈ `SPEC_MARKS`；encoding 字段都在 schema；aggregate/bin 取值在枚举 | `E_UNKNOWN_FIELD` `E_MARK_UNSUPPORTED` `E_AGG_ILLEGAL` | 丢弃该候选（不修）或按 `replace` 候选替代 |
+| Type | 通道-类型矩阵；`theta` 仅 arc；`color` 仅类目；`size` 定量 | `E_TYPE_CHANNEL` | `swap`/`replace` 候选；仍不行则丢弃 |
+| Execution | 在 Runner 的 CSV 上用 pandas 执行该候选的分组聚合（`groupby + agg`，过滤先应用）；检查：无异常、行数 ≥1、无全 NaN、类目基数 ≤ 表行数 | `E_EMPTY_RESULT` `E_EXEC_ERROR` `E_DEGENERATE` | 标记扣分；触发 `filter`/`aggregate` 候选；不自动改值 |
+| Intent | 每个字段/聚合/过滤都必须有 grounding 证据；无证据字段记 `W_UNGROUNDED` | `W_UNGROUNDED` `W_AGG_UNGROUNDED` `W_FILTER_UNGROUNDED` | 用 grounding 次优替换该字段；`needsModel` 仅在仍无候选可用时为真 |
+
+实现约束：执行验证默认**只读、仅内存**，CSV 上限（行/列）与超时写死；不执行模型代码（与 `eval/text2vis/generate.ts` 的 allowlist 思路一致）。执行结果按 `(tableDigest, signature)` 缓存，单题成本可忽略。
+
+### 4.8 算法 5：F1@K 最优集合选择与排序（`core/rank.ts`）
+
+这是与 r362 负结果的分水岭。目标：在候选池上直接最大化 `E[F1@3]` 的代理：
+
+```
+p_i      = sigmoid(b0 + Σ b_j · feature_ij)        # 可校准的命中概率
+gain(S)  = Σ_{i∈S} p_i · (1 − max_{j∈S\{i}} sim(i,j))   # 子模覆盖增益（对已选的高度相似候选去重）
+S*       = greedy argmax_{i∉S} gain(S ∪ {i}),  |S| ≤ k
+order    = 按加入顺序（即边际增益降序）输出前 k 张
+```
+
+- **为什么抑制相似**：gold 集合内每条 gold 互不相同；选两张只在过滤字面量上不同的图，第二张的期望命中远低于另一字段的候选。
+- **为什么仍是贪心**：子模 + k≤3，贪心近似比 `1−1/e` 且可解释；不需要组合搜索。
+- **`p` 的校准**：用 dev 内冻结重放（`replay-pool`）的候选-是否命中标签拟合逻辑回归；输出用 Platt 缩放；R506a 只在 dev 内 5 折。
+- **数量**：默认输出 `k=3`（`min(3, 有效候选数)`）；池中只有 1–2 个通过验证时宁少勿滥（precision 分母是实际输出数）。
+- **原模型顺序的保底**：模型候选的 `modelSupport` 使"若新候选没有更高边际增益则原序不变"成为测试性质（零回归保障）。
+
+### 4.9 编排与修复循环（`pipeline/gvs.ts`、`repair-loop.ts`）
+
+```
+for each question:
+  1. payload = buildPrompt(question, schema, rules)                 # 既有提示，不变
+  2. reply   = llm(payload)  or  cache(identity)                    # 1 call, content-addressed
+  3. parsed  = parseReply(reply)                                    # 既有严格 parser
+  4. ground  = grounding(question, schema)                          # L1, 0 call
+  5. pool    = enumerate(parsed, question, schema, ground)          # L1, 0 call
+  6. for c in pool: v[c] = verifySchemaType(c) + verifyIntent(c, ground)
+  7. pool'  = applyDeterministicFixes(pool, v)                      # 确定性修复，0 call
+  8. v2[c]  = verifySchemaType(c) again for changed candidates
+  9. exec   = verifyExecution(pool', table)  on Runner              # pandas, 0 call, cached
+ 10. scored = rank(pool', ground, exec, parsed.originRank)
+ 11. selected = greedySelect(scored, k=3)
+ 12. if selected empty or (best p < TAU and budget allows): one scoped re-ask (default OFF in R505)
+ 13. emit selected.charts (ordered) + trace
+```
+
+**补调策略（默认关闭，R509 才评估）**：只有当 `verify` 给出 `needsModel` 且该题在 chat 档补调成本 ≤ 预算（每题 ≤1 次、总量 ≤ 5% 的题）才触发；触发率与题目白名单写入 trace，单独报 `calls`/`yuan`。
+
+**Trace（每问题一份，进入 artifact）**：`{qid, model, rules, promptTokens, completionTokens, modelCharts, poolSize, candidateSources:{...}, verdicts, execStatus, selected:[{id,source,p,features}], orderChanged:boolean, calls:int, repairCalls:int}`。这是 RSIV 挖掘（R511）的输入。
+
+### 4.10 强弱模型与 provider 注入
+
+- **同一核心**：`core/*` 与 `pipeline/*` 不感知模型；`RULES_BY_TIER` 继续承载分层规则（chat 带 `ranks`，reasoner 带 `steps`）。
+- **推理层收益仍要实测**：R505（chat）过门后才跑 R507（reasoner），两者用同一 `POOL_MAX`/权重/验证器，配对检验；若 reasoner 提升不再 ≥ +2pp，不升级默认。
+- **LLM 注入**：沿用 `createHttpProvider`/`ChatMessage`；新增 `--provider deepseek` 只是工厂的一个 key；任何第三方 provider 通过同一 `LlmProvider` 注入，不写死 endpoint。
+- **Embedding 注入**：`EmbeddingProvider.embed(texts): Promise<number[][]>`；默认 `zhipu-embedding-3`（env 注入 key，绝不入仓；429 指数退避 + 抖动，上限 3 次）；fallback `@agentix-e/embed-code-node` 本地 onnx；嵌入缓存键 `sha256(model+text)`，落 `.cache/nvbench2/embeddings`。
+- **弱模型（chat）**：池 + 选择器承担更多工作；`maxTokens 900`。**强模型（reasoner）**：`steps` 回答解析成结构化六步（Step2 列/过滤、Step3 变换、Step4 通道、Step5 隐式通道、Step6 隐式变换）并直接作为 `pool` 的先验（`Steps` 已解析则无需额外调用）；`maxTokens 2600`。
+
+### 4.11 成本与 token 控制（可预计、可控制）
+
+| 项 | 现值/设计 | 说明 |
+| --- | --- | --- |
+| 主调用 | 1 次/题，`temperature 0`，内容寻址缓存 | 不变；未命中的题才付费 |
+| chat dev 全量 | ¥1.70–2.82（实测） | R505/R506a 预算各 ≤ ¥3 |
+| reasoner dev 全量 | ¥13.80–19.72（实测） | R507a 预算 ≤ ¥25 |
+| reasoner test 全量 | ¥14.25–25.43（实测） | R508b 预算 ≤ ¥25 |
+| 候选池/验证 | 0 次模型调用 | CPU-only；执行校验秒级 |
+| embedding | 仅列名+问题短语（每题 <100 token） | 预计 <¥1/全 dev；429 退避；离线 fallback |
+| 补调 | 默认 0；R509 才评估，≤1 次/失败题 | 预算守护 `--max-repair-share 0.05` |
+| 单题上限 | chat ¥0.004、reasoner ¥0.03（配置） | 超限拒发（`budget.ts` 已有机制） |
+
+### 4.12 正确性、确定性与防泄漏
+
+- **无 gold 泄漏**：`core` 所有函数的入参类型不含 `golds`（编译期）；测试 `test/nvbench2-gvs-types.test.ts` 断言 `Object.keys` 与类型声明（沿用 `arbitrate.ts` 的做法）。`eval/nvbench2/replay-pool.ts` 允许读 gold 仅用于**事后计分**，与选择器隔离在不同文件，并由测试检查选择器模块不 import judge。
+- **不确定性**：temperature 0 仍非确定（实测两次样本 29.50 vs 28.84）；所有读数带配对 bootstrap CI（10,000 次，seed 20261124）；repeat 臂作为仪器分辨率。
+- **回归钉死**：新测试锁 —— "模型候选若已是最高边际增益，输出顺序不变"（零回归）；"解析失败时输出原模型候选"；"验证器错误码稳定"；"选择器无 gold 输入"。
+- **可回放**：artifact 落盘 `poolSize/verdicts/selected/trace`；内容寻址使重放 ¥0。
+
+### 4.13 与产品的关系
+
+- `packages/chart/src/constraints.ts` 已是产品与 eval 共享层（`count-group-color` 已发货）。GVS 的**打分器与选择器**以 opt-in 形式放在 `packages/chart/src/chart-set.ts`（后续 R510+ 视收益再议），默认产品路径不变；如要进默认，必须另立预注册与产品读数（`ship.ts` 口径）。
+- 不承诺"训练免费就能到 81.50"；**产品对外指标以官方协议与现有读数表为准，本文数字均为探索/实验读数，非同协议 SOTA 声明**。
+
+---
+
+## 5. 实现方案（TDD，逐文件）
+
+### 5.1 文件与测试清单
+
+| 轮次 | 文件（新/改） | 职责 | 测试（真实、无 mock） | 覆盖率门 |
+| --- | --- | --- | --- | --- |
+| R503 | `eval/nvbench2/grounding-probe.ts` | 零调用统计：gold 列被问题提及率、误选列未提及率、按桶可修数 | `test/nvbench2-grounding-probe.test.ts`（真实冻结 fixture） | 100/100/100/100 |
+| R503 | `test/fixtures/nvbench2/*`（最小真实样本，非 mock） | 6 张表、10 题、gold 与 artifact 切片 | — | — |
+| R504a | `core/types.ts` `core/signature.ts` | 类型与语义签名/相似度 | `test/nvbench2-gvs-types.test.ts` | 100/100/100/100 |
+| R504a | `core/intent.ts` | 切词/列提及/值命中/线索/歧义 | `test/nvbench2-intent.test.ts`（≥40 例 + 嵌入缓存路径） | 100/100/100/100 |
+| R504a | `core/pool.ts` | 8 类候选生成 + 去重 + 上限 | `test/nvbench2-pool.test.ts` | 100/100/100/100 |
+| R504a | `core/verify.ts` | schema/type/mark/agg/filter/grounding 验证 + `Fix` | `test/nvbench2-verify.test.ts` | 100/100/100/100 |
+| R504a | `core/rank.ts` | 特征、逻辑回归打分、覆盖贪心、排序 | `test/nvbench2-rank.test.ts`（含零回归性质） | 100/100/100/100 |
+| R504b | `replay-pool.ts` | 冻结 artifact 零调用重放 + 分桶报告 + 预注册输出 | `test/nvbench2-replay-pool.test.ts` | 100/100/100/100 |
+| R505 | `pipeline/{gvs,repair-loop,trace}.ts` + `arm.ts` 接线 | 编排与 trace | `test/nvbench2-gvs-pipeline.test.ts` | 100/100/100/100 |
+| R506a | `fit-weights.ts` | dev 内 5 折拟合与校准 | `test/nvbench2-fit-weights.test.ts` | 100/100/100/100 |
+| R509 | `exec-verify.ts` + `exec_worker.py` | pandas 执行校验（Runner） | `test/nvbench2-exec-verify.test.ts` + 真实 worker 用例 | 100/100/100/100 |
+| R511 | `mine.ts` | 残差→候选编辑→anchor 检查→受保护记忆 | `test/nvbench2-mine.test.ts` | 100/100/100/100 |
+
+（未实施前，表中路径是**设计目标**，不是已存在文件。）
+
+### 5.2 接口契约（入口与退出码）
+
+- `core` 导出纯函数，不抛网络异常；非法输入返回 `Verdict{ok:false}` 或 `null`，由调用方决定。
+- `arm.ts` 新参数：`--pipeline baseline|gvs`、`--pool-max 24`、`--select-k 3`、`--weights <path>`、`--repair-share 0`、`--trace <path>`。默认 `--pipeline baseline` 保持现有读数逐字节可复现；`gvs` 只在新臂上启用。
+- `metrics.json` 新增 `arms.gvs`（`dev`/`test`、每臂 `f1/hit/precision/recall`、`poolSize`、`selectedSource` 分布、`orderChanged`、`calls`、`yuan`、`paired` vs shipped）与 `arms.gvs.prereg` 指向预注册文件；不改写既有 `readings`/`test` 字段含义。
+- `eval/coverage-ledger.json` 每轮登记新文件（四维 100/100/100/100）；`docs/benchmarks.md` 新增 GVS 小节；`CHANGELOG.md` 记一条。
+
+### 5.3 Runner 工作流
+
+- 复用 `.github/workflows/nvbench2-arm.yml`（paid, dispatch-only）：新增 `pipeline: gvs`、`weights`、`pool_max`、`budget` 输入；产物（predictions、trace、reading JSON）以 artifact 上传；Actions cache 存内容寻址答案与嵌入。
+- 新增 `.github/workflows/nvbench2-gvs.yml`（零调用）：`pnpm bench:nvbench2:replay-pool`、`grounding-probe`、`mine`，在 `push` 到路径时跑，输出 artifact 与 PR 摘要。
+- 缓存丢失保护：沿用 r397 的 `--only` 补答 + `repair.ts` 合并（97 行补答 ¥2.35 的前例）；每次派发把 reading JSON 提交进 `readings/`，不依赖 cache 存活。
+- 429/超时：Provider 层保留 r396 的每尝试 HTTP 截止时间与失败码；Zhipu 嵌入 429 指数退避（base 2s，上限 3 次，抖动 ≤20%），限流持续则切离线 fallback 并记录 `embeddingSource`。
+
+### 5.4 质量门
+
+`quality gates`（typecheck / lint / doc-inventory / layering / exports / gate-parity / config-contract 等 26 条既有命令）+ `test` 全绿 + 覆盖率账本更新 + `git diff` 里不含任何 API key/PAT；`secret` 扫描 1,467 文件既有扫描保持通过。
+
+---
+
+## 6. 预注册与验收标准（每个付费臂派发前写死）
+
+| 项 | 规则 |
+| --- | --- |
+| 假设与机制 | 写明机制、目标桶、零调用重放的预期增量；一个臂只改一个变量（相对 shipped） |
+| dev 门 | 同一 split、同一模型、同一 judge：F1@3 ≥ **+2.0pp**，配对 bootstrap 10,000 次 95% CI 下界 > 0 |
+| 翻转检验 | 精确 McNemar（同题 improved/regressed 计数）p < 0.05；improved 必须 > regressed |
+| test 门 | 冻结权重后：同机制在 test 751 上 ≥ **+1.0pp** 且 CI 下界 > 0；test 不用于调参 |
+| 回归门 | 0 malformed；重复字段数不上升；750/751 全答；已有命中不得因换序丢失而无解释 |
+| 形状/成本 | 报告 charts/题、precision、recall 与 CNY；chat 臂 ≤ ¥5，reasoner 臂 ≤ ¥25，超限拒发 |
+| 防泄漏 | `core/` 入参无 gold；测试断言；review 检查无 gold 读入路径 |
+| 覆盖率/测试 | 新文件四维 100/100/100/100；真实测试无 mock；账本更新 |
+| 归档 | reading JSON + trace 进 docs 仓 `readings/<round>/`；三份中文文档同步；CI/Pages 全绿 |
+
+**预注册失败处理**：未过门 → 记入 `closed-levers`（带证据 run id 与原因）并回滚 champion，不派发下一臂；部分过门（如 chat 过、reasoner 未过）→ 记"tier-specific"，保留 chat 层。
+
+---
+
+## 7. 剩余步骤、并行、轮次、时间与成本（CNY）
+
+### 7.1 总表
+
+| 步骤 | 内容 | 并行 | 轮次 | 时间 | CNY（上限） | 依赖 | 验收/产物 |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| R502 | 研究/差距/设计/计划入库（本轮） | — | 1 | 30 min | 0 | — | 本文 + 4 个证据 JSON |
+| R503 | 零调用可行性探针（提及率/误选率/池上界） | ∥ R504a | 1 | 40 min | 0 | R502 | `grounding-probe.ts` + 500 读数 |
+| R504a | 纯函数核心 TDD（types/intent/verify/pool/rank） | ∥ R503 | 1 | 80 min | 0 | R502 | 5 文件 + 5 测试，100/100/100/100 |
+| R504b | 冻结 artifact 零调用重放 + 预注册 | ∥ R503 | 1 | 45 min | 0 | R504a | `replay-pool.ts` + 预注册文件 |
+| R505 | **首个付费 GVS 臂**：chat dev | ∥ R506a 离线网格 ∥ R507a 提示兼容检查 | 1 | 45 min | ≤3 | R504b | dev chat 读数（门 +2.0pp） |
+| R506a | dev 内 5 折拟合权重 + chat dev 复核 | ∥ R505 | 1 | 45 min | ≤3 | R505 | `weights.json` + 读数 |
+| R507a | **reasoner dev 臂** | ∥ R508a | 1 | 60 min | ≤22 | R505/R506a | dev reasoner 读数（门 +2.0pp） |
+| R508a | chat test 复核（751） | ∥ R507a | 1 | 40 min | ≤4 | R506a | test chat 读数（门 +1.0pp） |
+| R508b | reasoner test 复核 + 发货默认晋升 | — | 1 | 60 min | ≤23 | R507a/R508a | test 读数 + metrics/CHANGELOG/benchmarks |
+| R509 | 执行+意图验证器、确定性修复、≤1 次/失败题补调（chat dev） | ∥ R510a 准备 | 1 | 75 min | ≤5 | R508b | 验证器臂读数 |
+| R510a | reasoner dev+test 验证器臂（仅当 chat 过门） | ∥ R511 | 1 | 60 min | ≤45 | R509 | 读数 |
+| R511 | RSIV 式失败轨迹挖掘 + 下一轮预注册 | ∥ R510a | 1 | 45 min | 0 | R508b | `mine.ts` + 候选/关闭记录 |
+| R512 | 可选收敛轮：再补一个机制（互补槽位/变换过滤/聚合修复） | ∥ R511 | 2 | 120 min | ≤25 | R510a | 新臂读数（若不达标则关闭） |
+| R513 | 收尾归档 + CI/Pages + docs POC 全绿 | — | 1 | 30 min | 0 | R508b/R510a | readings/513 + 三份文档条目 |
+
+### 7.2 并行分组（可并行项）
+
+| 组 | 成员 | 说明 |
+| --- | --- | --- |
+| G1 | R503 ∥ R504a | 探针与核心互不依赖，皆零调用 |
+| G2 | R505 ∥ R506a 离线网格 ∥ R507a 提示兼容检查 | 付费 chat 臂运行时，离线工作同步推进 |
+| G3 | R507a ∥ R508a | 不同模型 + 不同 split，可同一时段两个 Runner 作业 |
+| G4 | R510a ∥ R511 ∥ R513 草稿 | Runner 的 reasoner 确认与零调用挖掘/文档并行 |
+
+关键路径（最慢链）：R502 → R504a → R504b → R505 → R506a → R507a → R508b → R509 → R510a → R513；G 组并行把墙钟从串行 9–12h 压到约 **6–8h**（全路径）/ **5–6h**（核心路径）。
+
+### 7.3 三条预算路径
+
+| 路径 | 包含 | 轮次 | 墙钟 | CNY | 用途 |
+| --- | --- | ---: | ---: | ---: | --- |
+| **核心路径（推荐默认）** | R502–R508b + R513 | 10 | 6–8 h | **约 ¥56**（区间 50–65） | 到"GVS 发货 + test 复核"可信读数 |
+| 全路径 | R502–R513 | 12 | 9–12 h | **约 ¥130**（区间 95–150） | 加验证器/补调/挖掘/收敛轮 |
+| 精简路径 | R502–R507a + R513 | 8 | 5–6 h | **约 ¥29**（25–35） | 仅 dev 证据，**不可发货**（无 test 复核） |
+
+成本锚点（已实测）：chat dev ¥1.70–2.82；chat test ¥1.73–2.85；reasoner dev ¥13.80–19.72；reasoner test ¥14.25–25.43；97 行补答 ¥2.35。**本轮 ¥0**，累计付费记录仍为 **CNY 7.1759**（R505 起新支出按 nvBench 账本逐臂登记）。
+
+### 7.4 关键路径（ASCII）
+
+```
+R502 ─┬─ R503 ─────────────┐
+      └─ R504a ── R504b ───┴─ R505(chat,¥3) ── R506a(¥3) ─┬─ R507a(reasoner,¥22) ─┬─ R508b(test,¥23) ─┬─ R509(¥5) ── R510a(¥45) ─┐
+                                                          └─ R508a(chat test,¥4)  │                   └─ R511(¥0) ────────────┼─ R513 ── 完成
+                                                                                 └───────────────────────────────────────────┘
+                                                    R512(¥25，可选，仅未达标时) ───────────────────────────────────────────────┘
+```
+
+---
+
+## 8. 风险与缓解
+
+| 风险 | 概率/影响 | 缓解 |
+| --- | --- | --- |
+| 候选池只扩大不排序，重蹈 `schema-enumerate` 覆辙 | 中/高 | 选择器只输出前 k；测试锁"追加无效/重排有效"；离线重放先出"oracle 上界 vs 无 gold 实际"两列数 |
+| 权重/dev 过拟合 | 中/高 | 只在 dev 内部 5 折；权重冻结后才碰 test；test 门独立；dev 半折一致性检查 |
+| 意图接地对隐晦列名（别名/外文）失效 | 中/中 | 词法→值命中→别名→embedding 四级；R503 先量"纯词法覆盖率"，不足才开 embedding |
+| 执行验证在 Runner 上成本/兼容性 | 低/中 | pandas 小表、超时与行数上限、缓存；失败降级为 `unknown` 不扣分 |
+| 429/限流导致嵌入或补调失败 | 中/低 | 指数退避 + 抖动；离线 `embed-code-node` fallback；嵌入只做小文本且缓存 |
+| 报告 36.54 与 34.92 的 split 混淆 | 中/中 | 所有表强制带 split/model/constraint 三列；ADR-0001 口径；每轮只引同一坐标对的配对差 |
+| 推理层提升不再显著（steps 已 near-ceiling for reasoner） | 中/中 | 分层规则已允许 reasoner 不带 `ranks`；若 GVS 在 reasoner 上不增，保留 chat 默认并如实记 negative |
+| 把探索读数写成 SOTA | 低/高 | 本文与所有汇报强制"官方协议 / 探索叠加"分列；非同协议不得称 SOTA |
+
+---
+
+## 9. 产品成熟度与 SOTA 声明
+
+- **产品成熟度**：本轮是研究/设计轮，不改变产品发货面（`packages/chart` 默认路径、`arm.ts` 默认 pipeline、所有已发布读数不动）。产品整体仍**未达 100%，不发可发布信号**；`nvBench 2.0` 是 SOTA 轴而非发布门，发布门清单（npm 发布留到最后、浏览器轴等）另行维护。
+- **SOTA 声明**：**nl2charts 目前在 nvBench 2.0 上不是 SOTA**。差距表见 §1.3；训练免费最佳（Qwen3-235B-Step 78.62）与 SOTA（Step-Text2Vis 81.50）均非本仓可宣称的坐标；Text2Cypher 官方协议 68.65% 亦非 SOTA（CypherGuard 88.50），探索叠加 96.04% 为非同协议探索读数，不得对外冒充 SOTA。
+- **反超路径**：§7 核心路径先把训练免费 harness 做到 42–48（阶段 1）、58.96（阶段 2）；若 plateau 且用户批准 D1，再谈 75–81。**没有 D1/D2，就不承诺 81.50。**
+
+---
+
+## 10. 决策点（需用户确认，默认=不批准）
+
+| 编号 | 问题 | 默认 | 触发条件 | 成本 | 备注 |
+| --- | --- | --- | --- | --- | --- |
+| D1 | 允许在 nvBench 2.0 训练集上 SFT/Step-DPO（或微调开源 7B）？ | **否**（ADR-0001 本仓不训练） | 训练免费 harness 两轮迭代后仍 <58.96 且预算允许 | GPU 约 ¥300–600（Qwen2.5-7B LoRA SFT 6,377×3 epoch + 750 Step-DPO + vLLM 评），2–3 天，4–6 轮 | 权重置于仓外；需另立 ADR 与许可审查 |
+| D2 | 允许加一个更强开源模型（如 Qwen3-235B 服务）作为对照臂，DeepSeek 仍为默认？ | **否**（跨供应商已关闭；用户否决过换供应商） | GVS 收敛后，仅作归因上界臂 | 约 ¥30–80/dev 臂，1 轮 | 只做归因，不改默认 |
+
+**不决也推进**：R503–R510 全部在"不训练、不换供应商"的默认路径内，不依赖 D1/D2。
+
+---
+
+## 11. 证据索引（本轮新增）
+
+| 文件 | 内容 |
+| --- | --- |
+| `readings/502-nvbench/outcome.json` | 本轮元数据、坐标、已冻结读数、SOTA 表、根因量化、关闭杠杆、累计付费（¥7.1759） |
+| `readings/502-nvbench/sota-gap.json` | ceiling 定义、9 行 leader 表、gap 矩阵（竞品/差距/原因/反超/概率）、因果分解、可修上界与到 58.96 的算术 |
+| `readings/502-nvbench/mechanisms.json` | 13 条来源（论文/仓库/数据集/Zenodo）逐条：机制、是否训练免费、映射模块、证据、采用方式；不可比清单 |
+| `readings/502-nvbench/plan.json` | 14 步计划、并行组、三条预算路径、门禁规则、决策分支、延期项（Cypher round 502） |
+| 本文 | 设计主文档：§1 坐标系、§2 研究、§3 根因、§4 GVS 设计、§5 实现、§6 预注册、§7 计划与成本、§8 风险、§9 成熟度/SOTA、§10 决策 |

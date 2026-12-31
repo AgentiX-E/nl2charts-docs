@@ -1,0 +1,220 @@
+{
+  "round": 502,
+  "scope": "Text2Viz / nvBench 2.0 quantitative gap and causal decomposition",
+  "readingUnit": "F1@3 percent, dev 750 questions (gold 2,321), official judge ported unmodified; test 751 questions (gold 2,260) stated separately",
+  "ceiling": {
+    "definition": "mean over questions of 2*min(k,size)/(k+size), where size is the gold-set size and k the number of scored charts",
+    "dev": {
+      "k1": 52.32,
+      "k3": 84.96,
+      "k5": 74.25,
+      "goldSizeHistogram": {
+        "2": 311,
+        "3": 169,
+        "4": 158,
+        "5": 112
+      }
+    },
+    "reading": "k=5 ceiling is lower than k=3 because precision divides by k while gold sets average 3.09; a wider answer set is penalised by the metric itself unless the extra charts match distinct golds.",
+    "whyItMatters": "SOTA 81.50 sits at 95.9% of the dev k=3 ceiling. There is only 3.46pp of arithmetic room above SOTA; the 46.58pp gap between us and SOTA is a capability gap, not a ceiling gap."
+  },
+  "leaders": [
+    {
+      "rank": 1,
+      "system": "Step-Text2Vis (Step-NL2VIS)",
+      "model": "Qwen2.5-7B-Instruct + SFT (6,377) + Step-DPO (750 dev)",
+      "f1@3": 81.5,
+      "f1@5": 80.88,
+      "f1@1": 53.04,
+      "p@1": 99.2,
+      "r@3": 77.09,
+      "r@5": 79.74,
+      "trained": true,
+      "source": "arXiv:2503.12880"
+    },
+    {
+      "rank": 2,
+      "system": "Qwen3-235B-Step",
+      "model": "prompted stepwise",
+      "f1@3": 78.62,
+      "f1@5": 77.78,
+      "trained": false,
+      "source": "arXiv:2503.12880"
+    },
+    {
+      "rank": 3,
+      "system": "Qwen2.5-7B-SFT",
+      "model": "supervised fine-tune",
+      "f1@3": 75.79,
+      "f1@5": 75.3,
+      "trained": true,
+      "source": "arXiv:2503.12880"
+    },
+    {
+      "rank": 4,
+      "system": "Claude-3.5-Haiku",
+      "model": "direct prompting",
+      "f1@3": 75.63,
+      "f1@5": 75.63,
+      "trained": false,
+      "source": "arXiv:2503.12880"
+    },
+    {
+      "rank": 5,
+      "system": "GPT-4o-Step",
+      "model": "prompted stepwise",
+      "f1@3": 60.78,
+      "f1@5": 60.66,
+      "trained": false,
+      "source": "arXiv:2503.12880"
+    },
+    {
+      "rank": 6,
+      "system": "GPT-4o (prompting baseline)",
+      "model": "direct prompting",
+      "f1@3": 58.96,
+      "f1@5": 59.03,
+      "trained": false,
+      "source": "arXiv:2503.12880"
+    },
+    {
+      "rank": 7,
+      "system": "nl2charts shipped reasoning (ours)",
+      "model": "deepseek-reasoner + count,corpus,corpus2,steps + count-group-color",
+      "f1@3": 34.92,
+      "f1@5": 34.92,
+      "trained": false,
+      "source": "eval/nvbench2/metrics.json, run 45369172462 + constraints",
+      "note": "ask=3, so no reply exceeds three charts and F1@5 equals F1@3; F1@5 becomes a different reading only when a wider ask is dispatched"
+    },
+    {
+      "rank": 8,
+      "system": "nl2charts shipped chat (ours)",
+      "model": "deepseek-chat + count,ranks,corpus,corpus2,steps + count-group-color",
+      "f1@3": 31.96,
+      "f1@5": 31.96,
+      "trained": false,
+      "source": "eval/nvbench2/metrics.json",
+      "note": "ask=3, so no reply exceeds three charts and F1@5 equals F1@3; F1@5 becomes a different reading only when a wider ask is dispatched"
+    }
+  ],
+  "gapMatrix": [
+    {
+      "competitor": "GPT-4o (prompting baseline, 58.96)",
+      "metric": "dev F1@3",
+      "ours": 34.92,
+      "theirs": 58.96,
+      "gapPp": 24.04,
+      "why": "model capability plus open-vocabulary schema grounding; our harness leaves 465 of 1,518 predictions wrong at the column and 327 of those are placement/coverage",
+      "catchUp": "GVS selector + validators (R503-R510), target 42-48 then 58.96",
+      "probability": "medium (training-free, measured ceiling of the mechanism about +14.7pp)"
+    },
+    {
+      "competitor": "Qwen3-235B-Step (78.62, training-free best)",
+      "metric": "dev F1@3",
+      "ours": 34.92,
+      "theirs": 78.62,
+      "gapPp": 43.7,
+      "why": "large-model prior over ambiguity plus stepwise reasoning; 235B prompted baseline is 20pp above GPT-4o",
+      "catchUp": "harness first; attribution arm requires decision D2",
+      "probability": "low without D2"
+    },
+    {
+      "competitor": "Step-Text2Vis (81.50, SOTA)",
+      "metric": "dev F1@3",
+      "ours": 34.92,
+      "theirs": 81.5,
+      "gapPp": 46.58,
+      "why": "supervised training on the benchmark's own ambiguity distribution + stepwise preference optimisation; training-free replicas need D1",
+      "catchUp": "D1 only",
+      "probability": "not reachable training-free; registered as decision branch"
+    }
+  ],
+  "causalDecomposition": {
+    "measuredLevers": [
+      {
+        "lever": "tier (reasoner vs chat)",
+        "deltaPp": 9.82,
+        "scope": "dev constrained",
+        "note": "32.23 vs 28.20 unconstrained; 34.92 vs 31.96 with count-group-color"
+      },
+      {
+        "lever": "corpus2 rule (enumerate ambiguity columns)",
+        "deltaPp": 8.07,
+        "scope": "dev chat, count+corpus -> count+corpus+corpus2 (15.88 -> 22.39, 15.31 -> 23.53 on 250 rows)"
+      },
+      {
+        "lever": "steps rule",
+        "deltaPp": {
+          "chat": 3.93,
+          "reasoner": 0.69
+        },
+        "scope": "dev"
+      },
+      {
+        "lever": "count-group-color constraint",
+        "deltaPp": {
+          "chatDev": 3.76,
+          "reasonerDev": 2.7,
+          "chatTest": 2.51,
+          "reasonerTest": 2.21
+        }
+      },
+      {
+        "lever": "training (Qwen2.5-7B -> SFT)",
+        "deltaPp": 18.7,
+        "scope": "paper: 57.09 -> 75.79 F1@3"
+      },
+      {
+        "lever": "Step-DPO (SFT -> Step-Text2Vis)",
+        "deltaPp": 5.71,
+        "scope": "paper: 75.79 -> 81.50"
+      }
+    ],
+    "failureFace": {
+      "population": "1,518 predictions, dev, deepseek-reasoner, shipped rules",
+      "firstDisagreementField": 465,
+      "firstDisagreementOther": {
+        "channels": 238,
+        "mark": 116,
+        "aggregate": 34,
+        "transform": 73
+      },
+      "fieldBreakdown": {
+        "elsewhere": 167,
+        "misplaced": 151,
+        "unused": 138,
+        "absent": 9,
+        "offSchema": 0
+      },
+      "interpretation": "Zero hallucinated columns: the model can read the schema. The failure is choosing and placing columns: 167 columns belong to another gold already on the same channel, 151 belong to a gold on another channel, 138 are columns no gold uses.",
+      "shape": {
+        "meanChartsReasoner": 2.02,
+        "goldMeanSize": 3.09,
+        "precision": 42.4,
+        "recall": 28.99,
+        "hit": 53.6
+      }
+    },
+    "closedPromptAxes": [
+      "spread: no-op (96.8% of entries already introduce a new column)",
+      "mirrors: +0.34pp [-0.31,0.99] reasoning, +0.08pp [-0.54,0.67] chat",
+      "width ask=5: -0.32pp at k=3, -0.42pp at k=5 (chat), 37% more completion tokens",
+      "ranks on reasoner: -0.23pp for +42% prompt cost",
+      "schema-enumerate: -0.98pp [-1.34,-0.64] reasoning dev, because charts were appended after the scored top k",
+      "dtype, filter-literal-coercion, mark-from-encoding: below the +2.0pp bar"
+    ]
+  },
+  "whatIsFixableWithoutTraining": {
+    "repairableFieldFirst": 327,
+    "perMatchGainPp": 0.045,
+    "allFixedPp": 14.7,
+    "realistic35to50PctPp": [
+      5.0,
+      7.4
+    ],
+    "beyondFieldFirst": "channels 238, mark 116, aggregate 34, transform 73 remain; each recovered prediction is worth about the same 0.045pp at k=3",
+    "to58_96": "requires roughly 530 additional matched predictions over the constrained 34.92 arm; 327 field-first + 238 channels is 565, so the GPT-4o baseline is arithmetically inside training-free reach if placement and channel faces are repaired at high rate"
+  },
+  "whyNow": "Text2Cypher exploration has reached 96.04% exploratory (official protocol 68.65%); nvBench 2.0 is 24.04pp behind the prompting baseline and 46.58pp behind SOTA, and the measured failure face (placement/coverage) is addressable by training-free selectors and validators that the repository does not yet have."
+}

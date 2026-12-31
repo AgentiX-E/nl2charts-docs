@@ -1,0 +1,224 @@
+{
+  "round": 502,
+  "scope": "Text2Viz / nvBench 2.0 catch-up plan",
+  "strategy": "Generate-Verify-Select (GVS): keep the single paid call per question, add a gold-free candidate pool, ranked by intent grounding and channel-conditioned field scoring, verified by schema/type/execution/intent tools, and selected by F1@K-optimal ranking into the first k slots. No training, no provider switch, no extra provider in the default path.",
+  "target": {
+    "phase1": "dev reasoning constrained F1@3 34.92 -> 42-48 (+7 to +13pp), chat 31.96 -> 39-45",
+    "phase2": "approach or pass the 58.96 GPT-4o prompting baseline (training-free)",
+    "phase3": "only behind user decision D1 (training) or D2 (stronger open model): 75-81",
+    "honestBound": "the 327 repairable field-first predictions are worth about +14.7pp if every one is fixed; the plan assumes a 35-50% repair rate in phase 1"
+  },
+  "gates": {
+    "dev": "F1@3 >= +2.0pp over the shipped reading on the same split and model, paired bootstrap 95% CI lower bound > 0 (10,000 resamples over questions), exact McNemar p < 0.05 on flips",
+    "test": "same mechanism >= +1.0pp with CI lower bound > 0; dev-selected weights are frozen before test",
+    "regression": "0 malformed charts; duplicate-field count must not rise; question count 750/751 fully answered; no question loses an already matched chart without a stated cause",
+    "goldLeak": "harness reads only question, schema, metadata and model output; a test asserts the selector's input type carries no gold field",
+    "coverage": "each new file 100/100/100/100 in the eval ledger; tests real, no mocks; CI green; docs synced",
+    "cost": "per-arm CNY cap written before dispatch; chat-screen arms <= CNY 5, reasoner arms <= CNY 25; no reasoner dispatch until the chat arm clears the dev gate or the mechanism is chat-neutral"
+  },
+  "instrument": {
+    "devResolution": "MDE 2.0pp used by every pre-registered Text2Viz candidate",
+    "testResolution": "aa pair low -1.25pp / high +1.08pp on 751 questions, stated in metrics.json arms.test.resolution",
+    "resamples": 10000,
+    "seed": 20261124
+  },
+  "steps": [
+    {
+      "id": "R502",
+      "title": "Research, gap analysis, GVS design and plan filed in docs",
+      "parallelWith": [],
+      "rounds": 1,
+      "minutes": 30,
+      "cny": 0,
+      "status": "done-this-round",
+      "deliverable": "Text2Viz-nvBench2-反超设计与推进计划.md + readings/502-nvbench/*.json + three doc sections"
+    },
+    {
+      "id": "R503",
+      "title": "Zero-call feasibility probe: how many gold columns are literally or via value named in the question, and how often a wrong model column is unmentioned; recompute candidate-pool ceiling from frozen artifacts",
+      "parallelWith": ["R504a", "R501b"],
+      "rounds": 1,
+      "minutes": 40,
+      "cny": 0,
+      "dependsOn": ["R502"],
+      "deliverable": "eval/nvbench2/grounding-probe.ts + test/nvbench2-grounding-probe.test.ts + readings/503/grounding-probe.json"
+    },
+    {
+      "id": "R504a",
+      "title": "TDD the pure core: types, intent grounding (lexical + optional embedding), channel scoring table, candidate pool enumeration, verifier (schema/type/grounding), set selector",
+      "parallelWith": ["R503"],
+      "rounds": 1,
+      "minutes": 80,
+      "cny": 0,
+      "dependsOn": ["R502"],
+      "deliverable": "eval/nvbench2/core/{types,intent,pool,verify,rank}.ts + 5 test files; each 100/100/100/100"
+    },
+    {
+      "id": "R504b",
+      "title": "Zero-call replay pricer over frozen dev/test artifacts: report pool coverage upper bound, selector oracle, gold-free selected F1@3, per-bucket repairs; pre-register the arm",
+      "parallelWith": ["R503"],
+      "rounds": 1,
+      "minutes": 45,
+      "cny": 0,
+      "dependsOn": ["R504a"],
+      "deliverable": "eval/nvbench2/replay-pool.ts + readings/504/pool-replay.json + eval/baseline/nvbench2-prereg-gvs.json"
+    },
+    {
+      "id": "R505",
+      "title": "First paid GVS arm on chat dev (shipped rules + count-group-color + GVS selector, ask=3, maxTokens 900); cap CNY 3",
+      "parallelWith": ["R506a", "R507a"],
+      "rounds": 1,
+      "minutes": 45,
+      "cny": 3,
+      "dependsOn": ["R504b"],
+      "deliverable": "nvbench2-arm.yml run + readings/505/gvs-chat-dev.json + metrics.json arms update"
+    },
+    {
+      "id": "R506a",
+      "title": "Weight fitting inside dev only (5-fold split-half of dev, grid/coordinate ascent on selector features), frozen before test; chat dev confirmation if weights change",
+      "parallelWith": ["R505"],
+      "rounds": 1,
+      "minutes": 45,
+      "cny": 3,
+      "dependsOn": ["R505"],
+      "deliverable": "eval/nvbench2/fit-weights.ts + readings/506/weights.json + chat dev arm"
+    },
+    {
+      "id": "R507a",
+      "title": "Reasoner dev arm with GVS (steps rule kept, maxTokens 2600); cap CNY 25",
+      "parallelWith": ["R508a"],
+      "rounds": 1,
+      "minutes": 60,
+      "cny": 22,
+      "dependsOn": ["R505", "R506a"],
+      "deliverable": "nvbench2-arm.yml run + readings/507/gvs-reasoner-dev.json"
+    },
+    {
+      "id": "R508a",
+      "title": "Chat test confirmation of the frozen GVS arm (751 questions); cap CNY 5",
+      "parallelWith": ["R507a"],
+      "rounds": 1,
+      "minutes": 40,
+      "cny": 4,
+      "dependsOn": ["R506a"],
+      "deliverable": "readings/508/gvs-chat-test.json"
+    },
+    {
+      "id": "R508b",
+      "title": "Reasoner test confirmation and product default promotion (constraints + GVS shipped in arm.ts, metrics.json, CHANGELOG, benchmarks.md)",
+      "parallelWith": [],
+      "rounds": 1,
+      "minutes": 60,
+      "cny": 23,
+      "dependsOn": ["R507a", "R508a"],
+      "deliverable": "readings/508/gvs-reasoner-test.json + metrics.json + CHANGELOG + docs/benchmarks.md"
+    },
+    {
+      "id": "R509",
+      "title": "Execution and intent validators on the Runner (DuckDB/pandas execution of each candidate, per-step intent evidence), deterministic repair, at most one extra chat call per failed question only on validator-positive failures; chat dev cap CNY 6",
+      "parallelWith": ["R510a"],
+      "rounds": 1,
+      "minutes": 75,
+      "cny": 5,
+      "dependsOn": ["R508b"],
+      "deliverable": "eval/nvbench2/exec-verify.ts + python worker + readings/509/validator-chat-dev.json"
+    },
+    {
+      "id": "R510a",
+      "title": "Reasoner dev + test with validators (cap CNY 45 total, only if chat + execution clears dev bar)",
+      "parallelWith": ["R511"],
+      "rounds": 1,
+      "minutes": 60,
+      "cny": 45,
+      "dependsOn": ["R509"],
+      "deliverable": "readings/510/validator-reasoner-{dev,test}.json"
+    },
+    {
+      "id": "R511",
+      "title": "RSIV-style failure-trajectory mining: enumerate candidate edits from the residual, score with the anchor check on dev split-half, add closed levers to memory, pre-register the next mechanism (zero calls)",
+      "parallelWith": ["R510a", "R512"],
+      "rounds": 1,
+      "minutes": 45,
+      "cny": 0,
+      "dependsOn": ["R508b"],
+      "deliverable": "eval/nvbench2/mine.ts + readings/511/mined-candidates.json"
+    },
+    {
+      "id": "R512",
+      "title": "Optional convergence round: one more mechanism (ambiguity-complementary slot allocation / transform-filter candidates / aggregate repair), chat screen then reasoner confirmation",
+      "parallelWith": ["R511"],
+      "rounds": 2,
+      "minutes": 120,
+      "cny": 25,
+      "dependsOn": ["R510a"],
+      "dependsOnIf": "only if phase-1 target not yet reached and budget allows"
+    },
+    {
+      "id": "R513",
+      "title": "Close-out: readings archive, three docs updated, CI/Pages and docs POC green, SOTA table refreshed with honest per-split numbers",
+      "parallelWith": [],
+      "rounds": 1,
+      "minutes": 30,
+      "cny": 0,
+      "dependsOn": ["R508b", "R510a"],
+      "deliverable": "readings/513/* + progress/design/plan sections + CI evidence"
+    }
+  ],
+  "totals": {
+    "corePath": {
+      "steps": ["R502", "R503", "R504a", "R504b", "R505", "R506a", "R507a", "R508a", "R508b", "R513"],
+      "rounds": 10,
+      "wallClockHours": "6-8 (parallel groups shorten the critical path to about 5-6 h)",
+      "cny": 56,
+      "cnyRange": "50-65"
+    },
+    "fullPath": {
+      "steps": ["R502-R513"],
+      "rounds": 12,
+      "wallClockHours": "9-12 (about 7-9 h on the critical path)",
+      "cny": 130,
+      "cnyRange": "95-150"
+    },
+    "leanPath": {
+      "steps": ["R502", "R503", "R504a", "R504b", "R505", "R506a", "R507a", "R513"],
+      "rounds": 8,
+      "wallClockHours": "5-6",
+      "cny": 29,
+      "cnyRange": "25-35",
+      "note": "no test confirmation; not shippable, dev-only evidence"
+    }
+  },
+  "parallelGroups": [
+    { "group": "G1", "items": ["R503", "R504a"], "note": "probe and pure core are independent; both zero-call" },
+    { "group": "G2", "items": ["R505", "R507a-prep (prompt compatibility, zero-call)", "R506a-grid (offline weight grid)"], "note": "one paid chat arm runs while offline work proceeds" },
+    { "group": "G3", "items": ["R507a", "R508a"], "note": "reasoner dev and chat test are on different splits/models and can run in parallel" },
+    { "group": "G4", "items": ["R510a", "R511", "R513-draft"], "note": "runner reasoner confirmation runs while mining and doc drafting proceed" }
+  ],
+  "decisionBranches": [
+    {
+      "id": "D1",
+      "question": "May the repository train on nvBench 2.0 (SFT + Step-DPO) or fine-tune an open 7B model?",
+      "default": "no - ADR 0001 states the repository does not train; training-free harness first",
+      "when": "only if the training-free ceiling plateaus below 58.96 after two GVS iterations",
+      "cost": "GPU rental about CNY 300-600 (Qwen2.5-7B LoRA SFT 6,377 queries x 3 epochs + 750 Step-DPO + vLLM eval), 2-3 days, 4-6 rounds; weights would live outside this repo",
+      "decider": "user"
+    },
+    {
+      "id": "D2",
+      "question": "May a stronger open-weight model (e.g. Qwen3-235B served by a provider) be added as a comparison arm while keeping DeepSeek as the default?",
+      "default": "no - cross-vendor is closed for text2sql and the user has rejected swapping providers; a stronger-model arm would only be an upper-bound reference",
+      "when": "after GVS converges; one arm, dev only, for attribution of the remaining gap",
+      "cost": "CNY 30-80 per dev arm depending on provider pricing; 1 round",
+      "decider": "user"
+    }
+  ],
+  "deferred": [
+    {
+      "id": "cypher-502",
+      "title": "round 502 (CypherBench schema-grounded repair, 41 reachable residual questions)",
+      "reason": "user redirected priority to nvBench 2.0; kept as a parallel low-priority item, zero-cost offline work only",
+      "cny": 0
+    }
+  ],
+  "budgetNote": "Costs are anchored on paid readings in eval/nvbench2/metrics.json: chat dev full split CNY 1.70-2.82, chat test 1.73-2.85, reasoner dev 13.80-19.72, reasoner test 14.25-25.43, repair of 97 rows 2.35. Caps are ceilings; actual spend is read from the run artifacts and booked in the ledger. Cumulative paid spend remains CNY 7.1759 until R505."
+}
