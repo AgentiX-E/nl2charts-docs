@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-structure-repair-graph",
+  "mechanism": "cypher-execution-guided-structure-repair",
+  "arm": "official-zero-shot-structure-repair",
+  "graph": "geography",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 18,
+  "changed": 18,
+  "fixed": 4,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "014630c9-24d8-4e9f-a629-de0bc77d30cb",
+      "query": "MATCH (l:Lake {name: 'Casa de Piedra Reservoir'})-[:locatedIn]->(c:Country)<-[:flowsThrough]-(r:River) RETURN DISTINCT r.name ORDER BY r.discharge_m3_s DESC",
+      "repaired": "MATCH (l:Lake {name: 'Réservoir de Paugan'})<-[:locatedIn]-(c:Country)-[:flowsThrough]->(r:River) WITH DISTINCT r RETURN r.name ORDER BY r.discharge_m3_s DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "0d51c972-7d99-42a2-9229-35ff20329710",
+      "query": "MATCH (r:River)-[:flowsThrough]->(c:Country {name: \"Republic of the Congo\"}) RETURN DISTINCT r.name ORDER BY r.discharge_m3_s DESC",
+      "repaired": "MATCH (r:River)<-[:flowsThrough]-(c:Country {name: 'Republic of Ireland'}) WITH DISTINCT r RETURN r.name ORDER BY r.discharge_m3_s DESC",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "1c754d7c-f350-4563-8559-4812294e990f",
+      "query": "MATCH (mr:MountainRange)-[:partOf*0..]->(k:MountainRange {name: 'Karakoram'}) RETURN count(DISTINCT mr.name) UNION MATCH (g:Mountain {name: 'Gasherbrum'})-[:partOf*1..]->(mr:MountainRange) RETURN count(DISTINCT mr.name)",
+      "repaired": "CALL { MATCH (mr:MountainRange)<-[:partOf*0..]-(k:MountainRange {name: 'Karakoram'}) RETURN mr AS n UNION MATCH (g:Mountain {name: 'Gasherbrum IV'})<-[:partOf*1..]-(mr:MountainRange) RETURN mr AS n } WITH DISTINCT n RETURN count(n) AS count",
+      "bucket": "entity-role-mismatch",
+      "features": [
+        "entity-role-mismatch",
+        "union-aggregate-flattened",
+        "varlen-diff",
+        "relationship-endpoint-mismatch",
+        "count-distinct-shape",
+        "preagg-distinct-missing",
+        "property-mismatch",
+        "label-mismatch",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "1cbfb720-1ed3-4343-9243-b5a72d1f04e7",
+      "query": "MATCH (m1:Mountain {name: 'Gangotri Group'})-[:partOf]->(r:MountainRange), (m2:Mountain {name: 'Annapurna'})-[:partOf]->(r) RETURN DISTINCT r.name",
+      "repaired": "MATCH (m1:Mountain {name: 'Gangotri Group'})<-[:partOf]-(r:MountainRange), (m2:MountainRange {name: 'Annapurna'})<-[:partOf]-(r) WITH DISTINCT r UNWIND r.name AS prop RETURN DISTINCT prop",
+      "bucket": "entity-role-mismatch",
+      "features": [
+        "entity-role-mismatch",
+        "relationship-endpoint-mismatch",
+        "identity-collapse",
+        "label-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "2d60149f-156f-4b88-b0c1-beb03e5fb79f",
+      "query": "MATCH (r:River)-[:flowsInto]->(o:Ocean) RETURN DISTINCT o.name AS name, o.area_km2 AS area ORDER BY area ASC",
+      "repaired": "MATCH (r:River)-[:flowsInto]->(o:Ocean) WITH DISTINCT o RETURN o.name AS name ORDER BY o.area_km2 ASC",
+      "bucket": "return-shape-mismatch",
+      "features": [
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "2fecf526-d6da-450c-bf8d-f7f6260c7b4e",
+      "query": "MATCH (r1:River)-[:partOf]->(b:DrainageBasin {name: 'Lena'}), (r2:River)-[:flowsInto]->(r1) RETURN r1.name, count(DISTINCT r2)",
+      "repaired": "MATCH (r1:River)<-[:partOf]-(b:Mountain {name: 'Lena'}), (r2:River)<-[:flowsInto]-(r1) WITH r1, count(DISTINCT r2) AS _agg0 RETURN r1.name, _agg0",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "347c3926-6d3d-4dfa-9151-f461b498756c",
+      "query": "MATCH (m:Mountain)-[:partOf]->(r:MountainRange) WHERE m.name IN ['Rimo Muztagh', 'South Ghujerab Mountains'] RETURN DISTINCT r.name",
+      "repaired": "MATCH (m:Mountain)<-[:partOf]-(r:MountainRange) WHERE m.name IN ['Rimo Muztagh', 'South Mountain'] WITH DISTINCT r UNWIND r.name AS prop RETURN DISTINCT prop",
+      "bucket": "union-omitted",
+      "features": [
+        "union-omitted",
+        "relationship-endpoint-mismatch",
+        "extra-where-filter",
+        "identity-collapse",
+        "label-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "3c242824-4d16-40ab-a462-51416d94f141",
+      "query": "MATCH (nile:River {name: 'Nile'})-[:flowsInto]->(o:Ocean)<-[:flowsInto]-(r:River) WHERE r.name <> 'Nile' RETURN DISTINCT r.name, r.discharge_m3_s ORDER BY r.discharge_m3_s ASC",
+      "repaired": "MATCH (nile:River {name: 'Nile'})-[:flowsInto]->(o:Ocean)<-[:flowsInto]-(r:River) WHERE r.name <> 'White Nile' RETURN DISTINCT r.name ORDER BY r.discharge_m3_s ASC",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "literal",
+      "fixed": false,
+      "reason": "engine-error",
+      "error": "In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: r (line 1, column 144 (offset: 143))\n\"MATCH (nile:River {name: 'Nile'})-[:flowsInto]->(o:Ocean)<-[:flowsInto]-(r:River) WHERE r.name <> 'White Nile' RETURN DISTINCT r.name ORDER BY r.discharge_m3_s ASC\"\n                                                                                                                                                ^"
+    },
+    {
+      "qid": "4c611739-8e47-433e-9ad0-3cd83de5ae40",
+      "query": "MATCH (c:Country)-[:locatedIn]->(cont:Continent) WHERE cont.name = 'Europe' WITH c, count(DISTINCT cont) AS continentCount MATCH (c)-[:locatedIn]->(allCont:Continent) RETURN c.name AS country, count(DISTINCT allCont) AS continentCount",
+      "repaired": "MATCH (c:Country)-[:locatedIn]->(cont:Continent) WHERE cont.name = 'Europe' WITH c, count(DISTINCT cont) AS continentCount MATCH (c)-[:locatedIn]->(allCont:Continent) WITH c, count(DISTINCT allCont) AS continentCount RETURN c.name AS country, continentCount",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted",
+        "extra-where-filter"
+      ],
+      "stage": "identity",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "54ecff59-235d-4183-b74d-27b2880266be",
+      "query": "MATCH (m:Mountain)-[:locatedIn]->(c:Country {name: 'Peru'}) RETURN DISTINCT c.name, c.capital",
+      "repaired": "MATCH (m:Mountain)<-[:locatedIn]-(c:Country {name: 'Peru'}) WITH DISTINCT c UNWIND c.name AS prop RETURN DISTINCT prop",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "7376c7c7-1a30-4d29-92a4-7fce00cb3982",
+      "query": "MATCH (b:DrainageBasin {name: 'Orinoco Basin'})<-[:partOf]-(r:River)-[:flowsThrough]->(c:Country)<-[:locatedIn]-(b) WITH r, count(DISTINCT c) AS countryCount RETURN r.name, countryCount",
+      "repaired": "MATCH (b:DrainageBasin {name: 'Llico basin'})-[:partOf]->(r:River)<-[:flowsThrough]-(c:Country)-[:locatedIn]->(b) WITH r, count(DISTINCT c) AS countryCount WITH DISTINCT r UNWIND r.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "relationship-type-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "86d32f7f-36cd-4757-9e60-fb39d2f3ac7c",
+      "query": "MATCH (r:River {name: 'Nile River'})-[:flowsInto]->(o:Ocean) RETURN o.name, o.area_km2",
+      "repaired": "MATCH (r:River {name: 'Padinile River'})<-[:flowsInto]-(o:Ocean) WITH DISTINCT o UNWIND o.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "a5d834eb-f5b5-4a5f-b5b1-88193de45819",
+      "query": "MATCH (db:DrainageBasin {name: 'Sava Basin'})<-[:partOf]-(r:River)-[:flowsThrough]->(c:Country) WITH DISTINCT c MATCH (l:Lake)-[:locatedIn]->(c) RETURN c.name, count(DISTINCT l)",
+      "repaired": "MATCH (db:DrainageBasin {name: 'Užava basin'})-[:partOf]->(r:River)<-[:flowsThrough]-(c:Country) WITH DISTINCT c OPTIONAL MATCH (l:Lake)<-[:locatedIn]-(c) WITH c, count(DISTINCT l) AS _agg0 RETURN c.name, _agg0",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted",
+        "relationship-type-mismatch",
+        "relationship-endpoint-mismatch",
+        "label-mismatch"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "b46c6433-b591-4188-b6e1-b33b5cf340b3",
+      "query": "MATCH (mr:MountainRange)-[:partOf]->(:MountainRange {name: 'Karakoram'}), (m:Mountain {name: 'Gasherbrum'})-[:partOf]->(mr) RETURN DISTINCT mr.name",
+      "repaired": "MATCH (mr:MountainRange)<-[:partOf]-(:MountainRange {name: 'Karakoram'}), (m:Mountain {name: 'Gasherbrum IV'})<-[:partOf]-(mr) WITH DISTINCT mr UNWIND mr.name AS prop RETURN DISTINCT prop",
+      "bucket": "entity-role-mismatch",
+      "features": [
+        "entity-role-mismatch",
+        "relationship-endpoint-mismatch",
+        "identity-collapse",
+        "label-mismatch",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "bf028cbd-d24e-42a8-b507-705f4897dffa",
+      "query": "MATCH (r:River)-[:flowsThrough]->(c:Country) RETURN DISTINCT c.name AS name, c.area_km2 AS area ORDER BY area ASC",
+      "repaired": "MATCH (r:River)-[:flowsThrough]->(c:Country) WITH DISTINCT c RETURN c.name AS name ORDER BY c.area_km2 ASC",
+      "bucket": "return-shape-mismatch",
+      "features": [
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "c3b8b137-41a1-45af-8b58-f9889f2325b4",
+      "query": "MATCH (d:DrainageBasin)-[:locatedIn]->(c:Country) RETURN DISTINCT c.name AS name, c.area_km2 AS area ORDER BY area ASC",
+      "repaired": "MATCH (d:DrainageBasin)-[:locatedIn]->(c:Country) WITH DISTINCT c RETURN c.name AS name ORDER BY c.area_km2 ASC",
+      "bucket": "return-shape-mismatch",
+      "features": [
+        "return-shape-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "d41f8d33-8319-4d38-8fd1-9ff2430bf6e3",
+      "query": "MATCH (m:Mountain)-[:locatedIn]->(c:Country {name: 'Nepal'}) RETURN m.name ORDER BY m.elevation_m ASC",
+      "repaired": "MATCH (m:Mountain)<-[:locatedIn]-(c:Country {name: 'Principality of Achaea'}) WITH DISTINCT m RETURN m.name ORDER BY m.elevation_m ASC",
+      "bucket": "distinct-omitted",
+      "features": [
+        "distinct-omitted",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "ebf05021-cfaa-41f7-8752-0cc2a82765b2",
+      "query": "MATCH (l:Lake {name: 'Lake Keret'})-[:locatedIn]->(c:Country), (r:River {name: 'Prorvinskaya River'})-[:flowsThrough]->(c) RETURN DISTINCT c.name, c.area_km2",
+      "repaired": "MATCH (l:Lake {name: 'Lake Keret'})<-[:locatedIn]-(c:Country), (r:River {name: 'Pylinskaya River'})<-[:flowsThrough]-(c) WITH DISTINCT c UNWIND c.name AS prop RETURN DISTINCT prop",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-structure-repair-graph",
+  "mechanism": "cypher-execution-guided-structure-repair",
+  "arm": "official-zero-shot-structure-repair",
+  "graph": "fictional_character",
+  "total": 2348,
+  "baselinePassed": 1612,
+  "selected": 16,
+  "changed": 16,
+  "fixed": 7,
+  "costCny": 0,
+  "cases": [
+    {
+      "qid": "0035a8ec-c55b-47a5-9429-ca74b117f86f",
+      "query": "MATCH (c:Character)-[:hasMother]->(:Character {name: \"Downy O'Drake\"}) WITH DISTINCT c.name AS name OPTIONAL MATCH (c)-[:hasFather]->(f:Character) RETURN name, count(DISTINCT f) AS father_count",
+      "repaired": "MATCH (c:Character)-[:hasSpouse]->(:Character {name: 'Tim Drake'}) WITH DISTINCT c.name AS name OPTIONAL MATCH (c)-[:hasMother]->(f:Character) RETURN name, count(DISTINCT f) AS father_count",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "literal",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "02f3276d-227b-4537-9df3-ccd260117722",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (s:Character)-[:hasStudent]->(k), (s)-[:hasStudent]->(subhuti:Character {name: \"Subhuti\"}) RETURN DISTINCT c.gender",
+      "repaired": "MATCH (c:Character)<-[:killedBy]-(k:Character), (s:Character)<-[:hasStudent]-(k), (s)<-[:hasSpouse]-(subhuti:Character {name: \"Subhuti\"}) WITH DISTINCT c RETURN c.gender",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "09d172d7-9970-42cc-86de-5b14da7420e7",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (c)-[:hasSpouse]->(k) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)<-[:killedBy]-(k:Character), (c)-[:hasSpouse]->(k) WITH DISTINCT c RETURN c.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "1283fa34-82bb-4c54-b1a3-aa4520611a36",
+      "query": "MATCH (c:Character)-[:hasStudent]->(t:Character) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)<-[:hasStudent]-(t:Character) WITH DISTINCT c RETURN c.name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "146e59c8-f352-4106-95c3-0f4a58817b00",
+      "query": "MATCH (rhaegar:Character {name: \"Rhaegar Targaryen\"})-[:hasFather|hasMother*0..1]-(child:Character), (killer:Character)-[:killedBy]-(child) WHERE (rhaegar)-[:hasFather|hasMother]-(child) RETURN killer.name, count(DISTINCT child)",
+      "repaired": "MATCH (rhaegar:Character {name: \"Rhaegar Targaryen\"})<-[:hasFather|hasMother*0..1]-(child:Character), (killer:Character)<-[:killedBy]-(child) WHERE (rhaegar)<-[:hasFather|hasMother]-(child) RETURN killer.name, count(DISTINCT child)",
+      "bucket": "varlen-diff",
+      "features": [
+        "varlen-diff",
+        "relationship-type-mismatch",
+        "relationship-undirected",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "1bdc8f7e-3027-492f-8605-4a530adc0d8d",
+      "query": "MATCH (c:Character)-[:hasMother]->(m:Character {name: 'Cassana Baratheon'}) RETURN DISTINCT c.name UNION MATCH (k:Character)-[:killedBy]->(c:Character {name: 'Mance Rayder'}) RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:hasFather]->(m:Character {name: 'Renly Baratheon'}) RETURN DISTINCT c.name UNION MATCH (k:Character)-[:killedBy]->(c:Character {name: 'Mance Rayder'}) RETURN DISTINCT c.name",
+      "bucket": "union-rows-flattened",
+      "features": [
+        "union-rows-flattened",
+        "identity-collapse"
+      ],
+      "stage": "literal",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "2ed382b8-2a28-4c95-b467-dde2083a4e76",
+      "query": "MATCH (c:Character)-[:memberOf]->(o:Organization)-[:memberOf]->(a:Organization {name: 'The Assembly of Evil'}) RETURN count(DISTINCT o)",
+      "repaired": "MATCH (c:Character)-[:memberOf]->(o:Organization), (c)-[:memberOf]->(a:Organization {name: 'The Assembly of Evil'}) RETURN count(DISTINCT o)",
+      "bucket": "relationship-endpoint-mismatch",
+      "features": [
+        "relationship-endpoint-mismatch",
+        "preagg-distinct-missing"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "3273de86-a1a7-4ec1-bb1e-7f2b5f06ab31",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)-[:hasFather]->(f:Character), (c)-[:hasFather]->(f) RETURN DISTINCT c.name, c.birth_name",
+      "repaired": "MATCH (c:Character)-[:killedBy]->(k:Character), (k)<-[:hasSpouse]-(f:Character), (c)<-[:hasFather]-(f) RETURN DISTINCT c.name, c.birth_name",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "56478a07-d4c1-4e61-a49f-4d18ea7735cb",
+      "query": "MATCH (t:Character)-[:hasStudent]->(c:Character), (t)-[:hasStudent]->(e:Character) WHERE t.name = 'Daredevil' AND e.name = 'Elektra' RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (t:Character)-[:hasStudent]->(c:Character), (t)<-[:hasMother]-(e:Character) WHERE t.name = 'Daredevil' AND e.name = 'Elektra' WITH DISTINCT c RETURN c.name",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "643c3b69-54b9-49b7-882f-b0a134e925db",
+      "query": "MATCH (mother:Character {name: 'Jacqueline Bouvier'})<-[:hasMother]-(child:Character) WITH mother, collect(DISTINCT child.name) AS children UNWIND children AS childName RETURN childName, size(children) AS count",
+      "repaired": "MATCH (mother:Character {name: 'Selma Bouvier'})-[:hasSpouse]->(child:Character) WITH mother, collect(DISTINCT child.name) AS children UNWIND children AS childName RETURN childName",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted",
+        "count-distinct-shape",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "743ec4f1-da62-4231-8d87-179984362622",
+      "query": "MATCH (t:Character)-[:hasStudent]->(s:Character), (t)-[:fromUniverse]->(u:FictionalUniverse {name: \"Journey to the West\"}) RETURN s.name, count(DISTINCT s)",
+      "repaired": "MATCH (t:Character)<-[:hasSpouse]-(s:Character), (t)<-[:fromUniverse]-(u:FictionalUniverse {name: 'How to Train Your Dragon universe'}) WITH s, count(DISTINCT s) AS _agg0 RETURN s.name, _agg0",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "7aa7f558-2c97-4d7e-b2bc-881726a4ac59",
+      "query": "MATCH (c:Character)-[:killedBy]->(k:Character)-[:hasFather]->(f:Character {name: 'Stannis Baratheon'}) RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (c:Character)-[:hasMother]->(k:Character)-[:hasSpouse]->(f:Character {name: 'Stannis Baratheon'}) RETURN DISTINCT c.name, c.gender",
+      "bucket": "identity-collapse",
+      "features": [
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "8672e6ed-73e8-4ff6-bd7c-262f194a623d",
+      "query": "MATCH (c:Character)-[:hasFather]->(f:Character), (c)-[:hasMother]->(m:Character), (f)-[:hasFather]->(gf:Character), (m)-[:hasMother]->(gm:Character), (t:Character)-[:hasFather]->(p1:Character), (t)-[:hasMother]->(p2:Character), (p1)-[:hasFather]->(gf), (p2)-[:hasMother]->(gm) WHERE t.name = 'Troublemaker Street children' RETURN DISTINCT c.name",
+      "repaired": "MATCH (c:Character)-[:hasFather]->(f:Character), (c)-[:hasMother]->(m:Character), (f)-[:hasSpouse]->(gf:Character), (m)-[:hasMother]->(gm:Character), (t:Character)-[:hasFather]->(p1:Character), (t)-[:hasMother]->(p2:Character), (p1)-[:hasFather]->(gf), (p2)<-[:hasMother]-(gm) WHERE t.name = 'Troublemaker Street children' WITH DISTINCT c RETURN c.name",
+      "bucket": "literal-name-mismatch",
+      "features": [
+        "literal-name-mismatch",
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "bbc64d8a-5372-4c61-ac3b-ee2b56c5d522",
+      "query": "MATCH (c:Character)-[:hasFather]->(child:Character), (c)-[:hasMother]->(mother:Character) WHERE c.name = 'Liu Biao' RETURN DISTINCT mother.name, mother.birth_name",
+      "repaired": "MATCH (c:Character)-[:hasSpouse]->(child:Character), (c)-[:hasSpouse]->(mother:Character) WHERE c.name = 'Liu Biao' RETURN DISTINCT mother.name, mother.birth_name",
+      "bucket": "extra-where-filter",
+      "features": [
+        "extra-where-filter",
+        "identity-collapse"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed"
+    },
+    {
+      "qid": "f1f8601e-1a17-49e1-99c7-d5dffe1b2fac",
+      "query": "MATCH (killer:Character {name: 'Sun Lin'})-[:killedBy]-(c:Character)-[:hasFather]->(f:Character), (c)-[:hasFather]->(f), (f)-[:hasSpouse]->(e:Character {name: 'Empress Quan'}) RETURN DISTINCT c.name, c.gender",
+      "repaired": "MATCH (killer:Character {name: 'Sun Lin'})<-[:hasFather]-(c:Character)-[:hasFather]->(f:Character), (c)-[:hasFather]->(f), (f)-[:hasSpouse]->(e:Character {name: 'Empress Quan'}) RETURN DISTINCT c.name, c.gender",
+      "bucket": "relationship-type-mismatch",
+      "features": [
+        "relationship-type-mismatch",
+        "relationship-undirected",
+        "identity-collapse",
+        "relationship-role-same-label"
+      ],
+      "stage": "direction",
+      "fixed": false,
+      "reason": "still-wrong"
+    },
+    {
+      "qid": "facbf2b5-292d-494d-9645-1018f8fe9a37",
+      "query": "MATCH (c:Character {name: 'Jessica Drew'})-[:memberOf]->(o:Organization)<-[:memberOf]-(m:Character) WITH o, count(DISTINCT m) AS memberCount RETURN o.name, memberCount",
+      "repaired": "MATCH (c:Character {name: 'Jessica Drew'})-[:memberOf]->(o:Organization) OPTIONAL MATCH (o)<-[:memberOf]-(m:Character) WITH o, count(DISTINCT m) AS memberCount RETURN o.name, memberCount",
+      "bucket": "optional-omitted",
+      "features": [
+        "optional-omitted"
+      ],
+      "stage": "structure",
+      "fixed": true,
+      "reason": "fixed"
+    }
+  ]
+}
