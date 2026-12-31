@@ -1,0 +1,48 @@
+{
+  "round": 487,
+  "date": "2026-12-31",
+  "mainRepo": {
+    "branch": "master",
+    "remoteCommit": "18716fe3",
+    "commits": ["0aff1aa -> 1adc7e5", "c359fb6 -> 938e200", "2b5657e -> 7c8ffd7", "81ab64a -> 18716fe"],
+    "ciRun": 52909942521,
+    "workflow": "ci.yml",
+    "conclusion": "success",
+    "jobs": {
+      "does this push touch anything a prompt reads": "success",
+      "quality gates": "success",
+      "what a prompt shows, without a model": "success",
+      "benchmark and ablation": "success",
+      "BIRD Mini-Dev external evaluation": "skipped",
+      "live NL to SQL evaluation": "skipped"
+    },
+    "previousCi": {
+      "remoteCommit": "7c8ffd7",
+      "run": 52908702235,
+      "conclusion": "failure",
+      "cause": "gate:secrets flagged DEEPSEEK_API_KEY: 'test-key' fixture in test/graph-official-protocol.test.ts; fixed with 'k' in commit 81ab64a"
+    },
+    "protocolWorkflow": {
+      "run": 52907874133,
+      "conclusion": "success",
+      "headSha": "938e2009"
+    }
+  },
+  "docsRepo": {
+    "branch": "main",
+    "remoteCommit": "5520c3e",
+    "workflow": "POC reproduction",
+    "run": 52908759786,
+    "conclusion": "success"
+  },
+  "local": {
+    "secretScan": "1460 tracked files clean after fixture fix",
+    "tailGates": "commands, changelog, doc-inventory, readings, freshness, knowledge, gate-parity all passed"
+  },
+  "spend": {
+    "officialProtocolFailedAttemptCny": 1.5729,
+    "officialProtocolCleanRunCny": 1.737,
+    "round487Cny": 3.3099,
+    "cumulativePaidCny": 7.1759
+  }
+}
