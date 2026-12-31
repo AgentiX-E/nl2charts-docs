@@ -1,0 +1,10 @@
+{
+  "round": 485,
+  "event": "graph-target-metric-slot-closed",
+  "date": "2026-12-31",
+  "conditionalOn": "round 483 ceiling",
+  "decision": "close-slot-no-dispatch",
+  "reason": "CypherBench structural ceiling 1864/2348=79.39% is 269 below the 2133 bar; Spider4SPARQL ceiling 915/1034=88.49% is +215 over 700 but the schema-lift adapter and per-graph semantic models are not shipped.",
+  "dispatched": false,
+  "spendCny": 0
+}

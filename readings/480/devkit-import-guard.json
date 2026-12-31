@@ -1,0 +1,29 @@
+{
+  "round": 480,
+  "event": "devkit-import-guard",
+  "date": "2026-12-31",
+  "problem": "packages/ai/test/select.test.ts imported judgeOfficial from @agentix-e/nl2charts-devkit without declaring it; workspace hoisting hid the undeclared dependency.",
+  "changes": [
+    "Moved the selector/judge parity test to test/ai-select-devkit-parity.test.ts (root workspace, root devDependencies declares devkit).",
+    "tools/check-layering.mjs gained DEV1-DEV3 import-site scan over packages/*/src, packages/*/test, test/ and eval/.",
+    "docs/design-contracts.md records the devkit import rules and the parity test home."
+  ],
+  "gate": {
+    "filesScanned": 1053,
+    "forbiddenEdges": 0,
+    "undeclaredDevkitImports": 0,
+    "selfTestMutations": 18
+  },
+  "tests": {
+    "fullSuiteFiles": 545,
+    "passed": 13757,
+    "skipped": 45,
+    "coverage": {
+      "statements": 99.57,
+      "branches": 97.97,
+      "functions": 99.8,
+      "lines": 99.57
+    }
+  },
+  "spendCny": 0
+}

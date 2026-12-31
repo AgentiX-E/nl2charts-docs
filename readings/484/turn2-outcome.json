@@ -1,0 +1,86 @@
+{
+  "round": 484,
+  "event": "cypher-repair-turn-2-outcome",
+  "date": "2026-12-31",
+  "commit": "979c789f",
+  "slice": {
+    "run": 52895403797,
+    "selected": 120,
+    "fixed": 19,
+    "accuracyPercent": 90.6303,
+    "gate": 13,
+    "verdict": "cleared",
+    "p": 3.814697265625e-06,
+    "costCny": 0.1526,
+    "capCny": 1
+  },
+  "full": {
+    "run": 52896345731,
+    "selected": 237,
+    "fixed": 40,
+    "passed": 2149,
+    "total": 2348,
+    "accuracyPercent": 91.5247,
+    "baselinePercent": 89.8211,
+    "deltaPp": 1.7036,
+    "gate": 24,
+    "verdict": "cleared",
+    "p": 1.8189894035458565e-12,
+    "costCny": 0.2652,
+    "capCny": 2,
+    "tokens": {
+      "promptTokens": 153187,
+      "cachedPromptTokens": 98163,
+      "completionTokens": 18918
+    }
+  },
+  "perGraph": {
+    "company": {
+      "selected": 37,
+      "fixed": 7,
+      "costCny": 0.0414
+    },
+    "fictional_character": {
+      "selected": 70,
+      "fixed": 19,
+      "costCny": 0.0711
+    },
+    "flight_accident": {
+      "selected": 7,
+      "fixed": 1,
+      "costCny": 0.0094
+    },
+    "geography": {
+      "selected": 37,
+      "fixed": 2,
+      "costCny": 0.04
+    },
+    "movie": {
+      "selected": 35,
+      "fixed": 4,
+      "costCny": 0.0392
+    },
+    "nba": {
+      "selected": 9,
+      "fixed": 0,
+      "costCny": 0.0109
+    },
+    "politics": {
+      "selected": 42,
+      "fixed": 7,
+      "costCny": 0.0532
+    }
+  },
+  "outcomeReasons": {
+    "fixed": 40,
+    "wrong": 189,
+    "engine-error": 8
+  },
+  "spend": {
+    "sliceCny": 0.1526,
+    "fullCny": 0.2652,
+    "totalCny": 0.4178,
+    "cumulativePaidCny": 3.866
+  },
+  "note": "CypherGuard 88.50% reference uses a different model and multi-turn loop; 91.52% is a same-corpus reference comparison, not an official leaderboard SOTA claim."
+}

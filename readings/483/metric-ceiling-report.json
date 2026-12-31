@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "kind": "graph-metric-target-ceiling",
+  "generatedBy": "eval/graph/metric-ceiling.ts",
+  "minDeltaPp": 1,
+  "datasets": [
+    {
+      "dataset": "cypherbench",
+      "total": 2348,
+      "directCorrect": 2109,
+      "directPercent": 89.8211,
+      "minDeltaPp": 1,
+      "barFixes": 24,
+      "directPlusBar": 2133,
+      "expressible": 1864,
+      "expressiblePercent": 79.3867,
+      "excludedTotal": 484,
+      "excludedByRule": {
+        "variable-length path": 0,
+        "CASE expression": 70,
+        "entity-to-entity arithmetic or comparison": 127,
+        "list comprehension or collect": 0,
+        "list function": 0,
+        "UNWIND": 37,
+        "CALL subquery": 310
+      },
+      "ceilingClearsBar": false,
+      "gapToBar": -269
+    },
+    {
+      "dataset": "spider4sparql",
+      "total": 1034,
+      "directCorrect": 689,
+      "directPercent": 66.6344,
+      "minDeltaPp": 1,
+      "barFixes": 11,
+      "directPlusBar": 700,
+      "expressible": 915,
+      "expressiblePercent": 88.4913,
+      "excludedTotal": 119,
+      "excludedByRule": {
+        "MINUS": 29,
+        "NOT EXISTS anti-join": 46,
+        "nested SELECT subquery": 119
+      },
+      "ceilingClearsBar": true,
+      "gapToBar": 215
+    }
+  ],
+  "decision": "candidate",
+  "reason": "structural ceiling clears on spider4sparql but the schema-lift adapter and per-graph semantic models are not shipped; the slot closes in writing: CypherBench ceiling 1864/2348 (79.39%) vs direct+bar 2133 (gap -269); Spider4SPARQL ceiling 915/1034 (88.49%) vs direct+bar 700 (gap 215)"
+}

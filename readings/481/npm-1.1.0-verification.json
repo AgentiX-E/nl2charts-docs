@@ -1,0 +1,59 @@
+{
+  "round": 481,
+  "event": "npm-1.1.0-verification",
+  "date": "2026-12-31",
+  "registry": {
+    "packages": 11,
+    "version": "1.1.0",
+    "latest": "1.1.0",
+    "slsaProvenance": true,
+    "predicateType": "https://slsa.dev/provenance/v1"
+  },
+  "defects": [
+    {
+      "package": "@agentix-e/nl2charts-cli",
+      "symptom": "node_modules/.bin/nl2charts printed nothing and exited 0 (symlink argv[1] vs real import.meta.url)",
+      "fix": "compare realpathSync of both paths, URL fallback; regression test creates a real symlink",
+      "files": [
+        "packages/cli/src/main.ts",
+        "packages/cli/test/main.test.ts"
+      ]
+    },
+    {
+      "package": "@agentix-e/nl2charts-cli",
+      "symptom": "--version printed 0.0.0 outside npm lifecycle (npm_package_version unset)",
+      "fix": "version inlined from package.json at build time (tsup define), tested against the manifest",
+      "files": [
+        "packages/cli/tsup.config.js",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "package": "@agentix-e/nl2charts-otel",
+      "symptom": "bare install failed with ERR_MODULE_NOT_FOUND on @opentelemetry/api, declared optional peer but imported at module load",
+      "fix": "required peer; @opentelemetry/api-logs stays optional and is never imported; README and guide 81 show two-package install",
+      "files": [
+        "packages/otel/package.json",
+        "packages/otel/README.md",
+        "docs/guide/81-observability-otel-and-dimensions.md"
+      ]
+    }
+  ],
+  "regressionGuard": {
+    "test": "test/package-runtime-imports.test.ts",
+    "rule": "every packages/*/src import must be a runtime dependency, optional dependency, or required peer"
+  },
+  "loneInstallImports": {
+    "ai": 178,
+    "chart": 52,
+    "cli": 5,
+    "core": 16,
+    "devkit": 38,
+    "mcp": 28,
+    "node": 16,
+    "openui": 52,
+    "spec": 79,
+    "studio": 11
+  },
+  "spendCny": 0
+}

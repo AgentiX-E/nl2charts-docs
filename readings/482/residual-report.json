@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "kind": "cypher-repair-residual-ceiling",
+  "generatedBy": "eval/graph/repair-residual.ts",
+  "model": "deepseek-chat",
+  "stage": "full",
+  "denominator": 2348,
+  "baselinePassed": 2017,
+  "selected": 331,
+  "fixed": 92,
+  "residual": 239,
+  "accuracyPercent": 89.8211,
+  "buckets": [
+    {
+      "feedbackKind": "rows",
+      "selected": 235,
+      "fixed": 63,
+      "fixRate": 0.2681,
+      "residual": 172,
+      "residualByReason": {
+        "wrong": 159,
+        "engine-error": 13
+      }
+    },
+    {
+      "feedbackKind": "no-rows",
+      "selected": 85,
+      "fixed": 26,
+      "fixRate": 0.3059,
+      "residual": 59,
+      "residualByReason": {
+        "wrong": 56,
+        "engine-error": 3
+      }
+    },
+    {
+      "feedbackKind": "engine-refused",
+      "selected": 9,
+      "fixed": 3,
+      "fixRate": 0.3333,
+      "residual": 6,
+      "residualByReason": {
+        "wrong": 5,
+        "engine-error": 1
+      }
+    },
+    {
+      "feedbackKind": "other",
+      "selected": 2,
+      "fixed": 0,
+      "fixRate": 0,
+      "residual": 2,
+      "residualByReason": {
+        "unrepairable": 2
+      }
+    }
+  ],
+  "residualByReason": {
+    "wrong": 220,
+    "engine-error": 17,
+    "unrepairable": 2
+  },
+  "perGraph": {
+    "company": {
+      "selected": 46,
+      "fixed": 9,
+      "residual": 37,
+      "actionableResidual": 37
+    },
+    "fictional_character": {
+      "selected": 109,
+      "fixed": 38,
+      "residual": 71,
+      "actionableResidual": 70
+    },
+    "flight_accident": {
+      "selected": 11,
+      "fixed": 4,
+      "residual": 7,
+      "actionableResidual": 7
+    },
+    "geography": {
+      "selected": 52,
+      "fixed": 15,
+      "residual": 37,
+      "actionableResidual": 37
+    },
+    "movie": {
+      "selected": 46,
+      "fixed": 11,
+      "residual": 35,
+      "actionableResidual": 35
+    },
+    "nba": {
+      "selected": 10,
+      "fixed": 0,
+      "residual": 10,
+      "actionableResidual": 9
+    },
+    "politics": {
+      "selected": 57,
+      "fixed": 15,
+      "residual": 42,
+      "actionableResidual": 42
+    }
+  },
+  "costProjection": {
+    "promptTokensPerQuestion": 632.7009,
+    "cachedPromptTokensPerQuestion": 366.571,
+    "completionTokensPerQuestion": 75.9305,
+    "projectedCny": 0.2736,
+    "safetyCny": 0.4104
+  },
+  "ceiling": {
+    "actionableResidual": 237,
+    "upperBoundFixes": 237,
+    "upperBoundAccuracyPercent": 99.9148,
+    "firstRoundFixRate": 0.2779,
+    "expectedFixesAtFirstRoundRate": 66,
+    "expectedAccuracyPercent": 92.632,
+    "halfRateFixes": 33,
+    "halfRateAccuracyPercent": 91.2266,
+    "requiredFixes": 24,
+    "requiredFixRate": 0.1013,
+    "verdict": "measure"
+  }
+}

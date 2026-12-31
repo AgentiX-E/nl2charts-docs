@@ -1,0 +1,44 @@
+{
+  "round": 484,
+  "event": "cypher-repair-turn-2-preregistration",
+  "date": "2026-12-31",
+  "mechanism": "cypher-failure-repair-turn-2",
+  "arm": "llm-link-exemplar-mask-resolve-retry-arrow-clauses-repair-turn2",
+  "baseline": {
+    "run": 52867135611,
+    "passed": 2109,
+    "total": 2348,
+    "accuracyPercent": 89.8211,
+    "actionableResidual": 237
+  },
+  "stages": {
+    "slice": {
+      "size": 120,
+      "minFixes": 13,
+      "capCny": 1
+    },
+    "full": {
+      "failures": 237,
+      "minFixes": 24,
+      "minAccuracyPercent": 90.84,
+      "deltaPp": 1.02,
+      "mcnemarP": 1.2e-07,
+      "capCny": 2
+    }
+  },
+  "workflow": "graph-repair-turn2.yml",
+  "instrument": "eval/graph/repair-turn2.ts",
+  "tests": 31,
+  "coverage": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "dispatch": {
+    "stage": "slice",
+    "run": 52895403797,
+    "commit": "979c789f",
+    "status": "dispatched"
+  }
+}
