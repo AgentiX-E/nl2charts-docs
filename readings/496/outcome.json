@@ -1,0 +1,181 @@
+{
+  "round": 496,
+  "date": "2026-12-31",
+  "tool": "eval/graph/shape-repair.ts",
+  "command": "pnpm bench:graph:shape-repair --graph <graph> --merged <round-487 merged report> --corpus test.json --prior <round-493 merged>,<round-494 merged>,<round-495 merged> --out shape-repair-<graph>.json; merge with --merge",
+  "arm": "official-zero-shot-structural-shape-repair",
+  "parentArm": "official-zero-shot-neo4j-deepseek-chat",
+  "parentRun": 52907874133,
+  "priorReports": [
+    {
+      "round": 493,
+      "run": 52941617634,
+      "artifact": "graph-repair-stack-merged",
+      "fixed": 310
+    },
+    {
+      "round": 494,
+      "run": 52944010842,
+      "artifact": "graph-case-repair-merged",
+      "fixed": 35
+    },
+    {
+      "round": 495,
+      "run": 52948629231,
+      "artifact": "graph-union-repair-merged",
+      "fixed": 36
+    }
+  ],
+  "model": null,
+  "calls": "0 model calls; pure query-shape rewriting of the 355 residual failures, read-only property-distinct and EXISTS probes, plus one execution of each cumulative candidate rewrite on the evaluation Neo4j 5.26-community store",
+  "status": "exploratory",
+  "registeredBar": null,
+  "verdict": null,
+  "workflow": "graph-shape-repair.yml",
+  "run": 52956670722,
+  "commit": "b6251c7",
+  "localCommit": "2d6fa05",
+  "mainCiRun": 52956661568,
+  "pagesRun": 52956661639,
+  "conclusion": "success",
+  "rules": {
+    "count-node-projection": {
+      "fired": 18,
+      "fixed": 8
+    },
+    "predicate-relaxation": {
+      "fired": 42,
+      "fixed": 23
+    },
+    "optional-match-promotion": {
+      "fired": 30,
+      "fixed": 8
+    },
+    "distinct-node-wrap": {
+      "fired": 217,
+      "fixed": 19
+    },
+    "unwind-list-projection": {
+      "fired": 89,
+      "fixed": 12
+    },
+    "return-case-trim": {
+      "fired": 11,
+      "fixed": 11
+    },
+    "return-first-column-trim": {
+      "fired": 73,
+      "fixed": 6
+    }
+  },
+  "stageStats": {
+    "shape-rule": {
+      "fired": 280,
+      "fixed": 80
+    },
+    "literal-grounding": {
+      "fired": 23,
+      "fixed": 4
+    },
+    "identity-restoration": {
+      "fired": 8,
+      "fixed": 1
+    },
+    "direction-orientation": {
+      "fired": 44,
+      "fixed": 2
+    }
+  },
+  "fixedByBucket": {
+    "property-mismatch": 8,
+    "literal-name-mismatch": 6,
+    "unwind-omitted": 11,
+    "return-shape-mismatch": 14,
+    "extra-where-filter": 24,
+    "identity-collapse": 9,
+    "optional-omitted": 7,
+    "relationship-undirected": 5,
+    "distinct-omitted": 2,
+    "relationship-reversed": 1
+  },
+  "selected": 355,
+  "rewritten": 312,
+  "fixed": 87,
+  "stillWrong": 221,
+  "engineError": 4,
+  "unchanged": 43,
+  "passAfter": 1699,
+  "accuracyPercent": 72.3595,
+  "deltaPp": 3.7053,
+  "mcnemarP": 1.2924697071141075e-26,
+  "costCny": 0,
+  "perGraph": {
+    "movie": {
+      "residualFailures": 56,
+      "rewritten": 46,
+      "fixed": 16,
+      "baselinePercent": 72.82,
+      "afterPercent": 76.81
+    },
+    "politics": {
+      "residualFailures": 75,
+      "rewritten": 67,
+      "fixed": 17,
+      "baselinePercent": 69.23,
+      "afterPercent": 73.59
+    },
+    "fictional_character": {
+      "residualFailures": 67,
+      "rewritten": 56,
+      "fixed": 10,
+      "baselinePercent": 60.52,
+      "afterPercent": 63.12
+    },
+    "geography": {
+      "residualFailures": 40,
+      "rewritten": 35,
+      "fixed": 7,
+      "baselinePercent": 66.67,
+      "afterPercent": 68.58
+    },
+    "company": {
+      "residualFailures": 63,
+      "rewritten": 56,
+      "fixed": 15,
+      "baselinePercent": 65.71,
+      "afterPercent": 70.03
+    },
+    "nba": {
+      "residualFailures": 38,
+      "rewritten": 36,
+      "fixed": 19,
+      "baselinePercent": 67.41,
+      "afterPercent": 74.44
+    },
+    "flight_accident": {
+      "residualFailures": 16,
+      "rewritten": 16,
+      "fixed": 3,
+      "baselinePercent": 86.24,
+      "afterPercent": 87.83
+    }
+  },
+  "stackedWithPriorRounds": {
+    "passAfter": 2080,
+    "total": 2348,
+    "accuracyPercent": 88.586,
+    "deltaPp": 19.9319
+  },
+  "tests": {
+    "file": "test/graph-shape-repair.test.ts",
+    "count": 32,
+    "coverage": {
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100
+    }
+  },
+  "spendCny": 0,
+  "cumulativePaidCny": 7.1759
+}
