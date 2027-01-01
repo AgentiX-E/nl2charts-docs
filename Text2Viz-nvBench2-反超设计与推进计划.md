@@ -615,3 +615,20 @@ chat test 探索性读数：33.02→33.31（+0.29pp，CI [−0.03,0.66]，不一
 
 **三、下一候选预注册（§10）。** `gvs-candidate-features`：特征向量扩为 12 维——五特征不变 + 五个来源指示变量（sourceSwap/Replace/Aggregate/Transform/Mirror，模型为参照类）+ `questionSupport`（字段名 token 在问题中的覆盖率均值）+ `schemaRoleCompat`（声明类型对通道的偏好度均值）；同数据、同折、同校准选择、同停止规则、同门禁与成本上限（嵌入 < ¥1/split）；若失败则结束当前池上的选择器工作，转候选生成。本轮 **¥0.0171**，累计付费 **¥7.1930**。
 
+
+
+## 16. R507 结果与下一步：池选择器工作收束，转向候选生成（round 507，¥0.0171）
+
+**一、结果。** 预注册候选 `gvs-candidate-features` 在 Runner `53068339216` 上完成（embedding-3：8 次调用、8,497 文本、34,225 tokens、¥0.0171）。12 维特征拟合：4,204 行 / 922 正例 / 5 折，Platt 0.4177 胜等渗 0.4518；权重 bias +4.978、grounding −2.221、typeCompat 0.000、rolePrior −8.251、cueAgreement +0.509、modelSupport +1.900、sourceSwap +0.794、sourceReplace −1.314、sourceAggregate −1.738、sourceTransform −8.014、sourceMirror 0.000、questionSupport +2.267、schemaRoleCompat +0.501。
+
+| 名单 | chat-dev OOF | reasoner dev | 均值 |
+| --- | ---: | ---: | ---: |
+| full | 31.96→30.66（−1.30pp，CI [−2.52,−0.10]） | 35.26→34.46（−0.81pp，CI [−1.76,+0.12]） | −1.05pp |
+| preserve | 31.96→32.43（+0.47pp，CI [0.11,0.86]，p=1.0） | 35.26→35.97（+0.71pp，CI [0.20,1.26]，p=0.5） | +0.59pp |
+| preserve-pruned | 同 preserve（modelSupport +1.900>0） | 同 preserve | +0.59pp |
+
+探索性 chat test（preserve，只读一次）：33.02→33.34（+0.32pp，CI [−0.08,+0.79]，p=1.0）。形状：重复字段 33→10（chat dev）、76→20（test），0 malformed；池 oracle 64.00% / 66.80% / 59.52% 不变。dev 门槛（reasoner dev ≥ +2.0pp 且 CI 下界 > 0、p < 0.05）失败 → 关闭 `nvbench2-gvs-candidate-features`（31/31）。另外记录一处可复现性注意事项：池候选数相对上轮 ±1 漂移而命中数不变（托管嵌入浮点非逐位稳定，个别提及位于语义地板附近）。
+
+**二、诊断。** 新特征方向正确（questionSupport +2.27、schemaRoleCompat +0.50、sourceSwap +0.79 均为正；dev 两臂 CI 下界均 > 0），但增益只有 0.5–0.7pp 量级：选择只能从池里挑，池 oracle 仅 64.0%/66.8%/59.5%，多数金标图表从未进入候选池；同时 `rolePrior`（−8.25）与 `transform`（−8.01）负权重说明当前池内的编辑候选命中率仍低。**继续在现有池上重打分已无空间，结束该方向。**
+
+**三、下一步（不含 D1）。** ① R508：把首批 harness 入口（`text2vis/judge.ts` 端点表、`nvbench2/arm.ts` 默认模型）迁到 `eval/providers.ts` 配置化接缝，清零基线债务；同时完成候选生成预注册（新编辑族：多字段/binned/transform/filter/aggregate 组合；执行反馈闭环）并用冻结 dev 做零调用 oracle 增益测量。② R509：候选生成原型 ∥ 竞品机制源码对照（Step-Text2Vis、nvAgent、MetaGround、RSIV），只在 oracle 增益明确后进入付费臂。③ R510：按预注册门禁跑付费 dev 臂（≤¥5），过门再确认 reasoner test。本轮 **¥0.0171**，累计付费 **¥7.2102**。
