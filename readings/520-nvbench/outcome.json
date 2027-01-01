@@ -1,0 +1,67 @@
+{
+  "round": 520,
+  "roundsCovered": [520],
+  "date": "2027-01-01",
+  "scope": "wide-pool-refit dispatched on a GitHub Runner after embedding traffic control (pacing, Retry-After-aware backoff, adaptive widening) and a pool input on nvbench2-gvs.yml; candidate closed on its pre-registered bar",
+  "run": {
+    "id": 53118652660,
+    "workflow": "nvbench2-gvs.yml",
+    "head": "85d26791764b1264c7eeb1433687cf7bfa569c5a",
+    "inputs": { "embedding": "zhipu", "pool": "wide", "artifacts_ref": "main", "folds": 5, "resamples": 10000, "seed": 20270101 },
+    "artifact": "nvbench2-gvs-zhipu-wide",
+    "durationSeconds": 70,
+    "conclusion": "success"
+  },
+  "spendCny": 0.0171125,
+  "embedding": { "calls": 8, "texts": 8497, "promptTokens": 34225, "totalTokens": 34225, "model": "embedding-3" },
+  "cumulativePaidCny": 24.37,
+  "status": "wide-pool-refit fails the pre-registered bar: reasoner dev +0.70pp < +2.0pp (CI [0.15,1.27], McNemar p 0.25), exploratory chat test +0.65pp < +1.0pp; closed as the 36th lever (text2viz 11/36); champion unchanged",
+  "fit": {
+    "rows": 24794,
+    "positives": 1735,
+    "folds": 5,
+    "chosenCalibrator": "platt",
+    "oofLogLoss": { "platt": 0.20665326294203035, "isotonic": 0.2574311870244878 },
+    "goldPrior": 3,
+    "chosenRoster": "preserve",
+    "weights": {
+      "bias": -2.0092237816508947,
+      "grounding": 0.16486661617472254,
+      "typeCompat": 4.644153400116642e-19,
+      "rolePrior": -1.7043093279464183,
+      "cueAgreement": 0.06335650248474003,
+      "modelSupport": 3.230615020304839,
+      "sourceSwap": 1.8588008525888968,
+      "sourceReplace": -0.3862026350803639,
+      "sourceAggregate": -0.714920945232987,
+      "sourceTransform": -2.0751901296566975,
+      "sourceMirror": 0,
+      "sourceCoerce": -0.09306590896838679,
+      "questionSupport": 0.7919172007312629,
+      "schemaRoleCompat": 0.03704329155430026,
+      "sourceAxis": -1.2599395512176372
+    }
+  },
+  "rosters": {
+    "full": { "meanDeltaPp": -5.02, "chatDev": { "baseline": 0.3196, "f1": 0.2722, "deltaPp": -4.74, "ciPp": [-6.20, -3.30], "p": 8.36e-12 }, "reasonerDev": { "baseline": 0.3526, "f1": 0.2996, "deltaPp": -5.30, "ciPp": [-6.67, -3.94], "p": 4.18e-7 } },
+    "preserve": { "meanDeltaPp": 0.61, "chatDev": { "baseline": 0.3196, "f1": 0.3248, "deltaPp": 0.52, "ciPp": [0.11, 0.95], "p": 0.5, "fallback": 6 }, "reasonerDev": { "baseline": 0.3526, "f1": 0.3596, "deltaPp": 0.70, "ciPp": [0.15, 1.27], "p": 0.25, "fallback": 12 } },
+    "preservePruned": { "meanDeltaPp": 0.61, "identicalToPreserve": true }
+  },
+  "exploratoryChatTest": { "baseline": 0.330169, "f1": 0.336675, "deltaPp": 0.65, "ciPp": [0.19, 1.19], "p": 0.125, "fallback": 7, "oracle": 0.6950732356857523, "duplicateFields": { "baseline": 76, "gvs": 14 } },
+  "widePoolWithSemanticTier": {
+    "chatDev": { "oracleHits": 555, "oracleRate": 0.74, "candidates": 31547, "chosen": 2051, "sources": { "model": 1967, "swap": 72, "replace": 3, "aggregate": 2, "axis": 7 }, "rejected": 6753, "duplicateFields": { "baseline": 33, "gvs": 9 } },
+    "reasonerDev": { "oracleHits": 551, "oracleRate": 0.7346666666666667, "candidates": 26927, "chosen": 1675, "sources": { "model": 1515, "swap": 138, "axis": 16, "replace": 6 }, "rejected": 5001, "duplicateFields": { "baseline": 0, "gvs": 0 } },
+    "chatTest": { "oracleHits": 522, "oracleRate": 0.6950732356857523, "candidates": 30365, "chosen": 2043, "sources": { "model": 1925, "swap": 91, "replace": 10, "aggregate": 9, "axis": 8 }, "rejected": 6899 }
+  },
+  "lever": { "id": "nvbench2-gvs-wide-pool-refit", "index": 36, "domain": "text2viz", "text2vizCount": 11 },
+  "infrastructure": {
+    "trafficControl": "packages/ai/src/embedding.ts paces requests (minIntervalMs), honours Retry-After (delta-seconds and HTTP-date) capped at maxRetryDelayMs, shares cooldown across batches and widens spacing after a 429 up to maxIntervalMs; zhipu profile sets retries 8, retryDelayMs 1500, jitter 0.5, maxRetryDelayMs 30000, minIntervalMs 200, maxIntervalMs 5000; registry and config profiles forward the options",
+    "workflow": "nvbench2-gvs.yml gains a pool input (legacy/wide, default legacy), passes --pool \"$POOL\", names the artifact and concurrency group with the pool, and prints the pool in the run summary"
+  },
+  "files": {
+    "new": ["docs/guide/87-embedding-traffic-control.md"],
+    "modified": ["packages/ai/src/embedding.ts", "packages/ai/src/embedding-registry.ts", "eval/providers.ts", ".github/workflows/nvbench2-gvs.yml", "eval/baseline/closed-levers.json", "eval/prearms/designs.json", "test/nvbench2-gvs-workflow.test.ts", "test/nvbench2-providers.test.ts", "packages/ai/test/embedding.test.ts", "packages/ai/test/embedding-registry.test.ts", "test/prearms.test.ts", "test/bird-slice-rebucket.test.ts", "docs/design/nvbench2-gvs-preregistration.md", "docs/benchmarks.md", "CHANGELOG.md", "docs/guide/86-wide-candidate-pool.md", "README.md"]
+  },
+  "productMaturity": "100% / ready-to-publish (eleven packages 1.1.1 live on npm; npm publishing left to owner and not performed this round)",
+  "sota": "nvBench 2.0 not SOTA: Step-Text2Vis 81.50 F1@3, GPT-4o prompting 58.96 vs champion chat dev 31.96 / test 33.02, reasoner dev 34.92 / test 36.54; wide-pool achievable oracle 63.86 / 63.73; preserve policy reads 32.48 / 35.96 dev and 33.67 test"
+}

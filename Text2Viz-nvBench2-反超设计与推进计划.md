@@ -882,3 +882,26 @@ cap 64/80/96/128 命中：chat 550/553/553/553、reasoner 549/551/551/551（cap 
 | GPT-4o + `-Step` | F1@5 | 60.78% | 32.64 / 36.27%（约束后读数） | −28.14 / −24.51pp | 同上 |
 
 **四、预注册与下一步。** R520 `wide-pool-refit`：`fit-gvs --pool wide`、`embedding: zhipu`、folds 5、resamples 10000、seed 20270101、沿用 15 权重、成本上限 ≤¥0.05；dev 门 reasoner dev ≥+2.0pp / CI 下界 >0 / McNemar p<0.05 / chat OOF ≥0；test 门 chat test ≥+1.0pp；形状门 0 malformed。本轮 **¥0**，累计付费 **¥24.35**；等待智谱 Embedding 配额恢复后派发（剩余约 1–2 轮 / 1–1.5 h / ¥0–0.05，不含 D1）。
+
+## 28. R520 结果与下一步：嵌入 429 流量控制 + `wide-pool-refit` 派发关闭（第 36 杠杆，champion 不变，¥0.0171）
+
+**一、动作。** 用户确认智谱 429 是限流（余额充足），要求流量控制与退避重试。先改 `packages/ai/src/embedding.ts`：请求间隔下限 `minIntervalMs`、`Retry-After`（秒数/HTTP-date，上限 `maxRetryDelayMs`）、跨 batch 共享冷却、429 后自适应加宽间隔（上限 `maxIntervalMs`）、可注入 `now`；`zhipu` 配置 `retries 8 / retryDelayMs 1500 / jitter 0.5 / maxRetryDelayMs 30000 / minIntervalMs 200 / maxIntervalMs 5000`，spec/注册表/config 转发。工作流 `nvbench2-gvs.yml` 增加 `pool` 输入并派发预注册 `wide-pool-refit`（run `53118652660`，head `85d26791`，zhipu，wide，folds 5，resamples 10000，seed 20270101）：70 秒，嵌入 8 calls / 8,497 texts / 34,225 tokens / ¥0.0171（上限 ¥0.05）。
+
+**二、读数。** 24,794 行 / 1,735 正例，Platt 选中（OOF 0.2067），gold prior 3，roster `preserve`；新族权重全负：sourceAxis −1.260、sourceAggregate −0.715、sourceTransform −2.075、sourceReplace −0.386（modelSupport +3.231、sourceSwap +1.859）。
+
+| roster | chat-dev OOF | reasoner dev | 平均 |
+| --- | ---: | ---: | ---: |
+| full | 31.96 → 27.22（−4.74pp） | 35.26 → 29.96（−5.30pp） | −5.02pp |
+| preserve | 31.96 → 32.48（+0.52pp，CI [0.11,0.95]） | 35.26 → 35.96（+0.70pp，CI [0.15,1.27]，p 0.25） | +0.61pp |
+
+探索性 chat test 33.02 → 33.67（+0.65pp，CI [0.19,1.19]，p 0.125）；0 malformed；重复字段 33→9 / 76→14；语义层宽池 oracle 74.00% / 73.47% / 69.51%。**门槛失败（reasoner +0.70pp < +2.0pp；test +0.65pp < +1.0pp）→ `nvbench2-gvs-wide-pool-refit` 关闭为第 36 杠杆（text2viz 11/36），champion 不变。**
+
+**三、SOTA 差距（产品成熟度 100% / ready-to-publish，十一包 1.1.1 已在 npm，本轮不发布；nvBench 2.0 仍非 SOTA）。**
+
+| 竞品（来源） | 指标 | 竞品 | 我方 | 差距 | 反超路径 |
+| --- | --- | ---: | ---: | ---: | --- |
+| Step-Text2Vis（榜首） | F1@3 | 81.50% | champion chat dev 31.96% / reasoner dev 34.92% | −49.54 / −46.58pp | 宽池可实现 oracle 63.86/63.73；需通道级/列表式选择信号 |
+| GPT-4o prompting（语料基线） | F1@3 | 58.96% | 同上 | −27.00 / −24.04pp | 同上；宽池上限已超过此项 |
+| GPT-4o + `-Step` | F1@5 | 60.78% | 32.64 / 36.27%（约束后读数） | −28.14 / −24.51pp | 同上 |
+
+**四、下一步。** 候选池宽度已非瓶颈：宽池对 oracle 抬升 +10.03/+8.59pp 但逐点逻辑回归给新族全负权重，LLM 上下文选择器也只到 +2.03/+1.78pp。R521 设计**通道级/列表式选择信号**（把候选通道与问题语义对齐比较）并在预注册登记成本上限。本轮 ¥0.0171，累计约 ¥24.37；剩余约 1–2 轮 / 1–1.5 h（不含 D1）。
