@@ -1,0 +1,261 @@
+{
+ "round": 517,
+ "roundsCovered": [
+  517
+ ],
+ "date": "2027-01-01",
+ "scope": "pre-registered nvbench2-llm-pool-selector (training-free in-context GVS selection step) registered and dispatched chat-first on the GitHub Runner under the written gate; chat-first pass; reasoner confirmation arm dispatched; docs sync",
+ "spendCny": 1.92300992,
+ "cumulativePaidCny": 9.4271,
+ "status": "nvbench2-llm-pool-selector chat-first PASS on the frozen chat-dev reading (run 53092527786, head ac3a9bdd): 682 eligible / 68 trivial, 680 calls + 2 replayed, 0 malformed, CNY 1.9230 of the 4.24 ceiling, F1@3 31.96% -> 33.99% (+2.03pp, CI [0.88, 3.18], exact McNemar p = 3.85e-5); champion unchanged until the reasoner confirmation arm returns (first dispatch 53093774549 refused by the quote at zero cost while the entry guard dropped the exit code, fixed in a5c06a2; re-dispatched as 53094193839, head 04ec9275, budget 44.60, max_tokens 4096)",
+ "selectorArm": {
+  "module": "eval/nvbench2/llm-select.ts",
+  "script": "bench:nvbench2:llm-select",
+  "workflow": ".github/workflows/nvbench2-llm-select.yml (dispatch-only; arm input chat-dev | reasoner-dev; both decompressed digests pinned as constants of the file)",
+  "tests": {
+   "module": "test/nvbench2-llm-select.test.ts",
+   "moduleTests": 19,
+   "workflowTests": 7,
+   "moduleCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+   }
+  },
+  "candidate": {
+   "id": "nvbench2-llm-pool-selector",
+   "status": "ready-for-approval",
+   "competitor": "Step-Text2Vis (Step-NL2VIS, arXiv:2503.12880) selection step / Step-DPO",
+   "zeroCallCeiling": {
+    "kind": "net-wins",
+    "value": 70
+   },
+   "costBasis": {
+    "kind": "measured",
+    "measuredYuan": 2.826358,
+    "scored": 750,
+    "callsPerCase": 1,
+    "projectedCny": 2.8264,
+    "ceilingCny": 4.24
+   },
+   "decisionRule": "F1@3 +2.0pp on nvBench 2.0 dev (15 net wins, paired 95% bootstrap interval excluding zero, exact McNemar p < 0.05, zero malformed reply) with one selection call per eligible question; chat-first, and a pass is confirmed on the reasoner arm before any champion changes."
+  },
+  "prompt": {
+   "systemChars": 1182,
+   "avgUserChars": 4336,
+   "p50UserChars": 2961,
+   "p90UserChars": 9878,
+   "maxUserChars": 21658
+  },
+  "gate": {
+   "kind": "net-wins",
+   "minDeltaPp": 2,
+   "alpha": 0.05,
+   "ci": "paired bootstrap, 10000 resamples, seed 20270101",
+   "test": "exact McNemar on the per-question hit vectors",
+   "clauses": "deltaF1Pp >= +2.0 && ciLowerPp > 0 && mcnemarP < 0.05 && malformed == 0"
+  },
+  "dispatch": {
+   "runId": 53092527786,
+   "headSha": "ac3a9bdd",
+   "artifact": "nvbench2-llm-select-deepseek-chat-k3 (18383381793)",
+   "inputs": {
+    "model": "deepseek-chat",
+    "provider": "deepseek",
+    "artifacts_ref": "main",
+    "k": 3,
+    "max_tokens": 160,
+    "budget": 4.24,
+    "resamples": 10000,
+    "seed": 20270101,
+    "timeout_ms": 90000,
+    "retries": 3
+   },
+   "artifactSha256": "1735f6ab6200583536495fb8b2cc844475a5f1718d1cc0dffe437ccb324505c5"
+  },
+  "reading": {
+   "questions": 750,
+   "eligible": 682,
+   "trivial": 68,
+   "calls": 680,
+   "replayed": 2,
+   "failed": 0,
+   "truncated": 0,
+   "malformed": 0,
+   "skipped": 0,
+   "candidates": 18750,
+   "oracle": {
+    "hits": 506,
+    "rate": 0.6746666666666666
+   },
+   "baseline": {
+    "hit3": 0.5813333333333334,
+    "recall3": 0.32508888888888887,
+    "precision3": 0.33555555555555605,
+    "f1_3": 31.95968253968263
+   },
+   "after": {
+    "hit3": 0.62,
+    "recall3": 0.3516222222222223,
+    "precision3": 0.3504444444444449,
+    "f1_3": 33.992698412698524
+   },
+   "delta": {
+    "f1Pp": 2.03,
+    "ci95Pp": {
+     "lower": 0.88,
+     "upper": 3.18
+    },
+    "mcnemarP": 0.00003845911694355664,
+    "discordant": {
+     "baselineOnly": 10,
+     "selectOnly": 39
+    }
+   },
+   "touched": {
+    "changed": 382,
+    "kept": 171,
+    "lost": 10,
+    "recovered": 39
+   },
+   "gate": {
+    "deltaPp": 2.03,
+    "minDeltaPp": 2,
+    "ciLowerPp": 0.88,
+    "alpha": 0.05,
+    "mcnemarP": 0.00003845911694355664,
+    "malformed": 0,
+    "passed": true
+   }
+  },
+  "cost": {
+   "calls": 680,
+   "promptTokens": 1066712,
+   "completionTokens": 4776,
+   "yuan": 1.92300992,
+   "quotedYuan": 2.8007,
+   "quotedBasis": "CNY 0.0041067/question (arms.readings.count+ranks+corpus+corpus2+steps+dtype)",
+   "ceilingCny": 4.24,
+   "stoppedAtBudget": false,
+   "cache": {
+    "hits": 2,
+    "misses": 680,
+    "corrupt": 0,
+    "entries": 680
+   }
+  },
+  "decision": "chat-first pass on all four clauses; champion readings unchanged (decisionRule requires the reasoner confirmation before any champion change)"
+ },
+ "reasonerConfirmation": {
+  "firstDispatch": {
+   "runId": 53093774549,
+   "headSha": "59ad084afeb2fad4c35ae1ecb5e4ef9a13485d39",
+   "outcome": "refused by the quote before any call: CNY 44.5905 (665 eligible x CNY 0.0670533, basis replicas.readings.stepsFull) over a CNY 44.59 ceiling; spend CNY 0.00; no artifact",
+   "bugSurface": "eval/entry.ts runIfEntry returned main()'s exit code without adopting it, so the refusal (exit 2) ended as a green step and a green job with no report (upload was if-no-files-found: warn)"
+  },
+  "fix": {
+   "localCommit": "a5c06a2",
+   "remoteCommit": "04ec927543942e039dfab10afd5b2faf1902eac5",
+   "change": "runIfEntry adopts a number or a promise of one through applyExit; the selector and repair workflows upload with if-no-files-found: error; test/eval-entry.test.ts 6 tests; CLI refusal verified locally with exit code 2"
+  },
+  "runId": 53094193839,
+  "headSha": "04ec927543942e039dfab10afd5b2faf1902eac5",
+  "status": "re-dispatched, queued at record time",
+  "inputs": {
+   "arm": "reasoner-dev",
+   "model": "deepseek-reasoner",
+   "provider": "deepseek",
+   "artifacts_ref": "main",
+   "k": 3,
+   "max_tokens": 4096,
+   "budget": 44.60,
+   "resamples": 10000,
+   "seed": 20270101,
+   "timeout_ms": 120000,
+   "retries": 3
+  },
+  "quote": {
+   "eligible": 665,
+   "cnyPerQuestion": 0.06705333333333333,
+   "cny": 44.5905,
+   "basis": "replicas.readings.stepsFull (dearest measured arm for deepseek-reasoner; the selector prompt has no rule set to be close to)"
+  },
+  "budgetCny": 44.60,
+  "expectedActualCny": "5-9 (same prompt tokens as chat plus reasoning completion; deepseek-reasoner priced 2/8/0.04 CNY per M tokens in eval/price.ts)",
+  "artifactSha256": "e9820c384d205e8270330ab9b6e6bf9ea28894f593031d0f2d7078aa3755ea5d"
+ },
+ "gates": {
+  "workflows": "54 (self-check 24/24)",
+  "secrets": "1,560 tracked files / 0 hits",
+  "commands": "427 commands / 133 documents",
+  "layering": "11 packages / 1,125 files / 0 forbidden edges",
+  "closedLevers": "34/34 with evidence and a reason",
+  "changelog": "317 entries to round 517",
+  "docInventory": "11 packages agree",
+  "providerSeams": "12 files / 48 literals",
+  "npmPublish": "11 packages / 11 rules (nothing published)",
+  "prearms": "8 candidates / 1 ready / 0 dispatchable / awaiting-approval"
+ },
+ "productReadiness": {
+  "status": "100% / ready-to-publish; eleven packages live at 1.1.1 on npm, owner-published",
+  "npmPublishThisRound": false
+ },
+ "sota": {
+  "nl2chartsIsSota": false,
+  "leader": "Step-Text2Vis (81.50 F1@3, trained SFT+Step-DPO)",
+  "promptingBaseline": "GPT-4o prompting 58.96 F1@3",
+  "ours": {
+   "chatDev": 31.96,
+   "chatTest": 33.02,
+   "reasonerDev": 34.92,
+   "reasonerTest": 36.54
+  },
+  "gapPp": {
+   "vsLeaderChatDev": -49.54,
+   "vsLeaderReasonerDev": -46.58,
+   "vsPromptingChatDev": -27.0,
+   "vsPromptingReasonerDev": -24.04
+  },
+  "implementableOracle": {
+   "dev": 53.83,
+   "test": 55.14
+  }
+ },
+ "ci": {
+  "main": {
+   "r517": "pending at record time; head 04ec9275"
+  },
+  "docs": {
+   "r517": "pending at record time"
+  }
+ },
+ "mainRepo": {
+  "localCommit": "a5c06a2",
+  "remoteCommit": "04ec927543942e039dfab10afd5b2faf1902eac5",
+  "commits": [
+   "5a31837 -> 59ad084afeb2fad4c35ae1ecb5e4ef9a13485d39 (record round 517 + parameterised workflow)",
+   "a5c06a2 -> 04ec927543942e039dfab10afd5b2faf1902eac5 (entry guard exit code + upload error)"
+  ],
+  "files": [
+   "CHANGELOG.md",
+   "docs/benchmarks.md",
+   "docs/guide/85-llm-pool-selector.md",
+   ".github/workflows/nvbench2-llm-select.yml",
+   ".github/workflows/nvbench2-feedback-repair.yml",
+   "test/nvbench2-llm-select-workflow.test.ts",
+   "test/nvbench2-feedback-repair-workflow.test.ts",
+   "eval/entry.ts",
+   "test/eval-entry.test.ts"
+  ]
+ },
+ "docsFiles": [
+  "readings/517-nvbench/nvbench2-llm-select.json",
+  "readings/517-nvbench/outcome.json",
+  "Text2Viz-nvBench2-反超设计与推进计划.md (section 25)",
+  "技术设计方案.md (section 619)",
+  "项目推进计划.md (Z.344)",
+  "进度追踪报告.md (2.549)"
+ ],
+ "nextStep": "wait for the reasoner confirmation arm (run 53093774549, budget 44.59, max_tokens 4096); if it passes, promote the selector reading as the new nvBench 2.0 champion in a round 518 record; if it fails, record the confirmation result without a champion change. npm publication remains with the owner and is not performed."
+}

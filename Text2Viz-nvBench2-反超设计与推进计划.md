@@ -801,3 +801,31 @@ chat test 探索性读数：33.02→33.31（+0.29pp，CI [−0.03,0.66]，不一
 **一、收尾范围。** 寄存器读取 **7 候选 / 4 域 / 0 就绪 / 0 可派发 → `no-dispatch`**，不再派任何 paid arm；34 个封闭杠杆均带证据与理由。在最终树 `4aa6e5b` 上本地复核全部门禁：workflows 53（自检 24/24）、secrets 1,555 文件 0 命中、commands 424 命令/132 文档、layering 11 包/1,122 文件 0 违规、closed-levers 34/34、changelog 316 条（至 516）、doc-inventory 11 包一致、provider-seams 12 文件/48 字面量、npm-publish 11 包/11 规则（不发布）、eval 覆盖率每文件不低于记录目标、prearms 0 就绪 0 可派发。远端 CI 两仓全绿：主仓 `c43231ad` quality gates success、docs 仓 `9a12762e` 全部作业 success；本轮主仓提交 `e650567` → 远端 `7a169a6c`（仅 `CHANGELOG.md` 与 `docs/benchmarks.md` 追加收尾记录）。
 
 **二、口径与下一步。** 本轮 **¥0**，累计付费 **¥7.5041**；无调用、无任何已发布读数变动。产品成熟度 **100% / ready-to-publish**（十一包 1.1.1 已在 npm，由业主发布；本轮不发布 npm）。nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50、GPT-4o prompting 58.96；我方 champion chat dev 31.96 / test 33.02、reasoner dev 34.92 / test 36.54；可实现 oracle 53.83 / 55.14；差距 −49.54 / −46.58pp，对 prompting −27.00 / −24.04pp）。剩余预算内不再安排研究轮：保持零花费，npm 发布由业主决定；只有在业主批准新的选择信号或新 paid arm 批准位后才恢复推进。
+
+
+## 25. R517 结果：上下文内 GVS 候选池选择器（chat-first 过门 +2.03pp，¥1.9230）
+
+**一、机制与登记。** R515 关闭后寄存器 0 ready（0 可派发）；自审确认 GVS 的瓶颈在选择而非候选：冻结 chat-dev 上确定性受限候选池的 oracle 命中 506/750（67.47%，F1@3 53.83%），基线 top-3 命中 436/750（58.13%，F1@3 31.96%），默认五特征先验 23.81%，已拟合策略最好仅 +0.62pp。以 Step-Text2Vis（Step-DPO 训练的偏好选择器，81.50 F1@3）为竞品依据，本轮做其**训练免费类比**：一次温度 0 的 chat 调用读表列信息、问题与编号候选图，返回至多 3 个 1-based 索引。实现 `eval/nvbench2/llm-select.ts`（`pnpm bench:nvbench2:llm-select`，19 测，四维 100）：池由 `applyChartConstraints(..., ['count-group-color'])` + 词法接地 `groundingOf` + `enumeratePool`（上限 64）确定性构造，与 `replay-gvs.ts` 一致；池宽 ≤ k 的题（chat-dev 68 题）不调用、保持原样；回复严格解析 `[整数,…]`，越界/非整数/空/不可解析 → malformed；malformed/truncated/failed/skipped 保留基线 top-3 并分别计数；配对 `bootstrapCi`（10,000 次，seed 20270101）+ `mcnemarExact`；门禁 `deltaPp>=2 && ciLowerPp>0 && mcnemarP<0.05 && malformed===0`。登记第 8 个预注册候选 `nvbench2-llm-pool-selector`（`ready-for-approval`，zero-call 上限 70 net wins、measured 成本 basis 2.826358/750 → 投影 ¥2.8264、上限 ¥4.24，决策规则 chat-first + reasoner 确认臂过门方可改 champion）。`.github/workflows/nvbench2-llm-select.yml` dispatch-only：`arm` 选 chat-dev/reasoner-dev、两臂解压 digest 为文件常量（`1735f6ab…` / `e9820c38…`）、密钥仅 env 一行、缓存键不含 `inputs.`、`budget` 默认 4.24、产物 `if: always()` 且 `if-no-files-found: error`。`test/nvbench2-llm-select-workflow.test.ts` 7 测，guide 85 文档化。
+
+**二、Runner 实测（run `53092527786`，head `ac3a9bdd`，deepseek-chat / k=3 / max_tokens=160 / budget=4.24）。**
+
+| 量 | 读数 |
+| --- | ---: |
+| 题 / eligible / trivial | 750 / 682 / 68 |
+| 调用 / 重放 / 失败 / 截断 / malformed / 跳过 | 680 / 2 / 0 / 0 / 0 / 0 |
+| 展示候选数 | 18,750 |
+| 池 oracle（池内含金图） | 506 / 750 = 67.47% |
+| 基线 命中@3 / 召回 / 精确 / F1@3 | 58.13% / 32.51% / 33.56% / **31.96%** |
+| 选择后 命中@3 / 召回 / 精确 / F1@3 | 62.00% / 35.16% / 35.04% / **33.99%** |
+| ΔF1@3 | **+2.03pp** |
+| 配对 bootstrap 95% CI（10,000 次） | [0.88, 3.18]pp |
+| 精确 McNemar（discordant 10 / 39） | p = 3.85×10⁻⁵ |
+| 触达：changed / kept / lost / recovered | 382 / 171 / 10 / 39 |
+| 门禁（+2.0pp、CI 下界 >0、p<0.05、malformed 0） | **四项全过 `passed=true`** |
+| 成本（1,066,712 / 4,776 tok） | **¥1.9230**（报价 ¥2.8007，上限 ¥4.24 未触顶；68.7% 报价） |
+
+**三、判读。** 被改动 382 题里救回 39 题、改坏 10 题（净 +29 命中：命中@3 58.13%→62.00%），F1@3 +2.03pp 且配对 CI 完全在零上（p<0.0001）。模型在上下文内能识别候选池里的金图：oracle 的 70 个可救未命中里救回 39 个（显著但非全部）；失手 10 题相对 436 基线命中率仅 2.3%。成本 ¥1.9230 低于报价（预测 68.7%）且远低上限，前缀缓存命中 2 次重放。
+
+**四、确认臂与静默成功 bug 修复。** 按预注册决策规则，chat-first 过门不改变 champion，需 reasoner 确认臂。reasoner-dev 可选题 665，报价 ¥44.5905（`unitPriceOf` 对无规则集的 selector 取该模型最贵实测臂 `replicas.readings.stepsFull`，¥0.0670533/题）；首次派发 run `53093774549`（head `59ad084a`，budget ¥44.59）在报价处被拒（¥0.00 花费、无调用）——却因 `eval/entry.ts` 的 `runIfEntry` 只返回不采用 `main()` 退出码（exit 2 被丢弃）且 upload 为 `if-no-files-found: warn`，工作流显示 success 而无产物。修复：`runIfEntry` 采用同步/异步退出码（经 `applyExit`）；两个 nvbench2 工作流（llm-select 与 feedback-repair）upload 改 `if-no-files-found: error`；`test/eval-entry.test.ts` 增至 6 测并断言两条路径；本地 CLI 验证拒绝退出码 2；提交 `a5c06a2`→远端 `04ec9275`。以 budget ¥44.60 重派 run `53094193839`（head `04ec9275`，arm=reasoner-dev、model=deepseek-reasoner、max_tokens=4096，预计实际 ¥5–9；结果见 R518）。
+
+**五、门禁与状态。** `check-workflows` 54（自检 24/24）、`check-secrets` 1,560 文件 0 命中、`check-commands` 427 命令/133 文档、`check-layering` 11 包/1,125 文件 0 违规、`check-closed-levers` 34/34、`check-changelog` 317 条至 517、`check-doc-inventory` 11 包一致、`check-provider-seams` 12/48、`check-npm-publish` 11 包/11 规则（不发布）、`prearms` 8 候选/4 域/1 就绪/0 可派发 `awaiting-approval`、`typecheck` 通过。本轮 **¥1.9230**，累计付费 **¥9.4271**；champion 未变（chat dev 31.96 / test 33.02、reasoner dev 34.92 / test 36.54；oracle 53.83 / 55.14）。产品成熟度 **100% / ready-to-publish**（十一包 1.1.1 已在 npm，本轮不发布 npm）。nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50、GPT-4o prompting 58.96；差距 chat-dev −49.54pp / reasoner-dev −46.58pp，对 prompting −27.00 / −24.04pp）。

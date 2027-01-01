@@ -1,0 +1,94 @@
+{
+ "arm": "chat-dev",
+ "split": "dev",
+ "model": "deepseek-chat",
+ "k": 3,
+ "questions": 750,
+ "eligible": 682,
+ "trivial": 68,
+ "calls": 680,
+ "replayed": 2,
+ "failed": 0,
+ "truncated": 0,
+ "malformed": 0,
+ "skipped": 0,
+ "candidates": 18750,
+ "oracle": {
+  "hits": 506,
+  "rate": 0.6746666666666666
+ },
+ "baseline": {
+  "hit": {
+   "3": 0.5813333333333334
+  },
+  "recall": {
+   "3": 0.32508888888888887
+  },
+  "precision": {
+   "3": 0.33555555555555605
+  },
+  "f1": {
+   "3": 0.3195968253968263
+  },
+  "questions": 750
+ },
+ "after": {
+  "hit": {
+   "3": 0.62
+  },
+  "recall": {
+   "3": 0.3516222222222223
+  },
+  "precision": {
+   "3": 0.3504444444444449
+  },
+  "f1": {
+   "3": 0.33992698412698524
+  },
+  "questions": 750
+ },
+ "delta": {
+  "f1Pp": 2.03,
+  "ci95Pp": {
+   "lower": 0.88,
+   "upper": 3.18
+  },
+  "mcnemarP": 0.00003845911694355664,
+  "discordant": {
+   "baselineOnly": 10,
+   "selectOnly": 39
+  }
+ },
+ "touched": {
+  "changed": 382,
+  "kept": 171,
+  "lost": 10,
+  "recovered": 39
+ },
+ "gate": {
+  "deltaPp": 2.03,
+  "minDeltaPp": 2,
+  "ciLowerPp": 0.88,
+  "alpha": 0.05,
+  "mcnemarP": 0.00003845911694355664,
+  "malformed": 0,
+  "passed": true
+ },
+ "cost": {
+  "calls": 680,
+  "promptTokens": 1066712,
+  "completionTokens": 4776,
+  "yuan": 1.9230099199999993
+ },
+ "budget": {
+  "ceiling": 4.24,
+  "spent": 1.9230099199999993,
+  "stoppedAtBudget": false
+ },
+ "cache": {
+  "hits": 2,
+  "misses": 680,
+  "corrupt": 0,
+  "entries": 680
+ }
+}
