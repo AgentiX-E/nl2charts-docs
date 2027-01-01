@@ -829,3 +829,31 @@ chat test 探索性读数：33.02→33.31（+0.29pp，CI [−0.03,0.66]，不一
 **四、确认臂与静默成功 bug 修复。** 按预注册决策规则，chat-first 过门不改变 champion，需 reasoner 确认臂。reasoner-dev 可选题 665，报价 ¥44.5905（`unitPriceOf` 对无规则集的 selector 取该模型最贵实测臂 `replicas.readings.stepsFull`，¥0.0670533/题）；首次派发 run `53093774549`（head `59ad084a`，budget ¥44.59）在报价处被拒（¥0.00 花费、无调用）——却因 `eval/entry.ts` 的 `runIfEntry` 只返回不采用 `main()` 退出码（exit 2 被丢弃）且 upload 为 `if-no-files-found: warn`，工作流显示 success 而无产物。修复：`runIfEntry` 采用同步/异步退出码（经 `applyExit`）；两个 nvbench2 工作流（llm-select 与 feedback-repair）upload 改 `if-no-files-found: error`；`test/eval-entry.test.ts` 增至 6 测并断言两条路径；本地 CLI 验证拒绝退出码 2；提交 `a5c06a2`→远端 `04ec9275`。以 budget ¥44.60 重派 run `53094193839`（head `04ec9275`，arm=reasoner-dev、model=deepseek-reasoner、max_tokens=4096，预计实际 ¥5–9；结果见 R518）。
 
 **五、门禁与状态。** `check-workflows` 54（自检 24/24）、`check-secrets` 1,560 文件 0 命中、`check-commands` 427 命令/133 文档、`check-layering` 11 包/1,125 文件 0 违规、`check-closed-levers` 34/34、`check-changelog` 317 条至 517、`check-doc-inventory` 11 包一致、`check-provider-seams` 12/48、`check-npm-publish` 11 包/11 规则（不发布）、`prearms` 8 候选/4 域/1 就绪/0 可派发 `awaiting-approval`、`typecheck` 通过。本轮 **¥1.9230**，累计付费 **¥9.4271**；champion 未变（chat dev 31.96 / test 33.02、reasoner dev 34.92 / test 36.54；oracle 53.83 / 55.14）。产品成熟度 **100% / ready-to-publish**（十一包 1.1.1 已在 npm，本轮不发布 npm）。nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50、GPT-4o prompting 58.96；差距 chat-dev −49.54pp / reasoner-dev −46.58pp，对 prompting −27.00 / −24.04pp）。
+
+
+## 26. R518 结果：pool selector 的 reasoner 确认臂未过 +2.0pp 门槛（+1.78pp）→ 关闭第 35 个杠杆，champion 不变
+
+**一、确认臂实测（run `53103926034`，head `2821e55b`，arm=reasoner-dev，deepseek-reasoner / k=3 / max_tokens=4096 / budget=44.60，冻结 reasoner-dev 解压 digest `e9820c38…`）。**
+
+| 量 | 读数 |
+| --- | ---: |
+| eligible / trivial | 665 / 85 |
+| 调用 / 重放 / 失败 / 截断 / malformed / 跳过 | 240 / 425 / 0 / 0 / 0 / 0 |
+| 展示候选数 | 17,016 |
+| 池 oracle（池内含金图） | 522 / 750 = 69.60% |
+| 基线 命中@3 / 召回 / 精确 / F1@3 | 60.27% / 32.73% / 44.56% / **35.26%** |
+| 选择后 命中@3 / 召回 / 精确 / F1@3 | 62.80% / 35.37% / 44.69% / **37.04%** |
+| ΔF1@3 | **+1.78pp** |
+| 配对 bootstrap 95% CI（10,000 次，seed 20270101） | [0.81, 2.81]pp |
+| 精确 McNemar（discordant 9 / 28） | p = 0.00256 |
+| 触达：changed / kept / lost / recovered | 299 / 151 / 9 / 28 |
+| 门禁（+2.0pp、CI 下界 >0、p<0.05、malformed 0） | **fail：+1.78pp < +2.0pp** |
+| 成本（454,816 / 592,902 tok） | **¥5.3857**（报价 ¥44.5905，上限 ¥44.60 未触顶） |
+
+**二、过程与修复。** ① 预注册决策规则要求 chat-first 过门后再在 reasoner 臂确认；首派 reasoner 确认 run `53093774549`（head `59ad084a`，budget 44.59）因报价 ¥44.5905 超上限被拒（¥0 花费）——但因 `eval/entry.ts` 的 `runIfEntry` 丢弃退出码导致工作流伪绿无产物；已修复（`runIfEntry` 经 `applyExit` 采用同步/异步退出码；两工作流 upload 改 `if-no-files-found: error`；`test/eval-entry.test.ts` 6 测；本地 CLI 拒绝退出码 2）：提交 `a5c06a2`→远端 `04ec9275`。② 重派 run `53094193839`（head `04ec9275`，budget 44.60）在 90 分钟 job 上限被取消（已答 425/665 题，`if: always()` 的缓存保存成功）；修复：`timeout-minutes: 90 → 240`、答案缓存键按 run 唯一（`…-<hash>-r${{ github.run_id }}`、restore-keys 前缀兼容旧键，避免 save 冲突或遮蔽新增答案）：提交 `f89719c`→远端 `2821e55b`。③ 续跑 run `53103926034`（head `2821e55b`）：重放 425 答（¥0）+ 新购 240 答，完成得报告（artifact `nvbench2-llm-select-deepseek-reasoner-k3`，18389457556）。
+
+**三、裁定与登记。** 确认臂 ΔF1@3 **+1.78pp < 预注册 +2.0pp 门槛**（尽管 CI 与 McNemar 均在正侧显著、malformed 0）→ 门禁 `passed=false`，按决策规则**不晋升**、champion 不变：`closed-levers.json` 新增第 **35** 条 `nvbench2-llm-select`（text2viz 10/35；证据 `readings/517-nvbench/*`、`readings/518-nvbench/*`，reason 记全读数）；`designs.json` 候选 `ready-for-approval → measured-closed`、`mappedLevers:['nvbench2-llm-select']`，6 个引用 closed-levers 的候选哈希刷新为 `b7c410c0…`；寄存器输出 **8 候选 / 4 域 / 0 就绪 / 0 可派发 → no-dispatch**。测试：`prearms.test.ts`（35 杠杆 byDomain、no-dispatch、日志 0 ready）、`bird-slice-rebucket.test.ts`（35）等，全量 **582 文件 / 14,664 通过 | 38 跳过**。
+
+**四、状态。** 本轮花费：确认 run **¥5.38566864**（报告精确）+ 被取消 run 约 **¥9.54**（425 题、按确认 run 实测单题均值 ¥0.02244 估；该 run 的 usage 不在任何报告中，为估算）→ 本轮约 **¥14.93**，累计约 **¥24.35**（其中 ¥9.54 为估算）。champion 与全部已发布读数不变（chat dev 31.96 / test 33.02、reasoner dev 34.92 / test 36.54；oracle 53.83 / 55.14）。产品成熟度 **100% / ready-to-publish**（十一包 1.1.1 已在 npm，本轮不发布 npm）。nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50、GPT-4o prompting 58.96；差距 chat-dev −49.54pp / reasoner-dev −46.58pp，对 prompting −27.00 / −24.04pp）。
+
+**五、下一步。** 寄存器 0 就绪 / 0 可派发，selector 杠杆关闭：保持零花费巩固，npm 发布由业主决定；仅在业主批准新的选择信号或新 paid arm 批准位后恢复。

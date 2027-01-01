@@ -1,0 +1,221 @@
+{
+ "round": 518,
+ "roundsCovered": [
+  518
+ ],
+ "date": "2027-01-01",
+ "scope": "reasoner confirmation of the pre-registered nvbench2-llm-pool-selector on the frozen reasoner-dev reading; first confirmation dispatch cancelled by its 90-minute ceiling after 425 of 665 answers and resumed from the answer cache; confirmation gate fails (+1.78pp < +2.0pp); lever closed as the 35th closed lever; champion unchanged; docs sync",
+ "spendCny": 5.38566864,
+ "spendNote": "CNY 5.38566864 is the resumed run's exact report cost (240 calls). The cancelled first confirmation run (53094193839) bought 425 answers whose usage is in no report; at the resumed run's measured average (CNY 0.02244 a question) those cost about CNY 9.54. Round 518 total is about CNY 14.93 and cumulative paid about CNY 24.35 (CNY 9.54 of it an estimate).",
+ "cumulativePaidCny": 24.35,
+ "status": "reasoner confirmation FAILS the registered +2.0pp bar (+1.78pp, CI [0.81, 2.81], exact McNemar p = 0.00256, 0 malformed, 240 calls + 425 replayed, CNY 5.3857 of the 44.60 ceiling); nvbench2-llm-select closed as the 35th closed lever (text2viz 10/35); candidate measured-closed mapped to it; register 8 candidates / 0 ready / 0 dispatchable / no-dispatch; champion unchanged",
+ "confirmationArm": {
+  "module": "eval/nvbench2/llm-select.ts",
+  "workflow": ".github/workflows/nvbench2-llm-select.yml",
+  "gate": {
+   "kind": "net-wins",
+   "minDeltaPp": 2,
+   "alpha": 0.05,
+   "clauses": "deltaF1Pp >= +2.0 && ciLowerPp > 0 && mcnemarP < 0.05 && malformed == 0"
+  },
+  "dispatches": {
+   "firstCancelled": {
+    "runId": 53094193839,
+    "headSha": "04ec927543942e039dfab10afd5b2faf1902eac5",
+    "startedAt": "2027-01-01T05:24:48Z",
+    "cancelledAt": "2027-01-01T06:55:04Z",
+    "cause": "timeout-minutes: 90 job ceiling while the selector step was still issuing calls",
+    "answeredBeforeCancel": 425,
+    "cacheSaved": true,
+    "report": null,
+    "estimatedSpendCny": 9.54
+   },
+   "resumed": {
+    "runId": 53103926034,
+    "headSha": "2821e55b3b981fbebf564831a3512b6299760343",
+    "artifact": "nvbench2-llm-select-deepseek-reasoner-k3 (18389457556)",
+    "inputs": {
+     "arm": "reasoner-dev",
+     "model": "deepseek-reasoner",
+     "provider": "deepseek",
+     "artifacts_ref": "main",
+     "k": 3,
+     "max_tokens": 4096,
+     "budget": 44.60,
+     "resamples": 10000,
+     "seed": 20270101,
+     "timeout_ms": 120000,
+     "retries": 3
+    },
+    "artifactSha256": "e9820c384d205e8270330ab9b6e6bf9ea28894f593031d0f2d7078aa3755ea5d"
+   }
+  },
+  "reading": {
+   "questions": 750,
+   "eligible": 665,
+   "trivial": 85,
+   "calls": 240,
+   "replayed": 425,
+   "failed": 0,
+   "truncated": 0,
+   "malformed": 0,
+   "skipped": 0,
+   "candidates": 17016,
+   "oracle": {
+    "hits": 522,
+    "rate": 0.696
+   },
+   "baseline": {
+    "hit3": 0.6026666666666667,
+    "recall3": 0.3272888888888889,
+    "precision3": 0.44555555555555565,
+    "f1_3": 35.26158730158736
+   },
+   "after": {
+    "hit3": 0.628,
+    "recall3": 0.35371111111111114,
+    "precision3": 0.4468888888888892,
+    "f1_3": 37.040952380952435
+   },
+   "delta": {
+    "f1Pp": 1.78,
+    "ci95Pp": {
+     "lower": 0.81,
+     "upper": 2.81
+    },
+    "mcnemarP": 0.0025632079923525453,
+    "discordant": {
+     "baselineOnly": 9,
+     "selectOnly": 28
+    }
+   },
+   "touched": {
+    "changed": 299,
+    "kept": 151,
+    "lost": 9,
+    "recovered": 28
+   },
+   "gate": {
+    "deltaPp": 1.78,
+    "minDeltaPp": 2,
+    "ciLowerPp": 0.81,
+    "alpha": 0.05,
+    "mcnemarP": 0.0025632079923525453,
+    "malformed": 0,
+    "passed": false
+   }
+  },
+  "cost": {
+   "calls": 240,
+   "promptTokens": 454816,
+   "completionTokens": 592902,
+   "yuan": 5.38566864,
+   "quotedYuan": 44.5905,
+   "quotedBasis": "CNY 0.0670533/question (replicas.readings.stepsFull, dearest measured arm for deepseek-reasoner)",
+   "ceilingCny": 44.60,
+   "stoppedAtBudget": false,
+   "cache": {
+    "hits": 425,
+    "misses": 240,
+    "corrupt": 0,
+    "entries": 663
+   }
+  },
+  "decision": "confirmation misses the registered +2.0pp bar at +1.78pp; both confirmation clauses separate from zero on the positive side (CI lower 0.81, p = 0.00256, 0 malformed), but the registered gate is not met, so the lever is closed and the champion is unchanged"
+ },
+ "fixes": [
+  "selector workflow timeout-minutes 90 -> 240",
+  "per-run answer-cache key ...-<hash>-r${{ github.run_id }} restored through the prefix, so a resumed run appends without a save collision and without shadowing",
+  "answer cache saved by if: always() across a cancelled run (425 answers replayed at zero by the resumed run)",
+  "eval entry guard adopts the exit code (a5c06a2, remote 04ec9275, round 517)",
+  "selector and repair workflows upload with if-no-files-found: error (a5c06a2)"
+ ],
+ "closure": {
+  "closedLeverId": "nvbench2-llm-select",
+  "closedLeversTotal": 35,
+  "closedLeversByDomain": {
+   "text2sql": 18,
+   "text2sparql": 5,
+   "text2cypher": 2,
+   "text2viz": 10
+  },
+  "closedLeversSha256": "b7c410c0467b4e767d9a49f61e4b6ccc9eabfc68c2230d771d92f13e2c8ee22d",
+  "candidateId": "nvbench2-llm-pool-selector",
+  "candidateStatus": "measured-closed",
+  "mappedLevers": [
+   "nvbench2-llm-select"
+  ],
+  "register": "8 candidates across 4 domains; 0 ready, 0 dispatchable; decision no-dispatch",
+  "championUnchanged": true
+ },
+ "gates": {
+  "workflows": "54 (self-check 24/24)",
+  "secrets": "1,560 tracked files / 0 hits",
+  "commands": "427 commands / 133 documents",
+  "layering": "11 packages / 1,125 files / 0 forbidden edges",
+  "closedLevers": "35/35 with evidence and a reason",
+  "changelog": "318 entries to round 518",
+  "docInventory": "11 packages agree",
+  "providerSeams": "12 files / 48 literals",
+  "npmPublish": "11 packages / 11 rules (nothing published)",
+  "prearms": "8 candidates / 0 ready / 0 dispatchable / no-dispatch",
+  "tests": "582 files / 14,664 passed | 38 skipped",
+  "evalCoverage": "every file at or above its recorded target; eval/entry.ts 100 across four dimensions"
+ },
+ "productReadiness": {
+  "status": "100% / ready-to-publish; eleven packages live at 1.1.1 on npm, owner-published",
+  "npmPublishThisRound": false
+ },
+ "sota": {
+  "nl2chartsIsSota": false,
+  "leader": "Step-Text2Vis (81.50 F1@3, trained SFT+Step-DPO)",
+  "promptingBaseline": "GPT-4o prompting 58.96 F1@3",
+  "ours": {
+   "chatDev": 31.96,
+   "chatTest": 33.02,
+   "reasonerDev": 34.92,
+   "reasonerTest": 36.54
+  },
+  "gapPp": {
+   "vsLeaderChatDev": -49.54,
+   "vsLeaderReasonerDev": -46.58,
+   "vsPromptingChatDev": -27.0,
+   "vsPromptingReasonerDev": -24.04
+  },
+  "implementableOracle": {
+   "dev": 53.83,
+   "test": 55.14
+  }
+ },
+ "ci": {
+  "main": {
+   "r518": "pending at record time"
+  },
+  "docs": {
+   "r518": "pending at record time"
+  }
+ },
+ "mainRepo": {
+  "localCommit": "f507f42",
+  "remoteCommit": "31fba52407fd9fa954f7e3645d8bc42c6258e39f",
+  "files": [
+   "CHANGELOG.md",
+   "docs/benchmarks.md",
+   "docs/guide/85-llm-pool-selector.md",
+   "docs/design/nvbench2-gvs-preregistration.md",
+   "eval/baseline/closed-levers.json",
+   "eval/prearms/designs.json",
+   "test/prearms.test.ts",
+   "test/bird-slice-rebucket.test.ts"
+  ]
+ },
+ "docsFiles": [
+  "readings/518-nvbench/nvbench2-llm-select-reasoner.json",
+  "readings/518-nvbench/outcome.json",
+  "Text2Viz-nvBench2-反超设计与推进计划.md (section 26)",
+  "技术设计方案.md (section 620)",
+  "项目推进计划.md (Z.345)",
+  "进度追踪报告.md (2.550)"
+ ],
+ "nextStep": "keep 0 spend: the register reads 0 ready / 0 dispatchable and the selector lever is closed; npm publication remains with the owner and is not performed; resume only on an owner-approved new selection signal or a paid-arm approval."
+}
