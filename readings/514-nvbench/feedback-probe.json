@@ -1,0 +1,108 @@
+{
+  "cache": "/workspace/nl2charts/eval/.cache/nvbench2",
+  "arms": [
+    {
+      "arm": "chat-dev",
+      "split": "dev",
+      "k": 3,
+      "questions": 750,
+      "emptyGold": 0,
+      "hits": 391,
+      "misses": 359,
+      "predictions": 2132,
+      "unparseable": 0,
+      "hardPredictions": 497,
+      "warnedPredictions": 923,
+      "cleanPredictions": 712,
+      "codes": {
+        "W_UNGROUNDED": 1228,
+        "E_AGG_ILLEGAL": 426,
+        "E_DUPLICATE_FIELD": 33,
+        "W_FILTER_UNGROUNDED": 95,
+        "E_TYPE_CHANNEL": 78,
+        "W_AGG_UNGROUNDED": 24
+      },
+      "triggers": {
+        "anyHard": {
+          "hits": 106,
+          "misses": 108,
+          "missesPp": 14.4
+        },
+        "allHard": {
+          "hits": 80,
+          "misses": 59,
+          "missesPp": 7.87
+        },
+        "anyCode": {
+          "hits": 324,
+          "misses": 302,
+          "missesPp": 40.27
+        },
+        "allCode": {
+          "hits": 182,
+          "misses": 150,
+          "missesPp": 20
+        }
+      },
+      "deterministicRepair": {
+        "questionsWithFix": 283,
+        "recovered": 4,
+        "recoveredPp": 0.53
+      },
+      "invisibleMisses": 55,
+      "invisibleMissesPp": 7.33,
+      "emptyPredictionMisses": 2
+    },
+    {
+      "arm": "reasoner-dev",
+      "split": "dev",
+      "k": 3,
+      "questions": 750,
+      "emptyGold": 0,
+      "hits": 426,
+      "misses": 324,
+      "predictions": 1612,
+      "unparseable": 0,
+      "hardPredictions": 428,
+      "warnedPredictions": 627,
+      "cleanPredictions": 557,
+      "codes": {
+        "W_UNGROUNDED": 911,
+        "E_AGG_ILLEGAL": 395,
+        "W_FILTER_UNGROUNDED": 93,
+        "W_AGG_UNGROUNDED": 20,
+        "E_TYPE_CHANNEL": 50
+      },
+      "triggers": {
+        "anyHard": {
+          "hits": 103,
+          "misses": 74,
+          "missesPp": 9.87
+        },
+        "allHard": {
+          "hits": 91,
+          "misses": 45,
+          "missesPp": 6
+        },
+        "anyCode": {
+          "hits": 277,
+          "misses": 199,
+          "missesPp": 26.53
+        },
+        "allCode": {
+          "hits": 209,
+          "misses": 143,
+          "missesPp": 19.07
+        }
+      },
+      "deterministicRepair": {
+        "questionsWithFix": 178,
+        "recovered": 5,
+        "recoveredPp": 0.67
+      },
+      "invisibleMisses": 113,
+      "invisibleMissesPp": 15.07,
+      "emptyPredictionMisses": 12
+    }
+  ]
+}

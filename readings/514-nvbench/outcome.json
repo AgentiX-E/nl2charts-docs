@@ -1,0 +1,225 @@
+{
+ "round": 514,
+ "roundsCovered": [
+  514
+ ],
+ "date": "2027-01-01",
+ "scope": "product/publication readiness re-check (browser/platform axis first; npm publish withheld by owner) || competitor harness zero-call comparison (nvAgent validator feedback mechanism) || docs sync",
+ "spendCny": 0,
+ "cumulativePaidCny": 7.2615,
+ "status": "nvAgent's Validator read at the source (geliang0114/nvAgent @ a37209e6, arXiv:2502.05036) and priced at zero calls on the frozen chat-dev and reasoner-dev arms; product readiness re-checked at 100% with all eleven packages live at 1.1.1 (nothing published this round)",
+ "nvagent": {
+  "repo": "geliang0114/nvAgent",
+  "commit": "a37209e675813a25241e83f2fe56a87657a49ef6",
+  "paper": "arXiv:2502.05036",
+  "corpus": "VisEval (matplotlib + vision-model judge) - not comparable to nvBench 2.0 Vega-Lite F1@3",
+  "mechanism": "Processor -> Composer -> Validator; Validator executes translated matplotlib code and feeds a runtime error to a VQL refiner for at most MAX_ROUND=3 rounds",
+  "probe": "eval/nvbench2/feedback-probe.ts (15 tests, 100/100/100/100)",
+  "readings": {
+   "chat-dev": {
+    "questions": 750,
+    "hits": 391,
+    "misses": 359,
+    "predictions": 2132,
+    "hard": 497,
+    "warned": 923,
+    "clean": 712,
+    "unparseable": 0,
+    "triggers": {
+     "anyHard": {
+      "hits": 106,
+      "misses": 108,
+      "missesPp": 14.4
+     },
+     "allHard": {
+      "hits": 80,
+      "misses": 59,
+      "missesPp": 7.87
+     },
+     "anyCode": {
+      "hits": 324,
+      "misses": 302,
+      "missesPp": 40.27
+     },
+     "allCode": {
+      "hits": 182,
+      "misses": 150,
+      "missesPp": 20.0
+     }
+    },
+    "deterministicRepair": {
+     "questionsWithFix": 283,
+     "recovered": 4,
+     "recoveredPp": 0.53
+    },
+    "invisibleMisses": 55,
+    "invisibleMissesPp": 7.33,
+    "emptyPredictionMisses": 2,
+    "codes": {
+     "W_UNGROUNDED": 1228,
+     "E_AGG_ILLEGAL": 426,
+     "E_DUPLICATE_FIELD": 33,
+     "W_FILTER_UNGROUNDED": 95,
+     "E_TYPE_CHANNEL": 78,
+     "W_AGG_UNGROUNDED": 24
+    }
+   },
+   "reasoner-dev": {
+    "questions": 750,
+    "hits": 426,
+    "misses": 324,
+    "predictions": 1612,
+    "hard": 428,
+    "warned": 627,
+    "clean": 557,
+    "unparseable": 0,
+    "triggers": {
+     "anyHard": {
+      "hits": 103,
+      "misses": 74,
+      "missesPp": 9.87
+     },
+     "allHard": {
+      "hits": 91,
+      "misses": 45,
+      "missesPp": 6.0
+     },
+     "anyCode": {
+      "hits": 277,
+      "misses": 199,
+      "missesPp": 26.53
+     },
+     "allCode": {
+      "hits": 209,
+      "misses": 143,
+      "missesPp": 19.07
+     }
+    },
+    "deterministicRepair": {
+     "questionsWithFix": 178,
+     "recovered": 5,
+     "recoveredPp": 0.67
+    },
+    "invisibleMisses": 113,
+    "invisibleMissesPp": 15.07,
+    "emptyPredictionMisses": 12,
+    "codes": {
+     "W_UNGROUNDED": 911,
+     "E_AGG_ILLEGAL": 395,
+     "W_FILTER_UNGROUNDED": 93,
+     "W_AGG_UNGROUNDED": 20,
+     "E_TYPE_CHANNEL": 50
+    }
+   }
+  },
+  "registeredCandidate": {
+   "id": "nvagent-validator-feedback",
+   "aliases": [
+    "nvagent-feedback-repair",
+    "validator-feedback-repair"
+   ],
+   "status": "ready-for-approval",
+   "approval": {
+    "registered": false,
+    "ceilingApproved": false,
+    "dispatched": false
+   },
+   "zeroCallCeiling": {
+    "kind": "net-wins",
+    "value": 108,
+    "reasonerValue": 74
+   },
+   "costBasis": {
+    "kind": "measured",
+    "measuredYuan": 2.826358,
+    "scored": 750,
+    "callsPerCase": 1,
+    "candidateCallsPerCase": 0.285333
+   },
+   "cost": {
+    "perCaseYuan": 0.003768,
+    "projectedYuan": 0.8065,
+    "ceilingYuan": 1.21
+   },
+   "reasonerCost": {
+    "projectedYuan": 4.6535,
+    "ceilingYuan": 6.98
+   },
+   "registerState": "7 candidates / 1 ready / 0 dispatchable / awaiting-approval"
+  },
+  "verdict": "no dispatch this round; the hard-error trigger fires on nearly as many hits as misses (106 vs 108 chat, 103 vs 74 reasoner), deterministic repair recovers only 4/5 questions, 55/113 misses carry no verifier code"
+ },
+ "productReadiness": {
+  "status": "100% (reconciled; Wave 7 complete; eleven packages live at 1.1.1 on npm, owner-published)",
+  "gates": {
+   "npmPublish": "11 packages / 11 rules pass",
+   "platform": "PLT1-PLT7 pass, 7/7 mutations",
+   "typecheck": "pass",
+   "commands": "422/131",
+   "changelog": "314 entries to round 514",
+   "layering": "0 forbidden edges",
+   "exports": "1311 symbols, no drift",
+   "secrets": "0 hits in 1547 files",
+   "providerSeams": "12 files / 48 literals",
+   "closedLevers": "33/33",
+   "prearms": "7 candidates / 1 ready / 0 dispatchable"
+  },
+  "npmPublishThisRound": false
+ },
+ "sota": {
+  "nl2chartsIsSota": false,
+  "leader": "Step-Text2Vis (81.50 F1@3, trained SFT+Step-DPO)",
+  "promptingBaseline": "GPT-4o prompting 58.96 F1@3",
+  "ours": {
+   "chatDev": 31.96,
+   "chatTest": 33.02,
+   "reasonerDev": 34.92,
+   "reasonerTest": 36.54
+  },
+  "gapPp": {
+   "vsLeaderChatDev": -49.54,
+   "vsLeaderReasonerDev": -46.58,
+   "vsPromptingChatDev": -27.0,
+   "vsPromptingReasonerDev": -24.04
+  },
+  "nextAttack": "pre-registered validator-feedback repair arm (nvagent-validator-feedback: ceiling 108 net wins chat-dev, projected CNY 0.8065, ceiling CNY 1.21) and any future paid lever must be priced by a trigger that separates misses from hits; otherwise a new selection signal"
+ },
+ "mainRepo": {
+  "localCommit": "1dfbad3",
+  "remoteCommit": "4d1b334f2407d26df49badd0293bce401f20262a",
+  "files": [
+   "CHANGELOG.md",
+   "docs/benchmarks.md",
+   "docs/guide/83-nvagent-validator-audit.md",
+   "eval/coverage-ledger.json",
+   "eval/nvbench2/feedback-probe.ts",
+   "eval/prearms/designs.json",
+   "package.json",
+   "test/nvbench2-feedback-probe.test.ts",
+   "test/prearms.test.ts"
+  ]
+ },
+ "tests": {
+  "fullSuite": {
+   "files": 578,
+   "passed": 14614,
+   "skipped": 38
+  },
+  "evalCoverage": {
+   "statements": 99.73,
+   "branches": 98.88,
+   "functions": 99.93,
+   "lines": 99.73,
+   "ledgerFiles": 330
+  },
+  "newModule": {
+   "file": "eval/nvbench2/feedback-probe.ts",
+   "lines": 100,
+   "statements": 100,
+   "functions": 100,
+   "branches": 100,
+   "tests": 15
+  }
+ },
+ "nextStep": "round 515: decide and, if within the CNY 0-10 remaining budget, dispatch the pre-registered nvagent-validator-feedback repair arm chat-first on the GitHub Runner (cap 1.21) under the written gate, then read out and close or promote; otherwise keep 0 spend and move to R516 consolidation; product maturity is 100% and npm publication stays with the owner."
+}

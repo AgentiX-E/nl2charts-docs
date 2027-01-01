@@ -1,0 +1,89 @@
+{
+ "round": 514,
+ "kind": "publish-readiness-recheck",
+ "generatedAt": "2027-01-01",
+ "parentHead": {
+  "local": "a0b7911",
+  "remote": "094fc82c32cd96deb6fcfd76bff67036fea1e20e",
+  "ciQualityGates": "success"
+ },
+ "publication": {
+  "npmPublishThisRound": false,
+  "ownerReleases": [
+   "1.0.0 (2026-12-20, ten packages)",
+   "1.1.0 (2026-12-31, eleven packages, otel added)",
+   "1.1.1 (2026-12-31, three install fixes)"
+  ],
+  "registryLatest": {
+   "@agentix-e/nl2charts-ai": "1.1.1",
+   "@agentix-e/nl2charts-chart": "1.1.1",
+   "@agentix-e/nl2charts-cli": "1.1.1",
+   "@agentix-e/nl2charts-core": "1.1.1",
+   "@agentix-e/nl2charts-devkit": "1.1.1",
+   "@agentix-e/nl2charts-mcp": "1.1.1",
+   "@agentix-e/nl2charts-node": "1.1.1",
+   "@agentix-e/nl2charts-openui": "1.1.1",
+   "@agentix-e/nl2charts-otel": "1.1.1",
+   "@agentix-e/nl2charts-spec": "1.1.1",
+   "@agentix-e/nl2charts-studio": "1.1.1"
+  },
+  "note": "npm publication stays with the repository owner; this round published nothing and created no tag."
+ },
+ "productCompletionPercent": 100,
+ "reconciliation": "Rounds 502-513 recorded 'not 100%, no release signal' as a per-round scope statement (those rounds did not change the product surface). The Round 476 audit closed Wave 7 at 100% with ready-to-publish, and the owner's 1.1.0 and 1.1.1 releases shipped the same eleven-package tree that all eleven registry entries read at 1.1.1. Product maturity is therefore recorded again at 100% (ready-to-publish), with no new publish action.",
+ "browserAxis": {
+  "platformGate": "pnpm gate:platform passes PLT1-PLT7; self-test 7/7 mutations detected",
+  "site": "site/index.html static site present and published via Pages (deploy job success at parent head)"
+ },
+ "gates": {
+  "gate:npm-publish": {
+   "packages": 11,
+   "rules": 11,
+   "passed": true,
+   "selfTest": "11 rules, both branches, all passed"
+  },
+  "gate:platform": {
+   "rules": 7,
+   "mutations": 7,
+   "passed": true
+  },
+  "gate:commands": "422 commands in 131 documents, every one registered",
+  "gate:changelog": "314 entries, record at round 514, every round from 245 covered",
+  "gate:layering": "11 packages, 1119 files, 0 forbidden edges",
+  "gate:exports": "1311 symbols across 10 packages, no drift",
+  "gate:secrets": "no credential-shaped strings in 1547 tracked files",
+  "gate:provider-seams": "12 legacy files (48 literals) match baseline; eval/providers.ts holds 21 vendor literals",
+  "gate:closed-levers": "33/33 registered",
+  "prearms": "7 candidates across 4 domains; 1 ready, 0 dispatchable; decision awaiting-approval"
+ },
+ "verification": {
+  "typecheck": "passed",
+  "fullSuite": {
+   "files": 578,
+   "passed": 14614,
+   "skipped": 38,
+   "failed": 0
+  },
+  "coverage": {
+   "statements": 99.73,
+   "branches": 98.88,
+   "functions": 99.93,
+   "lines": 99.73,
+   "ledgerFiles": 330
+  },
+  "newModule": {
+   "path": "eval/nvbench2/feedback-probe.ts",
+   "coverage": "100/100/100/100",
+   "tests": 15
+  }
+ },
+ "publishSignal": {
+  "state": "ready-to-publish",
+  "scope": "eleven packages at shared version 1.1.1, all eleven live on npm",
+  "npmPublishAndGitTag": "left to the repository owner; nothing was published by this task"
+ },
+ "remainingRounds": "2-3 (R515-R516)",
+ "remainingWallHours": "1.5-2.5",
+ "remainingSpentYuan": "0-10",
+ "cumulativeSpentYuan": 7.2615
+}

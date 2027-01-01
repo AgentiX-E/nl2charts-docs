@@ -744,3 +744,27 @@ chat test 探索性读数：33.02→33.31（+0.29pp，CI [−0.03,0.66]，不一
 探索性 chat test（只读一次）：33.02→33.37（+0.35pp，CI [−0.05,+0.81]，不一致 1/2，p=1.0）。形状：重复字段 33→9（chat dev）/76→16（test），0 malformed，图数 2,062 / 2,060（基线 2,132 / 2,124）。preserve 来源 chat-dev：model 1,604、swap 72、axis 6、replace 2；reasoner-dev：model 1,169、swap 134、axis 14、replace 5——`sourceAxis` 权重为负（−2.452），选择器仍只取 6/14 个 axis 候选。
 
 **五、裁定。** 预注册门禁失败（reasoner dev +0.70pp < +2.0pp，McNemar p=0.25；探索性 test +0.35pp < +1.0pp）→ 关闭 `nvbench2-gvs-axis-refit`（`closed-levers.json` 33/33），champion 与全部基线不变。axis 族保留为候选生成基础设施（可实现上限已抬高 4.5–5.2pp），但**候选族若没有能被选择器正确定价的信号，抬高的上限不可兑现**。本轮合计 **¥0.0342**，累计付费 **¥7.2615**；产品成熟度未变（非 100%，无可发布信号，npm 发布由业主决定且本轮不发布）；nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50、GPT-4o prompting 58.96；我方 champion chat dev 31.96 / test 33.02、reasoner dev 34.92 / test 36.54；可实现 oracle F1@3 已由 49.37/49.96 升到 53.83/55.14）。下一步 R514：产品成熟度/发布门复核（浏览器轴优先，不发布 npm）+ 竞品 Harness 公平实测（nvAgent 执行反馈机制，固定 DeepSeek 协议）。
+
+## 22. R514 结果与下一步：产品/发布门复核（100%，十一包 1.1.1 均已在 npm，本轮不发布）∥ nvAgent 执行反馈机制源码审计与零调用定价（候选登记，¥0）
+
+**一、产品成熟度与发布门复核（浏览器/平台轴优先）。** 在父提交 `094fc82c`（CI `quality gates` success）复核：十一包同版本 1.1.1 且 npm 上 11/11 均为 1.1.1（业主已发 1.0.0 / 1.1.0 / 1.1.1；本轮不发布、不打 tag）。`pnpm gate:npm-publish` 11 包 / 11 规则通过且自测通过；`pnpm gate:platform` PLT1–PLT7 通过（7/7 变异自测）；`pnpm typecheck` 通过；全量套件 578 文件 / 14,614 通过 | 38 跳过；eval 覆盖率 99.73 / 98.88 / 99.93 / 99.73（账本 330 文件，新探针四维 100）。**口径对账**：R502–R513 的「非 100%，无可发布信号」是研究轮范围说明（未改产品面），并非产品完成度下降；R476 已把 Wave 7 收口在 100% 并给出 ready-to-publish，业主 1.1.0 / 1.1.1 发布的正是同一十一包树——产品成熟度重新记为 **100% / ready-to-publish**，本轮不做任何发布动作。
+
+**二、nvAgent 源码审计。** 锁定 `geliang0114/nvAgent` 提交 `a37209e6`（arXiv:2502.05036）：Processor → Composer → Validator；Validator 把 VQL 译为 matplotlib 代码并**执行**，`_is_need_refine` 只认非警告类运行错误（过滤四类已知 warning），随后 `_refine_vql` 带错误文本重写 VQL，最多 `MAX_ROUND=3` 轮。其语料是 VisEval（matplotlib + VLM 判图），与 nvBench 2.0（Vega-Lite 片段 F1@3）不可同榜；可迁移的是「验证器触发 + 修复轮」。
+
+**三、零调用定价（`eval/nvbench2/feedback-probe.ts`，15 测，四维 100）。** 在 chat-dev / reasoner-dev 冻结臂 top-3 预测上运行 `verifyChart`：
+
+| 量 | chat-dev | reasoner-dev |
+| --- | ---: | ---: |
+| 命中 / 未命中 | 391 / 359 | 426 / 324 |
+| 硬错 / 仅警告 / 干净 / 不可解析 | 497 / 923 / 712 / 0 | 428 / 627 / 557 / 0 |
+| `anyHard` 触发（命中 / 未命中；未命中 pp） | 106 / 108（14.40pp） | 103 / 74（9.87pp） |
+| `allHard` | 80 / 59（7.87pp） | 91 / 45（6.00pp） |
+| `anyCode` | 324 / 302（40.27pp） | 277 / 199（26.53pp） |
+| 确定性验证器修复（可修 → 救回） | 283 → 4（0.53pp） | 178 → 5（0.67pp） |
+| 无任何验证器码的未命中 | 55（7.33pp） | 113（15.07pp） |
+
+硬错触发几乎按命中与未命中 1:1 开火（106 vs 108；103 vs 74），警告以 `W_UNGROUNDED` 为主（1,228 / 911）且 GVS 已定价，逐字修复只救回 4 / 5 题，55 / 113 未命中完全无码可见。唯一高于 +2.0pp 门的上界是硬错修复可达面：108 / 74 题。
+
+**四、候选登记。** `eval/prearms/designs.json` 新增 `nvagent-validator-feedback`（别名 `nvagent-feedback-repair`、`validator-feedback-repair`）：`ready-for-approval`（批准位全 false），零调用上界 108 净胜；成本基准取冻结 chat 臂账单（¥2.826358 × 214/750 → 投影 ¥0.8065，上限 ¥1.21；reasoner 投影 ¥4.65 / 上限 ¥6.98）；登记表现 7 候选 / 1 就绪 / 0 可派发 → awaiting-approval。指南 `docs/guide/83-nvagent-validator-audit.md`。
+
+**五、裁定与下一步。** 本轮 **¥0**，累计付费 **¥7.2615**；无派发、无默认或已发布读数变更。R515：在剩余 ¥0–10 预算内决定是否按书面门禁 chat-first 派发该候选（上限 ¥1.21），过门则推进否则关闭；否则转 R516 收尾。nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50、GPT-4o prompting 58.96；我方 champion chat dev 31.96 / test 33.02、reasoner dev 34.92 / test 36.54）。
