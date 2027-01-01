@@ -1006,3 +1006,28 @@ cap 64/80/96/128 命中：chat 550/553/553/553、reasoner 549/551/551/551（cap 
 | GPT-4o + `-Step` | F1@5 | 60.78% | 38.15 / 40.97%（F1@5 同 F1@3） | −22.63 / −19.81pp | 同上 |
 
 **四、下一步。** 组合池把 oracle 抬高约 8–10pp 而选择器兑现 +6.19/+5.71pp，剩余 ~41–44pp oracle 差距主要是池内排序误差：下一臂优先更强的模板/来源交互选择与逐模板校准，并把 `full` 的验证器拒绝候选复核纳入特征；仍以 Runner 零模型调用 + 嵌入 ≤¥0.05 迭代；reasoner-test 等新冻结臂确认。本轮 **¥0.0171**，累计付费约 **¥24.44**；剩余约 1–3 轮 / 1–3 h（不含 D1）。
+
+## 33. R525 结果与下一步：变体感知选择下限过门（champion 重定 40.24 / 38.58 / 43.98，¥0.0171）
+
+**一、动作。** R524 后零调用误差分解显示缺题集中在 ranked 带（chat-dev 119 / reasoner-dev 117，完美排序上限 66.37/66.08），根因是 95.1% 的 gold 为近变体而 R504 停止规则用 `(1−overlap)` 把近变体折到近零。新增可选 `SelectionOptions.probabilityFloor` 与 `ChannelPolicy.probabilityFloor`（非负有限数，缺省逐字节运行 R504 规则，旧策略载入不变）；`fit-gvs.ts` 加 `CHANNEL_PROBABILITY_FLOORS = [0, 0.005, 0.01, 0.02, 0.03, 0.05, 0.08, 0.12]` 与 `chooseProbabilityFloor`（chat-dev OOF `full` 逐点 replay，取最高 F1@3，精确 tie 取大 floor），chosen floor 冻结入策略 JSON、四 roster 价格、日志、报告 `floor: { floor, prices }` 与工作流摘要；`replay-gvs.ts` 上报 `channelPolicy.probabilityFloor`；预注册 §25 付费前登记（dev gate 同 R507；promotion reasoner-dev > 40.97% 且 chat-dev ≥ 37.85%；test ≥ 36.25%、0 malformed、重复字段不增；成本 ≤¥0.05）。测试 policy +3、channel +1、replay-gvs +1、fit-gvs 扩展，nvbench2 47 文件 / 931 通过；eval 套件 586 文件 / 14,766 通过 | 38 跳过；四改动文件四维 100/100/100/100。
+
+**二、Runner 读数（run `53153009548`，head `a5c4509c`，embedding zhipu、pool composed、selector channel、folds 5、resamples 10000、seed 20270101，308 秒，¥0.0171）。** 55,227 行 / 2,097 正例，Platt 选中（OOF 0.0935 vs isotonic 0.0970），gold prior 3，167 权重，`probabilityFloor: 0.03`（chat-dev OOF 网格 40.03/40.13/40.11/40.18/**40.24**/40.06/40.07/39.97%）。
+
+| roster | chat-dev OOF | reasoner dev | 平均 |
+| --- | ---: | ---: | ---: |
+| **full** | 31.96 → **40.24**（+8.28pp，CI [6.41,10.11]，p 8.4e-8，18/67） | 35.26 → **43.98**（+8.72pp，CI [6.78,10.61]，p 1.8e-12，10/71） | **+8.50pp** |
+| preserve | 31.96 → 33.10（+1.14pp，p 3.8e-6，0/19） | 35.26 → 38.67（+3.41pp，p 4.5e-13，0/42） | +2.27pp |
+| preserve-score | 31.96 → 36.71（+4.75pp，CI [3.61,5.92]，p 5.7e-6，1/22） | 35.26 → 42.53（+7.27pp，CI [5.81,8.73]，p 2.8e-14，0/46） | +6.01pp |
+| model-rerank | 31.96 → 36.12（+4.16pp，p 0.625，1/3） | 35.26 → 39.36（+4.10pp，p 0.125，0/4） | +4.13pp（gate 排除） |
+
+`full` 全过 dev gate（chat OOF +8.28pp ≥0；reasoner +8.72pp ≥+2.0pp、CI 下界 +6.78pp >0、p 1.8e-12 <0.05、71>10）且均值最高 → 冻结 `full`。探索性 chat test 33.02 → **38.58**（+5.56pp，CI [3.88,7.26]，p 3.8e-11，21/89，fallback 12）；0 malformed，重复字段 76→7，图表 2,124→2,201；组合池语义 oracle 82.27% / 82.67% / 79.23%（617/750、620/750、595/751）。**全部预注册门槛通过 → champion 重定为 chat-dev 40.24% / chat-test 38.58% / reasoner-dev 43.98% F1@3（较 R524 同池同基同语义层 +2.09 / +1.83 / +3.01pp；F1@5 同值；reasoner-test 无带 samples 冻结臂未重读）；无新关闭杠杆（36 个，text2viz 11/36）。**
+
+**三、SOTA 差距（产品成熟度 100% / ready-to-publish，十一包 1.1.1 已在 npm，本轮不发布；nvBench 2.0 仍非 SOTA）。**
+
+| 竞品（来源） | 指标 | 竞品 | 我方（新 champion） | 差距 | 反超路径 |
+| --- | --- | ---: | ---: | ---: | --- |
+| Step-Text2Vis（榜首） | F1@3 | 81.50% | chat dev 40.24% / test 38.58% / reasoner dev 43.98% | −41.26 / −42.92 / −37.52pp | 组合池 oracle 82.27/79.23/82.67，池覆盖已接近榜首；下一步把 ~39–42pp oracle 差距转成选择增益（模板类型指示与模板×来源交互、逐模板校准、验证器拒绝候选特征、floor 与 roster 联合拟合），再评估 D1 外训练分支 |
+| GPT-4o prompting（语料基线） | F1@3 | 58.96% | 同上 | −18.72 / −20.38 / −14.98pp | 同上；champion 已超自身基线 +8.28/+8.72pp |
+| GPT-4o + `-Step` | F1@5 | 60.78% | 40.24 / 38.58 / 43.98%（F1@5 同 F1@3） | −20.54 / −22.20 / −16.80pp | 同上 |
+
+**四、下一步。** 变体感知下限兑现 +2.09 / +3.01pp，但剩余 ~39–42pp oracle 差距仍主要是池内排序误差：下一臂优先模板类型指示与模板×来源交互、逐模板校准、把验证器拒绝候选复核纳入特征，并考虑 floor 与 roster 联合拟合；仍以 Runner 零模型调用 + 嵌入 ≤¥0.05 迭代；reasoner-test 等新冻结臂确认。本轮 **¥0.0171**，累计付费约 **¥24.46**；剩余约 1–3 轮 / 1–3 h（不含 D1）。
