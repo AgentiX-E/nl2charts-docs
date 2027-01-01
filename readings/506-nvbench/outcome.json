@@ -1,0 +1,231 @@
+{
+  "round": 506,
+  "date": "2027-01-01",
+  "scope": "nvbench2-gvs-embedding-refit (zhipu embedding-3, dispatch-only runner)",
+  "spendCny": 0.0171125,
+  "cumulativePaidCny": 7.1930125,
+  "status": "embedding-grounded fitted policy closed below the dev bar; champion unchanged",
+  "runner": {
+    "workflow": "nvbench2-gvs.yml",
+    "runId": 53061930303,
+    "artifact": "nvbench2-gvs-zhipu",
+    "artifactSizeBytes": 3438,
+    "conclusion": "success",
+    "frozenArmsRef": "fdc133d92b8abe901f19ff489932e0528b179b61",
+    "pinnedSha256": {
+      "chat-dev": "1735f6ab6200583536495fb8b2cc844475a5f1718d1cc0dffe437ccb324505c5",
+      "reasoner-dev": "e9820c384d205e8270330ab9b6e6bf9ea28894f593031d0f2d7078aa3755ea5d",
+      "chat-test": "3af7095a334d91d36c2197145acbccaa6eeb4538b033338e46bf701c33fcc5c7"
+    }
+  },
+  "mainRepo": {
+    "files": [
+      "eval/nvbench2/embed-grounding.ts",
+      "eval/nvbench2/fit-gvs.ts",
+      "eval/nvbench2/replay-gvs.ts",
+      ".github/workflows/nvbench2-gvs.yml",
+      "test/nvbench2-embed-grounding.test.ts",
+      "test/nvbench2-fit-gvs.test.ts",
+      "test/nvbench2-replay-gvs.test.ts",
+      "test/nvbench2-gvs-workflow.test.ts",
+      "test/bird-slice-rebucket.test.ts",
+      "test/prearms.test.ts",
+      "docs/design/nvbench2-gvs-preregistration.md",
+      "docs/benchmarks.md",
+      "CHANGELOG.md",
+      "eval/baseline/closed-levers.json",
+      "eval/prearms/designs.json"
+    ]
+  },
+  "tests": {
+    "nvbench2Files": 37,
+    "nvbench2Tests": 741,
+    "coverage": "embed-grounding.ts, fit-gvs.ts and replay-gvs.ts at 100/100/100/100; eval ledger unchanged and passing",
+    "gates": "typecheck, gate:commands, gate:layering, gate:secrets, gate:changelog (record at round 506), gate:closed-levers (30/30), check-workflows (52 workflows)"
+  },
+  "fit": {
+    "artifact": "deepseek-chat dev 15033365825 (samples preserved in readings/506-nvbench/artifacts/chat-dev.json.gz)",
+    "rows": 4203,
+    "positives": 922,
+    "folds": 5,
+    "goldPrior": 3,
+    "weights": {
+      "bias": 2.1997702882684176,
+      "grounding": 0.6050746669641716,
+      "typeCompat": 1.4262536278392458e-20,
+      "rolePrior": -5.428672853813656,
+      "cueAgreement": 0.3641466144563592,
+      "modelSupport": 2.765808099866166
+    },
+    "calibrator": {
+      "kind": "platt",
+      "slope": 0.9783085656786523,
+      "intercept": -0.025574941405241317
+    },
+    "oofLogLoss": {
+      "platt": 0.4656515594804596,
+      "isotonic": 0.46888107384326444
+    },
+    "chosenCalibrator": "platt",
+    "chosenRoster": "preserve"
+  },
+  "embedding": {
+    "providerId": "http:https://open.bigmodel.cn/api/paas/v4",
+    "model": "embedding-3",
+    "usage": {
+      "calls": 8,
+      "texts": 8497,
+      "promptTokens": 34225,
+      "totalTokens": 34225,
+      "reported": true
+    },
+    "costCny": 0.0171125
+  },
+  "rosterReadout": {
+    "note": "chat-dev is out-of-fold (fold weights + frozen calibration); reasoner dev is the untouched confirm arm; chat test was read once after the roster was frozen and is exploratory",
+    "full": {
+      "chatDev": {
+        "baselineF13": 0.3195968253968263,
+        "gvsF13": 0.28675555555555615,
+        "deltaPp": -3.28,
+        "ci95Pp": [
+          -4.51,
+          -2.11
+        ],
+        "mcnemarP": 1.076841726899147e-09,
+        "discordant": {
+          "baselineOnly": 35,
+          "gvsOnly": 1
+        },
+        "poolOracle": 0.64,
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 33,
+          "duplicateGvs": 10,
+          "chartsBaseline": 2132,
+          "chartsGvs": 1261
+        }
+      },
+      "reasonerDev": {
+        "baselineF13": 0.3526158730158736,
+        "gvsF13": 0.31800634920634985,
+        "deltaPp": -3.46,
+        "ci95Pp": [
+          -4.47,
+          -2.47
+        ],
+        "mcnemarP": 0.03857421875,
+        "discordant": {
+          "baselineOnly": 10,
+          "gvsOnly": 2
+        },
+        "poolOracle": 0.668,
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 0,
+          "duplicateGvs": 0,
+          "chartsBaseline": 1612,
+          "chartsGvs": 1208
+        }
+      },
+      "meanDevDeltaPp": -3.37
+    },
+    "preserve": {
+      "chatDev": {
+        "baselineF13": 0.3195968253968263,
+        "gvsF13": 0.3260412698412707,
+        "deltaPp": 0.64,
+        "ci95Pp": [
+          0.33,
+          0.99
+        ],
+        "mcnemarP": 1,
+        "discordant": {
+          "baselineOnly": 1,
+          "gvsOnly": 1
+        },
+        "poolOracle": 0.64,
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 33,
+          "duplicateGvs": 10,
+          "chartsBaseline": 2132,
+          "chartsGvs": 2046
+        }
+      },
+      "reasonerDev": {
+        "baselineF13": 0.3526158730158736,
+        "gvsF13": 0.35708571428571484,
+        "deltaPp": 0.45,
+        "ci95Pp": [
+          0.12,
+          0.83
+        ],
+        "mcnemarP": 0.5,
+        "discordant": {
+          "baselineOnly": 0,
+          "gvsOnly": 2
+        },
+        "poolOracle": 0.668,
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 0,
+          "duplicateGvs": 0,
+          "chartsBaseline": 1612,
+          "chartsGvs": 1586
+        }
+      },
+      "chatTestExploratory": {
+        "baselineF13": 0.3301692980787532,
+        "gvsF13": 0.3337106080781191,
+        "deltaPp": 0.35,
+        "ci95Pp": [
+          0.09,
+          0.63
+        ],
+        "mcnemarP": 1,
+        "discordant": {
+          "baselineOnly": 1,
+          "gvsOnly": 2
+        },
+        "poolOracle": 0.5952063914780293,
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 76,
+          "duplicateGvs": 20,
+          "chartsBaseline": 2124,
+          "chartsGvs": 2056
+        }
+      },
+      "meanDevDeltaPp": 0.55
+    },
+    "preservePruned": "identical to preserve because fitted modelSupport +2.766 > 0"
+  },
+  "decision": {
+    "candidate": "nvbench2-gvs-embedding-refit",
+    "verdict": "closed (reasoner dev +0.45pp with p=0.5 fails the >= +2.0pp / CI>0 / p<0.05 bar; exploratory test +0.35pp below +1.0pp)",
+    "recordedIn": "eval/baseline/closed-levers.json",
+    "closedLevers": "30/30",
+    "nextCandidate": "gvs-candidate-features",
+    "preregistration": "docs/design/nvbench2-gvs-preregistration.md sections 9-10",
+    "note": "embedding grounding lifted pool oracle to 64.00/66.80/59.52 and turned grounding weight positive (+0.61), but the five features still cannot separate hits from near misses (rolePrior -5.43, typeCompat ~0, all edits share one modelSupport=0.25)"
+  },
+  "evidence": {
+    "policy": "readings/506-nvbench/fitted-policy.json",
+    "report": "readings/506-nvbench/fit-report.json",
+    "frozenArms": "readings/506-nvbench/artifacts/*.json.gz"
+  },
+  "maintenance": [
+    "prearm register evidence digest refreshed for closed-levers.json (30 levers)",
+    "bird-slice-rebucket and prearms tests updated to the 30-lever registry"
+  ],
+  "next": [
+    "R507 gvs-candidate-features: add per-source indicators, questionSupport and schemaRoleCompat to the fitted feature vector; refit with embedding-3 grounding on the same frozen arms (< CNY 1)",
+    "if closed: end selector work on the current pool and move to candidate generation (new edit families or execution feedback)"
+  ]
+}

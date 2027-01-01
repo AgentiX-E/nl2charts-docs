@@ -596,3 +596,22 @@ chat test 探索性读数：33.02→33.31（+0.29pp，CI [−0.03,0.66]，不一
 
 **三、下一候选预注册（§7）。** `gvs-embedding-refit`：同协议改用智谱 `embedding-3` 接地，在 Runner 上拟合与三名单定价（`NVBENCH2_EMBEDDING=zhipu`，缓存 + 429 退避，< ¥1/split）；门禁不变（reasoner dev ≥+2.0pp、CI 下界 >0、p<0.05；chat-dev OOF ≥0；chat test 探索性 ≥+1.0pp；0 malformed、重复字段不升）；若关闭则转候选侧新特征（分来源校准、schema-角色兼容、问题-图表词法支持），不再调选择器。本轮 **¥0**，累计付费 **¥7.1759**。
 
+
+---
+
+## 15. R506 结果与下一候选 `gvs-candidate-features` 预注册（round 506，¥0.0171）
+
+**一、交付。** `fit-gvs --embedding` + 嵌入计量、`embed-grounding` 共享模式类型与 `meteringEmbeddingProvider`、仅 dispatch 工作流 `nvbench2-gvs.yml`（冻结 arm 按解压 SHA-256 钉住，只花嵌入 token，上传策略/报告与摘要）；三份含 `samples` 的冻结 arm 以 gzip 永久归档 docs 仓；改动源文件四维 100/100/100/100。
+
+**二、读数（Runner 53061930303，智谱 embedding-3：8 调用 / 8,497 文本 / 34,225 tokens / ¥0.0171）。** 4,203 行、922 正例、5 折，Platt 胜出（0.4657 vs 0.4689）；权重 grounding +0.605、rolePrior −5.429、modelSupport +2.766；池 oracle 64.00% / 66.80% / 59.52%。
+
+| 名单 | chat-dev OOF | reasoner dev | dev 均值 |
+| --- | ---: | ---: | ---: |
+| full | 31.96→28.68（−3.28pp，CI [−4.51,−2.11]） | 35.26→31.80（−3.46pp，CI [−4.47,−2.47]，p=0.039） | −3.37pp |
+| preserve | 31.96→32.60（+0.64pp，CI [0.33,0.99]，p=1.0） | 35.26→35.71（+0.45pp，CI [0.12,0.83]，p=0.5） | +0.55pp |
+| preserve-pruned | 同 preserve | 同 preserve | +0.55pp |
+
+探索性 chat test（preserve，只读一次）：33.02→33.37（+0.35pp，CI [0.09,0.63]，p=1.0）。形状：重复字段 33→10（chat dev）、76→20（test），0 malformed。dev 门槛失败 → 关闭 `nvbench2-gvs-embedding-refit`（30/30）。诊断：接地已不再是瓶颈（grounding 转正、oracle +1.7pp），瓶颈在特征表达力（五特征仍无法区分命中与近似命中；编辑族共用一个 0.25 常数）。
+
+**三、下一候选预注册（§10）。** `gvs-candidate-features`：特征向量扩为 12 维——五特征不变 + 五个来源指示变量（sourceSwap/Replace/Aggregate/Transform/Mirror，模型为参照类）+ `questionSupport`（字段名 token 在问题中的覆盖率均值）+ `schemaRoleCompat`（声明类型对通道的偏好度均值）；同数据、同折、同校准选择、同停止规则、同门禁与成本上限（嵌入 < ¥1/split）；若失败则结束当前池上的选择器工作，转候选生成。本轮 **¥0.0171**，累计付费 **¥7.1930**。
+

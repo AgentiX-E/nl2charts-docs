@@ -1,0 +1,34 @@
+{
+  "weights": {
+    "bias": 2.1997702882684176,
+    "grounding": 0.6050746669641716,
+    "typeCompat": 1.4262536278392458e-20,
+    "rolePrior": -5.428672853813656,
+    "cueAgreement": 0.3641466144563592,
+    "modelSupport": 2.765808099866166
+  },
+  "calibrator": {
+    "kind": "platt",
+    "slope": 0.9783085656786523,
+    "intercept": -0.025574941405241317
+  },
+  "preserveModelOrder": true,
+  "dropSources": [],
+  "goldCountPrior": 3,
+  "fit": {
+    "artifact": "eval/out/artifacts/chat-dev.json",
+    "roster": "preserve",
+    "rows": 4203,
+    "positives": 922,
+    "folds": 5,
+    "oofLogLoss": {
+      "platt": 0.4656515594804596,
+      "isotonic": 0.46888107384326444
+    },
+    "chosenCalibrator": "platt",
+    "embedding": {
+      "providerId": "http:https://open.bigmodel.cn/api/paas/v4",
+      "model": "embedding-3"
+    }
+  }
+}
