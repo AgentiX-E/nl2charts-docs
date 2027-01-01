@@ -1,0 +1,136 @@
+{
+ "round": 509,
+ "date": "2027-01-01",
+ "scope": "coerce-constraint priced on the constrained baseline by the survey tool and closed (zero-call); pool coerce delegates to the product constraint; sourceCoerce indicator (13->14 weights) implemented and dispatched on a runner",
+ "spendCny": 0,
+ "cumulativePaidCny": 7.2102,
+ "status": "coerce-constraint fails the pre-registered dev gate (paired 95% CI lower bound < 0 on both dev arms); not promoted; SHIPPED_CHART_CONSTRAINTS unchanged; coerce-pool-refit dispatched as run 53074911137",
+ "mainRepo": {
+  "r509": {
+   "localCommit": "18d86f6",
+   "remoteCommit": "99f0eece592aadb556daeffb224c95c9b82cfdd5"
+  },
+  "r510": {
+   "localCommit": "c6c95c9",
+   "remoteCommit": "18f628f2bd38a8f703bf59a4984ca51d945bfa97"
+  },
+  "files": [
+   "eval/nvbench2/constraints.ts",
+   "eval/nvbench2/core/pool.ts",
+   "packages/chart/src/constraints.ts",
+   "test/nvbench2-constraints.test.ts",
+   "eval/coverage-ledger.json",
+   "docs/benchmarks.md",
+   "docs/design/nvbench2-gvs-preregistration.md",
+   "CHANGELOG.md",
+   "eval/nvbench2/core/types.ts",
+   "eval/nvbench2/core/rank.ts",
+   "eval/nvbench2/core/policy.ts",
+   "test/nvbench2-rank.test.ts",
+   "test/nvbench2-policy.test.ts",
+   "test/nvbench2-replay-gvs.test.ts",
+   "test/nvbench2-fit-gvs.test.ts"
+  ]
+ },
+ "surveyTool": {
+  "flag": "--base",
+  "values": "none (default) | shipped | comma list of registered ids",
+  "baseApplication": "base constraints applied to every prediction before the candidate; CandidateSurvey records baseConstraints",
+  "poolReconciliation": "eval/nvbench2/core/pool.ts imports filterLiteralCoercion from @agentix-e/nl2charts-chart; identical charts on the three frozen arms (90 / 43 / 43 rewritten, zero differences)"
+ },
+ "coerceConstraintReadout": {
+  "candidate": "filter-literal-coercion (registered in round 391, priced below bar; measured in round 509 on the constrained baseline)",
+  "base": "SHIPPED_CHART_CONSTRAINTS = ['count-group-color']",
+  "chat-dev": {
+   "n": 750,
+   "baseF1at3": 0.3196,
+   "armF1at3": 0.3235,
+   "deltaPp": 0.39,
+   "ci95": [
+    -0.02,
+    0.79
+   ],
+   "wins": 12,
+   "losses": 1,
+   "changed": 90,
+   "shape": "2,613 charts, 0 malformed, 47 duplicate fields (unchanged)"
+  },
+  "reasoner-dev": {
+   "n": 750,
+   "baseF1at3": 0.3526,
+   "armF1at3": 0.355,
+   "deltaPp": 0.23,
+   "ci95": [
+    -0.18,
+    0.63
+   ],
+   "wins": 6,
+   "losses": 1,
+   "changed": 43,
+   "shape": "1,961 charts, 0 malformed, 0 duplicate fields (unchanged)"
+  },
+  "chat-test-exploratory": {
+   "n": 751,
+   "baseF1at3": 0.3302,
+   "armF1at3": 0.3337,
+   "deltaPp": 0.36,
+   "ci95": [
+    0.1,
+    0.69
+   ],
+   "wins": 6,
+   "losses": 0,
+   "changed": 43,
+   "shape": "2,124 charts, 0 malformed, 76 duplicate fields (unchanged)"
+  },
+  "intervalSensitivity": "seeds 1-5 give chat-dev lower bound -0.03..-0.01 and reasoner-dev -0.20..-0.17; 100,000 resamples read -0.03 / -0.18",
+  "gate": "both dev arms strictly above the constrained baseline with paired CI lower bound > 0, no arm regresses, 0 malformed, duplicate fields not up",
+  "gateVerdict": "failed on the paired CI lower bound (-0.02, -0.18); shape bar passes; not promoted"
+ },
+ "coercePoolRefit": {
+  "change": "Features/Weights gain sourceCoerce (thirteen features, fourteen weights with bias); DEFAULT_WEIGHTS 0; policy JSON defaults the weight to 0 for pre-round-510 policies; tests cover indicator exclusivity across six edit families, weighted logit term, synthetic fit, legacy JSON",
+  "runner": {
+   "workflow": "nvbench2-gvs.yml",
+   "runId": 53074911137,
+   "embedding": "zhipu",
+   "folds": 5,
+   "resamples": 10000,
+   "seed": 20270101,
+   "status": "completed",
+   "conclusion": "success"
+  },
+  "gate": "reasoner dev >= +2.0pp, paired CI lower > 0, exact McNemar p < 0.05; exploratory chat test >= +1.0pp",
+  "costCeilingCny": 0.05,
+  "result": {
+   "closed": true,
+   "preserveChatDev": "+0.47pp [0.11,0.86]",
+   "preserveReasonerDev": "+0.71pp [0.20,1.26] p=0.5",
+   "testExploratory": "+0.32pp [-0.08,0.79]",
+   "sourceCoerceWeight": -0.2598887644956006,
+   "poolOracleDev": 0.66,
+   "poolOracleTest": 0.6085,
+   "evidence": "readings/510-nvbench/outcome.json"
+  }
+ },
+ "tests": {
+  "vitestFiles": 577,
+  "evalCoverageLines": 99.72,
+  "evalCoverageStatements": 99.72,
+  "evalCoverageFunctions": 99.93,
+  "evalCoverageBranches": 98.88,
+  "ledgerFiles": 329,
+  "newFilesAt100": "eval/nvbench2/constraints.ts and eval/nvbench2/core/{types,rank,policy,pool}.ts all at 100/100/100/100"
+ },
+ "productReadiness": "unchanged (not 100%, no release signal)",
+ "sota": {
+  "nl2chartsIsSota": false,
+  "leader": "Step-Text2Vis (81.50 F1@3)",
+  "promptingBaseline": "GPT-4o prompting 58.96 F1@3",
+  "ours": {
+   "chatDev": 31.96,
+   "chatTest": 33.02,
+   "reasonerDev": 34.92,
+   "reasonerTest": 36.54
+  }
+ }
+}

@@ -660,3 +660,45 @@ chat test 探索性读数：33.02→33.31（+0.29pp，CI [−0.03,0.66]，不一
 | `coerce-pool-refit` | 新增 `sourceCoerce` 指示（13→14 权重）后用 `embedding: zhipu` 重拟合、重定价三名单 | ≤¥0.05（仅嵌入） | 沿用 R507 dev 门槛（reasoner dev ≥ +2.0pp、CI 下界 > 0、McNemar p < 0.05） |
 
 先做更便宜的 `coerce-constraint`；过门则并入 `SHIPPED_CHART_CONSTRAINTS` 并重算所有已记录基线。本轮 **¥0**，累计付费 **¥7.2102**。产品成熟度未变（非 100%，无可发布信号）；nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50；GPT-4o prompting 58.96）。
+
+
+## 18. R509 结果与下一步：`coerce-constraint` 在已约束基线上未过配对区间门槛（关闭，¥0）；`sourceCoerce` 特征已实现并派发 Runner
+
+**一、本轮做了什么（零调用为主，两条线并行）。**
+
+1. **R509a `coerce-constraint` 与既有约束对账。** 该候选并非新规则：`packages/chart/src/constraints.ts` 早在 R391 就把 `filter-literal-coercion` 注册为闭式约束（当时按原始回复基线定价 +0.28/+0.14/+0.29/+0.10pp，低于 +2.0pp 门槛，未发货、可按 id 调用）。R509 直接测量这个已注册实现，不新增第二条规则；`eval/nvbench2/core/pool.ts` 的 `coerce` 编辑族改为从产品模块导入 `filterLiteralCoercion`（**一条规则、一份实现**），在三份冻结 arm 上两者产出完全一致的图表（改写 90 / 43 / 43，零差异）。
+
+2. **R509b 调查工具支持「已约束基线」。** `eval/nvbench2/constraints.ts` 新增 `--base`（`none` 默认／`shipped`／逗号分隔的已注册 id 列表）：先对每条预测应用基线约束、再应用候选，`CandidateSurvey` 记录 `baseConstraints`。这样「同时需要两个编辑」的问题在基线上是 miss、在臂上是 hit，才是产品臂真实改变的比较。
+
+3. **R510a `sourceCoerce` 指示特征。** `Features`/`Weights` 由 12 特征 / 13 权重扩为 **13 特征 / 14 权重**（`sourceCoerce`，bias + 12 特征 + 该指示）；`DEFAULT_WEIGHTS` 取 0；策略 JSON 读取对 R510 之前的文件将 `sourceCoerce` 置 0；测试覆盖六个编辑族的指示互斥、加权 logit 项、合成信号拟合为正权、旧策略兼容。已推送并在 Runner 派发 `nvbench2-gvs.yml`（run `53074911137`，`embedding: zhipu`，folds 5，resamples 10000，seed 20270101，成本上限 ¥0.05），结果待读。
+
+**二、`coerce-constraint` 读数（基线 = `SHIPPED_CHART_CONSTRAINTS = ['count-group-color']`，三份冻结 arm，配对 bootstrap 10,000 次，seed 20261124）。**
+
+| 冻结 arm | n | 基线 F1@3 | 臂 F1@3 | delta | 配对 95% CI | q+ / q− | 改写 | 形状 |
+| --- | ---: | ---: | ---: | ---: | --- | --- | ---: | --- |
+| `deepseek-chat` dev | 750 | 31.96% | 32.35% | +0.39pp | **[−0.02, 0.79]** | 12 / 1 | 90 | 2,613 图，0 malformed，重复字段 47（不变） |
+| `deepseek-reasoner` dev | 750 | 35.26% | 35.50% | +0.23pp | **[−0.18, 0.63]** | 6 / 1 | 43 | 1,961 图，0 malformed，重复字段 0（不变） |
+| `deepseek-chat` test（探索性） | 751 | 33.02% | 33.37% | +0.36pp | [0.10, 0.69] | 6 / 0 | 43 | 2,124 图，0 malformed，重复字段 76（不变） |
+
+两 dev 臂均严格上升且形状门槛全部满足（图数不变、0 malformed、重复字段不升），但**配对 95% 区间下界 < 0（−0.02 / −0.18），未过预注册门禁**；该下界非种子偶然（seed 1–5：chat-dev −0.03..−0.01、reasoner-dev −0.20..−0.17；100,000 次重采样 −0.03 / −0.18）。探索性 chat-test 分离（+0.36pp）不能覆盖 dev 门禁失败。**结论：不晋升**，`SHIPPED_CHART_CONSTRAINTS` 仍为 `['count-group-color']`，`filter-literal-coercion` 保持已注册可按 id 调用，**所有已记录基线不变**。
+
+**三、测试与门禁。** 全量套件 **577 文件 / 14,586 测通过**（38 跳过）；eval 覆盖率 **99.72% 行 / 99.72% 语句 / 99.93% 函数 / 98.88% 分支**，账本 329 文件；`eval/nvbench2/constraints.ts`、`core/{types,rank,policy,pool}.ts` 四维 100/100/100/100；本地通过 typecheck、build、`gate:exports`（1,311）、`gate:provider-seams`（36/121，self-test）、`gate:layering`、`gate:changelog`（至 509）、`gate:doc-inventory`、`gate:eval-coverage`。
+
+**四、下一步。** R510：读 Runner `53074911137` 重拟合结果，按 R507 同门禁（reasoner dev ≥ +2.0pp、CI 下界 > 0、McNemar p < 0.05）判过门/登记关闭；R511：过门则 reasoner test 确认并晋升，否则关闭登记，随后产品成熟度/发布门（npm 发布最后）。本轮 **¥0**，累计付费 **¥7.2102**（Runner 嵌入花费待结果回执后登记，上限 ¥0.05）。产品成熟度未变（非 100%，无可发布信号）；nl2charts 在 nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50；GPT-4o prompting 58.96）。
+
+
+## 19. R510 结果与下一步：`coerce-pool-refit` 抬升池 oracle 但 preserve 策略不选 coerce 候选（门禁失败，关闭 32/32，¥0.0171）
+
+**一、本轮做了什么。** ① `Features`/`Weights` 增加 `sourceCoerce`（13 特征 / 14 权重含 bias），`DEFAULT_WEIGHTS` 取 0，R510 前冻结策略默认 0；测试覆盖六族指示互斥、加权 logit、合成正权拟合与旧策略读取。② 在 Runner 派发 `nvbench2-gvs.yml` run `53074911137`（`embedding: zhipu`，folds 5，resamples 10000，seed 20270101，三份 SHA-256 钉住冻结 arm）：嵌入花费 **8 次调用 / 8,497 文本 / 34,225 tokens / ¥0.0171**（与 R506/R507 完全一致）。③ 按预注册门禁判读并登记关闭 `coerce-pool-refit`（`closed-levers.json` 32/32），同步 `eval/prearms/designs.json` 证据哈希。
+
+**二、读数（冻结 chat-dev 拟合臂 4,323 行 / 942 正例；Platt 0.4176 胜等渗 0.4632；goldPrior 3）。** 14 权重：bias +4.949、grounding −2.318、typeCompat 0.000、rolePrior −8.247、cueAgreement +0.507、modelSupport +1.882、sourceSwap +0.804、sourceReplace −1.308、sourceAggregate −1.735、sourceTransform −8.032、sourceMirror 0、**sourceCoerce −0.260**、questionSupport +2.374、schemaRoleCompat +0.527。
+
+| 名单 | chat-dev OOF | reasoner dev | dev 均值 |
+| --- | ---: | ---: | ---: |
+| full | 31.96→30.67（−1.29pp，CI [−2.50,−0.09]，不一致 25/1，p<0.001） | 35.26→34.42（−0.84pp，CI [−1.80,+0.09]，不一致 7/2，p=0.180） | −1.07pp |
+| preserve | 31.96→32.43（+0.47pp，CI [0.11,0.86]，不一致 1/1，p=1.0） | 35.26→35.97（+0.71pp，CI [0.20,1.26]，不一致 0/2，p=0.5） | +0.59pp |
+| preserve-pruned | 同 preserve（modelSupport +1.882>0） | 同 preserve | +0.59pp |
+
+探索性 chat test（preserve，只读一次）：33.02→33.34（+0.32pp，CI [−0.08,+0.79]，不一致 1/1，p=1.0）。形状：重复字段 33→10（chat dev）、76→20（test），0 malformed；输出图 2,060（dev）/ 2,060（test），基线 2,132 / 2,124。**池 oracle 因 coerce 族抬升到 66.00% dev（495/7,942）与 60.85% test（457/7,474）**（前一档 64.00% / 59.52%），但 preserve 策略 dev 来源为 model 1,604、swap 69、replace 3：**一个 coerce 候选都没选**（`sourceCoerce` 权重为负 −0.260），因此所有 preserve 读数与 R507 完全一致。
+
+**三、裁定。** 预注册门禁失败（reasoner dev +0.71pp < +2.0pp 且 McNemar p=0.5 ≥ 0.05；探索性 test +0.32pp < +1.0pp）→ 关闭 `coerce-pool-refit`，champion 不变；当前池上的选择器工作再次收束。池 oracle 的 +2.00pp / +1.33pp 说明**候选生成仍有真实空间，瓶颈是选择器不愿把编辑候选放进三槽**；下一步候选方向为「允许编辑候选的名单（预先冻结样本顺序）」或新候选生成（新编辑族/执行反馈），先预注册再花费。本轮 **¥0.0171**，累计付费 **¥7.2273**；已发布读数冻结；产品成熟度未变（非 100%，无可发布信号）；nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50；GPT-4o prompting 58.96；我方 chat dev 32.35 / test 33.37、reasoner dev 35.50 / test 36.54——后两者为约束后读数，champion 不晋升）。

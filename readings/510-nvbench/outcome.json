@@ -1,0 +1,337 @@
+{
+ "round": 510,
+ "date": "2027-01-01",
+ "scope": "coerce-pool-refit: sourceCoerce indicator (13 features / 14 weights) fitted on a GitHub Runner with embedding zhipu; candidate closed",
+ "spendCny": 0.0171,
+ "cumulativePaidCny": 7.2273,
+ "status": "preserve roster equals the round-507 preserve reading (+0.47pp chat-dev OOF, +0.71pp reasoner dev, p=0.5); sourceCoerce weight -0.260; pool oracle rises to 66.00% dev / 60.85% test; gate fails, candidate closed (32/32), champion unchanged",
+ "runner": {
+  "workflow": "nvbench2-gvs.yml",
+  "runId": 53074911137,
+  "embedding": "zhipu",
+  "folds": 5,
+  "resamples": 10000,
+  "seed": 20270101,
+  "conclusion": "success"
+ },
+ "embedding": {
+  "providerId": "http:https://open.bigmodel.cn/api/paas/v4",
+  "model": "embedding-3",
+  "usage": {
+   "calls": 8,
+   "texts": 8497,
+   "promptTokens": 34225,
+   "totalTokens": 34225,
+   "reported": true
+  },
+  "costCny": 0.0171125
+ },
+ "fitted": {
+  "rows": 4323,
+  "positives": 942,
+  "folds": 5,
+  "calibrator": "platt",
+  "oofLogLoss": {
+   "platt": 0.4176355754743806,
+   "isotonic": 0.4632123758280837
+  },
+  "weights": {
+   "bias": 4.949357777360076,
+   "grounding": -2.317941436169178,
+   "typeCompat": 1.3168786929358125e-26,
+   "rolePrior": -8.247355921362153,
+   "cueAgreement": 0.5066818939541026,
+   "modelSupport": 1.8823316252278175,
+   "sourceSwap": 0.8035787862799026,
+   "sourceReplace": -1.3078552582560987,
+   "sourceAggregate": -1.735207466904076,
+   "sourceTransform": -8.032137764948908,
+   "sourceMirror": 0,
+   "sourceCoerce": -0.2598887644956006,
+   "questionSupport": 2.373843211711569,
+   "schemaRoleCompat": 0.5271702959255851
+  }
+ },
+ "goldPrior": 3,
+ "chosen": "preserve",
+ "rosters": {
+  "full": {
+   "fitDev": {
+    "n": 750,
+    "k": 3,
+    "baseF1at3": 0.319597,
+    "armF1at3": 0.306724,
+    "deltaPp": -1.2873,
+    "ci95": [
+     -2.4984,
+     -0.0854
+    ],
+    "mcnemarP": 8.046627044677734e-07,
+    "discordant": {
+     "baselineOnly": 25,
+     "gvsOnly": 1
+    },
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 33,
+     "duplicateGvs": 10,
+     "chartsBaseline": 2132,
+     "chartsGvs": 1543
+    },
+    "pool": {
+     "candidates": 7942,
+     "oracleHits": 495,
+     "oracleRate": 0.66
+    },
+    "sources": {
+     "model": 912,
+     "swap": 236,
+     "filter": 2,
+     "coerce": 6,
+     "replace": 3
+    }
+   },
+   "confirmDev": {
+    "n": 750,
+    "k": 3,
+    "baseF1at3": 0.352616,
+    "armF1at3": 0.344187,
+    "deltaPp": -0.8429,
+    "ci95": [
+     -1.7965,
+     0.0879
+    ],
+    "mcnemarP": 0.1796875,
+    "discordant": {
+     "baselineOnly": 7,
+     "gvsOnly": 2
+    },
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 0,
+     "duplicateGvs": 0,
+     "chartsBaseline": 1612,
+     "chartsGvs": 1435
+    },
+    "pool": {
+     "candidates": 6644,
+     "oracleHits": 508,
+     "oracleRate": 0.6773333333333333
+    },
+    "sources": {
+     "model": 832,
+     "swap": 232,
+     "coerce": 3,
+     "add-channel": 1,
+     "replace": 6
+    }
+   }
+  },
+  "preserve": {
+   "fitDev": {
+    "n": 750,
+    "k": 3,
+    "baseF1at3": 0.319597,
+    "armF1at3": 0.324263,
+    "deltaPp": 0.4667,
+    "ci95": [
+     0.1086,
+     0.8603
+    ],
+    "mcnemarP": 1,
+    "discordant": {
+     "baselineOnly": 1,
+     "gvsOnly": 1
+    },
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 33,
+     "duplicateGvs": 10,
+     "chartsBaseline": 2132,
+     "chartsGvs": 2060
+    },
+    "pool": {
+     "candidates": 7942,
+     "oracleHits": 495,
+     "oracleRate": 0.66
+    },
+    "sources": {
+     "model": 1604,
+     "swap": 69,
+     "replace": 3
+    }
+   },
+   "confirmDev": {
+    "n": 750,
+    "k": 3,
+    "baseF1at3": 0.352616,
+    "armF1at3": 0.359683,
+    "deltaPp": 0.7067,
+    "ci95": [
+     0.1987,
+     1.2597
+    ],
+    "mcnemarP": 0.5,
+    "discordant": {
+     "baselineOnly": 0,
+     "gvsOnly": 2
+    },
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 0,
+     "duplicateGvs": 0,
+     "chartsBaseline": 1612,
+     "chartsGvs": 1672
+    },
+    "pool": {
+     "candidates": 6644,
+     "oracleHits": 508,
+     "oracleRate": 0.6773333333333333
+    },
+    "sources": {
+     "model": 1169,
+     "swap": 135,
+     "replace": 6,
+     "coerce": 1
+    }
+   }
+  },
+  "preserve-pruned": {
+   "fitDev": {
+    "n": 750,
+    "k": 3,
+    "baseF1at3": 0.319597,
+    "armF1at3": 0.324263,
+    "deltaPp": 0.4667,
+    "ci95": [
+     0.1086,
+     0.8603
+    ],
+    "mcnemarP": 1,
+    "discordant": {
+     "baselineOnly": 1,
+     "gvsOnly": 1
+    },
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 33,
+     "duplicateGvs": 10,
+     "chartsBaseline": 2132,
+     "chartsGvs": 2060
+    },
+    "pool": {
+     "candidates": 7942,
+     "oracleHits": 495,
+     "oracleRate": 0.66
+    },
+    "sources": {
+     "model": 1604,
+     "swap": 69,
+     "replace": 3
+    }
+   },
+   "confirmDev": {
+    "n": 750,
+    "k": 3,
+    "baseF1at3": 0.352616,
+    "armF1at3": 0.359683,
+    "deltaPp": 0.7067,
+    "ci95": [
+     0.1987,
+     1.2597
+    ],
+    "mcnemarP": 0.5,
+    "discordant": {
+     "baselineOnly": 0,
+     "gvsOnly": 2
+    },
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 0,
+     "duplicateGvs": 0,
+     "chartsBaseline": 1612,
+     "chartsGvs": 1672
+    },
+    "pool": {
+     "candidates": 6644,
+     "oracleHits": 508,
+     "oracleRate": 0.6773333333333333
+    },
+    "sources": {
+     "model": 1169,
+     "swap": 135,
+     "replace": 6,
+     "coerce": 1
+    }
+   }
+  }
+ },
+ "testExploratory": {
+  "n": 751,
+  "k": 3,
+  "baseF1at3": 0.330169,
+  "armF1at3": 0.333406,
+  "deltaPp": 0.3237,
+  "ci95": [
+   -0.0802,
+   0.7853
+  ],
+  "mcnemarP": 1,
+  "discordant": {
+   "baselineOnly": 1,
+   "gvsOnly": 1
+  },
+  "shape": {
+   "malformedBaseline": 0,
+   "malformedGvs": 0,
+   "duplicateBaseline": 76,
+   "duplicateGvs": 20,
+   "chartsBaseline": 2124,
+   "chartsGvs": 2060
+  },
+  "pool": {
+   "candidates": 7474,
+   "oracleHits": 457,
+   "oracleRate": 0.6085219707057257
+  },
+  "sources": {
+   "model": 1602,
+   "swap": 90,
+   "replace": 14,
+   "mirror": 5
+  }
+ },
+ "gateVerdict": "reasoner dev +0.71pp < +2.0pp and McNemar p=0.5 >= 0.05; exploratory chat test +0.32pp < +1.0pp -> closed",
+ "evidence": [
+  "readings/510-nvbench/fit-report.json",
+  "readings/510-nvbench/fitted-policy.json"
+ ],
+ "mainRepo": {
+  "localCommit": "0632f62",
+  "files": [
+   "CHANGELOG.md",
+   "docs/benchmarks.md",
+   "docs/design/nvbench2-gvs-preregistration.md",
+   "eval/baseline/closed-levers.json",
+   "eval/prearms/designs.json"
+  ]
+ },
+ "productReadiness": "unchanged (not 100%, no release signal)",
+ "sota": {
+  "nl2chartsIsSota": false,
+  "leader": "Step-Text2Vis (81.50 F1@3)",
+  "promptingBaseline": "GPT-4o prompting 58.96 F1@3",
+  "ours": {
+   "chatDev": 32.35,
+   "chatTest": 33.37,
+   "reasonerDev": 35.5,
+   "reasonerTest": 36.54
+  }
+ }
+}
