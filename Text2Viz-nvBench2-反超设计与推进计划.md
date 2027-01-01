@@ -795,3 +795,9 @@ chat test 探索性读数：33.02→33.31（+0.29pp，CI [−0.03,0.66]，不一
 **五、门禁与测试。** `check-workflows` 53 工作流（24/24 自检）、`check-provider-seams` 12/48、`check-secrets` 1,555 文件 0 命中、`check-commands` 423 命令/132 文档、`check-layering` 11 包/1,122 文件 0 违规、`check-closed-levers` 34/34、`check-changelog` 315 条至 515、`typecheck` 通过；全量 eval **580 文件 / 14,635 通过 | 38 跳过**；eval 覆盖率账本 331 文件：lines 99.73 / statements 99.73 / functions 100 / branches 98.89，`feedback-repair.ts` 与 `feedback-probe.ts` 均四维 100。主仓提交 `cec18d2`→远端 `2ec38b17`、`4aa6e5b`→远端 `c43231ad`。
 
 **六、状态与下一步。** 本轮 **¥0.2426**，累计付费 **¥7.5041**；champion 与全部已发布读数不变（chat dev 31.96 / test 33.02、reasoner dev 34.92 / test 36.54；可实现 oracle 53.83 / 55.14）。产品成熟度 **100% / ready-to-publish**（十一包 1.1.1 已由业主在 npm，本轮不发布 npm）。nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50、GPT-4o prompting 58.96；差距 chat-dev −49.54pp、reasoner-dev −46.58pp，对 prompting −27.00 / −24.04pp）。剩余约 **1–2 轮 / 0.5–1.5 h / ¥0–10**（不含 D1）；R516 转入巩固收尾（寄存器 0 ready / 0 dispatchable，不再派 paid arm；npm 发布留给业主）。
+
+## 24. R516 结果：研究轮验证型收尾（全门禁复核，0 调用，¥0）
+
+**一、收尾范围。** 寄存器读取 **7 候选 / 4 域 / 0 就绪 / 0 可派发 → `no-dispatch`**，不再派任何 paid arm；34 个封闭杠杆均带证据与理由。在最终树 `4aa6e5b` 上本地复核全部门禁：workflows 53（自检 24/24）、secrets 1,555 文件 0 命中、commands 424 命令/132 文档、layering 11 包/1,122 文件 0 违规、closed-levers 34/34、changelog 316 条（至 516）、doc-inventory 11 包一致、provider-seams 12 文件/48 字面量、npm-publish 11 包/11 规则（不发布）、eval 覆盖率每文件不低于记录目标、prearms 0 就绪 0 可派发。远端 CI 两仓全绿：主仓 `c43231ad` quality gates success、docs 仓 `9a12762e` 全部作业 success；本轮主仓提交 `e650567` → 远端 `7a169a6c`（仅 `CHANGELOG.md` 与 `docs/benchmarks.md` 追加收尾记录）。
+
+**二、口径与下一步。** 本轮 **¥0**，累计付费 **¥7.5041**；无调用、无任何已发布读数变动。产品成熟度 **100% / ready-to-publish**（十一包 1.1.1 已在 npm，由业主发布；本轮不发布 npm）。nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50、GPT-4o prompting 58.96；我方 champion chat dev 31.96 / test 33.02、reasoner dev 34.92 / test 36.54；可实现 oracle 53.83 / 55.14；差距 −49.54 / −46.58pp，对 prompting −27.00 / −24.04pp）。剩余预算内不再安排研究轮：保持零花费，npm 发布由业主决定；只有在业主批准新的选择信号或新 paid arm 批准位后才恢复推进。

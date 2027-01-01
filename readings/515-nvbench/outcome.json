@@ -149,7 +149,7 @@
    "workflows": "53 workflows pass (24/24 self-check)",
    "providerSeams": "12 files / 48 literals",
    "secrets": "1555 tracked files / 0 hits",
-   "commands": "423 commands / 132 docs",
+   "commands": "424 commands / 132 docs",
    "layering": "11 packages / 1122 files / 0 forbidden edges",
    "closedLevers": "34/34 registered",
    "changelog": "315 entries to round 515",

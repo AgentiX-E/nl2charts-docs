@@ -1,0 +1,84 @@
+{
+ "round": 516,
+ "roundsCovered": [
+  516
+ ],
+ "date": "2027-01-01",
+ "scope": "verification-only close-out of the research rounds: every gate re-run on the final tree, remote CI green on both repositories, no call, no movement || docs sync",
+ "spendCny": 0,
+ "cumulativePaidCny": 7.5041,
+ "status": "consolidation; the prearms register reads 7 candidates / 0 ready / 0 dispatchable -> no-dispatch; no paid arm was dispatched and no published reading moved",
+ "register": {
+  "candidates": 7,
+  "domains": 4,
+  "ready": 0,
+  "dispatchable": 0,
+  "decision": "no-dispatch",
+  "closedLevers": {
+   "total": 34,
+   "byDomain": {
+    "text2sql": 18,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 9
+   }
+  }
+ },
+ "gates": {
+  "workflows": "53 (self-check 24/24)",
+  "secrets": "1,555 tracked files / 0 hits",
+  "commands": "424 commands / 132 documents",
+  "layering": "11 packages / 1,122 files / 0 forbidden edges",
+  "closedLevers": "34/34 with evidence and a reason",
+  "changelog": "316 entries to round 516",
+  "docInventory": "11 packages agree",
+  "providerSeams": "12 files / 48 literals",
+  "npmPublish": "11 packages / 11 rules (nothing published)",
+  "evalCoverage": "every file at or above its recorded target",
+  "prearms": "7 candidates / 0 ready / 0 dispatchable / no-dispatch"
+ },
+ "ci": {
+  "main": {
+   "r515": "c43231ad518acb52ef76e38f3e648e19a6d601ab quality gates success",
+   "r516": "7a169a6c01a994467cf06b7107f34e3008277839"
+  },
+  "docs": {
+   "r515": "9a12762ec417ab868f3cf72a15505ba88fd8c589 every job success",
+   "r516": "pending at record time"
+  }
+ },
+ "productReadiness": {
+  "status": "100% / ready-to-publish; eleven packages live at 1.1.1 on npm, owner-published",
+  "npmPublishThisRound": false
+ },
+ "sota": {
+  "nl2chartsIsSota": false,
+  "leader": "Step-Text2Vis (81.50 F1@3, trained SFT+Step-DPO)",
+  "promptingBaseline": "GPT-4o prompting 58.96 F1@3",
+  "ours": {
+   "chatDev": 31.96,
+   "chatTest": 33.02,
+   "reasonerDev": 34.92,
+   "reasonerTest": 36.54
+  },
+  "gapPp": {
+   "vsLeaderChatDev": -49.54,
+   "vsLeaderReasonerDev": -46.58,
+   "vsPromptingChatDev": -27.0,
+   "vsPromptingReasonerDev": -24.04
+  },
+  "implementableOracle": {
+   "dev": 53.83,
+   "test": 55.14
+  }
+ },
+ "mainRepo": {
+  "localCommit": "e650567",
+  "remoteCommit": "7a169a6c01a994467cf06b7107f34e3008277839",
+  "files": [
+   "CHANGELOG.md",
+   "docs/benchmarks.md"
+  ]
+ },
+ "nextStep": "no further research round is scheduled within the remaining budget; keep 0 spend, hold npm publication with the owner, and resume only on an owner-approved new selection signal or a paid-arm approval."
+}
