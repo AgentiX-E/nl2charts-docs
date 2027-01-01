@@ -1054,10 +1054,24 @@ cap 64/80/96/128 命中：chat 550/553/553/553、reasoner 549/551/551/551（cap 
 
 **三、下一步。** exponent 0 表明 R504 的 `(1−overlap)` 折扣在 R525 下限之上不再有帮助，排序完全依赖校准概率。下一轮仍以三个并行臂推进：① `template-calibration × exponent 0`（独立时 43.93% 距门槛仅 0.05pp，叠加新基应过门）；② 按来源分别校准 / 分来源下限；③ 验证器拒绝候选复核特征 / 二阶打分。每臂嵌入退避 + ≤¥0.05，Runner 零模型调用；剩余约 **1–3 轮 / 1–3 h / 每臂嵌入 ≤¥0.05（不含 D1）**；npm 不发布。
 
-## 35. R527 进行中 —— exponent-0 champion 基上的三臂预注册与派发（template-calibration-zero / source-calibration-zero / warn-features-zero）
+## 35. R527 结果与下一步：source-calibration-zero 过门槛成为 champion（42.07 / 40.09 / 46.38，¥0.0513）
 
-R526 将 champion 重定为 chat-dev 42.05% / chat-test 39.87% / reasoner-dev 45.61% F1@3（exponent 0、floor 0.03），排序完全依赖校准概率；组合池语义 oracle 82.27% / 79.23% / 82.67%，剩余 37–40pp 仍是池内排序。Round 527 在同一提交 `8136ea8d`（远端 `2595112f`）上以 champion 基（`overlapExponent: 0`）派发三个并行单机制臂（每臂嵌入退避与限速同 R526，零模型调用，每臂 ≤¥0.05）：① `template-calibration-zero`（五模板 Platt，`TEMPLATE_CALIBRATION_MIN_ROWS=100`）；② `source-calibration-zero`（十来源 Platt，`SOURCE_CALIBRATION_MIN_ROWS=200`，`ChannelPolicy.sourceCalibrators`，优先级模板→来源→全局）；③ `warn-features-zero`（`warnUngrounded` / `warnAggUngrounded` / `warnFilterUngrounded`，170 特征 / 171 权重，仅该臂送入拟合）。
+**一、三臂结果。** 同提交 `8136ea8d`（远端 `2595112f`）在 `overlapExponent: 0` champion 基上派发三个单机制臂（每臂嵌入退避与限速同 R526，Runner 零模型调用，每臂 ¥0.0171 ≤ ¥0.05）：
 
-预注册 §27 门槛：dev gate 同 R507；promotion 要求 reasoner-dev > 45.61% 且 chat-dev OOF ≥ 41.75%；test 要求 chat test ≥ 39.37% + 0 malformed + 重复字段 ≤7；失败臂关闭为 text2viz lever；多臂通过取 reasoner-dev 最高（tie 比 chat-dev OOF 再比 chat test）。
+| 臂 | run（时长） | 拟合选择 | chat-dev OOF | reasoner-dev | 探索性 chat test | 结论 |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| template-calibration-zero | `53163303904`（378s） | Platt，exponent 0、floor 0.02，五模板校准器 | 42.12（+10.16pp，CI [8.22,12.09]，p 1.6e-7，21/71） | 45.77（+10.51pp，CI [8.63,12.40]，p 5.8e-11，16/78） | 39.95（+6.93pp，22/87，fallback 8） | 全过，reasoner-dev 次高 |
+| **source-calibration-zero** | `53163306425`（380s） | Platt，exponent 0、floor 0.02，十来源校准器 | **42.07**（+10.11pp，CI [8.33,11.88]，p 3.5e-10，12/66） | **46.38**（+11.12pp，CI [9.27,12.95]，p 2.1e-13，7/67） | **40.09**（+7.08pp，CI [5.42,8.72]，p 5.4e-12，13/76，fallback 5） | **全过且最高 → champion** |
+| warn-features-zero | `53163309934`（292s） | Platt，exponent 0、floor 0.03，权重 −0.451 / −1.299 / +0.369 | 42.31（+10.35pp，CI [8.45,12.25]，p 4.6e-8，20/72） | 45.59（+10.33pp，CI [8.42,12.24]，p 7.2e-10，16/73） | 39.86（+6.84pp，22/84，fallback 10） | promotion 差 0.02pp → 关闭 |
 
-实现与测试：`core/channel.ts`、`fit-gvs.ts`、`replay-gvs.ts`、工作流 arm 选项；受影响三测试文件 84 通过，三改动文件四维覆盖率 100/100/100/100；本地关键门禁全过；三个 Runner run `53163303904` / `53163306425` / `53163309934`（head `2595112f`）并行中，等待读回。
+`source-calibration-zero` 全过 §27：reasoner-dev 46.38% > 45.61%、chat-dev OOF 42.07% ≥ 41.75%、test 40.09% ≥ 39.37%、0 malformed、重复字段 76 → 3、图表 2,211；floor 网格 41.87 / 41.92 / 41.97 / **42.07** / 41.94 / 41.74 / 41.65 / 41.61%；测试来源 model 1,161 / swap 330 / aggregate 178 / axis 144 / add-channel 138 / replace 103 / mirror 70 / shape 46 / coerce 29。champion 重定为 **chat-dev 42.07% / chat-test 40.09% / reasoner-dev 46.38% F1@3**（较 R526 +0.02 / +0.23 / +0.77pp；F1@5 同值；reasoner-test 待新带 samples 冻结臂）。`warn-features-zero` 关闭为 text2viz lever（closed 38 → 39，text2viz 14/39）。本轮 **¥0.0513**，累计付费 **¥24.56**。
+
+**二、SOTA 差距（产品成熟度 100% / ready-to-publish，十一包 1.1.1 已在 npm，本轮不发布；nvBench 2.0 仍非 SOTA）。**
+
+| 竞品（来源） | 指标 | 竞品 | 我方（新 champion） | 差距（chat-dev / chat-test / reasoner-dev） | 反超路径 |
+| --- | --- | ---: | ---: | ---: | --- |
+| Step-Text2Vis（榜首） | F1@3 | 81.50% | 42.07% / 40.09% / 46.38% | −39.43 / −41.41 / −35.12pp | 组合池语义 oracle 82.27 / 79.23 / 82.67，池覆盖已接近榜首；剩余 36–40pp 全是排序：来源×模板联合校准、按来源下限、验证器拒绝复核与二阶交互 |
+| GPT-4o prompting | F1@3 | 58.96% | 同上 | −16.89 / −18.87 / −12.58pp | 同上；oracle 已高于该竞品，差距来自排序兑现率 |
+| GPT-4o + `-Step` | F1@5 | 60.78% | 同上 | −18.71 / −20.69 / −14.40pp | 同上；F1@5 与 F1@3 同值 |
+
+**三、下一步。** 逐来源校准首次给每个编辑族拟合各自的 Platt 映射并取得最高 reasoner-dev，说明不同来源的分数—命中关系是真实排序信号。下一轮在 source-calibration-zero 基上并行三臂：① 来源×模板联合校准（`(source, template)` 分组，≥阈值且两类齐全才拟合）；② 按来源概率下限（`sourceFloors`）或来源级选择规则；③ 验证器拒绝复核特征与 `warnAggUngrounded` 二阶交互（上轮权重 −1.299 最强）。每臂嵌入退避 + ≤¥0.05，Runner 零模型调用；剩余约 **1–3 轮 / 1–3 h / 每臂嵌入 ≤¥0.05（不含 D1）**；npm 不发布。
