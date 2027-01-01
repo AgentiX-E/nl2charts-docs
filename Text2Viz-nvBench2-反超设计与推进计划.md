@@ -956,3 +956,28 @@ cap 64/80/96/128 命中：chat 550/553/553/553、reasoner 549/551/551/551（cap 
 | GPT-4o + `-Step` | F1@5 | 60.78% | 35.82 / 38.71%（F1@5 同 F1@3） | −24.96 / −22.51pp | 同上 |
 
 **四、下一步。** 交互基与 `modelAuthored` 把 oracle 兑现 +3.86/+3.45pp；剩余约 35pp oracle 差距聚焦 chat test 106 题 ranked（上限 +4.93pp）与 231 题 missing：优先高价值编辑族定向候选生成与更强校准/交互选择，仍以 Runner 零模型调用 + 嵌入 ≤¥0.05 迭代；reasoner-test 等新冻结臂确认。本轮 **¥0.0171**，累计付费约 **¥24.41**；剩余约 2–4 轮 / 2–4 h（不含 D1）。
+
+## 31. R523 结果与下一步：扩展通道基过门（champion 重定 36.60 / 34.46 / 40.45，¥0.0171）
+
+**一、动作。** R522 后 champions 零调用误差分解：chat-dev OOF hit 446（59.5%）/ ranked 107（14.3%，上限 +4.80pp）/ missing 197（26.3%）；reasoner-dev hit 461（61.5%）/ ranked 90（12.0%，+4.40pp）/ missing 199（26.5%）；chat-test hit 414（55.1%）/ ranked 106（14.1%，+4.93pp）/ missing 231（30.8%）；ranked 中 `axis` 最大（44/107、32/90、45/106）。`eval/nvbench2/core/channel.ts` 把通道基从 52 扩为 165 特征（166 权重）：27 通道 + `modelAuthored` + 9 来源指示 + 128 固定二次交互（R522 24 项同名同序 + 104 项按全 406 项二次基排名追加，冻结后未读 test）；`channelBasisOf(features, modelAuthored, source?)`（source 可选）、`channelWeightsOf` 强制 166 宽度、`channelWeightsFromJson` 新键缺省 0 且旧策略字节等价；`scoreChannelCandidates` 与 `fit-gvs.ts` 传 `candidate.source`；预注册 §23 付费前登记；测试 `test/nvbench2-channel.test.ts` 27 测，`core/channel.ts` 四维 100，全量 584 文件 / 14,737 通过 | 38 跳过。
+
+**二、Runner 读数（run `53135784348`，head `04ff4692`，embedding zhipu、pool wide、selector channel、folds 5、resamples 10000、seed 20270101，178 秒，¥0.0171）。** 24,793 行 / 1,735 正例，Platt 选中（OOF 0.1485 vs isotonic 0.1516），gold prior 3，166 权重；权重最大绝对值：binCueSq −23.39、xBeforeY_rectXBeforeY −18.46、rectXBeforeYSq −15.75、rectXBeforeY_xDate −14.62、bothId_binCue +13.92、yCat_colorCountOnRect +13.25、yQuant_colorCountOnRect +13.22、questionOrderAgrees_bothId −12.45、binCue_fieldCountNorm +11.92、literalMismatch_colorCountOnRect −11.43。
+
+| roster | chat-dev OOF | reasoner dev | 平均 |
+| --- | ---: | ---: | ---: |
+| full | 31.96 → 38.18（+6.22pp，p 0.820，40/37） | 35.26 → 40.31（+5.05pp，p 0.504，31/25） | +5.64pp |
+| preserve | 31.96 → 32.99（+1.03pp，p 0.00391，9/0） | 35.26 → 36.61（+1.35pp，p 4.88e-4，12/0） | +1.19pp |
+| preserve-score | 31.96 → **36.60**（+4.64pp，CI [3.60,5.72]，p 0.0225，11/2） | 35.26 → **40.45**（+5.19pp，CI [3.98,6.42]，p 3.05e-5，16/0） | **+4.91pp** |
+| model-rerank | 31.96 → 36.16（+4.20pp，p 1.0，3/2） | 35.26 → 39.36（+4.10pp，p 0.125，4/0） | +4.15pp（gate 排除） |
+
+仅 `preserve-score` 过 dev gate（chat OOF +4.64pp ≥0；reasoner +5.19pp ≥+2.0pp、CI 下界 +3.98pp >0、p 3.05e-5 <0.05、16>0）；探索性 chat test 33.02 → **34.46**（+1.45pp，CI [0.84,2.08]，p 1.22e-4，0/14，fallback 7）；0 malformed，重复字段 76→14，图表 2,124→2,117；语义层宽池 oracle 74.00% / 73.47% / 69.51% 不变。**全部预注册门槛通过 → `nvbench2-gvs-channel-expanded-basis` 冻结为候选选择器，champion 重定为 chat-dev 36.60% / chat-test 34.46% / reasoner-dev 40.45% F1@3（F1@5 同值；reasoner-test 无带 samples 冻结臂未重读）；无新关闭杠杆（36 个，text2viz 11/36）。**
+
+**三、SOTA 差距（产品成熟度 100% / ready-to-publish，十一包 1.1.1 已在 npm，本轮不发布；nvBench 2.0 仍非 SOTA）。**
+
+| 竞品（来源） | 指标 | 竞品 | 我方（新 champion） | 差距 | 反超路径 |
+| --- | --- | ---: | ---: | ---: | --- |
+| Step-Text2Vis（榜首） | F1@3 | 81.50% | chat dev 36.60% / reasoner dev 40.45% | −44.90 / −41.05pp | 宽池 oracle 74.00/73.47；先做定向候选生成（add:size+agg:y、add:color+add:size、mark bar→line+agg:y 等）与更强校准/交互选择，再评估 D1 外训练分支 |
+| GPT-4o prompting（语料基线） | F1@3 | 58.96% | 同上 | −22.36 / −18.51pp | 同上；champion 已超自身约束基线 +4.64/+5.19pp |
+| GPT-4o + `-Step` | F1@5 | 60.78% | 36.60 / 40.45%（F1@5 同 F1@3） | −24.18 / −20.33pp | 同上 |
+
+**四、下一步。** 扩展通道基把 oracle 兑现 +4.64/+5.19pp；剩余 oracle 差距 chat-dev 37.40pp / reasoner 33.02pp / chat-test 35.05pp 聚焦 chat-test 106 题 ranked（上限 +4.93pp）与 231 题 missing：优先高价值编辑族定向候选生成与更强校准/交互选择，仍以 Runner 零模型调用 + 嵌入 ≤¥0.05 迭代；reasoner-test 等新冻结臂确认。本轮 **¥0.0171**，累计付费约 **¥24.43**；剩余约 2–4 轮 / 2–4 h（不含 D1）。
