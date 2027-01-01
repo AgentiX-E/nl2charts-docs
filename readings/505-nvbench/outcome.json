@@ -22,7 +22,8 @@
       "eval/baseline/closed-levers.json",
       "eval/prearms/designs.json",
       "eval/coverage-ledger.json"
-    ]
+    ],
+    "commit": "00ab78e11a9911a2c69f282bdfac3c4ba68f4b3b"
   },
   "tests": {
     "nvbench2Files": 36,
@@ -170,5 +171,15 @@
   "next": [
     "R506 gvs-embedding-refit on GitHub Runner with Zhipu embedding-3 (fit and replay, < CNY 1 per split); requires fit-gvs embedding flag and a replay workflow",
     "if closed, candidate-side features (per-source calibration, schema-role compatibility, question-to-chart lexical support) instead of selector tuning"
-  ]
+  ],
+  "docsDelivery": {
+    "commit": "b1adc83301365d3322bb4d7f026bb637e4fe47b6",
+    "remote": "AgentiX-E/nl2charts-docs",
+    "pocRun": 53057900196,
+    "pocConclusion": "success",
+    "mainCiRun": 53057857168,
+    "mainCiConclusion": "success",
+    "pagesRun": 53057857163,
+    "pagesConclusion": "success"
+  }
 }
