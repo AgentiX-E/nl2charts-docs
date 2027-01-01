@@ -1,0 +1,421 @@
+{
+ "round": 512,
+ "roundsCovered": [
+  512,
+  513
+ ],
+ "date": "2027-01-01",
+ "scope": "axis edit family (source 'axis', sourceAxis feature -> 14 features / 15 weights, POOL_MAX 24 -> 64); axis-pool-refit pre-registered, dispatched twice (first fit diverged; damped Newton fix) and closed at the pre-registered gate; 33rd closed lever",
+ "spendCny": 0.0342,
+ "cumulativePaidCny": 7.2615,
+ "status": "axis family lifts achievable oracle F1@3 by +4.46pp (chat-dev) / +5.18pp (reasoner-dev) and pool hit rate by +3.20pp on both arms; the valid 15-weight refit reads preserve +0.53pp chat-dev (CI [0.16,0.93]) and +0.70pp reasoner-dev (CI [0.20,1.25], p=0.25), exploratory chat test +0.35pp -> below the +2.0pp dev bar, closed (33/33), champion unchanged",
+ "axisFamily": {
+  "mechanism": "for every admitted candidate, every encoded channel offers every other schema column compatible(channel, type); seeds snapshot taken before the axis loop (one level of composition with all earlier families); each axis candidate gets its coerced twin; POOL_MAX 64",
+  "zeroCallDev": {
+   "chatDev": {
+    "hitBefore": 64.27,
+    "hitAfter": 67.47,
+    "oracleF1At3Before": 49.37,
+    "oracleF1At3After": 53.83,
+    "goldCoverageBefore": 40.5,
+    "goldCoverageAfter": 45.33,
+    "avgCandidatesBefore": 8.0,
+    "avgCandidatesAfter": 29.4
+   },
+   "reasonerDev": {
+    "hitBefore": 66.4,
+    "hitAfter": 69.6,
+    "oracleF1At3Before": 49.96,
+    "oracleF1At3After": 55.14,
+    "goldCoverageBefore": 40.5,
+    "goldCoverageAfter": 46.27,
+    "avgCandidatesBefore": 6.6,
+    "avgCandidatesAfter": 25.0
+   },
+   "capSensitivityChatOracleF1At3": {
+    "24": 52.9,
+    "32": 53.17,
+    "48": 53.74,
+    "64": 53.83,
+    "128": 53.83
+   },
+   "frozenR510PolicyAB": {
+    "chatDev": {
+     "noAxis": 32.45,
+     "axis": 32.44
+    },
+    "reasonerDev": {
+     "noAxis": 35.97,
+     "axis": 35.85
+    },
+    "note": "lexical grounding; dropSources ['axis'] vs full; frozen policy has no sourceAxis weight"
+   }
+  }
+ },
+ "fitterStability": {
+  "finding": "the first paid fit returned weights of magnitude ~5e8 and a penalised loss of 5.11e11 instead of the optimum at ~2.6e3",
+  "rootCause": "a full Newton step overshoots into the tail where the Hessian is nearly singular on the near-separable axis pool",
+  "fix": "damped Newton step along a fixed halving grid (2^-k, k=0..20) on the penalised negative log-likelihood (unpenalised bias, ridge on slopes); same objective and ridge",
+  "tests": [
+   "near-separable synthetic generator (deterministic LCG) converges to max|w| < 100",
+   "contradictory-label fixture keeps zero slopes"
+  ],
+  "localLexicalBefore": {
+   "oofPlattLogLoss": 0.3153,
+   "preserveMeanDeltaPp": -0.52
+  },
+  "localLexicalAfter": {
+   "oofPlattLogLoss": 0.2246,
+   "preserveMeanDeltaPp": 0.62
+  },
+  "divergedRunReport": "readings/512-nvbench/fit-report-diverged.json"
+ },
+ "runner": {
+  "firstRun": {
+   "id": 53081810429,
+   "conclusion": "success",
+   "valid": false,
+   "reason": "fitted weights diverged (max |w| 5.23e8); reading invalid"
+  },
+  "secondRun": {
+   "id": 53082394887,
+   "conclusion": "success",
+   "valid": true,
+   "embedding": "zhipu",
+   "folds": 5,
+   "resamples": 10000,
+   "seed": 20270101,
+   "head": "e5840a430833800600076793399ae77eb72606b8"
+  }
+ },
+ "fitted": {
+  "rows": 12396,
+  "positives": 1131,
+  "folds": 5,
+  "oofLogLoss": {
+   "platt": 0.21589518519194761,
+   "isotonic": 0.22655513029263952
+  },
+  "chosenCalibrator": "platt",
+  "weights": {
+   "bias": 5.772874952545717,
+   "grounding": -1.932021793546044,
+   "typeCompat": 4.912416260845152e-19,
+   "rolePrior": -8.60527947381171,
+   "cueAgreement": 0.056587742540769606,
+   "modelSupport": 1.8617827096929993,
+   "sourceSwap": 0.6341398539682911,
+   "sourceReplace": -1.3563355629223954,
+   "sourceAggregate": -1.7333400633090916,
+   "sourceTransform": -8.009235295546425,
+   "sourceMirror": 0,
+   "sourceCoerce": -1.274455711612349,
+   "questionSupport": 2.4185985062978963,
+   "schemaRoleCompat": 0.2823874509305996,
+   "sourceAxis": -2.451838704390845
+  },
+  "maxAbsWeight": 8.60527947381171,
+  "embedding": {
+   "providerId": "http:https://open.bigmodel.cn/api/paas/v4",
+   "model": "embedding-3",
+   "usage": {
+    "calls": 8,
+    "texts": 8497,
+    "promptTokens": 34225,
+    "totalTokens": 34225,
+    "reported": true
+   },
+   "costCny": 0.0171125
+  },
+  "goldPrior": 3,
+  "firstRunRows": 12396,
+  "firstRunPositives": 1131
+ },
+ "rosters": {
+  "full": {
+   "meanDeltaPp": -1.175,
+   "chatDev": {
+    "baselineF1At3": 0.319597,
+    "gvsF1At3": 0.306333,
+    "deltaPp": -1.326,
+    "ci95": [
+     -2.551,
+     -0.119
+    ],
+    "mcnemarP": 3.032386302947998e-06,
+    "discordant": {
+     "baselineOnly": 26,
+     "gvsOnly": 2
+    },
+    "sources": {
+     "model": 899,
+     "swap": 216,
+     "coerce": 1,
+     "filter": 1,
+     "axis": 6,
+     "replace": 2
+    },
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 33,
+     "duplicateGvs": 9,
+     "chartsBaseline": 2132,
+     "chartsGvs": 1503
+    }
+   },
+   "reasonerDev": {
+    "baselineF1At3": 0.352616,
+    "gvsF1At3": 0.342387,
+    "deltaPp": -1.023,
+    "ci95": [
+     -1.998,
+     -0.06
+    ],
+    "mcnemarP": 0.14599609375,
+    "discordant": {
+     "baselineOnly": 9,
+     "gvsOnly": 3
+    },
+    "sources": {
+     "model": 823,
+     "swap": 229,
+     "axis": 14,
+     "add-channel": 1,
+     "replace": 5
+    },
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 0,
+     "duplicateGvs": 0,
+     "chartsBaseline": 1612,
+     "chartsGvs": 1427
+    }
+   }
+  },
+  "preserve": {
+   "meanDeltaPp": 0.618,
+   "chatDev": {
+    "baselineF1At3": 0.319597,
+    "gvsF1At3": 0.32493,
+    "deltaPp": 0.533,
+    "ci95": [
+     0.162,
+     0.934
+    ],
+    "mcnemarP": 1,
+    "discordant": {
+     "baselineOnly": 1,
+     "gvsOnly": 2
+    },
+    "sources": {
+     "model": 1604,
+     "swap": 72,
+     "axis": 6,
+     "replace": 2
+    },
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 33,
+     "duplicateGvs": 9,
+     "chartsBaseline": 2132,
+     "chartsGvs": 2062
+    }
+   },
+   "reasonerDev": {
+    "baselineF1At3": 0.352616,
+    "gvsF1At3": 0.359644,
+    "deltaPp": 0.703,
+    "ci95": [
+     0.196,
+     1.255
+    ],
+    "mcnemarP": 0.25,
+    "discordant": {
+     "baselineOnly": 0,
+     "gvsOnly": 3
+    },
+    "sources": {
+     "model": 1169,
+     "swap": 134,
+     "axis": 14,
+     "replace": 5
+    },
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 0,
+     "duplicateGvs": 0,
+     "chartsBaseline": 1612,
+     "chartsGvs": 1677
+    }
+   }
+  },
+  "preserve-pruned": {
+   "meanDeltaPp": 0.618,
+   "chatDev": {
+    "baselineF1At3": 0.319597,
+    "gvsF1At3": 0.32493,
+    "deltaPp": 0.533,
+    "ci95": [
+     0.162,
+     0.934
+    ],
+    "mcnemarP": 1,
+    "discordant": {
+     "baselineOnly": 1,
+     "gvsOnly": 2
+    },
+    "sources": {
+     "model": 1604,
+     "swap": 72,
+     "axis": 6,
+     "replace": 2
+    },
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 33,
+     "duplicateGvs": 9,
+     "chartsBaseline": 2132,
+     "chartsGvs": 2062
+    }
+   },
+   "reasonerDev": {
+    "baselineF1At3": 0.352616,
+    "gvsF1At3": 0.359644,
+    "deltaPp": 0.703,
+    "ci95": [
+     0.196,
+     1.255
+    ],
+    "mcnemarP": 0.25,
+    "discordant": {
+     "baselineOnly": 0,
+     "gvsOnly": 3
+    },
+    "sources": {
+     "model": 1169,
+     "swap": 134,
+     "axis": 14,
+     "replace": 5
+    },
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 0,
+     "duplicateGvs": 0,
+     "chartsBaseline": 1612,
+     "chartsGvs": 1677
+    }
+   }
+  }
+ },
+ "testExploratory": {
+  "baselineF1At3": 0.330169,
+  "gvsF1At3": 0.333717,
+  "deltaPp": 0.355,
+  "ci95": [
+   -0.051,
+   0.807
+  ],
+  "mcnemarP": 1,
+  "discordant": {
+   "baselineOnly": 1,
+   "gvsOnly": 2
+  },
+  "sources": {
+   "model": 1602,
+   "swap": 89,
+   "replace": 15,
+   "mirror": 6,
+   "axis": 8
+  },
+  "shape": {
+   "malformedBaseline": 0,
+   "malformedGvs": 0,
+   "duplicateBaseline": 76,
+   "duplicateGvs": 16,
+   "chartsBaseline": 2124,
+   "chartsGvs": 2060
+  }
+ },
+ "gateVerdict": "pre-registered bar fails: preserve reasoner dev +0.70pp < +2.0pp (CI lower 0.20 > 0 but McNemar p=0.25 >= 0.05); chat-dev OOF +0.53pp >= 0; exploratory chat test +0.35pp < +1.0pp and CI includes zero -> axis-pool-refit closed, 33rd lever, champion unchanged",
+ "closedLever": "nvbench2-gvs-axis-refit (aliases axis-pool-refit, gvs-source-axis, gvs-axis-family)",
+ "mainRepo": {
+  "r512": {
+   "localCommit": "a23b831",
+   "remoteCommit": "9c95152c08d4233590682d789d5fa8cb2bca68d6"
+  },
+  "r513Fix": {
+   "localCommit": "9ae578e",
+   "remoteCommit": "e5840a430833800600076793399ae77eb72606b8"
+  },
+  "files": [
+   "CHANGELOG.md",
+   "docs/benchmarks.md",
+   "docs/design/nvbench2-gvs-preregistration.md",
+   "eval/baseline/closed-levers.json",
+   "eval/nvbench2/core/policy.ts",
+   "eval/nvbench2/core/pool.ts",
+   "eval/nvbench2/core/rank.ts",
+   "eval/nvbench2/core/types.ts",
+   "eval/prearms/designs.json",
+   "test/bird-slice-rebucket.test.ts",
+   "test/nvbench2-fit-gvs.test.ts",
+   "test/nvbench2-gvs-types.test.ts",
+   "test/nvbench2-policy.test.ts",
+   "test/nvbench2-pool.test.ts",
+   "test/nvbench2-rank.test.ts",
+   "test/nvbench2-replay-gvs.test.ts",
+   "test/prearms.test.ts"
+  ],
+  "r513LeverRegistration": {
+   "localCommit": "a0b7911",
+   "remoteCommit": "094fc82c32cd96deb6fcfd76bff67036fea1e20e"
+  }
+ },
+ "tests": {
+  "fullSuite": {
+   "files": 577,
+   "passed": 14599,
+   "skipped": 38
+  },
+  "evalCoverage": {
+   "statements": 99.72,
+   "branches": 98.88,
+   "functions": 99.93,
+   "lines": 99.72
+  },
+  "validation": {
+   "policyTs": "100/100/100/100",
+   "poolTs": "100/100/100/100",
+   "replayGvsTs": "100/100/100/100"
+  }
+ },
+ "productReadiness": "unchanged (not 100%, no release signal); npm publish explicitly deferred by owner",
+ "sota": {
+  "nl2chartsIsSota": false,
+  "leader": "Step-Text2Vis (81.50 F1@3)",
+  "promptingBaseline": "GPT-4o prompting 58.96 F1@3",
+  "ours": {
+   "chatDev": 31.96,
+   "chatTest": 33.02,
+   "reasonerDev": 34.92,
+   "reasonerTest": 36.54
+  },
+  "achievableOracleF1At3": {
+   "before": {
+    "chatDev": 49.37,
+    "reasonerDev": 49.96
+   },
+   "after": {
+    "chatDev": 53.83,
+    "reasonerDev": 55.14
+   }
+  }
+ },
+ "nextStep": "round 514: reconcile product readiness/publication gate (npm publish withheld by owner) and run a fair competitor harness comparison (nvAgent mechanism) on the fixed DeepSeek protocol; any further paid GVS lever must find a selection signal that prices a candidate family positively (sourceAxis fitted at -2.45)"
+}

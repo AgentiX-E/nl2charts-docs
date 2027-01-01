@@ -715,3 +715,32 @@ chat test 探索性读数：33.02→33.31（+0.29pp，CI [−0.03,0.66]，不一
 **四、竞品源码核查。** 确认可获取：`HKUSTDial/nvBench-2.0`（官方，31★，顶层 `code/{data_synthesis_pipeline,evaluation,model_finetune,prompt_experiment}`）、`geliang0114/nvAgent`（21★，Processor→Composer→Validator 执行反馈，Validator 生成并运行 matplotlib Python，检查器含 chart/order(readability)/scale_and_ticks/layout 等）、`vis-nlp/RL-Text2Vis`（5★）。未检索到 MetaGround / RSIV-Harness / DeepVIS / PMVis 仓库，记为不可得。
 
 **五、下一步。** R512：把 axis-strict 正式化为 `core/pool.ts` 的 `axis` 族并新增 `sourceAxis` 指示（14 特征 / 15 权重，旧策略默认 0），`POOL_MAX` 由 24 提到 64；零调用先经 `replay-gvs` 定价，按预注册门禁决定是否派发 Runner 付费重拟合（`embedding: zhipu`，≤¥0.05）。本轮 **¥0**，累计付费 **¥7.2273**；产品成熟度未变（非 100%，无可发布信号）；nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50、GPT-4o prompting 58.96；我方 champion chat dev 31.96 / test 33.02、reasoner dev 34.92 / test 36.54）。
+
+
+## 21. R512/R513 结果与下一步：axis 族把可实现上限抬高 4.5–5.2pp，但拟合发散修复后重拟合仍只 +0.70pp，`axis-pool-refit` 关闭（33/33，两轮费用 ¥0.0342）
+
+**一、R512 实现（axis 编辑族）。** `core/pool.ts` 新增 `axisVariants` 与 `axis` 候选来源：对每个已入池候选（模型原图、已做过接地编辑的图、以及它们的 coerce 孪生）的每个已编码通道，用通道兼容的全部其他 schema 列替换 field（x/y 开放、theta/size 仅 quantitative、color 仅 category），不要求问题提及；种子快照在 axis 循环前取，故只做一层组合、不递归；每个 axis 候选同样经 `pushEdited` 获得 coerce 孪生。`CANDIDATE_SOURCES` 加 `axis`；`Features`/`Weights` 加 `sourceAxis`（**14 特征 / 15 权重含 bias**，`DEFAULT_WEIGHTS.sourceAxis = 0`，`weightsFromJson` 的 `optionalWeight` 让 R512 前冻结策略读 0）；`POOL_MAX` 24→**64**（测得饱和点：cap 24/32/48/64/128 的 chat-dev 可实现 oracle F1@3 为 52.90/53.17/53.74/53.83/53.83）。
+
+**二、零调用读数（dev，冻结 arm，词法接地）。**
+
+| 读数 | chat-dev 旧池 | chat-dev + axis | reasoner-dev 旧池 | reasoner-dev + axis |
+| --- | ---: | ---: | ---: | ---: |
+| 池命中率 | 64.27% | **67.47%**（+3.20pp） | 66.40% | **69.60%**（+3.20pp） |
+| 可实现 oracle F1@3 | 49.37% | **53.83%**（+4.46pp） | 49.96% | **55.14%**（+5.18pp） |
+| gold 覆盖率 | 40.50% | 45.33% | 40.50% | 46.27% |
+| 平均候选数 | 8.0 | 29.4 | 6.6 | 25.0 |
+| 冻结 R510 策略（`dropSources: ['axis']`） | 32.45% | 32.44%（−0.01pp） | 35.97% | 35.85%（−0.12pp） |
+
+**三、首次 Runner 拟合无效与根因修复（R513）。** 首次派发 run `53081810429`（`embedding: zhipu`，folds 5，resamples 10000，seed 20270101）虽然成功，但拟合权重达 5.2e8（bias −358,734,710、grounding +99,949、`sourceAxis` −523,023），惩罚损失 5.11e11（最优点约 2.60e3）——不可用，保留为 `fit-report-diverged.json`。零调用定位：axis 池共 12,396 行 / 1,131 正例、特征组合近可分，完整 Newton 步一步冲进尾区、Hessian 近奇异后不回头。修复：`core/policy.ts` 保持同一目标（bias 不惩罚、斜率 ridge 1e-3、50 轮）并对每步沿 2^-k（k=0..20）固定网格回退、取惩罚损失最低的试探点；新增 2 测（确定性近可分生成器此前 max|w|≈5e8，现 <100 且分数有限；矛盾标签夹具保持零斜率）。本地词法接地复算：OOF Platt log-loss 0.3153→0.2246，preserve 均值 −0.52pp→+0.62pp。
+
+**四、有效读数（同候选同门禁重派 run `53082394887`）。** 12,396 行 / 1,131 正例；Platt 0.2159 胜等渗 0.2266；15 权重：bias +5.773、grounding −1.932、typeCompat 0、rolePrior −8.605、cueAgreement +0.057、modelSupport +1.862、sourceSwap +0.634、sourceReplace −1.356、sourceAggregate −1.733、sourceTransform −8.009、sourceMirror 0、sourceCoerce −1.274、questionSupport +2.419、schemaRoleCompat +0.282、**sourceAxis −2.452**。嵌入两轮各 8 次调用 / 8,497 文本 / 34,225 tokens / ¥0.0171，合计 ¥0.0342。
+
+| 名单 | chat-dev OOF | reasoner dev | dev 均值 |
+| --- | --- | --- | ---: |
+| full | 31.96→30.63（−1.33pp，CI [−2.55,−0.12]，不一致 26/2，p<0.001） | 35.26→34.24（−1.02pp，CI [−2.00,−0.06]，不一致 9/3，p=0.146） | −1.17pp |
+| preserve | 31.96→32.49（+0.53pp，CI [0.16,0.93]，不一致 1/2，p=1.0） | 35.26→35.96（+0.70pp，CI [0.20,1.25]，不一致 0/3，p=0.25） | +0.62pp |
+| preserve-pruned | 同 preserve（modelSupport +1.862>0） | 同 preserve | +0.62pp |
+
+探索性 chat test（只读一次）：33.02→33.37（+0.35pp，CI [−0.05,+0.81]，不一致 1/2，p=1.0）。形状：重复字段 33→9（chat dev）/76→16（test），0 malformed，图数 2,062 / 2,060（基线 2,132 / 2,124）。preserve 来源 chat-dev：model 1,604、swap 72、axis 6、replace 2；reasoner-dev：model 1,169、swap 134、axis 14、replace 5——`sourceAxis` 权重为负（−2.452），选择器仍只取 6/14 个 axis 候选。
+
+**五、裁定。** 预注册门禁失败（reasoner dev +0.70pp < +2.0pp，McNemar p=0.25；探索性 test +0.35pp < +1.0pp）→ 关闭 `nvbench2-gvs-axis-refit`（`closed-levers.json` 33/33），champion 与全部基线不变。axis 族保留为候选生成基础设施（可实现上限已抬高 4.5–5.2pp），但**候选族若没有能被选择器正确定价的信号，抬高的上限不可兑现**。本轮合计 **¥0.0342**，累计付费 **¥7.2615**；产品成熟度未变（非 100%，无可发布信号，npm 发布由业主决定且本轮不发布）；nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50、GPT-4o prompting 58.96；我方 champion chat dev 31.96 / test 33.02、reasoner dev 34.92 / test 36.54；可实现 oracle F1@3 已由 49.37/49.96 升到 53.83/55.14）。下一步 R514：产品成熟度/发布门复核（浏览器轴优先，不发布 npm）+ 竞品 Harness 公平实测（nvAgent 执行反馈机制，固定 DeepSeek 协议）。
