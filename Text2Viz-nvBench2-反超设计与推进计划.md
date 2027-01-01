@@ -1053,3 +1053,11 @@ cap 64/80/96/128 命中：chat 550/553/553/553、reasoner 549/551/551/551（cap 
 | GPT-4o + `-Step` | F1@5 | 60.78% | 同上 | −18.73 / −20.91 / −15.17pp | 同上；F1@5 与 F1@3 同值 |
 
 **三、下一步。** exponent 0 表明 R504 的 `(1−overlap)` 折扣在 R525 下限之上不再有帮助，排序完全依赖校准概率。下一轮仍以三个并行臂推进：① `template-calibration × exponent 0`（独立时 43.93% 距门槛仅 0.05pp，叠加新基应过门）；② 按来源分别校准 / 分来源下限；③ 验证器拒绝候选复核特征 / 二阶打分。每臂嵌入退避 + ≤¥0.05，Runner 零模型调用；剩余约 **1–3 轮 / 1–3 h / 每臂嵌入 ≤¥0.05（不含 D1）**；npm 不发布。
+
+## 35. R527 进行中 —— exponent-0 champion 基上的三臂预注册与派发（template-calibration-zero / source-calibration-zero / warn-features-zero）
+
+R526 将 champion 重定为 chat-dev 42.05% / chat-test 39.87% / reasoner-dev 45.61% F1@3（exponent 0、floor 0.03），排序完全依赖校准概率；组合池语义 oracle 82.27% / 79.23% / 82.67%，剩余 37–40pp 仍是池内排序。Round 527 在同一提交 `8136ea8d`（远端 `2595112f`）上以 champion 基（`overlapExponent: 0`）派发三个并行单机制臂（每臂嵌入退避与限速同 R526，零模型调用，每臂 ≤¥0.05）：① `template-calibration-zero`（五模板 Platt，`TEMPLATE_CALIBRATION_MIN_ROWS=100`）；② `source-calibration-zero`（十来源 Platt，`SOURCE_CALIBRATION_MIN_ROWS=200`，`ChannelPolicy.sourceCalibrators`，优先级模板→来源→全局）；③ `warn-features-zero`（`warnUngrounded` / `warnAggUngrounded` / `warnFilterUngrounded`，170 特征 / 171 权重，仅该臂送入拟合）。
+
+预注册 §27 门槛：dev gate 同 R507；promotion 要求 reasoner-dev > 45.61% 且 chat-dev OOF ≥ 41.75%；test 要求 chat test ≥ 39.37% + 0 malformed + 重复字段 ≤7；失败臂关闭为 text2viz lever；多臂通过取 reasoner-dev 最高（tie 比 chat-dev OOF 再比 chat test）。
+
+实现与测试：`core/channel.ts`、`fit-gvs.ts`、`replay-gvs.ts`、工作流 arm 选项；受影响三测试文件 84 通过，三改动文件四维覆盖率 100/100/100/100；本地关键门禁全过；三个 Runner run `53163303904` / `53163306425` / `53163309934`（head `2595112f`）并行中，等待读回。
