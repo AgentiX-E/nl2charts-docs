@@ -1,0 +1,232 @@
+{
+ "round": 515,
+ "roundsCovered": [
+  515
+ ],
+ "date": "2027-01-01",
+ "scope": "pre-registered nvagent-validator-feedback repair arm dispatched chat-first on the GitHub Runner under the written gate; read out and closed; README guide index repaired (guide 83/84) || docs sync",
+ "spendCny": 0.24262592,
+ "cumulativePaidCny": 7.5041,
+ "status": "nvagent-validator-feedback repair arm dispatched chat-first on the GitHub Runner (run 53087919268, head 2ec38b17) and CLOSED: 214 triggered / 214 calls / 206 repaired / 8 malformed / CNY 0.2426 of the 1.21 ceiling; F1@3 28.20% -> 26.88% (-1.32pp, paired 95% CI [-1.94, -0.71], exact McNemar p = 0.185 over discordant 18/10); every gate clause fails; closed as the 34th closed lever; the prearms register reads 7 candidates / 0 ready / 0 dispatchable / no-dispatch",
+ "repairArm": {
+  "module": "eval/nvbench2/feedback-repair.ts",
+  "workflow": ".github/workflows/nvbench2-feedback-repair.yml (dispatch-only)",
+  "tests": {
+   "module": "test/nvbench2-feedback-repair.test.ts",
+   "moduleTests": 15,
+   "workflowTests": 6,
+   "moduleCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+   },
+   "probeModuleCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+   }
+  },
+  "trigger": "first hard error (!verdict.ok) in the top-k of the frozen chat-dev artifact; W_* warnings do not trigger; one repair call per triggered question; repaired chart replaces its slot in place",
+  "gate": {
+   "kind": "net-wins",
+   "minDeltaPp": 2,
+   "alpha": 0.05,
+   "ci": "paired bootstrap, 10000 resamples, seed 20270101",
+   "test": "exact McNemar on the per-question hit vectors",
+   "clauses": "deltaF1Pp >= +2.0 && ciLowerPp > 0 && mcnemarP < 0.05 && malformed == 0"
+  },
+  "dispatch": {
+   "runId": 53087919268,
+   "headSha": "2ec38b17dce902827ebd09053422c6929e20216d",
+   "artifact": "nvbench2-feedback-repair-deepseek-chat-k3 (18380214063)",
+   "inputs": {
+    "model": "deepseek-chat",
+    "provider": "deepseek",
+    "artifacts_ref": "main",
+    "k": 3,
+    "max_tokens": 600,
+    "budget": 1.21,
+    "resamples": 10000,
+    "seed": 20270101,
+    "timeout_ms": 90000,
+    "retries": 3
+   },
+   "artifactSha256": "1735f6ab6200583536495fb8b2cc844475a5f1718d1cc0dffe437ccb324505c5"
+  },
+  "reading": {
+   "questions": 750,
+   "triggered": 214,
+   "calls": 214,
+   "replayed": 0,
+   "repaired": 206,
+   "malformed": 8,
+   "failed": 0,
+   "truncated": 0,
+   "skipped": 0,
+   "codes": {
+    "W_UNGROUNDED": 126,
+    "E_AGG_ILLEGAL": 158,
+    "E_DUPLICATE_FIELD": 27,
+    "E_TYPE_CHANNEL": 45,
+    "W_FILTER_UNGROUNDED": 9,
+    "W_AGG_UNGROUNDED": 2
+   },
+   "baseline": {
+    "hit3": 0.5213333333333333,
+    "f1_3": 28.1956
+   },
+   "after": {
+    "hit3": 0.5106666666666667,
+    "f1_3": 26.8803
+   },
+   "delta": {
+    "f1Pp": -1.32,
+    "ci95Pp": {
+     "lower": -1.94,
+     "upper": -0.71
+    },
+    "mcnemarP": 0.1849333420395851,
+    "discordant": {
+     "baselineOnly": 18,
+     "repairOnly": 10
+    }
+   },
+   "touched": {
+    "kept": 88,
+    "lost": 18,
+    "recovered": 10
+   },
+   "gatePassed": false,
+   "cost": {
+    "calls": 214,
+    "promptTokens": 264424,
+    "completionTokens": 10980,
+    "yuan": 0.24262592
+   },
+   "budget": {
+    "ceiling": 1.21,
+    "spent": 0.24262592,
+    "stoppedAtBudget": false
+   },
+   "cache": {
+    "hits": 0,
+    "misses": 214,
+    "corrupt": 0,
+    "entries": 214
+   }
+  },
+  "verdict": "closed; the champion reading is unchanged (chat-dev F1@3 31.96 / test 33.02 / reasoner-dev 34.92 / reasoner-test 36.54)"
+ },
+ "register": {
+  "closedLevers": {
+   "total": 34,
+   "byDomain": {
+    "text2sql": 18,
+    "text2sparql": 5,
+    "text2cypher": 2,
+    "text2viz": 9
+   },
+   "added": "nvbench2-validator-feedback"
+  },
+  "prearms": {
+   "candidates": 7,
+   "domains": 4,
+   "ready": 0,
+   "dispatchable": 0,
+   "decision": "no-dispatch",
+   "candidateStatus": "nvagent-validator-feedback: ready-for-approval -> measured-closed"
+  }
+ },
+ "ciFix": {
+  "issue": "round 514 added docs/guide/83-nvagent-validator-audit.md without a README.md guide index bullet; test/runbooks.test.ts ('lists each guide once') failed on 4d1b334",
+  "fix": "README.md index now lists guides 83 and 84; 2ec38b17 quality gates success"
+ },
+ "productReadiness": {
+  "status": "100% (ready-to-publish; eleven packages live at 1.1.1; npm publish withheld this round by owner instruction)",
+  "gates": {
+   "workflows": "53 workflows pass (24/24 self-check)",
+   "providerSeams": "12 files / 48 literals",
+   "secrets": "1555 tracked files / 0 hits",
+   "commands": "423 commands / 132 docs",
+   "layering": "11 packages / 1122 files / 0 forbidden edges",
+   "closedLevers": "34/34 registered",
+   "changelog": "315 entries to round 515",
+   "typecheck": "pass"
+  },
+  "npmPublishThisRound": false
+ },
+ "sota": {
+  "nl2chartsIsSota": false,
+  "leader": "Step-Text2Vis (81.50 F1@3, trained SFT+Step-DPO)",
+  "promptingBaseline": "GPT-4o prompting 58.96 F1@3",
+  "ours": {
+   "chatDev": 31.96,
+   "chatTest": 33.02,
+   "reasonerDev": 34.92,
+   "reasonerTest": 36.54
+  },
+  "gapPp": {
+   "vsLeaderChatDev": -49.54,
+   "vsLeaderReasonerDev": -46.58,
+   "vsPromptingChatDev": -27.0,
+   "vsPromptingReasonerDev": -24.04
+  },
+  "implementableOracle": {
+   "dev": 53.83,
+   "test": 55.14
+  },
+  "verdict": "no change; a trigger that fires nearly as often on hits (106) as on misses (108) cannot yield a net win at one call per triggered question; the regression is real and the lever is closed"
+ },
+ "mainRepo": {
+  "localCommits": [
+   "cec18d2",
+   "4aa6e5b"
+  ],
+  "remoteCommits": [
+   "2ec38b17dce902827ebd09053422c6929e20216d",
+   "c43231ad518acb52ef76e38f3e648e19a6d601ab"
+  ],
+  "files": [
+   ".github/workflows/nvbench2-feedback-repair.yml",
+   "CHANGELOG.md",
+   "README.md",
+   "docs/benchmarks.md",
+   "docs/guide/84-validator-feedback-repair.md",
+   "eval/baseline/closed-levers.json",
+   "eval/coverage-ledger.json",
+   "eval/nvbench2/feedback-probe.ts",
+   "eval/nvbench2/feedback-repair.ts",
+   "eval/prearms/designs.json",
+   "package.json",
+   "test/bird-slice-rebucket.test.ts",
+   "test/nvbench2-feedback-probe.test.ts",
+   "test/nvbench2-feedback-repair.test.ts",
+   "test/nvbench2-feedback-repair-workflow.test.ts",
+   "test/prearms.test.ts"
+  ]
+ },
+ "tests": {
+  "fullSuite": {
+   "files": 580,
+   "passed": 14635,
+   "skipped": 38
+  },
+  "evalCoverage": {
+   "statements": 99.73,
+   "branches": 98.89,
+   "functions": 100,
+   "lines": 99.73,
+   "ledgerFiles": 331
+  },
+  "newModule": {
+   "file": "eval/nvbench2/feedback-repair.ts",
+   "lines": 100,
+   "statements": 100,
+   "functions": 100,
+   "branches": 100
+  }
+ },
+ "nextStep": "round 516: consolidation only — the register has 0 ready / 0 dispatchable candidates and no paid arm is warranted; keep 0 spend, archive, and hold npm publication with the owner."
+}

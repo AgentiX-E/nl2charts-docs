@@ -1,0 +1,103 @@
+{
+ "arm": "chat-dev",
+ "split": "dev",
+ "model": "deepseek-chat",
+ "k": 3,
+ "rules": [
+  "count",
+  "ranks",
+  "corpus",
+  "corpus2",
+  "steps"
+ ],
+ "questions": 750,
+ "triggered": 214,
+ "calls": 214,
+ "replayed": 0,
+ "failed": 0,
+ "truncated": 0,
+ "malformed": 8,
+ "skipped": 0,
+ "repaired": 206,
+ "codes": {
+  "W_UNGROUNDED": 126,
+  "E_AGG_ILLEGAL": 158,
+  "E_DUPLICATE_FIELD": 27,
+  "E_TYPE_CHANNEL": 45,
+  "W_FILTER_UNGROUNDED": 9,
+  "W_AGG_UNGROUNDED": 2
+ },
+ "baseline": {
+  "hit": {
+   "3": 0.5213333333333333
+  },
+  "recall": {
+   "3": 0.2830888888888888
+  },
+  "precision": {
+   "3": 0.299555555555556
+  },
+  "f1": {
+   "3": 0.2819555555555562
+  },
+  "questions": 750
+ },
+ "after": {
+  "hit": {
+   "3": 0.5106666666666667
+  },
+  "recall": {
+   "3": 0.2696222222222222
+  },
+  "precision": {
+   "3": 0.28622222222222266
+  },
+  "f1": {
+   "3": 0.2688031746031753
+  },
+  "questions": 750
+ },
+ "delta": {
+  "f1Pp": -1.32,
+  "ci95Pp": {
+   "lower": -1.94,
+   "upper": -0.71
+  },
+  "mcnemarP": 0.1849333420395851,
+  "discordant": {
+   "baselineOnly": 18,
+   "repairOnly": 10
+  }
+ },
+ "touched": {
+  "kept": 88,
+  "lost": 18,
+  "recovered": 10
+ },
+ "gate": {
+  "deltaPp": -1.32,
+  "minDeltaPp": 2,
+  "ciLowerPp": -1.94,
+  "alpha": 0.05,
+  "mcnemarP": 0.1849333420395851,
+  "malformed": 8,
+  "passed": false
+ },
+ "cost": {
+  "calls": 214,
+  "promptTokens": 264424,
+  "completionTokens": 10980,
+  "yuan": 0.24262591999999997
+ },
+ "budget": {
+  "ceiling": 1.21,
+  "spent": 0.24262591999999997,
+  "stoppedAtBudget": false
+ },
+ "cache": {
+  "hits": 0,
+  "misses": 214,
+  "corrupt": 0,
+  "entries": 214
+ }
+}

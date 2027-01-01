@@ -768,3 +768,30 @@ chat test 探索性读数：33.02→33.31（+0.29pp，CI [−0.03,0.66]，不一
 **四、候选登记。** `eval/prearms/designs.json` 新增 `nvagent-validator-feedback`（别名 `nvagent-feedback-repair`、`validator-feedback-repair`）：`ready-for-approval`（批准位全 false），零调用上界 108 净胜；成本基准取冻结 chat 臂账单（¥2.826358 × 214/750 → 投影 ¥0.8065，上限 ¥1.21；reasoner 投影 ¥4.65 / 上限 ¥6.98）；登记表现 7 候选 / 1 就绪 / 0 可派发 → awaiting-approval。指南 `docs/guide/83-nvagent-validator-audit.md`。
 
 **五、裁定与下一步。** 本轮 **¥0**，累计付费 **¥7.2615**；无派发、无默认或已发布读数变更。R515：在剩余 ¥0–10 预算内决定是否按书面门禁 chat-first 派发该候选（上限 ¥1.21），过门则推进否则关闭；否则转 R516 收尾。nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50、GPT-4o prompting 58.96；我方 champion chat dev 31.96 / test 33.02、reasoner dev 34.92 / test 36.54）。
+
+## 23. R515 结果与下一步：`nvagent-validator-feedback` 修复臂 chat-first 派发 Runner 实测，门禁全败关闭（第 34 个封闭杠杆，¥0.2426）
+
+**一、实现（TDD，零调用干跑先绿）。** 新模块 `eval/nvbench2/feedback-repair.ts`（四维 100/100/100/100）在冻结 chat-dev artifact 的 top-3 预测上运行 `verifyChart`：**第一个硬错**（`!verdict.ok`）即触发（`W_*` 不触发、非图对象跳过），每题**仅一次**修复调用；system 为冻结臂自身指令（`buildSpecPrompt(row, types, 1, rules)`，`rules` 由 artifact 携带），user 尾附被拒图 JSON + 校验码 + 每码一句 `REPAIR_NOTES` + 要求只回一个恰好 1 张图的 JSON 数组；解析 `parseSpecs(reply, 1)[0]`，修复图**原位替换被拒槽位**，其余槽不动；触发命中若被改坏计入 `touched.lost`。修复请求按 `cacheKey(identityOf(system, user, model, maxTokens))` 内容寻址存入答案库；派发前 `quoteOf` 报价 + `refusalOf` 硬拒绝，运行中累计 `spent` 达上限即停发（`stoppedAtBudget`）。新工作流 `.github/workflows/nvbench2-feedback-repair.yml` dispatch-only：冻结 `chat-dev.json.gz` 解压后 SHA-256 钉死 `1735f6ab…`，密钥只出现在唯一 `env:` 行，缓存键含全部改请求的输入哈希、不含 `inputs.`，`budget` 默认 `1.21`，产物 `if: always()` 上传并在 run 页打印读数与门禁。新增 `test/nvbench2-feedback-repair.test.ts`（15 测）与 `test/nvbench2-feedback-repair-workflow.test.ts`（6 测）；`feedback-probe.ts` 的 `loadArtifact` 增加 `rules` 字段校验。
+
+**二、Runner 实测（run `53087919268`，head `2ec38b17`，artifact `nvbench2-feedback-repair-deepseek-chat-k3`）。** 输入 `model=deepseek-chat, k=3, max_tokens=600, budget=1.21, resamples=10000, seed=20270101`，约 3.5 分钟 completed success。
+
+| 量 | 读数 |
+| --- | ---: |
+| 题数 / 触发（命中 / 未命中） | 750 / 214（106 / 108） |
+| 调用 / 修复 / malformed / 失败 / 截断 / 跳过 | 214 / 206 / 8 / 0 / 0 / 0 |
+| 触发码合计（题×码） | `E_AGG_ILLEGAL` 158、`W_UNGROUNDED` 126、`E_TYPE_CHANNEL` 45、`E_DUPLICATE_FIELD` 27、`W_FILTER_UNGROUNDED` 9、`W_AGG_UNGROUNDED` 2（和 367） |
+| 命中@3 | 52.13% → 51.07% |
+| F1@3 | 28.20% → 26.88%（**−1.32pp**） |
+| 配对 bootstrap 95% CI（10,000 次，seed 20270101） | **[−1.94, −0.71]pp** |
+| 精确 McNemar（discordant 18 / 10） | p = 0.1849 |
+| 被触达题（保 / 失 / 救回） | 88 / 18 / 10 |
+| 门禁 | `passed=false`（四项全败：+2.0pp 未达、CI 下界 <0、p ≥0.05、malformed 8 ≠0） |
+| 成本 | 214 调用、264,424 prompt / 10,980 completion tok、**¥0.2426**（上限 ¥1.21，未触顶；系统提示走前缀缓存 0.04/百万） |
+
+**三、判读。** 触发几乎按命中与未命中 1:1 开火（106 vs 108），在 106 个触发命中中改坏 18 题、108 个触发未命中中只救回 10 题——**一次修复调用在命中与未命中之间无法分辨可改与不可改**，净 −1.32pp 是真实的统计回归（配对 CI 完全在零下）。实际成本 ¥0.2426 远低于派发前报价 ¥0.80464，说明报价与硬上限机制保守但有效。
+
+**四、裁定与登记。** 门禁全败 → **关闭**（不晋升、不派 reasoner-dev 确认臂）：`eval/baseline/closed-levers.json` 新增第 **34** 条 `nvbench2-validator-feedback`（text2viz 9/34）；`eval/prearms/designs.json` 该候选 `ready-for-approval → measured-closed`、`mappedLevers:['nvbench2-validator-feedback']`，其余 5 个携带该文件哈希的候选同步更新；寄存器输出 **7 候选 / 4 域 / 0 就绪 / 0 可派发 → no-dispatch**（此前 awaiting-approval）。同步修复 R514 主仓 CI 红灯：README 指南索引补入 guide 83 与 84（`test/runbooks.test.ts` 要求索引与 `docs/guide/` 一一对应），`2ec38b17` quality gates success。
+
+**五、门禁与测试。** `check-workflows` 53 工作流（24/24 自检）、`check-provider-seams` 12/48、`check-secrets` 1,555 文件 0 命中、`check-commands` 423 命令/132 文档、`check-layering` 11 包/1,122 文件 0 违规、`check-closed-levers` 34/34、`check-changelog` 315 条至 515、`typecheck` 通过；全量 eval **580 文件 / 14,635 通过 | 38 跳过**；eval 覆盖率账本 331 文件：lines 99.73 / statements 99.73 / functions 100 / branches 98.89，`feedback-repair.ts` 与 `feedback-probe.ts` 均四维 100。主仓提交 `cec18d2`→远端 `2ec38b17`、`4aa6e5b`→远端 `c43231ad`。
+
+**六、状态与下一步。** 本轮 **¥0.2426**，累计付费 **¥7.5041**；champion 与全部已发布读数不变（chat dev 31.96 / test 33.02、reasoner dev 34.92 / test 36.54；可实现 oracle 53.83 / 55.14）。产品成熟度 **100% / ready-to-publish**（十一包 1.1.1 已由业主在 npm，本轮不发布 npm）。nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50、GPT-4o prompting 58.96；差距 chat-dev −49.54pp、reasoner-dev −46.58pp，对 prompting −27.00 / −24.04pp）。剩余约 **1–2 轮 / 0.5–1.5 h / ¥0–10**（不含 D1）；R516 转入巩固收尾（寄存器 0 ready / 0 dispatchable，不再派 paid arm；npm 发布留给业主）。
