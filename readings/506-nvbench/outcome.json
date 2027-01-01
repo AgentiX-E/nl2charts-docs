@@ -35,7 +35,11 @@
       "CHANGELOG.md",
       "eval/baseline/closed-levers.json",
       "eval/prearms/designs.json"
-    ]
+    ],
+    "commits": {
+      "codeAndWorkflow": "a97a70aeccde21250fa0fdcec5fd76709745b5f8",
+      "closureDocsAndRegistry": "4f95fe15123e4c05493c6264858035a03324c589"
+    }
   },
   "tests": {
     "nvbench2Files": 37,
@@ -227,5 +231,20 @@
   "next": [
     "R507 gvs-candidate-features: add per-source indicators, questionSupport and schemaRoleCompat to the fitted feature vector; refit with embedding-3 grounding on the same frozen arms (< CNY 1)",
     "if closed: end selector work on the current pool and move to candidate generation (new edit families or execution feedback)"
-  ]
+  ],
+  "docsDelivery": {
+    "artifactsCommit": "fdc133d92b8abe901f19ff489932e0528b179b61",
+    "contentCommit": "0e2c4c498e6b8f67b01c18206780d16a7529e46d",
+    "remote": "AgentiX-E/nl2charts-docs",
+    "pocRun": 53063160290,
+    "pocConclusion": "success",
+    "mainCiRun": 53063049734,
+    "mainCiConclusion": "success",
+    "pagesRun": 53063049730,
+    "pagesConclusion": "success",
+    "gvsRun": 53061930303,
+    "gvsConclusion": "success",
+    "runtimeCiRun": 53061830853,
+    "runtimeCiConclusion": "success"
+  }
 }
