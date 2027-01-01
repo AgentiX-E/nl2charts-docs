@@ -1031,3 +1031,11 @@ cap 64/80/96/128 命中：chat 550/553/553/553、reasoner 549/551/551/551（cap 
 | GPT-4o + `-Step` | F1@5 | 60.78% | 40.24 / 38.58 / 43.98%（F1@5 同 F1@3） | −20.54 / −22.20 / −16.80pp | 同上 |
 
 **四、下一步。** 变体感知下限兑现 +2.09 / +3.01pp，但剩余 ~39–42pp oracle 差距仍主要是池内排序误差：下一臂优先模板类型指示与模板×来源交互、逐模板校准、把验证器拒绝候选复核纳入特征，并考虑 floor 与 roster 联合拟合；仍以 Runner 零模型调用 + 嵌入 ≤¥0.05 迭代；reasoner-test 等新冻结臂确认。本轮 **¥0.0171**，累计付费约 **¥24.46**；剩余约 1–3 轮 / 1–3 h（不含 D1）。
+
+## 2.558 / round 526（进行中）—— 三个并行排序臂与每臂嵌入退避重试已实现、预注册并派发
+
+**设计。** R525 后 champion 为 chat-dev 40.24 / chat-test 38.58 / reasoner-dev 43.98 F1@3，组合池语义 oracle 82.27 / 79.23 / 82.67，剩余 39–42pp 仍是池内排序；本轮把剩余 1–3 轮拆成三个同提交、各自单机制、并行 Runner 派发的臂：① `template-calibration`：按五类图表模板分别拟合 Platt 校准器（`TEMPLATE_CALIBRATION_MIN_ROWS=100` 且两类齐全，否则回退全局校准器；`ChannelPolicy.templateCalibrators` 可选并校验）；② `overlap-exponent`：选择增益 `p*(1−overlap)^exponent`，在预注册指数网格 `[0,0.25,0.5,0.75,1]` 上每个指数重拟概率下限网格，取 chat-dev OOF `full` F1@3 最高的 (exponent, floor)，精确 tie 取较大 exponent 再取较大 floor；③ `origin-rank`：通道基新增 `originRankNorm = 1/(1+originRank)`（167 特征 / 168 权重，旧策略缺省 0 字节等价），仅该臂让特征进入拟合，其余臂该权重冻结为 0。**流量控制与退避重试：** `eval/providers.ts` 新增 `NVBENCH2_EMBEDDING_RETRIES/RETRY_DELAY_MS/RETRY_JITTER/MAX_RETRY_DELAY_MS/MIN_INTERVAL_MS/MAX_INTERVAL_MS` 环境覆盖；工作流每臂设置 10 次尝试、2000ms 指数退避、jitter 0.5、单次等待上限 60s、最小请求间隔 600ms（输入 `embedding_interval_ms`）、429 后自适应放宽至 15s，concurrency group 含 arm，产物名含 arm，三臂并行互不取消。
+
+**门槛（§26）。** dev gate 同 R507；promotion：reasoner-dev F1@3 > 43.98% 且 chat-dev OOF ≥ 39.94%（40.24−0.30pp）；test：chat-test ≥ 38.08%（38.58−0.50pp）、0 malformed、重复字段 ≤7；每臂嵌入成本 ≤¥0.05、零模型调用；失败臂关闭为 text2viz lever，champion 不变；多臂通过时取 reasoner-dev F1@3 最高者（tie 比 chat-dev OOF 再比 chat test）。
+
+**实现与验证。** 新增 `CHANNEL_OVERLAP_EXPONENTS`、`CHANNEL_ARMS`、`ChooseOverlapExponent` 等，改动 `core/policy.ts`、`core/channel.ts`、`fit-gvs.ts`、`replay-gvs.ts`、`eval/providers.ts`、工作流；nvbench2 全套 **47 文件 / 936 通过**，eval 全套 **586 文件 / 14,775 通过 | 38 跳过**，改动文件覆盖率均 100%；本地门禁（changelog 至 526、doc-inventory、closed-levers 36/36、layering、secrets、workflows）通过。主仓提交 `e3964882`（远端 `8813e659`），三个并行 Runner run 已派发：`53157139968` template-calibration、`53157157865` overlap-exponent、`53157175307` origin-rank（head `8813e659`，`embedding: zhipu`、`pool: composed`、`selector: channel`、folds 5、resamples 10000、seed 20270101、间隔 600ms）；CI run `53157133613` 运行中。结果待读回。
