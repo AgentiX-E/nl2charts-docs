@@ -436,7 +436,14 @@
     "closedThisRound": false
   },
   "infrastructure": {
-    "channelExpandedBasis": "eval/nvbench2/core/channel.ts: 27 channel features + modelAuthored + 9 source indicators + 128 fixed quadratic interactions = 165 features, 166 weights; legacy policies without the new keys load them as 0 and stay byte-equivalent; workflow reuses selector: channel"
+    "channelExpandedBasis": "eval/nvbench2/core/channel.ts: 27 channel features + modelAuthored + 9 source indicators + 128 fixed quadratic interactions = 165 features, 166 weights; legacy policies without the new keys load them as 0 and stay byte-equivalent; workflow reuses selector: channel",
+    "ci": {
+      "run": "53137437945",
+      "head": "f0b49111c6389925e9532e751d91bd001ae06587",
+      "conclusion": "success",
+      "timeoutFix": "53309a6: explicit 180_000 ms timeout budget for the two refit tests in test/nvbench2-channel.test.ts; assertions and fit parameters unchanged",
+      "initialFailure": "53136319480 failed at quality gates step 12: separable channel refit test hit the default 30000 ms timeout on CI (local 2.36 s)"
+    }
   },
   "files": {
     "new": [
