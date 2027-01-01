@@ -1,0 +1,322 @@
+{
+ "round": 511,
+ "date": "2027-01-01",
+ "scope": "provider seam takes the twenty-four remaining eval harnesses (baseline 36 files/121 literals -> 12/48, seam 19 -> 21, keyOrder ledger keeps each arm's exact precedence); zero-call candidate-generation diagnostics (axis-strict edit family); competitor source recon (nvBench-2.0, nvAgent, RL-Text2Vis)",
+ "spendCny": 0,
+ "cumulativePaidCny": 7.2273,
+ "status": "seam migration complete for all harness arms with byte-stable targets; 12 legacy files are data/doc listings (price tables, recorded measurements, CLI defaults, product env listings); axis-strict edit family is the first zero-call candidate-generator lever with a large ceiling gain: chat-dev hit 64.27 -> 67.47%, oracle F1@3 49.37 -> 53.83%, reasoner-dev hit 66.40 -> 69.60%, oracle F1@3 49.96 -> 55.14%",
+ "mainRepo": {
+  "localCommit": "d439853",
+  "remoteCommit": "3359ecace98bf1fd1c9fa582b9266de4fac57693",
+  "files": [
+   "CHANGELOG.md",
+   "docs/benchmarks.md",
+   "docs/design/provider-seam.md",
+   "eval/adversarial/run.ts",
+   "eval/bird/catalog-arm.ts",
+   "eval/bird/grain-arm.ts",
+   "eval/bird/predicate-arm.ts",
+   "eval/bird/produce-run.ts",
+   "eval/bird/run.ts",
+   "eval/bird/stability.ts",
+   "eval/coverage-ledger.json",
+   "eval/graph/endpoint.ts",
+   "eval/graph/official-protocol.ts",
+   "eval/graph/probe.ts",
+   "eval/graph/real.ts",
+   "eval/graph/repair-arm.ts",
+   "eval/graph/repair-residual.ts",
+   "eval/graph/repair-turn2.ts",
+   "eval/graph/run.ts",
+   "eval/live/run.ts",
+   "eval/multi-turn-arm.ts",
+   "eval/multi-turn-ceiling.ts",
+   "eval/preflight.ts",
+   "eval/present/run.ts",
+   "eval/providers.ts",
+   "eval/semantic-bench.ts",
+   "eval/text2sparql/arm.ts",
+   "eval/text2sparql/emptyTurn.ts",
+   "eval/wikisql/ask.ts",
+   "test/live-run.test.ts",
+   "test/provider-seams-llm.test.ts",
+   "tools/provider-seams-baseline.json"
+  ]
+ },
+ "providerSeam": {
+  "baselineBefore": {
+   "files": 36,
+   "literals": 121
+  },
+  "baselineAfter": {
+   "files": 12,
+   "literals": 48
+  },
+  "seamFile": "eval/providers.ts",
+  "seamLiteralsBefore": 19,
+  "seamLiteralsAfter": 21,
+  "migrated": {
+   "eval/adversarial/run.ts": 3,
+   "eval/bird/catalog-arm.ts": 4,
+   "eval/bird/grain-arm.ts": 4,
+   "eval/bird/predicate-arm.ts": 4,
+   "eval/bird/produce-run.ts": 3,
+   "eval/bird/run.ts": 5,
+   "eval/bird/stability.ts": 3,
+   "eval/graph/endpoint.ts": 1,
+   "eval/graph/official-protocol.ts": 1,
+   "eval/graph/probe.ts": 3,
+   "eval/graph/real.ts": 4,
+   "eval/graph/repair-arm.ts": 1,
+   "eval/graph/repair-residual.ts": 1,
+   "eval/graph/repair-turn2.ts": 1,
+   "eval/graph/run.ts": 4,
+   "eval/live/run.ts": 4,
+   "eval/multi-turn-arm.ts": 4,
+   "eval/multi-turn-ceiling.ts": 2,
+   "eval/preflight.ts": 7,
+   "eval/present/run.ts": 1,
+   "eval/semantic-bench.ts": 4,
+   "eval/text2sparql/arm.ts": 4,
+   "eval/text2sparql/emptyTurn.ts": 1,
+   "eval/wikisql/ask.ts": 4
+  },
+  "newSeamApi": [
+   "defaultLlmBaseUrl()",
+   "LlmKeyOrder = 'preferred' | 'vendorFirst' | 'vendorOrProduct'",
+   "LEGACY_LLM_KEY_ORDERS (vendorFirst: DEEPSEEK_API_KEY, LLM_API_KEY; vendorOrProduct: DEEPSEEK_API_KEY, NL2CHARTS_API_KEY)",
+   "keyEnvsOf(profile, order)",
+   "llmTargetFromEnv(env, { profile?, model?, baseUrl?, keyOrder? })",
+   "llmKeyHint(keyOrder)"
+  ],
+  "remainingLegacy": {
+   "packages/cli/src/ask.ts": 2,
+   "packages/cli/src/main.ts": 3,
+   "eval/bird/deepeye-probe.ts": 8,
+   "eval/bird/freshness.ts": 1,
+   "eval/bird/microglia-live.ts": 3,
+   "eval/bird/prereg.ts": 1,
+   "eval/bird/slice-freeze.ts": 2,
+   "eval/bird/slice-rebucket.ts": 1,
+   "eval/bird/spend.ts": 14,
+   "eval/price.ts": 7,
+   "eval/text2vis/prior.ts": 2,
+   "eval/ux/live.ts": 4
+  },
+  "remainingLegacyClasses": {
+   "price_billing_tables": [
+    "eval/price.ts",
+    "eval/bird/spend.ts"
+   ],
+   "recorded_measurements": [
+    "eval/bird/freshness.ts",
+    "eval/bird/prereg.ts",
+    "eval/bird/slice-freeze.ts",
+    "eval/bird/slice-rebucket.ts",
+    "eval/text2vis/prior.ts"
+   ],
+   "placeholder_probe": [
+    "eval/bird/deepeye-probe.ts"
+   ],
+   "cli_defaults": [
+    "eval/bird/microglia-live.ts"
+   ],
+   "product_env_listings": [
+    "packages/cli/src/main.ts",
+    "packages/cli/src/ask.ts",
+    "eval/ux/live.ts"
+   ]
+  },
+  "gates": {
+   "providerSeams": "12 legacy files (48 literals) match the baseline, no new coupling; eval/providers.ts holds 21 vendor literals as profile data",
+   "layering": "11 packages, 1117 files, 0 forbidden edges and 0 undeclared devkit imports",
+   "typecheck": "pass"
+  }
+ },
+ "tests": {
+  "evalSuite": {
+   "files": 577,
+   "passed": 14589,
+   "skipped": 38
+  },
+  "evalCoverage": {
+   "statements": 99.72,
+   "branches": 98.88,
+   "functions": 99.93,
+   "lines": 99.72,
+   "ledgerFiles": 329
+  },
+  "changedHarnessFiles": {
+   "eval/adversarial/run.ts": 98.7,
+   "eval/bird/produce-run.ts": 98.83,
+   "eval/bird/stability.ts": 98.97,
+   "eval/preflight.ts": 98.7
+  },
+  "newCharacterizationTests": 3
+ },
+ "diagnostics": {
+  "oracleImplementationCeiling": {
+   "metric": "F1@3 of greedy selection over the candidate pool against golds (pool oracle is a hit rate, not an achievable F1)",
+   "chatDev": {
+    "greedyF1At3": 49.37,
+    "hitRate": 64.27,
+    "avgCandidates": 8.0
+   },
+   "reasonerDev": {
+    "greedyF1At3": 49.96,
+    "hitRate": 66.4,
+    "avgCandidates": 6.6
+   },
+   "note": "the 66.00% dev / 60.85% test pool oracle reported in round 510 is the hit rate; the achievable F1@3 upper bound with perfect 3-slot selection is about 50%"
+  },
+  "axisStrictFamily": {
+   "mechanism": "for every encoded channel of every pool candidate, replace the field with every schema column compatible with that channel (union strict compatibility), regardless of whether the question mentions the column",
+   "chatDev": {
+    "hitBefore": 64.27,
+    "hitAfter": 67.47,
+    "oracleF1At3Before": 49.37,
+    "oracleF1At3After": 53.83,
+    "avgCandidatesBefore": 8.0,
+    "avgCandidatesAfter": 29.4,
+    "goldCoverageBefore": 40.5,
+    "goldCoverageAfter": 45.33
+   },
+   "reasonerDev": {
+    "hitBefore": 66.4,
+    "hitAfter": 69.6,
+    "oracleF1At3Before": 49.96,
+    "oracleF1At3After": 55.14,
+    "avgCandidatesBefore": 6.6,
+    "avgCandidatesAfter": 25.0,
+    "goldCoverageBefore": 40.5,
+    "goldCoverageAfter": 46.27
+   },
+   "scopeVariant": {
+    "modelOnly": {
+     "chatDevHit": 67.2,
+     "oracleF1At3": 53.35,
+     "avgCandidates": 18.1
+    },
+    "overAllPoolCandidates": {
+     "chatDevHit": 67.47,
+     "oracleF1At3": 53.83,
+     "avgCandidates": 29.4
+    }
+   },
+   "capSensitivity": {
+    "note": "total pool cap when axis variants are appended after the existing families (chat-dev hit / oracle F1@3)",
+    "cap24": [
+     66.93,
+     52.9
+    ],
+    "cap32": [
+     67.07,
+     53.17
+    ],
+    "cap48": [
+     67.47,
+     53.74
+    ],
+    "cap64": [
+     67.47,
+     53.83
+    ],
+    "cap128": [
+     67.47,
+     53.83
+    ]
+   },
+   "rejectedSmallLevers": {
+    "valueFilters": "chat-dev +3 questions, reasoner-dev +1",
+    "sort": "chat-dev +2, reasoner-dev +2",
+    "timeUnit": "0",
+    "trim": "0",
+    "multiStepEdits": "depth 2/3 does not raise hit rate (62.67% unchanged on a 150-question sample)",
+    "poolMaxAlone": "POOL_MAX 24/60/120/300 identical on the existing pool (cap not binding, avg 8.5/7.0 candidates)"
+   }
+  },
+  "goldShape": {
+   "goldCharts": 2321,
+   "predictedCharts": 2613,
+   "goldEncodingKeys": {
+    "field": 4567,
+    "aggregate": 1890,
+    "bin": 96,
+    "sort": 19,
+    "timeUnit": 27
+   },
+   "goldFilterKeys": {
+    "oneOf": 683,
+    "lte": 102,
+    "range": 78,
+    "gte": 60
+   },
+   "oneOfFilters": {
+    "goldChartsWithOneOf": 603,
+    "allValuesVerbatimInQuestionAfterTrim": 596,
+    "allValuesInSchemaExamples": 128
+   },
+   "note": "the oneOf evidence motivated the R509 coerce work; axis-strict is what remains large after coerce"
+  }
+ },
+ "competitorRecon": {
+  "nvBench-2.0": {
+   "repo": "HKUSTDial/nvBench-2.0",
+   "stars": 31,
+   "topLevel": [
+    ".gitignore",
+    "README.md",
+    "code",
+    "data",
+    "index.html",
+    "nvBench2.0.pdf",
+    "static"
+   ],
+   "note": "official benchmark repository (NeurIPS'25); code/{data_synthesis_pipeline,evaluation,model_finetune,prompt_experiment}"
+  },
+  "nvAgent": {
+   "repo": "geliang0114/nvAgent",
+   "stars": 21,
+   "pipeline": "Processor -> Composer -> Validator with execution feedback",
+   "validator": "generates and runs Python (matplotlib) code; refine loop via _is_need_refine/_refine_vql/_refine_python",
+   "checkers": [
+    "chart_check",
+    "data_check",
+    "order_check(readability_check)",
+    "scale_and_ticks",
+    "layout_check"
+   ]
+  },
+  "RL-Text2Vis": {
+   "repo": "vis-nlp/RL-Text2Vis",
+   "stars": 5
+  },
+  "notFound": [
+   "MetaGround",
+   "RSIV-Harness",
+   "DeepVIS",
+   "PMVis"
+  ]
+ },
+ "productReadiness": "unchanged (not 100%, no release signal); npm publish explicitly deferred by owner",
+ "sota": {
+  "nl2chartsIsSota": false,
+  "leader": "Step-Text2Vis (81.50 F1@3)",
+  "promptingBaseline": "GPT-4o prompting 58.96 F1@3",
+  "ours": {
+   "chatDev": 31.96,
+   "chatTest": 33.02,
+   "reasonerDev": 34.92,
+   "reasonerTest": 36.54
+  },
+  "poolOracleAchievableF1At3": {
+   "chatDev": 49.37,
+   "reasonerDev": 49.96,
+   "axisStrict": {
+    "chatDev": 53.83,
+    "reasonerDev": 55.14
+   }
+  }
+ },
+ "nextStep": "round 512: formalise axis-strict as the axis edit family (source 'axis') with the sourceAxis indicator (14 features / 15 weights), raise POOL_MAX to 64, price zero-call on the frozen arms, then pre-register before any paid refit"
+}
