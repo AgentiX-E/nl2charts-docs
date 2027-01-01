@@ -1,0 +1,94 @@
+{
+  "round": 508,
+  "date": "2027-01-01",
+  "scope": "provider seam reaches chat and judge harnesses (5 files, baseline 42/148 -> 36/121) + coerce GVS edit family (zero-call); coerce-constraint and coerce-pool-refit pre-registered",
+  "spendCny": 0,
+  "cumulativePaidCny": 7.2102,
+  "status": "seam covers every harness entry point; pool oracle +2.00pp chat-dev / +0.93pp reasoner-dev with coerce; frozen preserve policy unchanged; deterministic post-processing reads +0.39pp / +0.23pp",
+  "mainRepo": {
+    "localCommit": "987163c",
+    "remoteCommit": "8893a06bb41a39357b2902d33a8554b1366cde69",
+    "files": [
+      "eval/providers.ts",
+      "eval/text2vis/judge.ts",
+      "eval/text2vis/llm.ts",
+      "eval/text2vis/generate.ts",
+      "eval/text2vis/repair.ts",
+      "eval/nvbench2/arm.ts",
+      "eval/nvbench2/core/pool.ts",
+      "eval/nvbench2/core/types.ts",
+      "tools/check-provider-seams.mjs",
+      "tools/provider-seams-baseline.json",
+      "test/provider-seams-llm.test.ts",
+      "test/nvbench2-pool.test.ts",
+      "test/nvbench2-gvs-types.test.ts",
+      "eval/coverage-ledger.json",
+      "docs/design/provider-seam.md",
+      "docs/design/nvbench2-gvs-preregistration.md",
+      "docs/benchmarks.md",
+      "CHANGELOG.md"
+    ]
+  },
+  "providerSeam": {
+    "baselineBefore": { "files": 42, "literals": 148 },
+    "baselineAfter": { "files": 36, "literals": 121 },
+    "seamFile": "eval/providers.ts",
+    "seamLiterals": 19,
+    "migrated": {
+      "eval/text2vis/judge.ts": 5,
+      "eval/text2vis/llm.ts": 6,
+      "eval/text2vis/generate.ts": 4,
+      "eval/text2vis/repair.ts": 3,
+      "eval/nvbench2/arm.ts": 1
+    }
+  },
+  "coerceEditFamily": {
+    "mechanism": "numeric filter literals written as text -> numbers (oneOf members and equal/lt/lte/gt/gte thresholds), composed over every candidate; CANDIDATE_SOURCES gains 'coerce'",
+    "diagnosis": {
+      "devMissesAnalysed": 285,
+      "goldDiffersOnlyInFilter": 44,
+      "ofWhichOneOf": 42
+    },
+    "oracleLexicalGrounding": {
+      "chat-dev": { "before": 0.6227, "after": 0.6427, "deltaPp": 2.0 },
+      "reasoner-dev": { "before": 0.6547, "after": 0.664, "deltaPp": 0.93 }
+    },
+    "frozenPreservePolicyF1at3": {
+      "chat-dev": { "before": 0.3245, "after": 0.3245 },
+      "reasoner-dev": { "before": 0.3597, "after": 0.3597 }
+    },
+    "deterministicPostProcessingF1at3": {
+      "chat-dev": { "before": 0.3196, "after": 0.3235, "deltaPp": 0.39 },
+      "reasoner-dev": { "before": 0.3526, "after": 0.355, "deltaPp": 0.23 }
+    }
+  },
+  "preregistered": [
+    {
+      "id": "coerce-constraint",
+      "gate": "both dev arms F1@3 strictly above the constrained baseline with paired CI lower bound > 0, no arm regresses, 0 malformed, duplicate fields not up",
+      "costCny": 0
+    },
+    {
+      "id": "coerce-pool-refit",
+      "gate": "round-507 dev bar unchanged: reasoner dev >= +2.0pp, CI lower bound > 0, exact McNemar p < 0.05",
+      "costCnyMax": 0.05
+    }
+  ],
+  "tests": {
+    "vitestFiles": 577,
+    "vitestPassed": 14582,
+    "vitestSkipped": 38,
+    "evalCoverageLines": 99.72,
+    "evalCoverageStatements": 99.72,
+    "evalCoverageFunctions": 99.93,
+    "evalCoverageBranches": 98.88,
+    "ledgerFiles": 329
+  },
+  "productReadiness": "unchanged (not 100%, no release signal)",
+  "sota": {
+    "nl2chartsIsSota": false,
+    "leader": "Step-Text2Vis (81.50 F1@3)",
+    "promptingBaseline": "GPT-4o prompting 58.96 F1@3",
+    "ours": { "chatDev": 31.96, "chatTest": 33.02, "reasonerDev": 34.92, "reasonerTest": 36.54 }
+  }
+}

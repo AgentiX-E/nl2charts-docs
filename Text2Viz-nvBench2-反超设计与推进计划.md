@@ -632,3 +632,31 @@ chat test 探索性读数：33.02→33.31（+0.29pp，CI [−0.03,0.66]，不一
 **二、诊断。** 新特征方向正确（questionSupport +2.27、schemaRoleCompat +0.50、sourceSwap +0.79 均为正；dev 两臂 CI 下界均 > 0），但增益只有 0.5–0.7pp 量级：选择只能从池里挑，池 oracle 仅 64.0%/66.8%/59.5%，多数金标图表从未进入候选池；同时 `rolePrior`（−8.25）与 `transform`（−8.01）负权重说明当前池内的编辑候选命中率仍低。**继续在现有池上重打分已无空间，结束该方向。**
 
 **三、下一步（不含 D1）。** ① R508：把首批 harness 入口（`text2vis/judge.ts` 端点表、`nvbench2/arm.ts` 默认模型）迁到 `eval/providers.ts` 配置化接缝，清零基线债务；同时完成候选生成预注册（新编辑族：多字段/binned/transform/filter/aggregate 组合；执行反馈闭环）并用冻结 dev 做零调用 oracle 增益测量。② R509：候选生成原型 ∥ 竞品机制源码对照（Step-Text2Vis、nvAgent、MetaGround、RSIV），只在 oracle 增益明确后进入付费臂。③ R510：按预注册门禁跑付费 dev 臂（≤¥5），过门再确认 reasoner test。本轮 **¥0.0171**，累计付费 **¥7.2102**。
+
+
+## 17. R508 结果与下一步：接缝覆盖全部 harness 入口，`coerce` 编辑族把池 oracle 抬高 +2.0pp（round 508，¥0）
+
+**一、本轮做了什么（零调用，两条线并行）。**
+
+1. **R508a 供应商接缝第二半。** `eval/providers.ts` 现在同时持有三类数据记录：嵌入 profile、聊天 profile（`LlmProfile`：baseUrl / model / 有序凭据变量，内建 `deepseek`，`registerLlmProfile` / `llmTargetFromEnv` / `llmApiKeyEnvs` / `defaultLlmModel` / `secondaryLlmKey`）与视觉判分端点（`JudgeEndpoint` 迁入，`judge.ts` 原样再导出，`registerJudgeEndpoint` 使 `--endpoint <name>` 可解析到仓里从未发行过的视觉模型）。五个 harness 文件改经该缝：`eval/text2vis/judge.ts`（5 处）、`llm.ts`（6）、`generate.ts`（4）、`repair.ts`（3）、`eval/nvbench2/arm.ts`（1）。`tools/check-provider-seams.mjs` 改为「按文件名豁免接缝文件」（`SEAM_FILES`），因为基线可以涨、接缝文件本来就该装下全部 vendor 记录；门禁另外打印接缝自身的字面量数（19）。旧基线 42 文件 / 148 处 → **36 文件 / 121 处**。`test/provider-seams-llm.test.ts` 逐字节锁定每个迁移后的解析目标（`generate.ts` 保留更早的根 url 常量 `LLM_LEGACY_ROOT_URL`，不「顺手修正」为 `/v1`）。设计文档：`docs/design/provider-seam.md`。
+
+2. **R508b `coerce` 编辑族。** 对 chat-dev 未进池的 285 题做零调用诊断：44 题的 gold 与某个模型预测**只差 filter**，其中 42 题是 `oneOf`；gold 写数字的地方模型写的是数字字符串（`{"oneOf":["9","15","5"]}` 对 `{"oneOf":[9,15,5]}`）。`core/pool.ts` 新增 `coerce`：解析 `oneOf` 成员与 `equal/lt/lte/gt/gte` 阈值里的数字字符串，并**与所有候选组合**（14 题里有 4 题要「add-channel + coerce」的组合才命中）；`CANDIDATE_SOURCES` 增加 `coerce`，特征向量不变。
+
+**二、读数（词法接地，冻结 arm，零付费调用）。**
+
+| 读数 | chat-dev | reasoner-dev |
+| --- | ---: | ---: |
+| 池 oracle 前 / 后 | 62.27% / **64.27%** | 65.47% / **66.40%** |
+| 冻结 preserve 策略 F1@3 前 / 后 | 32.45% / 32.45% | 35.97% / 35.97% |
+| 作为确定性后处理（已应用发货约束）前 / 后 | 31.96% / **32.35%（+0.39pp）** | 35.26% / **35.50%（+0.23pp）** |
+
+冻结的 `preserveModelOrder` 策略**永远不会选中** coerce 候选：verified 的模型图先占满三槽。同一条规则若改为对模型自身输出的确定性规范化（`withConstraints` 所在的位置），读 **+0.39pp / +0.23pp**，零模型调用。
+
+**三、预注册（R509，先做零调用的）。**
+
+| 候选 | 机制 | 成本上限 | 门禁 |
+| --- | --- | ---: | --- |
+| `coerce-constraint` | 把 coerce 提升为随 `count-group-color` 一起发货的闭式约束 | ¥0 | 两个 dev 臂 F1@3 均严格高于已约束基线且配对 CI 下界 > 0、无臂回归、0 malformed、重复字段不升 |
+| `coerce-pool-refit` | 新增 `sourceCoerce` 指示（13→14 权重）后用 `embedding: zhipu` 重拟合、重定价三名单 | ≤¥0.05（仅嵌入） | 沿用 R507 dev 门槛（reasoner dev ≥ +2.0pp、CI 下界 > 0、McNemar p < 0.05） |
+
+先做更便宜的 `coerce-constraint`；过门则并入 `SHIPPED_CHART_CONSTRAINTS` 并重算所有已记录基线。本轮 **¥0**，累计付费 **¥7.2102**。产品成熟度未变（非 100%，无可发布信号）；nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50；GPT-4o prompting 58.96）。
