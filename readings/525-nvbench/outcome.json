@@ -484,7 +484,10 @@
   "probabilityFloor": "core/policy.ts SelectionOptions.probabilityFloor and core/channel.ts ChannelPolicy.probabilityFloor (optional, non-negative finite number; absent runs the round-504 rule byte for byte); fit-gvs.ts CHANNEL_PROBABILITY_FLOORS and chooseProbabilityFloor replay the chat-dev out-of-fold full roster per grid point and freeze the highest F1@3 floor (exact tie keeps the larger floor); replay-gvs.ts reports channelPolicy.probabilityFloor",
   "tests": "test/nvbench2-policy.test.ts +3, test/nvbench2-channel.test.ts +1, test/nvbench2-replay-gvs.test.ts +1, test/nvbench2-fit-gvs.test.ts extended (floor grid, pass-through, chooseProbabilityFloor, CLI floor report); nvbench2 suite 47 files / 931 passed; eval suite 586 files / 14,766 passed | 38 skipped; coverage of the four changed files 100/100/100/100; eval coverage 99.73% lines / 99.73% statements / 99.94% functions / 98.91% branches, 334 of 336 files meet 95%",
   "ci": {
-   "run": null
+   "run": "53153835896",
+   "head": "3bedbed82d32aa48de1698dd6ba6500f34a90925",
+   "conclusion": "success",
+   "jobs": "does this push touch anything a prompt reads / quality gates / what a prompt shows, without a model / benchmark and ablation; BIRD Mini-Dev external evaluation and live NL to SQL evaluation skipped"
   }
  },
  "files": {
