@@ -981,3 +981,28 @@ cap 64/80/96/128 命中：chat 550/553/553/553、reasoner 549/551/551/551（cap 
 | GPT-4o + `-Step` | F1@5 | 60.78% | 36.60 / 40.45%（F1@5 同 F1@3） | −24.18 / −20.33pp | 同上 |
 
 **四、下一步。** 扩展通道基把 oracle 兑现 +4.64/+5.19pp；剩余 oracle 差距 chat-dev 37.40pp / reasoner 33.02pp / chat-test 35.05pp 聚焦 chat-test 106 题 ranked（上限 +4.93pp）与 231 题 missing：优先高价值编辑族定向候选生成与更强校准/交互选择，仍以 Runner 零模型调用 + 嵌入 ≤¥0.05 迭代；reasoner-test 等新冻结臂确认。本轮 **¥0.0171**，累计付费约 **¥24.43**；剩余约 2–4 轮 / 2–4 h（不含 D1）。
+
+## 32. R524 结果与下一步：组合候选池过门（champion 重定 38.15 / 36.75 / 40.97，¥0.0171）
+
+**一、动作。** R523 后缺题带 chat-dev 197/750（26.3%）、reasoner-dev 199/750（26.5%）；2,321 个 dev gold 全落入五类模板（0 违例）且几乎都是多面联合编辑。新增 `eval/nvbench2/core/template.ts`（`arc`/`rect`/`boxplot`/`point`/`xy` 模板谓词）与 `eval/nvbench2/core/pool-composed.ts`（`COMPOSED_POOL_MAX=120`，宽池模板过滤优先、六族 `add-colour/aggregate/add-size/mark/drop-colour/reshape` 第二轮编辑、跨族轮转、签名去重、`isTemplateChart` 门控、model 保留）；`CANDIDATE_SOURCES` 加 `shape`（11 项），`CHANNEL_SOURCE_INDICATORS` 加 `sourceShape`（10 项），基 166 特征 / 167 权重，旧策略缺键按 0 字节等价；`fit-gvs.ts`/`replay-gvs.ts` 加 `--pool composed`，工作流 `pool` 选项加 `composed`；预注册 §24 付费前登记（dev gate 同 R507；promotion reasoner-dev > 40.45% 且 chat-dev ≥ 36.30%；test chat-test ≥ 33.96%、0 malformed、重复字段不增；成本 ≤¥0.05）。测试新增模板 7 测 + 组合池 12 测，nvbench2 47 文件 / 923 通过；eval 套件 586 文件 / 14,758 通过 | 38 跳过；两个新模块四维 100/100/100/100。
+
+**二、Runner 读数（run `53143305251`，head `147bf891`，embedding zhipu、pool composed、selector channel、folds 5、resamples 10000、seed 20270101，288 秒，¥0.0171）。** 55,227 行 / 2,097 正例，Platt 选中（OOF 0.0935 vs isotonic 0.0971），gold prior 3，167 权重（sourceShape −1.58、modelAuthored +1.19；binCueSq −19.38、xBeforeY_rectXBeforeY −13.02、yCat_colorCountOnRect +12.20、yQuant_colorCountOnRect +11.96、rectXBeforeYSq −11.51、bothId_binCue +10.98）。
+
+| roster | chat-dev OOF | reasoner dev | 平均 |
+| --- | ---: | ---: | ---: |
+| **full** | 31.96 → **38.15**（+6.19pp，CI [4.40,7.99]，p 0.00731，34/61） | 35.26 → **40.97**（+5.71pp，CI [4.00,7.46]，p 2.24e-5，19/56） | **+5.95pp** |
+| preserve | 31.96 → 33.25（+1.29pp，p 1.53e-5，0/17） | 35.26 → 37.35（+2.09pp，p 9.31e-10，0/31） | +1.69pp |
+| preserve-score | 31.96 → 36.83（+4.87pp，CI [3.81,5.98]，p 2.10e-5，1/20） | 35.26 → 41.14（+5.88pp，CI [4.65,7.14]，p 1.16e-10，0/34） | +5.37pp |
+| model-rerank | 31.96 → 36.12（+4.16pp，p 0.625，1/3） | 35.26 → 39.36（+4.10pp，p 0.125，0/4） | +4.13pp（gate 排除） |
+
+`full` 全过 dev gate（chat OOF +6.19pp ≥0；reasoner +5.71pp ≥+2.0pp、CI 下界 +4.00pp >0、p 2.24e-5 <0.05、56>19）且均值最高 → 冻结 `full`。探索性 chat test 33.02 → **36.75**（+3.73pp，CI [1.99,5.46]，p 2.02e-6，30/80，fallback 2）；0 malformed，重复字段 76→3，图表 2,124→1,680；组合池语义 oracle 82.27% / 82.67% / 79.23%（617/750、620/750、595/751；R523 宽池 74.00 / 73.47 / 69.51）。**全部预注册门槛通过 → champion 重定为 chat-dev 38.15% / chat-test 36.75% / reasoner-dev 40.97% F1@3（F1@5 同值；reasoner-test 无带 samples 冻结臂未重读）；无新关闭杠杆（36 个，text2viz 11/36）。**
+
+**三、SOTA 差距（产品成熟度 100% / ready-to-publish，十一包 1.1.1 已在 npm，本轮不发布；nvBench 2.0 仍非 SOTA）。**
+
+| 竞品（来源） | 指标 | 竞品 | 我方（新 champion） | 差距 | 反超路径 |
+| --- | --- | ---: | ---: | ---: | --- |
+| Step-Text2Vis（榜首） | F1@3 | 81.50% | chat dev 38.15% / reasoner dev 40.97% | −43.35 / −40.53pp | 组合池 oracle 82.27/82.67，池覆盖已接近榜首；下一步把 ~41–44pp oracle 差距转成选择增益（模板类型指示/模板×来源交互、逐模板校准、验证器拒绝候选特征），再评估 D1 外训练分支 |
+| GPT-4o prompting（语料基线） | F1@3 | 58.96% | 同上 | −20.81 / −17.99pp | 同上；champion 已超自身约束基线 +6.19/+5.71pp |
+| GPT-4o + `-Step` | F1@5 | 60.78% | 38.15 / 40.97%（F1@5 同 F1@3） | −22.63 / −19.81pp | 同上 |
+
+**四、下一步。** 组合池把 oracle 抬高约 8–10pp 而选择器兑现 +6.19/+5.71pp，剩余 ~41–44pp oracle 差距主要是池内排序误差：下一臂优先更强的模板/来源交互选择与逐模板校准，并把 `full` 的验证器拒绝候选复核纳入特征；仍以 Runner 零模型调用 + 嵌入 ≤¥0.05 迭代；reasoner-test 等新冻结臂确认。本轮 **¥0.0171**，累计付费约 **¥24.44**；剩余约 1–3 轮 / 1–3 h（不含 D1）。
