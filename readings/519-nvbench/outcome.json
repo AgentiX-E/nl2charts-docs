@@ -1,0 +1,23 @@
+{
+  "round": 519,
+  "roundsCovered": [519],
+  "date": "2027-01-01",
+  "scope": "wide candidate pool (seven edit families: add-colour, aggregate, bin, timeUnit, sort, oneOf, axis) + verifyChart heat-map colour-count fix + replay-gvs/fit-gvs --pool legacy|wide; zero-call readings; wide-pool-refit pre-registered for round 520; docs sync",
+  "spendCny": 0,
+  "cumulativePaidCny": 24.35,
+  "status": "zero-call pass: pool oracle hit rate 506/750 -> 553/750 (67.47 -> 73.73%) chat-dev and 522/750 -> 551/750 (69.60 -> 73.47%) reasoner-dev; achievable oracle F1@3 53.83 -> 63.86% / 55.14 -> 63.73%; cap 80 saturates; frozen R512 policy unchanged (32.49 / 35.86%); verify fix lifts legacy fallback 128/133 -> 6/12; champion unchanged; wide-pool-refit pre-registered (<= CNY 0.05, waits for Zhipu quota)",
+  "files": {
+    "new": ["eval/nvbench2/core/pool-wide.ts", "test/nvbench2-pool-wide.test.ts", "docs/guide/86-wide-candidate-pool.md"],
+    "modified": ["eval/nvbench2/core/verify.ts", "eval/nvbench2/replay-gvs.ts", "eval/nvbench2/fit-gvs.ts", "test/nvbench2-verify.test.ts", "test/nvbench2-replay-gvs.test.ts", "test/nvbench2-fit-gvs.test.ts", "test/nvbench2-feedback-probe.test.ts"]
+  },
+  "tests": {
+    "poolWide": 20,
+    "verify": 15,
+    "replayGvs": 27,
+    "fitGvs": 20,
+    "fullSuite": "583 files / 14,687 passed | 38 skipped",
+    "coverage": "pool-wide.ts, verify.ts, replay-gvs.ts, fit-gvs.ts 100/100/100/100"
+  },
+  "productMaturity": "100% / ready-to-publish (eleven packages 1.1.1 live on npm; npm publishing left to owner and not performed this round)",
+  "sota": "nvBench 2.0 not SOTA: Step-Text2Vis 81.50 F1@3, GPT-4o prompting 58.96 vs champion chat dev 31.96 / test 33.02, reasoner dev 34.92 / test 36.54; implementable oracle raised to 63.86 / 63.73"
+}

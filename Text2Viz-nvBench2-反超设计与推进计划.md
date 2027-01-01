@@ -857,3 +857,28 @@ chat test 探索性读数：33.02→33.31（+0.29pp，CI [−0.03,0.66]，不一
 **四、状态。** 本轮花费：确认 run **¥5.38566864**（报告精确）+ 被取消 run 约 **¥9.54**（425 题、按确认 run 实测单题均值 ¥0.02244 估；该 run 的 usage 不在任何报告中，为估算）→ 本轮约 **¥14.93**，累计约 **¥24.35**（其中 ¥9.54 为估算）。champion 与全部已发布读数不变（chat dev 31.96 / test 33.02、reasoner dev 34.92 / test 36.54；oracle 53.83 / 55.14）。产品成熟度 **100% / ready-to-publish**（十一包 1.1.1 已在 npm，本轮不发布 npm）。nvBench 2.0 仍非 SOTA（Step-Text2Vis 81.50、GPT-4o prompting 58.96；差距 chat-dev −49.54pp / reasoner-dev −46.58pp，对 prompting −27.00 / −24.04pp）。
 
 **五、下一步。** 寄存器 0 就绪 / 0 可派发，selector 杠杆关闭：保持零花费巩固，npm 发布由业主决定；仅在业主批准新的选择信号或新 paid arm 批准位后恢复。
+
+## 27. R519 结果与下一步：宽候选池（七编辑族）+ 热图 colour count 验证器修复，零调用可实现 oracle 53.83→63.86% / 55.14→63.73%；预注册 `wide-pool-refit`
+
+**一、动作。** R517/R518 selector 路线关闭（reasoner 确认 +1.78pp < +2.0pp，第 35 杠杆）后，自审回到候选生成。新增 `eval/nvbench2/core/pool-wide.ts`（`WIDE_POOL_MAX=80`，20 测，四维 100）：旧池在前（cap 64），按序追加 `add-colour`、`aggregate`、`bin`、`timeUnit`、`sort`、`oneOf`、`axis` 七族；只从模型原始 draft 生成、按签名去重、复用既有 source 词表。同步修复 `verifyChart` 对热图 `color:{aggregate:'count'}` 的误拒（dev gold 459/2,321 = 19.8%；修复前 94/105 道命中题候选全被拒），并给 `replay-gvs.ts`/`fit-gvs.ts` 增加 `--pool legacy|wide`（默认 legacy）。
+
+**二、零调用读数（冻结 dev，750 题）。**
+
+| 指标 | chat-dev 旧池 | chat-dev 宽池 | reasoner-dev 旧池 | reasoner-dev 宽池 |
+| --- | ---: | ---: | ---: | ---: |
+| 池命中率 | 506/750 = 67.47% | **553/750 = 73.73%（+6.27pp）** | 522/750 = 69.60% | **551/750 = 73.47%（+3.87pp）** |
+| 可实现 oracle F1@3 | 53.83% | **63.86%（+10.03pp）** | 55.14% | **63.73%（+8.59pp）** |
+| 总候选 / 题均 | 18,926 / 25.23 | 30,086 / 40.11 | 17,201 / 22.93 | 25,415 / 33.89 |
+| 冻结 R512 preserve 策略 | 31.96→32.49 | 31.96→32.49（0.00pp） | 35.26→35.86 | 35.26→35.86（0.00pp） |
+
+cap 64/80/96/128 命中：chat 550/553/553/553、reasoner 549/551/551/551（cap 80 饱和）。验证器修复使旧池回放 fallback 128/133→6/12、delta +0.57→+0.54pp / +0.70→+0.60pp；champion 不变。宽池没有改变冻结策略的选择（相同图集、拒绝候选 4,598→6,600 / 3,670→4,856）：**上限已抬高，缺的是能定价新候选的选择信号**。
+
+**三、SOTA 差距（产品成熟度 100% / ready-to-publish，十一包 1.1.1 已在 npm，本轮不发布；nvBench 2.0 仍非 SOTA）。**
+
+| 竞品（来源） | 指标 | 竞品 | 我方 | 差距 | 反超路径 |
+| --- | --- | ---: | ---: | ---: | --- |
+| Step-Text2Vis（榜首） | F1@3 | 81.50% | champion chat dev 31.96% / reasoner dev 34.92% | −49.54 / −46.58pp | 宽池把可实现 oracle 抬到 63.86/63.73；需 `wide-pool-refit` 兑现，或新选择信号/训练分支 |
+| GPT-4o prompting（语料基线） | F1@3 | 58.96% | 同上 | −27.00 / −24.04pp | 同上；宽池上限已超过此项 |
+| GPT-4o + `-Step` | F1@5 | 60.78% | 32.64 / 36.27%（约束后读数） | −28.14 / −24.51pp | 同上 |
+
+**四、预注册与下一步。** R520 `wide-pool-refit`：`fit-gvs --pool wide`、`embedding: zhipu`、folds 5、resamples 10000、seed 20270101、沿用 15 权重、成本上限 ≤¥0.05；dev 门 reasoner dev ≥+2.0pp / CI 下界 >0 / McNemar p<0.05 / chat OOF ≥0；test 门 chat test ≥+1.0pp；形状门 0 malformed。本轮 **¥0**，累计付费 **¥24.35**；等待智谱 Embedding 配额恢复后派发（剩余约 1–2 轮 / 1–1.5 h / ¥0–0.05，不含 D1）。

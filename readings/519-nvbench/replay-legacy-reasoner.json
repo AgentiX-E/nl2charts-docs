@@ -1,0 +1,116 @@
+{
+  "label": "reasoner-dev-policy-legacy",
+  "artifact": "/tmp/r519/reasoner-dev.json",
+  "split": "dev",
+  "questions": 750,
+  "k": 3,
+  "baseline": {
+    "hit": {
+      "1": 0.508,
+      "3": 0.6026666666666667,
+      "5": 0.608
+    },
+    "recall": {
+      "1": 0.18206666666666657,
+      "3": 0.3272888888888889,
+      "5": 0.3563333333333331
+    },
+    "precision": {
+      "1": 0.508,
+      "3": 0.44555555555555565,
+      "5": 0.4438888888888889
+    },
+    "f1": {
+      "1": 0.2624444444444449,
+      "3": 0.3526158730158736,
+      "5": 0.3626888888888892
+    },
+    "questions": 750
+  },
+  "gvs": {
+    "hit": {
+      "1": 0.5146666666666667,
+      "3": 0.6066666666666667,
+      "5": 0.6066666666666667
+    },
+    "recall": {
+      "1": 0.18466666666666656,
+      "3": 0.3367555555555556,
+      "5": 0.3367555555555556
+    },
+    "precision": {
+      "1": 0.5146666666666667,
+      "3": 0.44422222222222224,
+      "5": 0.44422222222222224
+    },
+    "f1": {
+      "1": 0.2660888888888894,
+      "3": 0.3586349206349213,
+      "5": 0.3586349206349213
+    },
+    "questions": 750
+  },
+  "delta": {
+    "f1": {
+      "1": 0.00364444444444445,
+      "3": 0.006019047619047702,
+      "5": -0.004053968253967921
+    },
+    "ci95": {
+      "lower": 0.0007492063492063507,
+      "upper": 0.011663492063492067
+    },
+    "mcnemarP": 0.25,
+    "discordant": {
+      "baselineOnly": 0,
+      "gvsOnly": 3
+    }
+  },
+  "poolMode": "legacy",
+  "pool": {
+    "candidates": 17201,
+    "oracleHits": 522,
+    "oracleRate": 0.696
+  },
+  "selection": {
+    "chosen": 1673,
+    "fallback": 12
+  },
+  "sources": {
+    "model": 1515,
+    "swap": 134,
+    "axis": 23,
+    "replace": 1
+  },
+  "verification": {
+    "rejected": 3670,
+    "codes": {
+      "W_UNGROUNDED": 12951,
+      "E_DUPLICATE_FIELD": 2406,
+      "E_AGG_ILLEGAL": 1379,
+      "W_FILTER_UNGROUNDED": 1328,
+      "E_TYPE_CHANNEL": 545,
+      "W_AGG_UNGROUNDED": 235
+    }
+  },
+  "shape": {
+    "malformedBaseline": 0,
+    "malformedGvs": 0,
+    "duplicateBaseline": 0,
+    "duplicateGvs": 0,
+    "chartsBaseline": 1612,
+    "chartsGvs": 1673
+  },
+  "embedding": false,
+  "policy": {
+    "calibrator": "platt",
+    "preserveModelOrder": true,
+    "dropSources": [],
+    "goldCountPrior": 3
+  },
+  "constraints": [
+    "count-group-color"
+  ],
+  "resamples": 10000,
+  "seed": 20270101
+}

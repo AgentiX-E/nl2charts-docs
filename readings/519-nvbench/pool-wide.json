@@ -1,0 +1,67 @@
+{
+  "round": 519,
+  "kind": "zero-call-pool-wide-readings",
+  "arms": {
+    "chat-dev": {
+      "questions": 750,
+      "legacy": {
+        "oracleHits": 506,
+        "oracleHitRate": 0.6746666666666666,
+        "achievableOracleF1At3": 0.5383015873015861,
+        "totalCandidates": 18926,
+        "meanCandidates": 25.234666666666666
+      },
+      "wide": {
+        "oracleHits": 553,
+        "oracleHitRate": 0.7373333333333333,
+        "achievableOracleF1At3": 0.638565079365078,
+        "totalCandidates": 30086,
+        "meanCandidates": 40.114666666666665
+      },
+      "capSaturationHits": { "64": 550, "80": 553, "96": 553, "128": 553 },
+      "frozenPolicyLegacy": { "f1At3": 0.32494920634920715, "deltaPp": 0.54, "ciPp": [0.11, 0.99], "mcnemarP": 0.5, "fallback": 6, "chosen": 2047, "sources": { "model": 1967, "swap": 68, "axis": 12 }, "rejected": 4598 },
+      "frozenPolicyWide": { "f1At3": 0.32494920634920715, "deltaPp": 0.54, "ciPp": [0.11, 0.99], "mcnemarP": 0.5, "fallback": 6, "chosen": 2047, "sources": { "model": 1967, "swap": 68, "axis": 12 }, "rejected": 6600 }
+    },
+    "reasoner-dev": {
+      "questions": 750,
+      "legacy": {
+        "oracleHits": 522,
+        "oracleHitRate": 0.696,
+        "achievableOracleF1At3": 0.5513682539682527,
+        "totalCandidates": 17201,
+        "meanCandidates": 22.934666666666665
+      },
+      "wide": {
+        "oracleHits": 551,
+        "oracleHitRate": 0.7346666666666667,
+        "achievableOracleF1At3": 0.6372793650793638,
+        "totalCandidates": 25415,
+        "meanCandidates": 33.88666666666666
+      },
+      "capSaturationHits": { "64": 549, "80": 551, "96": 551, "128": 551 },
+      "frozenPolicyLegacy": { "f1At3": 0.3586349206349213, "deltaPp": 0.6, "ciPp": [0.07, 1.17], "mcnemarP": 0.25, "fallback": 12, "chosen": 1673, "sources": { "model": 1515, "swap": 134, "axis": 23, "replace": 1 }, "rejected": 3670 },
+      "frozenPolicyWide": { "f1At3": 0.3586349206349213, "deltaPp": 0.6, "ciPp": [0.07, 1.17], "mcnemarP": 0.25, "fallback": 12, "chosen": 1673, "sources": { "model": 1515, "swap": 134, "axis": 23, "replace": 1 }, "rejected": 4856 }
+    }
+  },
+  "verifierFix": {
+    "goldColorCount": 459,
+    "goldTotal": 2321,
+    "beforeFixHitQuestionsRejected": { "chat-dev": 94, "reasoner-dev": 105 },
+    "legacyReplayBeforeFix": { "chat-dev": { "deltaPp": 0.57, "ciPp": [0.17, 1.02], "fallback": 128 }, "reasoner-dev": { "deltaPp": 0.70, "ciPp": [0.20, 1.25], "fallback": 133 } },
+    "legacyReplayAfterFix": { "chat-dev": { "deltaPp": 0.54, "ciPp": [0.11, 0.99], "fallback": 6 }, "reasoner-dev": { "deltaPp": 0.60, "ciPp": [0.07, 1.17], "fallback": 12 } },
+    "championUnchanged": { "chatDev": 0.3196, "chatTest": 0.3302, "reasonerDev": 0.3492, "reasonerTest": 0.3654 }
+  },
+  "feedbackProbeAfterFix": {
+    "chat-dev": { "hard": 139, "anyHard": { "hits": 27, "misses": 77, "missesPp": 10.27 }, "allHard": { "hits": 0, "misses": 15, "missesPp": 2.0 }, "anyCode": { "hits": 307, "misses": 293, "missesPp": 39.07 }, "invisibleMisses": 64 },
+    "reasoner-dev": { "hard": 73, "anyHard": { "hits": 12, "misses": 44, "missesPp": 5.87 }, "allHard": { "hits": 0, "misses": 15, "missesPp": 2.0 }, "anyCode": { "hits": 257, "misses": 194, "missesPp": 25.87 }, "invisibleMisses": 118 }
+  },
+  "preregistered": {
+    "candidate": "wide-pool-refit",
+    "round": 520,
+    "mechanism": "fit-gvs --pool wide, embedding zhipu, folds 5, resamples 10000, seed 20270101, fifteen existing weights",
+    "costCeilingCny": 0.05,
+    "devGate": "reasoner dev >= +2.0pp, CI lower > 0, exact McNemar p < 0.05; chat-dev OOF >= 0",
+    "testGate": "exploratory chat test >= +1.0pp, CI lower > 0, read once",
+    "dispatch": "not dispatched; waits for Zhipu embedding quota"
+  }
+}
