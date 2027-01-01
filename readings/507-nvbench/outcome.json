@@ -44,7 +44,8 @@
     ],
     "commits": {
       "seamAndFeatures": "d80e979",
-      "closureDocsAndRegistry": "406883c"
+      "closureDocsAndRegistry": "406883c",
+      "fixtureHygieneFix": "f69d726"
     }
   },
   "tests": {
@@ -255,12 +256,26 @@
   "maintenance": [
     "prearm register evidence digest refreshed for closed-levers.json (31 levers)",
     "bird-slice-rebucket and prearms tests updated to the 31-lever registry",
-    "README and installation guide symbol counts updated to 1,311; api-surface snapshot updated"
+    "README and installation guide symbol counts updated to 1,311; api-surface snapshot updated",
+    "CI secret scan caught a credential-shaped fixture in test/nvbench2-providers.test.ts (run 53068740874 failed at the secret guard); fixtures shortened in f69d726 and CI 53069825289 is green"
   ],
   "next": [
     "R508: candidate generation pre-registration and zero-call prototype (new edit families or execution feedback); no selector retuning on the current pool",
     "R509: competitor mechanism review (Step-Text2Vis, nvAgent, MetaGround, RSIV) on fixed DeepSeek + frozen arms",
     "R510: parallel product-axis items; npm publish last",
     "baseline gap: dev chat 31.96% vs GPT-4o prompting 58.96% vs Step-Text2Vis 81.50% (D1 training branch remains excluded by user decision)"
-  ]
+  ],
+  "docsDelivery": {
+    "artifactsCommit": "05f1eee",
+    "contentCommit": "dab1579",
+    "remote": "AgentiX-E/nl2charts-docs",
+    "pocRun": 53068974848,
+    "pocConclusion": "success",
+    "mainCiRun": 53069825289,
+    "mainCiConclusion": "success",
+    "pagesRun": 53068740909,
+    "pagesConclusion": "success",
+    "gvsRun": 53068339216,
+    "gvsConclusion": "success"
+  }
 }
