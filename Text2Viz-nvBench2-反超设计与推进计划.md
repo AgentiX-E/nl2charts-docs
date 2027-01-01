@@ -1075,3 +1075,15 @@ cap 64/80/96/128 命中：chat 550/553/553/553、reasoner 549/551/551/551（cap 
 | GPT-4o + `-Step` | F1@5 | 60.78% | 同上 | −18.71 / −20.69 / −14.40pp | 同上；F1@5 与 F1@3 同值 |
 
 **三、下一步。** 逐来源校准首次给每个编辑族拟合各自的 Platt 映射并取得最高 reasoner-dev，说明不同来源的分数—命中关系是真实排序信号。下一轮在 source-calibration-zero 基上并行三臂：① 来源×模板联合校准（`(source, template)` 分组，≥阈值且两类齐全才拟合）；② 按来源概率下限（`sourceFloors`）或来源级选择规则；③ 验证器拒绝复核特征与 `warnAggUngrounded` 二阶交互（上轮权重 −1.299 最强）。每臂嵌入退避 + ≤¥0.05，Runner 零模型调用；剩余约 **1–3 轮 / 1–3 h / 每臂嵌入 ≤¥0.05（不含 D1）**；npm 不发布。
+
+## 36. R528 进行中：在 source-calibration-zero 基上并行三臂
+
+R527 读回把 champion 重定为 source-calibration-zero（chat-dev 42.07% / chat-test 40.09% / reasoner-dev 46.38% F1@3，¥0.0513，累计 ¥24.56）。R528 从该基（exponent 0、十来源 Platt、floor 网格）在同一提交 `635e1ec3`（远端 `11f07a80`）并行派发三个单机制 Runner 臂：
+
+| 臂 | 机制 | 门槛 |
+| --- | --- | --- |
+| `source-template-calibration-zero` | (source, template) 联合 Platt，≥100 行且两类，回退来源→全局 | reasoner-dev > 46.38%；chat-dev OOF ≥ 41.77%；chat test ≥ 39.59%；0 malformed；dup ≤ 7；嵌入 ≤ ¥0.05 |
+| `source-best-calibration-zero` | 每来源 Platt vs isotonic 取 OOF log-loss 低者（平局 Platt） | 同上 |
+| `warn-interaction-zero` | 三个 `warn*Model` 交互（173 特征/174 权重） | 同上 |
+
+多臂通过取 reasoner-dev F1@3 最高（tie：chat-dev OOF，再 chat test）；失败臂关闭为 text2viz lever。run `53218471305` / `53218477839` / `53218484577`，等待读回；仍非 SOTA（Step-Text2Vis 81.50 / GPT-4o prompting 58.96 / GPT-4o `-Step` F1@5 60.78），组合池语义 oracle 82.27 / 79.23 / 82.67。剩余约 **1–3 轮 / 1–3 h / 每臂嵌入 ≤¥0.05（不含 D1）**。
