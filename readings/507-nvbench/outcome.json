@@ -1,0 +1,266 @@
+{
+  "round": 507,
+  "date": "2027-01-01",
+  "scope": "nvbench2-gvs-candidate-features (zhipu embedding-3, dispatch-only runner) + vendor-neutral provider seam (zero-call)",
+  "spendCny": 0.0171125,
+  "cumulativePaidCny": 7.210125,
+  "status": "candidate-side features closed below the dev bar; selector work on the current pool ends; champion unchanged",
+  "runner": {
+    "workflow": "nvbench2-gvs.yml",
+    "runId": 53068339216,
+    "artifact": "nvbench2-gvs-zhipu",
+    "artifactSizeBytes": 3675,
+    "conclusion": "success",
+    "pinnedSha256": {
+      "chat-dev": "1735f6ab6200583536495fb8b2cc844475a5f1718d1cc0dffe437ccb324505c5",
+      "reasoner-dev": "e9820c384d205e8270330ab9b6e6bf9ea28894f593031d0f2d7078aa3755ea5d",
+      "chat-test": "3af7095a334d91d36c2197145acbccaa6eeb4538b033338e46bf701c33fcc5c7"
+    }
+  },
+  "mainRepo": {
+    "files": [
+      "packages/ai/src/embedding-registry.ts",
+      "packages/ai/src/index.ts",
+      "packages/ai/test/embedding-registry.test.ts",
+      "eval/providers.ts",
+      "test/nvbench2-providers.test.ts",
+      "eval/nvbench2/embed-grounding.ts",
+      "eval/nvbench2/core/types.ts",
+      "eval/nvbench2/core/rank.ts",
+      "eval/nvbench2/core/policy.ts",
+      "eval/nvbench2/fit-gvs.ts",
+      "eval/nvbench2/replay-gvs.ts",
+      "tools/check-provider-seams.mjs",
+      "tools/provider-seams-baseline.json",
+      ".github/workflows/ci.yml",
+      "package.json",
+      "api-surface.json",
+      "eval/coverage-ledger.json",
+      "docs/design/nvbench2-gvs-preregistration.md",
+      "docs/benchmarks.md",
+      "CHANGELOG.md",
+      "eval/baseline/closed-levers.json",
+      "eval/prearms/designs.json"
+    ],
+    "commits": {
+      "seamAndFeatures": "d80e979",
+      "closureDocsAndRegistry": "406883c"
+    }
+  },
+  "tests": {
+    "nvbench2Files": 38,
+    "nvbench2Tests": 757,
+    "coverage": "embedding-registry.ts, providers.ts, embed-grounding.ts, rank.ts, policy.ts each at 100/100/100/100; eval ledger 329 files, group at target; full suite 576 files / 14,571 tests passed",
+    "gates": "typecheck, build, gate:exports (1,311 symbols), gate:budgets, gate:provider-seams (42 legacy files / 148 literals), gate:secrets, gate:changelog (round 507), gate:closed-levers (31/31), gate:commands, gate:layering, gate:config, gate:knowledge, gate:doc-inventory, gate:gate-parity, check-workflows (52 workflows)"
+  },
+  "fit": {
+    "rows": 4204,
+    "positives": 922,
+    "folds": 5,
+    "goldPrior": 3,
+    "weights": {
+      "bias": 4.978450231151985,
+      "grounding": -2.2208050295169106,
+      "typeCompat": 3.434059862665649e-25,
+      "rolePrior": -8.251364497450815,
+      "cueAgreement": 0.5093585626157844,
+      "modelSupport": 1.8997938439903428,
+      "sourceSwap": 0.7943580782926551,
+      "sourceReplace": -1.3138402214860825,
+      "sourceAggregate": -1.7383689306725045,
+      "sourceTransform": -8.013794701387521,
+      "sourceMirror": 0,
+      "questionSupport": 2.2665526744182762,
+      "schemaRoleCompat": 0.5010344053825633
+    },
+    "calibrator": {
+      "kind": "platt",
+      "slope": 0.9775972558032922,
+      "intercept": -0.021500924005442873
+    },
+    "oofLogLoss": {
+      "platt": 0.41767898029751677,
+      "isotonic": 0.4518499988252447
+    },
+    "chosenCalibrator": "platt",
+    "chosenRoster": "preserve"
+  },
+  "embedding": {
+    "providerId": "http:https://open.bigmodel.cn/api/paas/v4",
+    "model": "embedding-3",
+    "usage": {
+      "calls": 8,
+      "texts": 8497,
+      "promptTokens": 34225,
+      "totalTokens": 34225,
+      "reported": true
+    },
+    "costCny": 0.0171125
+  },
+  "rosterReadout": {
+    "note": "chat-dev is out-of-fold (fold weights + frozen calibration); reasoner dev is the untouched confirm arm; chat test was read once after the roster was frozen and is exploratory",
+    "full": {
+      "chatDev": {
+        "baselineF13": 0.3195968253968263,
+        "gvsF13": 0.30656825396825443,
+        "deltaPp": -1.3,
+        "ci95Pp": [
+          -2.52,
+          -0.1
+        ],
+        "mcnemarP": 8.046627044677734e-07,
+        "discordant": {
+          "baselineOnly": 25,
+          "gvsOnly": 1
+        },
+        "poolOracle": 0.64,
+        "poolCandidates": 7767,
+        "chosen": 1147,
+        "fallback": 130,
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 33,
+          "duplicateGvs": 10,
+          "chartsBaseline": 2132,
+          "chartsGvs": 1531
+        }
+      },
+      "reasonerDev": {
+        "baselineF13": 0.3526158730158736,
+        "gvsF13": 0.34455555555555617,
+        "deltaPp": -0.81,
+        "ci95Pp": [
+          -1.76,
+          0.12
+        ],
+        "mcnemarP": 0.1796875,
+        "discordant": {
+          "baselineOnly": 7,
+          "gvsOnly": 2
+        },
+        "poolOracle": 0.668,
+        "poolCandidates": 6593,
+        "chosen": 1069,
+        "fallback": 138,
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 0,
+          "duplicateGvs": 0,
+          "chartsBaseline": 1612,
+          "chartsGvs": 1430
+        }
+      },
+      "meanDevDeltaPp": -1.05
+    },
+    "preserve": {
+      "chatDev": {
+        "baselineF13": 0.3195968253968263,
+        "gvsF13": 0.32426349206349286,
+        "deltaPp": 0.47,
+        "ci95Pp": [
+          0.11,
+          0.86
+        ],
+        "mcnemarP": 1,
+        "discordant": {
+          "baselineOnly": 1,
+          "gvsOnly": 1
+        },
+        "poolOracle": 0.64,
+        "poolCandidates": 7767,
+        "chosen": 1677,
+        "fallback": 130,
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 33,
+          "duplicateGvs": 10,
+          "chartsBaseline": 2132,
+          "chartsGvs": 2061
+        }
+      },
+      "reasonerDev": {
+        "baselineF13": 0.3526158730158736,
+        "gvsF13": 0.35968253968254027,
+        "deltaPp": 0.71,
+        "ci95Pp": [
+          0.2,
+          1.26
+        ],
+        "mcnemarP": 0.5,
+        "discordant": {
+          "baselineOnly": 0,
+          "gvsOnly": 2
+        },
+        "poolOracle": 0.668,
+        "poolCandidates": 6593,
+        "chosen": 1310,
+        "fallback": 138,
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 0,
+          "duplicateGvs": 0,
+          "chartsBaseline": 1612,
+          "chartsGvs": 1671
+        }
+      },
+      "chatTestExploratory": {
+        "baselineF13": 0.3301692980787532,
+        "gvsF13": 0.3334062519814861,
+        "deltaPp": 0.32,
+        "ci95Pp": [
+          -0.08,
+          0.79
+        ],
+        "mcnemarP": 1,
+        "discordant": {
+          "baselineOnly": 1,
+          "gvsOnly": 1
+        },
+        "poolOracle": 0.5952063914780293,
+        "poolCandidates": 7359,
+        "chosen": 1712,
+        "fallback": 125,
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 76,
+          "duplicateGvs": 20,
+          "chartsBaseline": 2124,
+          "chartsGvs": 2061
+        }
+      },
+      "meanDevDeltaPp": 0.59
+    },
+    "preservePruned": "identical to preserve because fitted modelSupport +1.900 > 0"
+  },
+  "drift": {
+    "note": "Pool size moved by one candidate against round 506 (7,767 vs 7,766 dev; 7,359 vs 7,360 test) with identical oracle hits (480 / 447): a borderline semantic-grounding mention sits near the tier floor and hosted embedding floats are not bit-stable across runs."
+  },
+  "decision": {
+    "candidate": "nvbench2-gvs-candidate-features",
+    "verdict": "closed (reasoner dev +0.71pp with p=0.5 fails >= +2.0pp / CI>0 / p<0.05; exploratory test +0.32pp with CI crossing zero below +1.0pp)",
+    "recordedIn": "eval/baseline/closed-levers.json",
+    "closedLevers": "31/31",
+    "nextDirection": "candidate generation (new edit families or execution feedback); selector work on the current pool ends",
+    "note": "questionSupport +2.267, schemaRoleCompat +0.501 and sourceSwap +0.794 price positive while rolePrior -8.251 and sourceTransform -8.014 dominate; the pool oracle (64.00/66.80/59.52) bounds selection and most gold charts never enter the pool"
+  },
+  "evidence": {
+    "policy": "readings/507-nvbench/fitted-policy.json",
+    "report": "readings/507-nvbench/fit-report.json"
+  },
+  "maintenance": [
+    "prearm register evidence digest refreshed for closed-levers.json (31 levers)",
+    "bird-slice-rebucket and prearms tests updated to the 31-lever registry",
+    "README and installation guide symbol counts updated to 1,311; api-surface snapshot updated"
+  ],
+  "next": [
+    "R508: candidate generation pre-registration and zero-call prototype (new edit families or execution feedback); no selector retuning on the current pool",
+    "R509: competitor mechanism review (Step-Text2Vis, nvAgent, MetaGround, RSIV) on fixed DeepSeek + frozen arms",
+    "R510: parallel product-axis items; npm publish last",
+    "baseline gap: dev chat 31.96% vs GPT-4o prompting 58.96% vs Step-Text2Vis 81.50% (D1 training branch remains excluded by user decision)"
+  ]
+}

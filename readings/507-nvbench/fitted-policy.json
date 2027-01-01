@@ -1,0 +1,41 @@
+{
+  "weights": {
+    "bias": 4.978450231151985,
+    "grounding": -2.2208050295169106,
+    "typeCompat": 3.434059862665649e-25,
+    "rolePrior": -8.251364497450815,
+    "cueAgreement": 0.5093585626157844,
+    "modelSupport": 1.8997938439903428,
+    "sourceSwap": 0.7943580782926551,
+    "sourceReplace": -1.3138402214860825,
+    "sourceAggregate": -1.7383689306725045,
+    "sourceTransform": -8.013794701387521,
+    "sourceMirror": 0,
+    "questionSupport": 2.2665526744182762,
+    "schemaRoleCompat": 0.5010344053825633
+  },
+  "calibrator": {
+    "kind": "platt",
+    "slope": 0.9775972558032922,
+    "intercept": -0.021500924005442873
+  },
+  "preserveModelOrder": true,
+  "dropSources": [],
+  "goldCountPrior": 3,
+  "fit": {
+    "artifact": "eval/out/artifacts/chat-dev.json",
+    "roster": "preserve",
+    "rows": 4204,
+    "positives": 922,
+    "folds": 5,
+    "oofLogLoss": {
+      "platt": 0.41767898029751677,
+      "isotonic": 0.4518499988252447
+    },
+    "chosenCalibrator": "platt",
+    "embedding": {
+      "providerId": "http:https://open.bigmodel.cn/api/paas/v4",
+      "model": "embedding-3"
+    }
+  }
+}
