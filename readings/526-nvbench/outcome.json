@@ -534,12 +534,20 @@
  },
  "infrastructure": {
   "mechanisms": "SelectionOptions.probabilityFloor/overlapExponent (core/policy.ts); ChannelPolicy.probabilityFloor/overlapExponent/templateCalibrators (core/channel.ts); ORIGIN_RANK_FEATURE originRankNorm (core/channel.ts); fit-gvs.ts --arm and chooseOverlapExponent/CHANNEL_OVERLAP_EXPONENTS/CHANNEL_ARMS; replay-gvs.ts reports overlapExponent/templateCalibrators; providers.ts NVBENCH2_EMBEDDING_* env overrides for retries/pacing; workflow input arm and embedding_interval_ms with per-arm backoff (10 attempts, 2000ms base, jitter 0.5, 60s cap, 600ms spacing, 15s adaptive ceiling)",
-  "tests": "nvbench2 suite 47 files / 936 passed; eval suite 586 files / 14,775 passed | 38 skipped; changed files coverage 100/100/100/100 (fit-gvs branch restored to 100 by the template-less verified chart test); local gates changelog/doc-inventory/closed-levers 38-38/layering/secrets/workflows pass",
+  "tests": "nvbench2 suite 47 files / 939 passed; eval suite 586 files / 14,779 passed | 38 skipped; changed files coverage 100/100/100/100 (fit-gvs branch restored to 100 by the template-less verified chart test); round-526 arm CLI tests split per arm with an explicit 120s budget and the template-calibration fit test given 180s; local gates changelog/doc-inventory/closed-levers 38-38/layering/secrets/workflows pass",
   "ci": {
-   "run": "53157133613",
-   "head": "8813e659f07f6ac45928cc1340050bd428a9f5d7",
+   "run": "53161018665",
+   "head": "d7f81f86f319fcef2944060b360d88f835ac3c48",
    "conclusion": "success",
    "jobs": "does this push touch anything a prompt reads / quality gates / what a prompt shows, without a model / benchmark and ablation; live NL to SQL and BIRD Mini-Dev skipped"
+  },
+  "readback": {
+   "firstRun": "53158596956",
+   "firstConclusion": "failure",
+   "cause": "closed-lever count 36->38 in bird-slice-rebucket and prearms expectations; prearm evidence sha256 for eval/baseline/closed-levers.json; two round-526 tests exceeding the default 30s budget under the coverage run",
+   "fixCommit": "12aaac24",
+   "fixRemote": "d7f81f86f319fcef2944060b360d88f835ac3c48",
+   "finalCiRun": "53161018665"
   }
  },
  "files": {
@@ -569,7 +577,10 @@
    "docs/benchmarks.md",
    "CHANGELOG.md",
    "README.md",
-   "eval/baseline/closed-levers.json"
+   "eval/baseline/closed-levers.json",
+   "test/bird-slice-rebucket.test.ts",
+   "test/prearms.test.ts",
+   "eval/prearms/designs.json"
   ]
  },
  "productMaturity": "100% / ready-to-publish (eleven packages 1.1.1 live on npm; npm publishing left to owner and not performed this round)",
