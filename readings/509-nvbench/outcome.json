@@ -132,5 +132,14 @@
    "reasonerDev": 34.92,
    "reasonerTest": 36.54
   }
+ },
+ "docsDelivery": {
+  "contentCommit": "c2ab21b3",
+  "ciRun": 53076901708,
+  "ciConclusion": "success",
+  "gvsRun": 53074911137,
+  "gvsConclusion": "success",
+  "pocRun": 53075529319,
+  "pocConclusion": "success"
  }
 }

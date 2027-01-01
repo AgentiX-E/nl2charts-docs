@@ -320,7 +320,13 @@
    "docs/design/nvbench2-gvs-preregistration.md",
    "eval/baseline/closed-levers.json",
    "eval/prearms/designs.json"
-  ]
+  ],
+  "remoteCommit": "6e431b415585364770ca5065b194fdc1a2827405",
+  "earlierRemote": {
+   "r509": "99f0eece592aadb556daeffb224c95c9b82cfdd5",
+   "r510-feature": "18f628f2bd38a8f703bf59a4984ca51d945bfa97",
+   "r510-record": "fdde5866baa251393a3dc0b1e369a294a37f23e5"
+  }
  },
  "productReadiness": "unchanged (not 100%, no release signal)",
  "sota": {
@@ -333,5 +339,21 @@
    "reasonerDev": 35.5,
    "reasonerTest": 36.54
   }
+ },
+ "docsDelivery": {
+  "contentCommit": "c2ab21b3",
+  "remote": "AgentiX-E/nl2charts-docs",
+  "ciRun": 53076901708,
+  "ciConclusion": "success",
+  "pagesRun": 53076191047,
+  "pagesConclusion": "success",
+  "pagesCommit": "fdde5866 (last Pages run; final test-only commit skips Pages by path filter)",
+  "text2visRuleRun": 53074401157,
+  "text2visRuleConclusion": "success",
+  "text2visRuleCommit": "99f0eece",
+  "gvsRun": 53074911137,
+  "gvsConclusion": "success",
+  "pocRun": 53075529319,
+  "pocConclusion": "success"
  }
 }
