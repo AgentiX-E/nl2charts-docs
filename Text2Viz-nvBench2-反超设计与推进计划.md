@@ -1032,10 +1032,24 @@ cap 64/80/96/128 命中：chat 550/553/553/553、reasoner 549/551/551/551（cap 
 
 **四、下一步。** 变体感知下限兑现 +2.09 / +3.01pp，但剩余 ~39–42pp oracle 差距仍主要是池内排序误差：下一臂优先模板类型指示与模板×来源交互、逐模板校准、把验证器拒绝候选复核纳入特征，并考虑 floor 与 roster 联合拟合；仍以 Runner 零模型调用 + 嵌入 ≤¥0.05 迭代；reasoner-test 等新冻结臂确认。本轮 **¥0.0171**，累计付费约 **¥24.46**；剩余约 1–3 轮 / 1–3 h（不含 D1）。
 
-## 2.558 / round 526（进行中）—— 三个并行排序臂与每臂嵌入退避重试已实现、预注册并派发
+## 34. R526 结果与下一步：overlap-exponent 过门（champion 重定 42.05 / 39.87 / 45.61，¥0.0513）
 
-**设计。** R525 后 champion 为 chat-dev 40.24 / chat-test 38.58 / reasoner-dev 43.98 F1@3，组合池语义 oracle 82.27 / 79.23 / 82.67，剩余 39–42pp 仍是池内排序；本轮把剩余 1–3 轮拆成三个同提交、各自单机制、并行 Runner 派发的臂：① `template-calibration`：按五类图表模板分别拟合 Platt 校准器（`TEMPLATE_CALIBRATION_MIN_ROWS=100` 且两类齐全，否则回退全局校准器；`ChannelPolicy.templateCalibrators` 可选并校验）；② `overlap-exponent`：选择增益 `p*(1−overlap)^exponent`，在预注册指数网格 `[0,0.25,0.5,0.75,1]` 上每个指数重拟概率下限网格，取 chat-dev OOF `full` F1@3 最高的 (exponent, floor)，精确 tie 取较大 exponent 再取较大 floor；③ `origin-rank`：通道基新增 `originRankNorm = 1/(1+originRank)`（167 特征 / 168 权重，旧策略缺省 0 字节等价），仅该臂让特征进入拟合，其余臂该权重冻结为 0。**流量控制与退避重试：** `eval/providers.ts` 新增 `NVBENCH2_EMBEDDING_RETRIES/RETRY_DELAY_MS/RETRY_JITTER/MAX_RETRY_DELAY_MS/MIN_INTERVAL_MS/MAX_INTERVAL_MS` 环境覆盖；工作流每臂设置 10 次尝试、2000ms 指数退避、jitter 0.5、单次等待上限 60s、最小请求间隔 600ms（输入 `embedding_interval_ms`）、429 后自适应放宽至 15s，concurrency group 含 arm，产物名含 arm，三臂并行互不取消。
+**一、三臂结果。** 同提交 `e3964882`（远端 `8813e659`）派发三个单机制臂（每臂嵌入退避 10 次尝试 / 2000ms 指数退避 / jitter 0.5 / 最大等待 60s / 最小间隔 600ms / 429 后放宽至 15s；Runner 零模型调用、每臂 ¥0.0171 ≤ ¥0.05）：
 
-**门槛（§26）。** dev gate 同 R507；promotion：reasoner-dev F1@3 > 43.98% 且 chat-dev OOF ≥ 39.94%（40.24−0.30pp）；test：chat-test ≥ 38.08%（38.58−0.50pp）、0 malformed、重复字段 ≤7；每臂嵌入成本 ≤¥0.05、零模型调用；失败臂关闭为 text2viz lever，champion 不变；多臂通过时取 reasoner-dev F1@3 最高者（tie 比 chat-dev OOF 再比 chat test）。
+| 臂 | run（时长） | 拟合选择 | chat-dev OOF | reasoner-dev | 探索性 chat test | 结论 |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| template-calibration | `53157139968`（309s） | Platt，floor 0.02，五模板校准器（arc/boxplot/point/rect/xy） | 40.27（+8.31pp，CI [6.45,10.15]，p 2.2e-8，17/68） | 43.93（+8.67pp，CI [6.79,10.56]，p 2.4e-13，11/77） | 38.60（+5.58pp，22/92，fallback 8） | promotion 差 0.05pp → 关闭 |
+| **overlap-exponent** | `53157157865`（407s） | Platt，**exponent 0、floor 0.03** | **42.05**（+10.09pp，CI [8.19,12.00]，p 1.04e-7，21/72） | **45.61**（+10.35pp，CI [8.46,12.24]，p 7.24e-10，16/73） | **39.87**（+6.85pp，CI [5.09,8.58]，p 3.99e-10，22/86，fallback 12） | **全过 → champion** |
+| origin-rank | `53157175307`（336s） | Platt，floor 0.02，`originRankNorm` 权重 +0.97524 | 40.40（+8.44pp，CI [6.59,10.28]，p 1.1e-9，14/68） | 43.96（+8.70pp，CI [6.82,10.61]，p 1.5e-16，5/73） | 38.90（+5.89pp，15/89，fallback 4） | promotion 差 0.02pp → 关闭 |
 
-**实现与验证。** 新增 `CHANNEL_OVERLAP_EXPONENTS`、`CHANNEL_ARMS`、`ChooseOverlapExponent` 等，改动 `core/policy.ts`、`core/channel.ts`、`fit-gvs.ts`、`replay-gvs.ts`、`eval/providers.ts`、工作流；nvbench2 全套 **47 文件 / 936 通过**，eval 全套 **586 文件 / 14,775 通过 | 38 跳过**，改动文件覆盖率均 100%；本地门禁（changelog 至 526、doc-inventory、closed-levers 36/36、layering、secrets、workflows）通过。主仓提交 `e3964882`（远端 `8813e659`），三个并行 Runner run 已派发：`53157139968` template-calibration、`53157157865` overlap-exponent、`53157175307` origin-rank（head `8813e659`，`embedding: zhipu`、`pool: composed`、`selector: channel`、folds 5、resamples 10000、seed 20270101、间隔 600ms）；CI run `53157133613` 运行中。结果待读回。
+`overlap-exponent` 全过预注册 §26：reasoner-dev 45.61% > 43.98%、chat-dev OOF 42.05% ≥ 39.94%、test 39.87% ≥ 38.08%、0 malformed、重复字段 76 → 7、图表 2,201；floor 网格（exponent 0）41.84/41.94/41.93/41.99/**42.05**/41.75/41.53/41.22%；测试来源 model 1,049 / swap 300 / aggregate 194 / axis 171 / add-channel 148 / replace 147 / shape 65 / mirror 62 / coerce 27 / filter 5。champion 重定为 **chat-dev 42.05% / chat-test 39.87% / reasoner-dev 45.61% F1@3**（较 R525 +1.81 / +1.29 / +1.63pp；F1@5 同值；reasoner-test 待新带 samples 冻结臂）。两未过门臂关闭为 text2viz lever（closed 36 → 38，text2viz 13/38）。本轮 **¥0.0513**，累计付费 **¥24.51**。
+
+**二、SOTA 差距（产品成熟度 100% / ready-to-publish，十一包 1.1.1 已在 npm，本轮不发布；nvBench 2.0 仍非 SOTA）。**
+
+| 竞品（来源） | 指标 | 竞品 | 我方（新 champion） | 差距（chat-dev / chat-test / reasoner-dev） | 反超路径 |
+| --- | --- | ---: | ---: | ---: | --- |
+| Step-Text2Vis（榜首） | F1@3 | 81.50% | 42.05% / 39.87% / 45.61% | −39.45 / −41.63 / −35.89pp | 组合池 oracle 82.27 / 79.23 / 82.67，池覆盖已接近榜首；剩余 37–40pp 全是排序：在 exponent-0 基上做模板×来源交互、分来源校准、验证器拒绝复核、二阶打分 |
+| GPT-4o prompting | F1@3 | 58.96% | 同上 | −16.91 / −19.09 / −13.35pp | 同上；oracle 82.27 已高于该竞品，差距来自排序兑现率 |
+| GPT-4o + `-Step` | F1@5 | 60.78% | 同上 | −18.73 / −20.91 / −15.17pp | 同上；F1@5 与 F1@3 同值 |
+
+**三、下一步。** exponent 0 表明 R504 的 `(1−overlap)` 折扣在 R525 下限之上不再有帮助，排序完全依赖校准概率。下一轮仍以三个并行臂推进：① `template-calibration × exponent 0`（独立时 43.93% 距门槛仅 0.05pp，叠加新基应过门）；② 按来源分别校准 / 分来源下限；③ 验证器拒绝候选复核特征 / 二阶打分。每臂嵌入退避 + ≤¥0.05，Runner 零模型调用；剩余约 **1–3 轮 / 1–3 h / 每臂嵌入 ≤¥0.05（不含 D1）**；npm 不发布。
