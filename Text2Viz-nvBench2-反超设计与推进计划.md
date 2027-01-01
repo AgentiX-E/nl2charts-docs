@@ -905,3 +905,29 @@ cap 64/80/96/128 命中：chat 550/553/553/553、reasoner 549/551/551/551（cap 
 | GPT-4o + `-Step` | F1@5 | 60.78% | 32.64 / 36.27%（约束后读数） | −28.14 / −24.51pp | 同上 |
 
 **四、下一步。** 候选池宽度已非瓶颈：宽池对 oracle 抬升 +10.03/+8.59pp 但逐点逻辑回归给新族全负权重，LLM 上下文选择器也只到 +2.03/+1.78pp。R521 设计**通道级/列表式选择信号**（把候选通道与问题语义对齐比较）并在预注册登记成本上限。本轮 ¥0.0171，累计约 ¥24.37；剩余约 1–2 轮 / 1–1.5 h（不含 D1）。
+
+
+## 29. R521 结果与下一步：通道级选择策略过门（champion 重定 35.21 / 34.08 / 38.18，¥0.0171）
+
+**一、动作。** 新增 `eval/nvbench2/core/channel.ts`：27 个纯通道级特征 + 28 权重逻辑策略（shared IRLS、Platt/isotonic 由 OOF log-loss 选），并新增 `modelOrder:'score'`（按校准概率重排模型自身多答图，释放第 4+ 张）；`fit-gvs.ts` 增 `--selector base|channel` 与四 roster（full / preserve / preserve-score / model-rerank），`chooseChannelRoster` 只从通过预注册 dev 门的 roster 中取均值最高者（付费前 §21 修订）；`replay-gvs.ts` 增 `--channel-policy`；`nvbench2-gvs.yml` 增 `selector` 输入；`test/nvbench2-channel.test.ts` 22 测 + 四文件追加，核心四维 100。
+
+**二、Runner 读数（run `53126167745`，head `d8dc89c5`，embedding zhipu、pool wide、selector channel、folds 5、resamples 10000、seed 20270101，81 秒，¥0.0171）。** 24,794 行 / 1,735 正例，isotonic 选中（OOF 0.2185），gold prior 3；权重最大正值为 rectXBeforeY +2.204、maxMentionUsed +1.543、filterCue +1.079、namedShare +0.678、yId +0.553、questionOrderAgrees +0.465；负值 literalMismatch −2.435、fieldCountNorm −2.033、yDate −1.408、bothId −1.274、xCat −1.249、xQuant −1.040、bias −3.362。
+
+| roster | chat-dev OOF | reasoner dev | 平均 |
+| --- | ---: | ---: | ---: |
+| full | 31.96 → 22.68（−9.28pp，p 2.8e-14） | 35.26 → 22.51（−12.76pp，p 2.5e-17） | −11.02pp |
+| preserve | 31.96 → 32.29（+0.33pp，p 2.4e-4） | 35.26 → 35.33（+0.07pp，p 7.6e-6） | +0.20pp |
+| preserve-score | 31.96 → **35.21**（+3.25pp，CI [2.33,4.23]，p 3.1e-5，0/16） | 35.26 → **38.18**（+2.92pp，CI [1.80,4.07]，p 4.8e-7，0/22） | **+3.08pp** |
+| model-rerank | 31.96 → 35.42（+3.46pp，p 0.25，0/3） | 35.26 → 38.36（+3.10pp，p 0.125，0/4） | +3.28pp（gate 排除） |
+
+探索性 chat test 33.02 → **34.08**（+1.06pp，CI [0.48,1.70]，p 7.6e-6，0/18）；0 malformed，重复字段 33→9 / 76→14；语义层宽池 oracle 74.00% / 73.47% / 69.51%。**全部预注册门槛通过 → `nvbench2-gvs-channel-policy` 成为候选选择器，champion 重定为 chat-dev 35.21% / chat-test 34.08% / reasoner-dev 38.18% F1@3（F1@5 同值；reasoner-test 无带 samples 冻结臂未重读）；无新关闭杠杆（36 个，text2viz 11/36）。**
+
+**三、SOTA 差距（产品成熟度 100% / ready-to-publish，十一包 1.1.1 已在 npm，本轮不发布；nvBench 2.0 仍非 SOTA）。**
+
+| 竞品（来源） | 指标 | 竞品 | 我方（新 champion） | 差距 | 反超路径 |
+| --- | --- | ---: | ---: | ---: | --- |
+| Step-Text2Vis（榜首） | F1@3 | 81.50% | chat dev 35.21% / reasoner dev 38.18% | −46.29 / −43.32pp | 宽池 oracle 74.00/73.47；先做通道特征/校准与定向候选生成，再评估 D1 外训练分支 |
+| GPT-4o prompting（语料基线） | F1@3 | 58.96% | 同上 | −23.75 / −20.78pp | 同上；champion 已超自身约束基线 +3.25/+2.92pp |
+| GPT-4o + `-Step` | F1@5 | 60.78% | 35.21 / 38.18%（F1@5 同 F1@3） | −25.57 / −22.60pp | 同上 |
+
+**四、下一步。** 通道选择器把 oracle 兑现 +3.25/+2.92pp，剩余约 39pp 的 oracle 差距需拆为候选缺失与通道排序误差：优先新通道特征/更强校准与高价值编辑族定向候选生成，仍以 Runner 零模型调用 + 嵌入 ≤¥0.05 迭代；reasoner-test 等新冻结臂确认。本轮 **¥0.0171**，累计付费约 **¥24.39**；剩余约 2–4 轮 / 2–4 h（不含 D1）。
