@@ -1165,3 +1165,15 @@ R531 三臂（全告警否决 42.55/35.89、去重集成 46.86/40.56、否决感
 | `veto-ensemble-margin-zero` | `53254763378`（331s） | 0.02 | 42.28% | 46.66% | **40.72%**（迄今最高） | 3 | promotion 失败 → 关闭 |
 
 三条结论（详见 `readings/532-nvbench/outcome.json` 与主仓 `docs/guide/98-graded-veto-and-fitted-ensemble-margin.md`）：① 0.5 梯度否决使两非选择性无据码在任意强度下都不如忽略（对 R530 champion −0.84 / −1.58pp）；② 去重集成 + 否决感知校准组合越过门槛，但仅 +0.01pp reasoner-dev、chat-dev −0.20pp，是噪声级近 tie 基线；③ 保证金按 OOF log-loss 拟合选最宽 0.02 反而降 reasoner-dev 0.25pp 并抬高 chat test 至 40.72%——校准损失与 top-3 选择不对齐。champion：42.47 / 40.56 / 46.91；oracle 82.27 / 79.23 / 82.67（差距 39.80 / 38.67 / 35.76pp）；关闭杠杆 48 → 50（text2viz 25/50）。SOTA 差距：Step-Text2Vis 81.50 F1@3 −39.03 / −40.94 / −34.59pp，GPT-4o prompting 58.96 −16.49 / −18.40 / −12.05pp，GPT-4o + `-Step` F1@5 60.78 −18.31 / −20.22 / −13.87pp。下一步 R533：零调用拆分 oracle 损失（池不含 vs 池含未选中），据此选生成侧编辑算子（竖直轴/排序/筛选，零调用）或冻结强模型端到端对比臂；提升门槛提到 ≥0.5pp 退出噪声带。仍 Runner 零模型调用 + 每臂嵌入 ≤¥0.05；剩余约 1–3 轮 / 1–3 h（不含 D1）。CI：预注册 head CI `53254729940` 与读回提交 `7b6bc4b1`（远端 `0df702c6`）CI `53256152103` 再失败于同一 `onTaskUpdate` ×2（585 文件 / 14,851 测试全过、0 失败，566.11s，channel 75.7s、fit-gvs 80.8s）；修复提交 `523a4b07`（远端 `bd72d9a7`）为 `fit-gvs` 增加 `--iterations <n>`（默认仍 `POLICY_ITERATIONS = 50`）并把两个重夹具缩至 channel 17.9s、fit-gvs 27.5s，CI `53258426785` **全绿**（14m18s，全量 301.67s，585 文件 / 14,851 测试，0 errors）。
+
+
+## 45. R533 预注册：候选池补齐（colour-any / size-any）与 filter 合成波
+
+R532 champion `veto-ensemble-aware-zero`（42.47 / 40.56 / 46.91）只是 0.01pp 近 tie，选择层进入噪声带；R533 按 R532 读回的下一步回到池面，用零调用 `atomsOf` atom-diff 对三臂不可达金标定位：chat-dev 133 / reasoner-dev 130 缺口，50 / 44 只差 `transform`，17 / 16 只差一个 `color`/`size`，其余多面差异暂不声称。
+
+| 模式 | 机制 | cap |
+| --- | --- | ---: |
+| `complete` | composed 前缀 + 第三波 `colour-any`（每个未用 category 列，忽略 grounding）与 `size-any`（point 的 count/sum/mean，每个未用 quantitative 列），round-robin 两族，过 `isTemplateChart` | 200 |
+| `complete-filter` | 在 complete 上叠加第四波 filter 合成：grounded quantitative 数值 cue、升序 `range`（between A and B）、命中列示例值的 `oneOf`、数字列表 number/string `oneOf`；对每个基座生成 append 与 replace 两种 transform | 260 |
+
+零调用词法 oracle 预估：chat-dev 617→638→643、reasoner-dev 620→636→639、chat test 598→613→621；实现为 `eval/nvbench2/core/pool-complete.ts` + `core/pool-mode.ts`（`enumeratePoolFor`），`fit-gvs`/`replay-gvs`/workflow 增 `complete`、`complete-filter` 选项，来源沿用 `add-channel`/`filter` 以保持冻结特征与策略兼容。文献扫描（主仓指南 99）：CACC arXiv:2610.32235（raw vs selectable coverage）；PoolDPP arXiv:2611.25003 / DSR（多样性延后，近变体 gold 与 R525 overlap 折扣经验相悖）；VegaChat arXiv:2601.15385；arXiv:2605.00800。两臂自提交 `13f2c447`（远端 `c0ee6aef`）并行派发 `veto-ensemble-aware-zero` × `{complete, complete-filter}`；门槛上调 0.50pp 退出噪声带：promotion `reasoner-dev > 47.41%` 且 `chat-dev OOF ≥ 42.97%`，test `chat ≥ 41.06%`、0 malformed、dup ≤3、每臂嵌入 ≤¥0.05、零模型调用；失败关闭为 text2viz 杠杆。四文件覆盖 100/100/100/100（220 测试），门禁全过。
