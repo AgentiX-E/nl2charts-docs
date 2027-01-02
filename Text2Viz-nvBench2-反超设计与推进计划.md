@@ -1266,3 +1266,22 @@ R536 之后权重目标轴封板，champion `query-basis-rescue`（44.26 / 47.74
 | `query-basis-cohort-band` | `53302732448`（300s） | Platt 0.05905（阈值 86 / 171） | 0.05 | 44.30% | 47.53% | 43.20% | 0 / 2 | 未过 promotion / test → 关闭 |
 
 三条结论（详见 `readings/537-nvbench/outcome.json`、主库 §37 读回与指南 103）：① `within-source` 同源相对特征（48 列 `within_*`，basis 290）相对 champion 低 0.08 / 0.07 / 0.19pp（chat-dev / reasoner-dev / chat test），同源 cohort 样本小且 48 个相关列受 ridge 控制，R534 整题 query block 已覆盖主要相对信息，无新增排序信号；② `cohort-band` 按题难度（cohort 规模三分位 86 / 171，band small/medium/large）分箱分源校准相对 champion 为 +0.05 / −0.21 / +0.14pp，仅 chat test 微升、reasoner-dev 回退，现有分源校准 + floor 已吸收难度差异，未过门槛；③ 按预注册两臂均关闭为 text2viz 杠杆（关闭杠杆 56 → 58，text2viz 31 → 33，sha256 `1407a42a…`，`designs.json` 与计数测试同步），champion `query-basis-rescue` 不变（44.26 / 47.74 / 43.07），本轮 ¥0.034225、累计 ¥25.008625。**within-source 与 cohort-band 两轴封板**；R538 方向：候选池缺口零调用诊断（oracle 82.82% 天花板，拆解未进池金标缺失组合后定向扩池）、题内排序容量（特征交互 / 列表级打分 / provider-agnostic 强模型重排，先零调用筛选再按门槛定价）。仍零模型调用 + 每臂嵌入 ≤¥0.05，剩余约 1–2 轮 / 1–2 h（不含 D1）；产品成熟度 100% / ready-to-publish（不发布 npm）；仍非 SOTA（oracle 差距 41.87 / 39.76 / 37.86pp；Step-Text2Vis 81.50 F1@3 差距 −37.24 / −38.43 / −33.76pp；GPT-4o prompting 58.96 差距 −14.70 / −15.89 / −11.22pp；GPT-4o + `-Step` F1@5 60.78 差距 −16.52 / −17.71 / −13.04pp）。
+
+## 55. R538 预注册：字面量感知 filter 合成、字段锚定池 `complete-literal` 与 filter 证据特征块
+
+R537 之后 champion `query-basis-rescue`（44.26 / 47.74 / 43.07，dup 0 / fallback 2）距池语义 oracle（86.13 / 85.60 / 82.83）回到候选池召回与 filter 身份问题。零调用诊断（chat-dev 750 题，词法 grounding）：
+
+1. **诊断**：`complete-filter` oracle 643/750 = 85.73%，107 缺失题；78 题金标 filter 算子 oneOf 77 / lte 17 / range 11 / gte 9；2,321 金标中 778 带 filter 且 filter 字段 95.3% 已在金标 encoding；金标值多为列示例原值拼写。
+2. **文献**：FERN（arXiv:2611.14477，`val6` literal-to-table 匹配特征，BIRD dev complete@5 +7.7pp）；NIFT-SQL（arXiv:2611.12731）、arXiv:2609.20294；arXiv:2609.1556 词面偏置；arXiv:2602.18613 词法覆盖弱于 BM25；arXiv:2611.33844 / 2612.13150 / 2601.13111。
+3. **机制**：① `pool-literal.ts` 字面量 filter 合成 + `complete-literal` 池（`LITERAL_POOL_MAX = 420`，第五波字段锚定 round-robin append→replace，`isTemplateChart` + `signatureOf`，source `filter`）；② `channel.ts` 8 列 `FILTER_EVIDENCE_FEATURES`（basis 290 → 298），`canonicalFilterValue` / `filterKeyOf` / `literalEvidenceOf` / `filterEvidenceOf`，`filterEvidence` flag 全链路透传，旧策略零权重逐字节不变。
+4. **两臂与门槛**：`query-basis-filter-evidence`（池 `complete-filter`）、`query-basis-literal`（池 `complete-literal`），champion 基座 + `filterEvidence: true`；promotion reasoner-dev > 48.24% 且 chat-dev OOF ≥ 44.76%；test gate chat test ≥ 43.57%、0 malformed、dup ≤ 3；每臂嵌入 ≤ ¥0.05、零模型调用。本地零调用：filter-evidence 45.43 / 48.33 / 43.99，literal 45.03 / 48.73 / 44.16（基线 44.17 / 47.43 / 43.27）。
+
+
+## 56. R538 读回：两臂双双过门槛，champion 移至 `query-basis-filter-evidence`（45.52 / 49.15 / 44.28）
+
+| 臂 | 运行（耗时） | 校准器 | floor | chat-dev OOF | reasoner-dev | chat test | dup / fallback | 判定 |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `query-basis-filter-evidence` | `53311977678`（270s） | Platt 0.05725 | 0.08 | **45.52%** | **49.15%** | **44.28%** | 0 / 2 | 过双门槛 → 新 champion |
+| `query-basis-literal` | `53311989827`（488s） | Platt 0.04542 | 0.05 | 45.28% | 48.92% | 44.31% | 0 / 2 | 过双门槛 → 次席 |
+
+三条结论（详见 `readings/538-nvbench/outcome.json`、主库 §38 读回与指南 104）：① 8 列 `filterEvidence` 块在不变 `complete-filter` 池上独立贡献 +1.26 / +1.41 / +1.21pp（Anchored +4.11 最大正项，Any/Coverage 负权重吸收字面量数量混杂），确认缺失排序信号为候选 filter 是否问题字面量 filter；② `complete-literal` 池把 test oracle 抬升 +1.20pp（82.82% → 84.02%）但相对纯特征臂 chat-dev / reasoner-dev 回退 0.24 / 0.23pp（干扰项稀释），champion 保持 `complete-filter` 池；③ 两臂均过 promotion 与 test gate，按 reasoner-dev 排序 `query-basis-filter-evidence` 新 champion（+1.26 / +1.41 / +1.21pp vs `query-basis-rescue`），`query-basis-literal` 列次席，无臂关闭（关闭杠杆维持 58 / text2viz 33），本轮 ¥0.034225、累计 ¥25.04285。R539 方向：filter 证据扩展（跨来源交互、部分值匹配、多 filter 组合）、题内排序容量（列表级/强模型重排，provider-agnostic）、池缺口补 encoding/aggregation 字面量映射。仍零模型调用 + 每臂嵌入 ≤¥0.05，剩余约 1–2 轮 / 1–2 h（不含 D1）；产品成熟度 100% / ready-to-publish（不发布 npm）；仍非 SOTA（oracle 差距 40.61 / 38.55 / 36.45pp；Step-Text2Vis 81.50 F1@3 差距 −35.98 / −37.22 / −32.35pp；GPT-4o prompting 58.96 差距 −13.44 / −14.68 / −9.81pp；GPT-4o + `-Step` F1@5 60.78 差距 −15.26 / −16.50 / −11.63pp）。

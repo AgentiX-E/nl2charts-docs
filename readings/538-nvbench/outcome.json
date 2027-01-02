@@ -1,0 +1,600 @@
+{
+ "round": 538,
+ "roundsCovered": [
+  538
+ ],
+ "date": "2027-01-02",
+ "scope": "two zero-call arms from one commit (ca315457) on the round-535 champion base query-basis-rescue with the new 8-column filterEvidence block on the 298-column channel basis: query-basis-filter-evidence on pool complete-filter and query-basis-literal on the new field-anchored complete-literal pool (LITERAL_POOL_MAX = 420, literal-aware filter synthesis); both arms clear the promotion and test gates, query-basis-filter-evidence becomes the new champion (45.52% / 49.15% / 44.28%), query-basis-literal is second by reasoner-dev (45.28% / 48.92% / 44.31%), no arm closes and closed levers stay 58 (text2viz 33)",
+ "arms": {
+  "query-basis-filter-evidence": {
+   "run": {
+    "id": 53311977678,
+    "workflow": "nvbench2-gvs.yml",
+    "head": "ca3154574bc872ef531225e3cccc87ed85e94794",
+    "durationSeconds": 270,
+    "conclusion": "success"
+   },
+   "spendCny": 0.0171125,
+   "embedding": {
+    "calls": 18,
+    "texts": 19107,
+    "promptTokens": 34225,
+    "totalTokens": 34225,
+    "model": "embedding-3"
+   },
+   "fit": {
+    "rows": 94825,
+    "positives": 2214,
+    "folds": 5,
+    "chosenCalibrator": "platt",
+    "oofLogLoss": {
+     "platt": 0.05725400721309996,
+     "isotonic": 0.0599013122781504
+    },
+    "goldPrior": 3,
+    "chosenRoster": "full",
+    "overlapExponent": 0,
+    "sourceCalibrators": [
+     "add-channel",
+     "aggregate",
+     "axis",
+     "coerce",
+     "filter",
+     "model",
+     "replace",
+     "shape",
+     "swap",
+     "transform"
+    ],
+    "sourceCalibratorKinds": {
+     "add-channel": "ensemble",
+     "aggregate": "ensemble",
+     "axis": "ensemble",
+     "coerce": "ensemble",
+     "filter": "ensemble",
+     "model": "ensemble",
+     "replace": "ensemble",
+     "shape": "ensemble",
+     "swap": "beta",
+     "transform": "platt"
+    },
+    "probabilityFloor": 0.08,
+    "vetoWarnings": [
+     "W_AGG_UNGROUNDED"
+    ],
+    "vetoAwareCalibration": true,
+    "vetoCalibrationRows": 88205,
+    "ensembleMargin": 0.005,
+    "ensembleMembers": {
+     "add-channel": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "aggregate": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "axis": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "coerce": [
+      "platt",
+      "beta"
+     ],
+     "filter": [
+      "platt",
+      "isotonic"
+     ],
+     "model": [
+      "platt",
+      "beta"
+     ],
+     "replace": [
+      "platt",
+      "beta"
+     ],
+     "shape": [
+      "platt",
+      "isotonic"
+     ],
+     "swap": [
+      "beta"
+     ],
+     "transform": [
+      "platt"
+     ]
+    },
+    "poolMode": "complete-filter",
+    "pool": {
+     "candidates": 113298,
+     "oracleHits": 646,
+     "oracleRate": 0.8613333333333333
+    },
+    "floorGridPct": [
+     0,
+     0.005,
+     0.01,
+     0.02,
+     0.03,
+     0.05,
+     0.08,
+     0.12
+    ],
+    "floorGridF1Pct": [
+     45.19,
+     45.23,
+     45.2,
+     45.21,
+     45.2,
+     45.33,
+     45.52,
+     45.14
+    ],
+    "supportFeatures": true,
+    "queryFeatures": true,
+    "dedupeFallback": true,
+    "rescueVerified": true,
+    "filterEvidence": true,
+    "filterEvidenceWeights": {
+     "filterEvidenceAny": -3.076,
+     "filterEvidenceShare": -0.4906,
+     "filterEvidenceCoverage": -2.4897,
+     "filterEvidenceGap": -1.3182,
+     "filterEvidenceRank": 0.9191,
+     "filterEvidenceField": 1.2914,
+     "filterEvidenceList": -0.8969,
+     "filterEvidenceAnchored": 4.1077
+    }
+   },
+   "full": {
+    "chatDev": {
+     "baseline": 0.3195968253968263,
+     "f1": 0.45518412698412725,
+     "deltaPp": 13.558730158730093,
+     "ciPp": [
+      11.731746031746031,
+      15.438730158730158
+     ],
+     "p": 5.077541690652894e-19,
+     "discordant": {
+      "baselineOnly": 5,
+      "gvsOnly": 82
+     },
+     "fallback": 3
+    },
+    "reasonerDev": {
+     "baseline": 0.3526158730158736,
+     "f1": 0.491533333333333,
+     "deltaPp": 13.891746031745939,
+     "ciPp": [
+      11.990158730158736,
+      15.840317460317477
+     ],
+     "p": 1.1809998494304827e-21,
+     "discordant": {
+      "baselineOnly": 4,
+      "gvsOnly": 88
+     },
+     "fallback": 12
+    },
+    "meanDeltaPp": 13.725238095238016
+   },
+   "rosters": {
+    "full": {
+     "chatDevF1": 0.45518412698412725,
+     "reasonerDevF1": 0.491533333333333,
+     "meanDeltaPp": 13.725238095238016
+    },
+    "preserve": {
+     "chatDevF1": 0.3435650793650804,
+     "reasonerDevF1": 0.41440952380952406,
+     "meanDeltaPp": 4.288095238095227
+    },
+    "preserve-score": {
+     "chatDevF1": 0.3806158730158735,
+     "reasonerDevF1": 0.45252063492063493,
+     "meanDeltaPp": 8.046190476190427
+    },
+    "model-rerank": {
+     "chatDevF1": 0.3621904761904769,
+     "reasonerDevF1": 0.3930888888888892,
+     "meanDeltaPp": 4.153333333333309
+    }
+   },
+   "exploratoryChatTest": {
+    "baseline": 0.3301692980787532,
+    "f1": 0.4428190983450643,
+    "deltaPp": 11.264980026631106,
+    "ciPp": [
+     9.497178365354124,
+     13.024221672690375
+    ],
+    "p": 4.74093238312722e-24,
+    "discordant": {
+     "baselineOnly": 8,
+     "gvsOnly": 110
+    },
+    "fallback": 2,
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 76,
+     "duplicateGvs": 0,
+     "chartsBaseline": 2124,
+     "chartsGvs": 2122
+    },
+    "chosen": 2122,
+    "sources": {
+     "model": 1084,
+     "swap": 307,
+     "add-channel": 180,
+     "aggregate": 185,
+     "mirror": 80,
+     "axis": 94,
+     "replace": 88,
+     "shape": 70,
+     "coerce": 31,
+     "transform": 3
+    },
+    "pool": {
+     "candidates": 108358,
+     "oracleHits": 622,
+     "oracleRate": 0.8282290279627164
+    }
+   },
+   "verdict": "passes both gates and becomes the new champion — reasoner-dev 49.15% clears the > 48.24% promotion gate, chat-dev OOF 45.52% clears >= 44.76% and chat test 44.28% clears >= 43.57% (Platt chosen 0.05725 vs isotonic 0.05990, floor 0.08, 0 malformed, 0 duplicate fields, fallback 2, 2,122 chosen charts, pool 108,358 candidates with 82.82% oracle, CNY 0.0171125 and zero model calls); +1.26 / +1.41 / +1.21pp over query-basis-rescue."
+  },
+  "query-basis-literal": {
+   "run": {
+    "id": 53311989827,
+    "workflow": "nvbench2-gvs.yml",
+    "head": "ca3154574bc872ef531225e3cccc87ed85e94794",
+    "durationSeconds": 488,
+    "conclusion": "success"
+   },
+   "spendCny": 0.0171125,
+   "embedding": {
+    "calls": 18,
+    "texts": 19107,
+    "promptTokens": 34225,
+    "totalTokens": 34225,
+    "model": "embedding-3"
+   },
+   "fit": {
+    "rows": 124907,
+    "positives": 2246,
+    "folds": 5,
+    "chosenCalibrator": "platt",
+    "oofLogLoss": {
+     "platt": 0.045418859489899245,
+     "isotonic": 0.046632653057746346
+    },
+    "goldPrior": 3,
+    "chosenRoster": "full",
+    "overlapExponent": 0,
+    "sourceCalibrators": [
+     "add-channel",
+     "aggregate",
+     "axis",
+     "coerce",
+     "filter",
+     "model",
+     "replace",
+     "shape",
+     "swap",
+     "transform"
+    ],
+    "sourceCalibratorKinds": {
+     "add-channel": "ensemble",
+     "aggregate": "ensemble",
+     "axis": "ensemble",
+     "coerce": "ensemble",
+     "filter": "ensemble",
+     "model": "ensemble",
+     "replace": "ensemble",
+     "shape": "ensemble",
+     "swap": "beta",
+     "transform": "platt"
+    },
+    "probabilityFloor": 0.05,
+    "vetoWarnings": [
+     "W_AGG_UNGROUNDED"
+    ],
+    "vetoAwareCalibration": true,
+    "vetoCalibrationRows": 115970,
+    "ensembleMargin": 0.005,
+    "ensembleMembers": {
+     "add-channel": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "aggregate": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "axis": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "coerce": [
+      "platt",
+      "beta"
+     ],
+     "filter": [
+      "platt",
+      "isotonic"
+     ],
+     "model": [
+      "platt",
+      "beta"
+     ],
+     "replace": [
+      "platt",
+      "beta"
+     ],
+     "shape": [
+      "platt",
+      "isotonic"
+     ],
+     "swap": [
+      "beta"
+     ],
+     "transform": [
+      "platt"
+     ]
+    },
+    "poolMode": "complete-literal",
+    "pool": {
+     "candidates": 148176,
+     "oracleHits": 659,
+     "oracleRate": 0.8786666666666667
+    },
+    "floorGridPct": [
+     0,
+     0.005,
+     0.01,
+     0.02,
+     0.03,
+     0.05,
+     0.08,
+     0.12
+    ],
+    "floorGridF1Pct": [
+     45.08,
+     45.11,
+     45.13,
+     45.15,
+     45.13,
+     45.28,
+     45.2,
+     44.8
+    ],
+    "supportFeatures": true,
+    "queryFeatures": true,
+    "dedupeFallback": true,
+    "rescueVerified": true,
+    "filterEvidence": true,
+    "filterEvidenceWeights": {
+     "filterEvidenceAny": -3.3079,
+     "filterEvidenceShare": -0.4773,
+     "filterEvidenceCoverage": -2.8724,
+     "filterEvidenceGap": -1.6035,
+     "filterEvidenceRank": 1.1026,
+     "filterEvidenceField": 1.5253,
+     "filterEvidenceList": -0.9866,
+     "filterEvidenceAnchored": 4.0443
+    }
+   },
+   "full": {
+    "chatDev": {
+     "baseline": 0.3195968253968263,
+     "f1": 0.45282222222222246,
+     "deltaPp": 13.322539682539613,
+     "ciPp": [
+      11.479682539682528,
+      15.203492063492066
+     ],
+     "p": 7.532842063484042e-20,
+     "discordant": {
+      "baselineOnly": 5,
+      "gvsOnly": 85
+     },
+     "fallback": 3
+    },
+    "reasonerDev": {
+     "baseline": 0.3526158730158736,
+     "f1": 0.4892476190476189,
+     "deltaPp": 13.663174603174527,
+     "ciPp": [
+      11.710793650793653,
+      15.600000000000003
+     ],
+     "p": 8.269208261418977e-21,
+     "discordant": {
+      "baselineOnly": 4,
+      "gvsOnly": 85
+     },
+     "fallback": 12
+    },
+    "meanDeltaPp": 13.49285714285707
+   },
+   "rosters": {
+    "full": {
+     "chatDevF1": 0.45282222222222246,
+     "reasonerDevF1": 0.4892476190476189,
+     "meanDeltaPp": 13.49285714285707
+    },
+    "preserve": {
+     "chatDevF1": 0.3423333333333343,
+     "reasonerDevF1": 0.41118095238095276,
+     "meanDeltaPp": 4.065079365079358
+    },
+    "preserve-score": {
+     "chatDevF1": 0.37938412698412755,
+     "reasonerDevF1": 0.44929206349206363,
+     "meanDeltaPp": 7.823174603174563
+    },
+    "model-rerank": {
+     "chatDevF1": 0.3621904761904769,
+     "reasonerDevF1": 0.3930888888888892,
+     "meanDeltaPp": 4.153333333333309
+    }
+   },
+   "exploratoryChatTest": {
+    "baseline": 0.3301692980787532,
+    "f1": 0.44313613594572365,
+    "deltaPp": 11.296683786697043,
+    "ciPp": [
+     9.57041405110645,
+     13.07716695200051
+    ],
+    "p": 6.367310544014082e-25,
+    "discordant": {
+     "baselineOnly": 7,
+     "gvsOnly": 110
+    },
+    "fallback": 2,
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 76,
+     "duplicateGvs": 0,
+     "chartsBaseline": 2124,
+     "chartsGvs": 2158
+    },
+    "chosen": 2158,
+    "sources": {
+     "model": 1097,
+     "swap": 297,
+     "add-channel": 192,
+     "aggregate": 185,
+     "mirror": 80,
+     "shape": 80,
+     "axis": 102,
+     "replace": 90,
+     "coerce": 30,
+     "transform": 4,
+     "filter": 1
+    },
+    "pool": {
+     "candidates": 140939,
+     "oracleHits": 631,
+     "oracleRate": 0.8402130492676432
+    }
+   },
+   "verdict": "passes both gates and ranks second by reasoner-dev — reasoner-dev 48.92% clears > 48.24%, chat-dev OOF 45.28% clears >= 44.76% and chat test 44.31% clears >= 43.57% (Platt chosen 0.04542 vs isotonic 0.04663, floor 0.05, 0 malformed, 0 duplicate fields, fallback 2, 2,158 chosen charts, pool 140,939 candidates with 84.02% oracle, CNY 0.0171125 and zero model calls); the wider pool buys +1.20pp test oracle but gives back 0.24 / 0.23pp chat-dev / reasoner-dev against the feature-only arm."
+  }
+ },
+ "champion": {
+  "chatDev": 0.45518412698412725,
+  "chatTest": 0.4428190983450643,
+  "reasonerDev": 0.491533333333333,
+  "mechanism": "new champion after round 538: query-basis-filter-evidence — the round-535 query-basis-rescue base (support 21 + query-relative 48 feature blocks on the 242-column basis, best-ensemble per-source calibration, W_AGG_UNGROUNDED veto gate with veto-aware calibration, overlap exponent 0, dedupeFallback, rescueVerified) plus the round-538 8-column filterEvidence block (basis 298), Platt calibrator (OOF 0.05725), floor 0.08, pool complete-filter",
+  "previous": {
+   "chatDev": 0.44255696202531647,
+   "chatTest": 0.43067394414207427,
+   "reasonerDev": 0.47744444444444445
+  }
+ },
+ "spendCny": 0.034225,
+ "registeredArmsSpendCny": 0.034225,
+ "cumulativePaidCny": 25.04285,
+ "lever": {
+  "closedCount": 58,
+  "text2vizCount": 33,
+  "closedThisRound": []
+ },
+ "infrastructure": {
+  "mechanisms": "round 538: eval/nvbench2/core/pool-literal.ts adds literal-aware filter synthesis (itemListsOf quoted/numeric/date/plain lists with last whole-word introducer stripping, numericCuesOf gte/lte/gt/lt/range with unit words and not/no/or-equal guards, exampleValueOf exact/canonical/fuzzy example matching, literalFiltersOf evidence-ordered filters with example-aware oneOf lists, padded variants, zero-padded HH:MM times, English month/day/year ISO dates, numeric comparison broadcasts and {year: N} date objects, and range suppression of numeric lists) and the field-anchored pool mode complete-literal (enumerateLiteralPool: complete-filter to 260 plus a fifth wave of encoded-field filters round-robin over candidates and filter rank, appended then replacing transforms, gated by isTemplateChart, deduplicated by signature, source filter, LITERAL_POOL_MAX = 420); eval/nvbench2/core/intent.ts adds fuzzyWordMatch (same first two characters, edit distance <= 2); eval/nvbench2/core/channel.ts appends FILTER_EVIDENCE_FEATURES (filterEvidenceAny, Share, Coverage, Gap, Rank, Field, List, Anchored) to the 290-column basis (basis 298) over canonicalFilterValue / filterKeyOf / literalEvidenceOf / filterEvidenceOf, gated by filterEvidence on CandidateFeatureOptions, ChannelFitOptions, ChannelPolicy, FittedChannelPolicy and channelPolicyFromJson, with channelExtrasOf taking an optional schema and channelBasisOf a tenth optional tail argument; fit-gvs.ts adds query-basis-filter-evidence and query-basis-literal and passes schema to channelExtrasOf in the training set; replay-gvs.ts forwards and reports filterEvidence; pool-mode.ts dispatches complete-literal; the GVS workflow offers complete-literal and both arms and raises the fit step heap to 6144 MB.",
+  "tests": "test/nvbench2-pool-literal.test.ts 28 (new), test/nvbench2-channel.test.ts 93 (+9), test/nvbench2-fit-gvs.test.ts 61 (+2), test/nvbench2-replay-gvs.test.ts 36, test/nvbench2-gvs-workflow.test.ts 9; the five touched eval files (core/pool-literal.ts, core/channel.ts, core/pool-mode.ts, fit-gvs.ts, replay-gvs.ts) at 100/100/100/100 coverage under v8; eval ledger updated (339 files)",
+  "arms": "query-basis-filter-evidence run 53311977678 (14:40:08Z -> 14:44:38Z, 270 s) and query-basis-literal run 53311989827 (14:40:13Z -> 14:48:21Z, 488 s), both success on head ca315457",
+  "ci": "implementation commit 9e631ee6 (remote ca315457) ci run 53311960893 success 14:40:00Z -> 14:54:36Z (14m36s)"
+ },
+ "files": {
+  "new": [
+   "readings/538-nvbench/query-basis-filter-evidence/fit-report.json",
+   "readings/538-nvbench/query-basis-filter-evidence/fitted-policy.json",
+   "readings/538-nvbench/query-basis-literal/fit-report.json",
+   "readings/538-nvbench/query-basis-literal/fitted-policy.json",
+   "readings/538-nvbench/outcome.json",
+   "docs/guide/104-literal-filter-and-filter-evidence.md"
+  ],
+  "modified": [
+   "docs/design/nvbench2-gvs-preregistration.md",
+   "docs/guide/104-literal-filter-and-filter-evidence.md",
+   "docs/benchmarks.md",
+   "CHANGELOG.md",
+   "README.md",
+   "eval/coverage-ledger.json",
+   ".github/workflows/nvbench2-gvs.yml",
+   "eval/nvbench2/core/channel.ts",
+   "eval/nvbench2/core/intent.ts",
+   "eval/nvbench2/core/pool-mode.ts",
+   "eval/nvbench2/core/pool-literal.ts",
+   "eval/nvbench2/fit-gvs.ts",
+   "eval/nvbench2/replay-gvs.ts"
+  ],
+  "docsRepo": [
+   "readings/538-nvbench/*",
+   "progress reports (round 538 reading)"
+  ]
+ },
+ "productMaturity": "100% / ready-to-publish (npm publishing left to owner and not performed this round)",
+ "sota": {
+  "isSota": false,
+  "reading": {
+   "chatDev": 0.45518412698412725,
+   "chatTest": 0.4428190983450643,
+   "reasonerDev": 0.491533333333333
+  },
+  "oracle": {
+   "chatDev": 86.13,
+   "chatTest": 82.83,
+   "reasonerDev": 85.6,
+   "gapPp": [
+    40.61,
+    38.55,
+    36.45
+   ]
+  },
+  "competitors": [
+   {
+    "name": "Step-Text2Vis",
+    "metric": "F1@3",
+    "valuePct": 81.5,
+    "gapPp": [
+     35.98,
+     37.22,
+     32.35
+    ]
+   },
+   {
+    "name": "GPT-4o prompting",
+    "metric": "F1@3",
+    "valuePct": 58.96,
+    "gapPp": [
+     13.44,
+     14.68,
+     9.81
+    ]
+   },
+   {
+    "name": "GPT-4o + -Step",
+    "metric": "F1@5",
+    "valuePct": 60.78,
+    "gapPp": [
+     15.26,
+     16.5,
+     11.63
+    ]
+   }
+  ]
+ }
+}
