@@ -1095,3 +1095,15 @@ R527 读回把 champion 重定为 source-calibration-zero（chat-dev 42.07% / ch
 ## 37. R529 预注册：排序兑现三臂（beta 校准 / 分层收缩 / 排名带校准）
 
 R528 champion 为 chat-dev 42.34% / chat-test 40.61% / reasoner-dev 46.71% F1@3（组合池语义 oracle 82.27 / 79.23 / 82.67，oracle 差距 39.93 / 38.62 / 35.96pp）。R529 在同一提交 `23ca46d3`（远端 `b70ac703`）并行三臂，均以「校准概率必须兑现为选择结果」为目标：`source-beta-calibration-zero`（按来源 Platt / isotonic / beta 三选一，beta 为 Kull 等 AISTATS 2017 三参数 log-complement 校准，非单调回退 Platt）；`source-shrink-calibration-zero`（按来源 Platt 向全局 Platt 分层收缩，`SOURCE_SHRINK_LAMBDAS=[0,50,200,800]` 按 OOF log-loss 选 λ，平局取大 λ）；`rank-band-calibration-zero`（Sato RecSys 2024 顶部排名带校准，`top1/top2/top3/rest` 四带 Platt，≥200 行且两类，优先于联合/模板/来源映射）。文献扫描（Sato 2024、Kull 2017、Manokhin & Grønhaug 2026、PPBC、Clustered Calibration 2025、Hierarchical Graph Calibration 2026、Zhuang 等 2026《Beyond Ranking》、CalArena 2026、OPS ICML 2023）记录于主仓 `docs/guide/95-calibration-to-selection.md`。门槛：reasoner-dev > 46.71% 且 chat-dev OOF ≥ 42.04%；chat test ≥ 40.11%、0 malformed、重复字段 ≤3；每臂嵌入 ≤¥0.05、零模型调用；失败臂关闭为 text2viz lever，多臂通过取 reasoner-dev 最高。四文件四维覆盖 100，等待 Runner 读回。
+
+## 38. R529 读回：source-beta-calibration-zero 成为 champion（42.48 / 40.49 / 46.80，¥0.0513）
+
+R528 champion（chat-dev 42.34% / chat-test 40.61% / reasoner-dev 46.71%，oracle 差距 39.93 / 38.62 / 35.96pp）之上，R529 从同一提交 `23ca46d3`（远端 `b70ac703`）并行派发三个「排序兑现」臂，run `53225707991` / `53225725731` / `53225735573` 均 success，每臂 ¥0.0171（18 calls / 19,107 texts / 34,225 tokens，零模型调用），本轮 **¥0.0513**、累计 **¥24.6836**。
+
+| 臂 | 机制（读数） | chat-dev / reasoner-dev / chat test | 判定 |
+| --- | --- | --- | --- |
+| `source-beta-calibration-zero` | 按来源 Platt/isotonic/beta 三选一；beta 7（model、add-channel、replace、aggregate、filter、coerce、axis）、isotonic 1（swap）、Platt 2（transform、shape）；floor 0.02（网格 42.29/42.34/42.40/**42.48**/42.36/42.25/42.14/42.01%） | **42.48**（+10.52pp，CI [8.74,12.29]，p 2.05e-10，12/67）/ **46.80**（+11.54pp，CI [9.70,13.37]，p 3.16e-12，10/70）/ **40.49**（+7.47pp，CI [5.82,9.11]，p 2.38e-12，15/82）；0 malformed，dup 76→3，图表 2,213，fallback 5 | 全过 → **champion** |
+| `source-shrink-calibration-zero` | λ 网格选 `0`（无收缩），十来源 Platt；floor 0.02 | 42.07 / 46.35 / 40.09；dup 3，图表 2,211，fallback 5 | promotion 失败（46.35 ≤ 46.71）→ 关闭 |
+| `rank-band-calibration-zero` | 四带 `top1/top2/top3/rest` Platt 全拟合；`swap` isotonic 其余九来源 Platt；floor 0.03（0.02 与 0.03 平局取大） | 41.98 / 45.52 / 39.97；dup 3，图表 2,211，fallback 4 | promotion（45.52 ≤ 46.71）与 test（39.97 < 40.11）双失败 → 关闭 |
+
+champion 重定为 **chat-dev 42.48% / chat-test 40.49% / reasoner-dev 46.80% F1@3**（+0.14 / −0.12 / +0.09pp）；closed 41→**43**（text2viz 18/43）；组合池语义 oracle 82.27 / 79.23 / 82.67（oracle 差距 39.79 / 38.74 / 35.87pp）。**仍非 SOTA**：Step-Text2Vis 81.50（−39.02 / −41.01 / −34.70pp）、GPT-4o prompting 58.96（−16.48 / −18.47 / −12.16pp）、GPT-4o `-Step` F1@5 60.78（−18.30 / −20.29 / −13.98pp）。读回审计另修复 `sourceShrinkLambda` 未入冻结策略/replay 的溯源缺口（四文件覆盖仍 100）。**下一步反超路径**（beta champion 基上并行三臂）：① 期望 F1 自适应截断（Zhuang 等 2026，替代固定 floor 网格）；② 按来源门控的校验器复核交互（`warnAggUngroundedModel` −5.54 最强权重）；③ Venn-Abers / spline 校准器加入按来源选择（CalArena）。剩余约 **1–3 轮 / 1–3 h / 每臂嵌入 ≤¥0.05（不含 D1）**；产品成熟度 100% / ready-to-publish（npm 不发布）。
