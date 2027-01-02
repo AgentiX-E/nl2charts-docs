@@ -1,0 +1,442 @@
+{
+  "weights": {
+    "bias": -9.999801840567256,
+    "xBeforeY": 3.091176655024729,
+    "rectXBeforeY": 6.105647555121074,
+    "questionOrderAgrees": 3.5662348911350166,
+    "xDate": 2.0519117039766797,
+    "yDate": 0.4062780482290027,
+    "xQuant": -0.8315997368941341,
+    "yQuant": 1.193219622828545,
+    "xCat": -1.578409025488335,
+    "yCat": 0.46301889238034444,
+    "xId": -3.730917832840301,
+    "yId": 0.8360934578837672,
+    "bothId": -9.173623778074072,
+    "namedShare": 2.0828011436155607,
+    "strongShare": -1.54190412251991,
+    "unmentionedShare": 1.404374137781507,
+    "maxMentionUsed": 2.1558197610253043,
+    "topQuantPlaced": 5.4527183875179155,
+    "topCatPlaced": -0.04907686484497452,
+    "markCue": 7.40315182117607,
+    "aggMatch": 1.1060486437934967,
+    "binCue": 7.574840347409281,
+    "groupCue": -2.1490962534405305,
+    "filterCue": 1.5023478552243976,
+    "literalMismatch": -5.6203370712540455,
+    "typeViolation": 0,
+    "fieldCountNorm": 1.6453964132432817,
+    "colorCountOnRect": -3.63392320106861,
+    "modelAuthored": 1.1916121998097726,
+    "sourceAddChannel": 1.0581192890431939,
+    "sourceReplace": 0.4776352356658983,
+    "sourceSwap": 2.237588216815056,
+    "sourceMirror": 0,
+    "sourceAggregate": 0.18638268811788575,
+    "sourceTransform": -1.7729991902494386,
+    "sourceFilter": -3.067176231530859,
+    "sourceCoerce": 1.019638154580128,
+    "sourceAxis": 0.2519146647994127,
+    "sourceShape": -1.5827150266087513,
+    "topQuantPlacedSq": -2.540459083892465,
+    "rectXBeforeY_xDate": -7.773785730011146,
+    "fieldCountNormSq": -2.8590824957522694,
+    "xQuant_yCat": 2.561702266250332,
+    "yCat_colorCountOnRect": 12.197654899509839,
+    "xCat_aggMatch": -2.2024228058304454,
+    "aggMatchSq": -2.6911024108456663,
+    "rectXBeforeY_aggMatch": 3.121378315543708,
+    "topCatPlacedSq": -0.9799551477765884,
+    "yCat_fieldCountNorm": -3.621304510368408,
+    "yCat_markCue": -2.049387748507861,
+    "filterCueSq": -3.5263391734241716,
+    "rectXBeforeYSq": -11.506923905120667,
+    "binCueSq": -19.394640815246913,
+    "rectXBeforeY_yCat": 6.096616062530055,
+    "markCueSq": -3.982701733323006,
+    "yDate_binCue": -6.059312175206616,
+    "binCue_fieldCountNorm": 6.196865438201931,
+    "binCue_colorCountOnRect": 1.3835094323341035,
+    "topCatPlaced_fieldCountNorm": 1.685257811858586,
+    "yCat_aggMatch": -1.299928849216372,
+    "unmentionedShare_fieldCountNorm": -4.02816694542467,
+    "colorCountOnRectSq": -3.63392320106861,
+    "rectXBeforeY_xQuant": 0.5297055225122863,
+    "modelAuthoredSq": 1.1916121998097726,
+    "xCat_colorCountOnRect": -1.66020197924597,
+    "markCue_fieldCountNorm": -2.2295927973722973,
+    "markCue_literalMismatch": 1.550513843820688,
+    "questionOrderAgrees_colorCountOnRect": -2.7614639851308485,
+    "rectXBeforeY_yQuant": 0.8371507502496242,
+    "xDate_binCue": -4.503442568022668,
+    "xQuant_aggMatch": -1.1989137186464784,
+    "xBeforeY_rectXBeforeY": -13.01415935520828,
+    "yId_fieldCountNorm": -0.40521170170636517,
+    "rectXBeforeY_topQuantPlaced": -0.981019413539917,
+    "markCue_aggMatch": 1.081962562056438,
+    "yQuant_colorCountOnRect": 11.961119972469687,
+    "yQuant_topCatPlaced": -0.9630173809352659,
+    "xCat_topCatPlaced": 0.2141190158597272,
+    "xDate_filterCue": 1.7477168123993108,
+    "xCat_yCat": -2.0986833739772424,
+    "fieldCountNorm_modelAuthored": -0.48888557705857055,
+    "bothId_colorCountOnRect": 7.021310027583148,
+    "yQuant_aggMatch": -0.3327776941423101,
+    "xDate_colorCountOnRect": 2.1024264853620562,
+    "xId_colorCountOnRect": -3.4866444199840947,
+    "questionOrderAgrees_filterCue": -1.235850480320026,
+    "rectXBeforeY_colorCountOnRect": 3.2074859639196656,
+    "xBeforeY_colorCountOnRect": 3.2074859639196656,
+    "xDate_yCat": 3.053353968064972,
+    "rectXBeforeY_xCat": 4.370937651457661,
+    "xDate_aggMatch": 1.949886608305308,
+    "markCue_filterCue": 1.8129496115938992,
+    "groupCue_fieldCountNorm": 2.1992332422380674,
+    "xQuant_unmentionedShare": -1.2217368133697595,
+    "yQuant_topQuantPlaced": -0.37764185312162857,
+    "yCat_topCatPlaced": -1.513074878775002,
+    "yDate_yId": 5.462556142450262,
+    "maxMentionUsed_literalMismatch": 6.038086829348477,
+    "xCat_binCue": -1.1319715233685956,
+    "rectXBeforeY_groupCue": -0.6546165171346571,
+    "xId_literalMismatch": -7.735137002296578,
+    "yDate_xId": 5.569476720074881,
+    "unmentionedShare_aggMatch": -0.75622854876945,
+    "xQuant_markCue": 0.9242621556360664,
+    "bothId_aggMatch": -2.010518110925932,
+    "rectXBeforeY_topCatPlaced": 0.6544925858741985,
+    "yCat_topQuantPlaced": 0.05624175577369276,
+    "literalMismatch_colorCountOnRect": -9.037377862547753,
+    "rectXBeforeY_filterCue": 2.706560367245105,
+    "maxMentionUsed_topQuantPlaced": -0.6179833700300532,
+    "xCat_groupCue": -0.36560736673412425,
+    "topQuantPlaced_literalMismatch": 5.178589506979002,
+    "yCat_literalMismatch": 3.218794409720483,
+    "rectXBeforeY_xId": 6.813509434404923,
+    "yQuant_unmentionedShare": 1.944212915685163,
+    "xBeforeY_markCue": -0.15950334301768115,
+    "xId_aggMatch": 0.4194666338599761,
+    "yCat_unmentionedShare": 3.1673751655598603,
+    "questionOrderAgrees_aggMatch": 4.174681763845086,
+    "questionOrderAgrees_bothId": -6.801735668824607,
+    "xCat_filterCue": -1.2480877444622027,
+    "xQuant_topCatPlaced": 0.8697205280040675,
+    "markCue_groupCue": 0.04565131287806442,
+    "topCatPlaced_aggMatch": -0.7447503704997661,
+    "questionOrderAgrees_topCatPlaced": 0.40350394304076853,
+    "yId_topQuantPlaced": -0.5001689363328097,
+    "questionOrderAgrees_xQuant": -3.4661135633648197,
+    "colorCountOnRect_modelAuthored": 0.8748837823196083,
+    "unmentionedShare_colorCountOnRect": -1.2216706273783182,
+    "binCue_modelAuthored": 1.4295780948009615,
+    "unmentionedShare_binCue": -0.6631550675629964,
+    "yQuant_modelAuthored": 0.8423816993126974,
+    "xCat_literalMismatch": 1.8417061842519342,
+    "unmentionedShare_maxMentionUsed": 0.1434708127268259,
+    "aggMatch_groupCue": 0.9251057930231459,
+    "yQuant_filterCue": 0.596329507524351,
+    "yQuant_fieldCountNorm": -2.0312548426981576,
+    "rectXBeforeY_literalMismatch": 0.27180237630218657,
+    "rectXBeforeY_maxMentionUsed": 0.6534127315535904,
+    "topQuantPlaced_aggMatch": 0.03243284058084333,
+    "topQuantPlaced_topCatPlaced": 0.44814627621513964,
+    "xId_binCue": 1.0395490666482994,
+    "strongShare_literalMismatch": -7.419034622756924,
+    "namedShare_literalMismatch": -7.419034622756924,
+    "xQuant_colorCountOnRect": -1.9737212218014544,
+    "groupCue_filterCue": 0.3944225673008923,
+    "maxMentionUsed_fieldCountNorm": -1.6559815093713486,
+    "xBeforeYSq": 3.505236283184157,
+    "xDate_yId": 0.438228143451553,
+    "questionOrderAgrees_topQuantPlaced": -2.634900494985478,
+    "unmentionedShare_markCue": -0.32470442871703037,
+    "bothId_filterCue": -1.820152071580183,
+    "topQuantPlaced_markCue": -0.19577873218078615,
+    "topCatPlaced_markCue": 0.1448795100716042,
+    "questionOrderAgrees_unmentionedShare": 0.37149313437435577,
+    "bothId_groupCue": 1.8558070526555719,
+    "xBeforeY_yId": 1.0897456931292324,
+    "xDate_fieldCountNorm": 0.5281159670534938,
+    "markCue_modelAuthored": -1.1923421332235484,
+    "bothId_binCue": 10.97955576718056,
+    "literalMismatchSq": -5.6203370712540455,
+    "questionOrderAgrees_literalMismatch": -2.803899595634807,
+    "xBeforeY_yCat": 0.0643443184625673,
+    "groupCue_colorCountOnRect": 0.4549263278261036,
+    "bothId_markCue": 1.1663383472357747,
+    "yId_groupCue": -0.6493021203788241,
+    "rectXBeforeY_yDate": -5.580815076431493,
+    "originRankNorm": 0,
+    "warnUngrounded": 0,
+    "warnAggUngrounded": 0,
+    "warnFilterUngrounded": 0,
+    "warnUngroundedModel": 0,
+    "warnAggUngroundedModel": 0,
+    "warnFilterUngroundedModel": 0
+  },
+  "calibrator": {
+    "kind": "platt",
+    "slope": 0.9162094217357346,
+    "intercept": -0.1578758361059727
+  },
+  "preserveModelOrder": false,
+  "modelOrder": "origin",
+  "dropSources": [],
+  "goldCountPrior": 3,
+  "probabilityFloor": 0.03,
+  "overlapExponent": 0,
+  "sourceCalibrators": {
+    "model": {
+      "kind": "platt",
+      "slope": 0.7568798547064508,
+      "intercept": -0.04680587231936989
+    },
+    "add-channel": {
+      "kind": "platt",
+      "slope": 1.029628886378369,
+      "intercept": 0.028823453544970942
+    },
+    "replace": {
+      "kind": "platt",
+      "slope": 0.7782358858210568,
+      "intercept": -0.4375064313165762
+    },
+    "swap": {
+      "kind": "platt",
+      "slope": 0.5519807502169003,
+      "intercept": -0.021259644184016137
+    },
+    "aggregate": {
+      "kind": "platt",
+      "slope": 1.0440014080433155,
+      "intercept": 0.09836961131215682
+    },
+    "transform": {
+      "kind": "platt",
+      "slope": 0.11794191031767476,
+      "intercept": -3.435872059294837
+    },
+    "filter": {
+      "kind": "platt",
+      "slope": 0.36751017802198127,
+      "intercept": -3.290105254661158
+    },
+    "coerce": {
+      "kind": "platt",
+      "slope": 0.8562321602954314,
+      "intercept": -0.3272856169482605
+    },
+    "axis": {
+      "kind": "platt",
+      "slope": 0.9893305123942562,
+      "intercept": -0.04588414439614236
+    },
+    "shape": {
+      "kind": "platt",
+      "slope": 0.6306224781135086,
+      "intercept": -1.5109486486570254
+    }
+  },
+  "sourceTemplateCalibrators": {
+    "model": {
+      "arc": {
+        "kind": "platt",
+        "slope": 0.829074863571965,
+        "intercept": 0.25547503416403317
+      },
+      "rect": {
+        "kind": "platt",
+        "slope": 0.807153118641528,
+        "intercept": 0.07119514692113853
+      },
+      "boxplot": {
+        "kind": "platt",
+        "slope": 0.41390106877865335,
+        "intercept": 1.1258066620981784
+      },
+      "point": {
+        "kind": "platt",
+        "slope": 0.2990945495626539,
+        "intercept": -0.7945439199464699
+      },
+      "xy": {
+        "kind": "platt",
+        "slope": 0.6862843814378516,
+        "intercept": -0.3752866448771672
+      }
+    },
+    "add-channel": {
+      "point": {
+        "kind": "platt",
+        "slope": 1.1466239576707156,
+        "intercept": -0.22765781723194603
+      },
+      "xy": {
+        "kind": "platt",
+        "slope": 0.9825063423283427,
+        "intercept": 0.082205428462385
+      }
+    },
+    "replace": {
+      "arc": {
+        "kind": "platt",
+        "slope": 0.9850092761873146,
+        "intercept": -0.15520833703981035
+      },
+      "rect": {
+        "kind": "platt",
+        "slope": 0.6816070757986107,
+        "intercept": -1.145647189576116
+      },
+      "boxplot": {
+        "kind": "platt",
+        "slope": 1.3217188462550837,
+        "intercept": 1.4859968088718214
+      },
+      "xy": {
+        "kind": "platt",
+        "slope": 0.6689095516939623,
+        "intercept": -0.5779859049165457
+      }
+    },
+    "swap": {
+      "boxplot": {
+        "kind": "platt",
+        "slope": 0.32297257594545076,
+        "intercept": 1.0637584718625261
+      },
+      "xy": {
+        "kind": "platt",
+        "slope": 0.8420303348749598,
+        "intercept": -1.0723077826766643
+      }
+    },
+    "aggregate": {
+      "arc": {
+        "kind": "platt",
+        "slope": 1.0619067103825182,
+        "intercept": 0.18294340689699998
+      },
+      "rect": {
+        "kind": "platt",
+        "slope": 0.91246572841037,
+        "intercept": -0.03126212112009397
+      },
+      "boxplot": {
+        "kind": "platt",
+        "slope": 1.245171211582043,
+        "intercept": 1.5382866538874058
+      },
+      "xy": {
+        "kind": "platt",
+        "slope": 0.7820745282322618,
+        "intercept": -1.1201121274821908
+      }
+    },
+    "transform": {
+      "rect": {
+        "kind": "platt",
+        "slope": 0.3576191435270232,
+        "intercept": -2.7701705122509845
+      },
+      "xy": {
+        "kind": "platt",
+        "slope": 0.2030095901134117,
+        "intercept": -2.019418860409753
+      }
+    },
+    "filter": {
+      "arc": {
+        "kind": "platt",
+        "slope": 21.17989914128049,
+        "intercept": 75.93130740141864
+      },
+      "rect": {
+        "kind": "platt",
+        "slope": 0.18228182010190183,
+        "intercept": -3.3862963623212803
+      },
+      "xy": {
+        "kind": "platt",
+        "slope": 1.5068656364767183,
+        "intercept": 1.5932746893477983
+      }
+    },
+    "coerce": {
+      "xy": {
+        "kind": "platt",
+        "slope": 0.8051258187470383,
+        "intercept": -0.3708274792907177
+      }
+    },
+    "axis": {
+      "arc": {
+        "kind": "platt",
+        "slope": 0.8067385340032017,
+        "intercept": -0.42810197254401183
+      },
+      "rect": {
+        "kind": "platt",
+        "slope": 0.5914490021013308,
+        "intercept": -0.514022493536242
+      },
+      "boxplot": {
+        "kind": "platt",
+        "slope": 1.1789459013801022,
+        "intercept": 1.2901486670859659
+      },
+      "xy": {
+        "kind": "platt",
+        "slope": 0.6996179072618259,
+        "intercept": -1.953307001337317
+      }
+    },
+    "shape": {
+      "arc": {
+        "kind": "platt",
+        "slope": 0.3901287994639394,
+        "intercept": -3.482196968684808
+      },
+      "rect": {
+        "kind": "platt",
+        "slope": 0.4564809134198279,
+        "intercept": -2.378931642867081
+      },
+      "boxplot": {
+        "kind": "platt",
+        "slope": 1.3273444586383,
+        "intercept": 1.3227395237501811
+      },
+      "point": {
+        "kind": "platt",
+        "slope": 0.4497951850850144,
+        "intercept": -5.3457882890589055
+      },
+      "xy": {
+        "kind": "platt",
+        "slope": 0.71453425288756,
+        "intercept": -0.55353896820636
+      }
+    }
+  },
+  "fit": {
+    "artifact": "eval/out/artifacts/chat-dev.json",
+    "pool": "composed",
+    "selector": "channel",
+    "arm": "source-template-calibration-zero",
+    "roster": "full",
+    "rows": 55227,
+    "positives": 2097,
+    "folds": 5,
+    "oofLogLoss": {
+      "platt": 0.0935086056961079,
+      "isotonic": 0.09717594621269232
+    },
+    "chosenCalibrator": "platt",
+    "embedding": {
+      "providerId": "http:https://open.bigmodel.cn/api/paas/v4",
+      "model": "embedding-3"
+    }
+  }
+}

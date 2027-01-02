@@ -1076,7 +1076,7 @@ cap 64/80/96/128 命中：chat 550/553/553/553、reasoner 549/551/551/551（cap 
 
 **三、下一步。** 逐来源校准首次给每个编辑族拟合各自的 Platt 映射并取得最高 reasoner-dev，说明不同来源的分数—命中关系是真实排序信号。下一轮在 source-calibration-zero 基上并行三臂：① 来源×模板联合校准（`(source, template)` 分组，≥阈值且两类齐全才拟合）；② 按来源概率下限（`sourceFloors`）或来源级选择规则；③ 验证器拒绝复核特征与 `warnAggUngrounded` 二阶交互（上轮权重 −1.299 最强）。每臂嵌入退避 + ≤¥0.05，Runner 零模型调用；剩余约 **1–3 轮 / 1–3 h / 每臂嵌入 ≤¥0.05（不含 D1）**；npm 不发布。
 
-## 36. R528 进行中：在 source-calibration-zero 基上并行三臂
+## 36. R528 读回：source-best-calibration-zero 成为 champion（42.34 / 40.61 / 46.71，¥0.0684）
 
 R527 读回把 champion 重定为 source-calibration-zero（chat-dev 42.07% / chat-test 40.09% / reasoner-dev 46.38% F1@3，¥0.0513，累计 ¥24.56）。R528 从该基（exponent 0、十来源 Platt、floor 网格）在同一提交 `635e1ec3`（远端 `11f07a80`）并行派发三个单机制 Runner 臂：
 
@@ -1087,3 +1087,6 @@ R527 读回把 champion 重定为 source-calibration-zero（chat-dev 42.07% / ch
 | `warn-interaction-zero` | 三个 `warn*Model` 交互（173 特征/174 权重） | 同上 |
 
 多臂通过取 reasoner-dev F1@3 最高（tie：chat-dev OOF，再 chat test）；失败臂关闭为 text2viz lever。run `53218471305` / `53218477839` / `53218484577`，等待读回；仍非 SOTA（Step-Text2Vis 81.50 / GPT-4o prompting 58.96 / GPT-4o `-Step` F1@5 60.78），组合池语义 oracle 82.27 / 79.23 / 82.67。剩余约 **1–3 轮 / 1–3 h / 每臂嵌入 ≤¥0.05（不含 D1）**。
+
+**读回。** 有效臂 run `53218471305`（`source-template-calibration-zero`，329s）：Platt，十来源 + 32 联合单元，floor 0.03，chat-dev 42.77 / reasoner-dev 45.94 / test 40.23，dup 76→8 → promotion 失败（45.94 ≤ 46.38）且 dup 超 7，关闭。run `53218477839`（`source-best-calibration-zero`，382s）：floor 0.02，`swap` 取 isotonic、其余九来源 Platt，chat-dev **42.34**（+10.38pp，CI [8.59,12.15]，p 3.8e-10，13/68）/ reasoner-dev **46.71**（+11.44pp，CI [9.58,13.26]，p 5.5e-12，10/69）/ test **40.61**（+7.59pp，CI [5.96,9.22]，p 3.6e-13，13/81），0 malformed，dup 76→3，图表 2,213，fallback 5/10/5 → **全过且 reasoner-dev 最高 → champion**。run `53219505042`（`warn-interaction-zero` 修正后，252s；首派 `53218484577` 漏掉按来源基座作废）：floor 0.02，warnAggUngroundedModel −5.54，chat-dev 42.17 / reasoner-dev 46.23 / test 40.35，dup 76→3 → promotion 差 0.15pp 关闭。closed 39→41（text2viz 16/41）；本轮 ¥0.0684（含作废派发），累计 ¥24.63；champion 达 **chat-dev 42.34% / chat-test 40.61% / reasoner-dev 46.71% F1@3**，组合池语义 oracle 82.27 / 79.23 / 82.67（oracle 差距 39.93 / 38.62 / 35.96pp）。**仍非 SOTA**：Step-Text2Vis 81.50（−39.16 / −40.89 / −34.79pp）、GPT-4o prompting 58.96（−16.62 / −18.35 / −12.25pp）、GPT-4o + `-Step` F1@5 60.78（−18.44 / −20.17 / −14.07pp）。**下一步**：在 source-best 基上三臂——按来源分层概率下限、按来源 isotonic/Platt 融合、按来源/模板门控的警告二阶交互（`warnAggUngroundedModel` −5.54 是当前最强权重）；剩余约 **1–3 轮 / 1–3 h / 每臂嵌入 ≤¥0.05（不含 D1）**。
+
