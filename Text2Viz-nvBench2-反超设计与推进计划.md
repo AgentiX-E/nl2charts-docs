@@ -1129,3 +1129,15 @@ champion 重定为 **chat-dev 42.67% / chat-test 40.54% / reasoner-dev 46.90% F1
 ## 41. R531 预注册：否决范围、去重集成与否决感知校准三臂
 
 R530 champion 为 chat-dev 42.67% / chat-test 40.54% / reasoner-dev 46.90% F1@3（组合池语义 oracle 82.27 / 79.23 / 82.67，oracle 差距 39.60 / 38.69 / 35.77pp）。R531 在同一提交并行三臂，继续「排序兑现」的决策层主题：`veto-all-ungrounded-zero`（把硬否决扩到全部三个无据告警码 `W_UNGROUNDED`/`W_AGG_UNGROUNDED`/`W_FILTER_UNGROUNDED`）；`veto-ensemble-zero`（按来源集成置于 `W_AGG_UNGROUNDED` 否决门后，`chooseSourceEnsemble` 按 `sameCalibrator` 去重，修复 R530 审计的重复成员问题）；`veto-aware-calibration-zero`（`vetoAwareCalibration: true`，全部校准器只在通过否决门的行的 OOF 分数上拟合，匹配选择期实际分布）。文献扫描（Selective Conformal Risk Control arXiv:2512.12844、共形 top-k FDR 控制 crBH arXiv:2612.43268、OpenML 校准-选择研究 2026、Manokhin 与大/小数据校准基准、DARTS CVPRF 2026）记于主仓 `docs/guide/97-veto-scope-and-conditional-calibration.md`。门槛：reasoner-dev > 46.90% 且 chat-dev OOF ≥ 42.37%；chat test ≥ 40.04%、0 malformed、重复字段 ≤3；每臂嵌入 ≤¥0.05、零模型调用；失败臂关闭为 text2viz lever，多臂通过取 reasoner-dev 最高。四文件四维覆盖 100，等待 Runner 读回。
+
+## 42. R531 读回：三臂均未过 46.90% promotion，champion 不变；否决是精度旋钮而非广度旋钮
+
+三臂自 head `02085b46`（提交 `5e347b6b`）并行派发，均 success、各 ¥0.0171、零模型调用（本轮 ¥0.0513，累计 ¥24.7862）：
+
+| 臂 | 运行（耗时） | floor | chat-dev OOF | reasoner-dev | chat test | dup | 判定 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `veto-all-ungrounded-zero` | `53241368470`（332s） | 0.12 | 38.97% | 42.55% | 35.89% | 33 | promotion 与 test 双失败 → 关闭 |
+| `veto-ensemble-zero` | `53241385416`（388s） | 0.02 | 42.41% | 46.86% | 40.56% | 3 | dev/chat-dev/test 过，promotion 差 0.04pp → 关闭 |
+| `veto-aware-calibration-zero` | `53241403056`（342s） | 0.02 | 42.50% | 46.80% | 40.59% | 3 | dev/chat-dev/test 过，promotion 差 0.10pp → 关闭 |
+
+三条结论（详见 `readings/531-nvbench/outcome.json` 与主仓 `docs/guide/97-veto-scope-and-conditional-calibration.md`）：① 把否决扩到 `W_UNGROUNDED`/`W_FILTER_UNGROUNDED` 会把选择器推到 floor 0.12、fallback 91、dup 33，chat-dev 掉到 38.97%——只有 `W_AGG_UNGROUNDED` 是选择性切片；② `sameCalibrator` 去重在 veto-ensemble 生效（`shape=[platt, isotonic]`、`transform` 单 `platt`），chat test 40.56% 为迄今最高，但 46.86% 仍差 0.04pp；③ 否决感知校准剔除 2,972 行后 OOF log-loss 升到 0.09673，chat 读数 42.50/40.59 略高于 champion、reasoner-dev 46.80% 反而低 0.10pp。champion 保持 42.67 / 40.54 / 46.90（oracle 82.27 / 79.23 / 82.67，差距 39.60 / 38.69 / 35.77pp）；关闭杠杆 45 → 48（text2viz 23/48）。下一步 R532：条件性/分级否决（软折扣或第二段门槛）、否决×集成×否决感知组合臂（`ENSEMBLE_LOSS_MARGIN` 入网格）、crBH rank-calibrated FDR top-k 保底选择臂（先证 k=3 不空选）。仍 Runner 零模型调用 + 每臂嵌入 ≤¥0.05；剩余约 1–3 轮 / 1–3 h（不含 D1）。
