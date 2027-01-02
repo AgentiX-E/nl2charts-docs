@@ -1177,3 +1177,15 @@ R532 champion `veto-ensemble-aware-zero`（42.47 / 40.56 / 46.91）只是 0.01pp
 | `complete-filter` | 在 complete 上叠加第四波 filter 合成：grounded quantitative 数值 cue、升序 `range`（between A and B）、命中列示例值的 `oneOf`、数字列表 number/string `oneOf`；对每个基座生成 append 与 replace 两种 transform | 260 |
 
 零调用词法 oracle 预估：chat-dev 617→638→643、reasoner-dev 620→636→639、chat test 598→613→621；实现为 `eval/nvbench2/core/pool-complete.ts` + `core/pool-mode.ts`（`enumeratePoolFor`），`fit-gvs`/`replay-gvs`/workflow 增 `complete`、`complete-filter` 选项，来源沿用 `add-channel`/`filter` 以保持冻结特征与策略兼容。文献扫描（主仓指南 99）：CACC arXiv:2610.32235（raw vs selectable coverage）；PoolDPP arXiv:2611.25003 / DSR（多样性延后，近变体 gold 与 R525 overlap 折扣经验相悖）；VegaChat arXiv:2601.15385；arXiv:2605.00800。两臂自提交 `13f2c447`（远端 `c0ee6aef`）并行派发 `veto-ensemble-aware-zero` × `{complete, complete-filter}`；门槛上调 0.50pp 退出噪声带：promotion `reasoner-dev > 47.41%` 且 `chat-dev OOF ≥ 42.97%`，test `chat ≥ 41.06%`、0 malformed、dup ≤3、每臂嵌入 ≤¥0.05、零模型调用；失败关闭为 text2viz 杠杆。四文件覆盖 100/100/100/100（220 测试），门禁全过。
+
+
+## 46. R533 读回：池 oracle 升至 86.13% 但 top-3 双降，两臂关闭；champion 不变；关闭杠杆 52
+
+两臂自 head `c0ee6aef`（提交 `13f2c447`）并行派发，均 success、各 ¥0.0171、零模型调用（本轮 ¥0.034225，累计 ¥24.871725）：
+
+| 臂 | 运行（耗时） | fit 行 / 正例 | floor | chat-dev OOF | reasoner-dev | chat test | dup | 池 oracle（chat-dev / reasoner-dev / chat test） | 判定 |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `complete` | `53264291826`（352s） | 81,645 / 2,179 | 0.02 | 42.08% | 46.50% | 39.85% | 3 | 85.20% / 85.07% / 81.62% | promotion 与 test 双失败 → 关闭 |
+| `complete-filter` | `53264307119`（629s） | 94,825 / 2,214 | 0.02 | 42.31% | 46.34% | 40.11% | 3 | 86.13% / 85.60% / 82.83% | promotion 与 test 双失败 → 关闭 |
+
+三条结论（详见 `readings/533-nvbench/outcome.json`、主仓 `docs/guide/99-completed-candidate-pool-and-filter-wave.md` 与 §33 读回）：① 候选池确实扩容但 top-3 选择反降（对 champion −0.39 / −0.41 / −0.71pp 与 −0.16 / −0.57 / −0.45pp），仅 117 张 add-channel 与 6 张 filter 进入 test 输出——raw oracle coverage ≠ selectable coverage（arXiv:2610.32235 接口税在 filter 族同样成立）；② 全局 Platt OOF log-loss 改善（0.07434 / 0.06599 vs champion 0.09673）而 top-3 更差，校准损失与选择目标第三次错位；③ 门槛上调 0.50pp 后无一臂接近（差距 ≥0.9pp），「加候选 / 加特征」边际路线进入平台。champion 仍 `veto-ensemble-aware-zero`（42.47 / 40.56 / 46.91）；oracle 差距 39.80 / 38.67 / 35.76pp；关闭杠杆 50 → 52（text2viz 27/52）。SOTA 差距不变：Step-Text2Vis 81.50 F1@3 −39.03 / −40.94 / −34.59pp，GPT-4o prompting 58.96 −16.49 / −18.40 / −12.05pp，GPT-4o + `-Step` F1@5 60.78 −18.31 / −20.22 / −13.87pp。下一步 R534：生成质量侧定向重排/算子 + 区分新增候选与 model 图表的判别信号，或冻结强模型（DeepSeek reasoning）端到端对比臂（先预注册）。仍 Runner 零模型调用/受控调用 + 每臂嵌入 ≤¥0.05；剩余约 1–2 轮 / 1–2 h / 每臂嵌入 ≤¥0.05（不含 D1）。CI：预注册 head `c0ee6aef` CI `53264179853` 写读回时 in_progress；docs POC `53264224208` success。

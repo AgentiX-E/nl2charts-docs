@@ -1,0 +1,562 @@
+{
+ "round": 533,
+ "roundsCovered": [
+  533
+ ],
+ "date": "2027-01-02",
+ "scope": "two arms on the round-532 veto champion base from one commit (c0ee6aef): veto-ensemble-aware-zero on pool complete (third wave colour-any and size-any, cap 200) and on pool complete-filter (plus the fourth filter-synthesis wave, cap 260); both fail the 0.50pp-raised promotion and test gates and close as text2viz levers; champion unchanged at veto-ensemble-aware-zero",
+ "arms": {
+  "complete": {
+   "run": {
+    "id": 53264291826,
+    "workflow": "nvbench2-gvs.yml",
+    "head": "c0ee6aef6002d28c80a58f736f525cf7139e2578",
+    "durationSeconds": 352,
+    "conclusion": "success"
+   },
+   "spendCny": 0.0171125,
+   "embedding": {
+    "calls": 18,
+    "texts": 19107,
+    "promptTokens": 34225,
+    "totalTokens": 34225,
+    "model": "embedding-3"
+   },
+   "fit": {
+    "rows": 81645,
+    "positives": 2179,
+    "folds": 5,
+    "chosenCalibrator": "platt",
+    "oofLogLoss": {
+     "platt": 0.07434443353952581,
+     "isotonic": 0.07650848006869142
+    },
+    "goldPrior": 3,
+    "chosenRoster": "full",
+    "overlapExponent": 0,
+    "templateCalibrators": [],
+    "sourceCalibrators": [
+     "add-channel",
+     "aggregate",
+     "axis",
+     "coerce",
+     "filter",
+     "model",
+     "replace",
+     "shape",
+     "swap",
+     "transform"
+    ],
+    "sourceTemplateCalibrators": [],
+    "sourceCalibratorKinds": {
+     "model": "ensemble",
+     "add-channel": "ensemble",
+     "replace": "ensemble",
+     "swap": "isotonic",
+     "aggregate": "ensemble",
+     "transform": "platt",
+     "filter": "platt",
+     "coerce": "ensemble",
+     "axis": "ensemble",
+     "shape": "ensemble"
+    },
+    "probabilityFloor": 0.02,
+    "vetoWarnings": [
+     "W_AGG_UNGROUNDED"
+    ],
+    "vetoAwareCalibration": true,
+    "vetoCalibrationRows": 75454,
+    "ensembleMargin": 0.005,
+    "ensembleMembers": {
+     "model": [
+      "platt",
+      "beta"
+     ],
+     "add-channel": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "replace": [
+      "platt",
+      "beta"
+     ],
+     "aggregate": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "coerce": [
+      "platt",
+      "beta"
+     ],
+     "axis": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "shape": [
+      "platt",
+      "isotonic"
+     ]
+    },
+    "poolMode": "complete",
+    "pool": {
+     "candidates": 97762,
+     "oracleHits": 639,
+     "oracleRate": 0.852
+    },
+    "floorGridPct": [
+     0,
+     0.005,
+     0.01,
+     0.02,
+     0.03,
+     0.05,
+     0.08,
+     0.12
+    ],
+    "floorGridF1Pct": [
+     41.9,
+     42.0,
+     41.94,
+     42.08,
+     41.92,
+     41.72,
+     41.56,
+     41.46
+    ]
+   },
+   "full": {
+    "chatDev": {
+     "baseline": 0.3195968253968263,
+     "f1": 0.42082539682539755,
+     "deltaPp": 10.122857142857121,
+     "ciPp": [
+      8.353333333333323,
+      11.907301587301578
+     ],
+     "p": 7.778844062771146e-13,
+     "discordant": {
+      "baselineOnly": 9,
+      "gvsOnly": 70
+     },
+     "fallback": 6
+    },
+    "reasonerDev": {
+     "baseline": 0.3526158730158736,
+     "f1": 0.46502539682539706,
+     "deltaPp": 11.240952380952345,
+     "ciPp": [
+      9.356190476190468,
+      13.099365079365077
+     ],
+     "p": 1.4966458740841218e-16,
+     "discordant": {
+      "baselineOnly": 5,
+      "gvsOnly": 73
+     },
+     "fallback": 12
+    },
+    "meanDeltaPp": 10.681904761904732
+   },
+   "rosters": {
+    "full": {
+     "chatDevF1": 0.42082539682539755,
+     "reasonerDevF1": 0.46502539682539706,
+     "meanDeltaPp": 10.681904761904732
+    },
+    "preserve": {
+     "chatDevF1": 0.34094285714285816,
+     "reasonerDevF1": 0.40399365079365157,
+     "meanDeltaPp": 3.63619047619049
+    },
+    "preserve-score": {
+     "chatDevF1": 0.3775492063492069,
+     "reasonerDevF1": 0.44263809523809555,
+     "meanDeltaPp": 7.398730158730126
+    },
+    "model-rerank": {
+     "chatDevF1": 0.3617460317460325,
+     "reasonerDevF1": 0.3936222222222225,
+     "meanDeltaPp": 4.157777777777752
+    }
+   },
+   "exploratoryChatTest": {
+    "baseline": 0.3301692980787532,
+    "f1": 0.39847187876482204,
+    "deltaPp": 6.830258068606882,
+    "ciPp": [
+     5.199416650814788,
+     8.479487667237322
+    ],
+    "p": 2.074410914395607e-11,
+    "discordant": {
+     "baselineOnly": 16,
+     "gvsOnly": 80
+    },
+    "fallback": 4,
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 76,
+     "duplicateGvs": 3,
+     "chartsBaseline": 2124,
+     "chartsGvs": 2208
+    },
+    "chosen": 2199,
+    "sources": {
+     "model": 1250,
+     "swap": 250,
+     "add-channel": 117,
+     "aggregate": 207,
+     "replace": 113,
+     "mirror": 70,
+     "shape": 51,
+     "axis": 113,
+     "coerce": 28
+    },
+    "pool": {
+     "candidates": 95246,
+     "oracleHits": 613,
+     "oracleRate": 0.8162450066577897
+    }
+   },
+   "verdict": "closed as a text2viz lever \u2014 reasoner-dev 46.50% fails the > 47.41% promotion gate and chat-dev OOF 42.08% fails the >= 42.97% gate; chat test 39.85% fails the >= 41.06% test gate with 0 malformed and duplicates 3; CNY 0.0171 and zero model calls; the pool oracle rose to 85.20% / 85.07% / 81.62% on 97,762 / 94,806 / 95,246 candidates, but top-3 selection fell 0.39pp / 0.41pp / 0.71pp against the champion: the added candidates are not selected"
+  },
+  "complete-filter": {
+   "run": {
+    "id": 53264307119,
+    "workflow": "nvbench2-gvs.yml",
+    "head": "c0ee6aef6002d28c80a58f736f525cf7139e2578",
+    "durationSeconds": 629,
+    "conclusion": "success"
+   },
+   "spendCny": 0.0171125,
+   "embedding": {
+    "calls": 18,
+    "texts": 19107,
+    "promptTokens": 34225,
+    "totalTokens": 34225,
+    "model": "embedding-3"
+   },
+   "fit": {
+    "rows": 94825,
+    "positives": 2214,
+    "folds": 5,
+    "chosenCalibrator": "platt",
+    "oofLogLoss": {
+     "platt": 0.06598574879361954,
+     "isotonic": 0.06800288079401841
+    },
+    "goldPrior": 3,
+    "chosenRoster": "full",
+    "overlapExponent": 0,
+    "templateCalibrators": [],
+    "sourceCalibrators": [
+     "add-channel",
+     "aggregate",
+     "axis",
+     "coerce",
+     "filter",
+     "model",
+     "replace",
+     "shape",
+     "swap",
+     "transform"
+    ],
+    "sourceTemplateCalibrators": [],
+    "sourceCalibratorKinds": {
+     "model": "ensemble",
+     "add-channel": "ensemble",
+     "replace": "platt",
+     "swap": "isotonic",
+     "aggregate": "ensemble",
+     "transform": "platt",
+     "filter": "platt",
+     "coerce": "ensemble",
+     "axis": "ensemble",
+     "shape": "ensemble"
+    },
+    "probabilityFloor": 0.02,
+    "vetoWarnings": [
+     "W_AGG_UNGROUNDED"
+    ],
+    "vetoAwareCalibration": true,
+    "vetoCalibrationRows": 88205,
+    "ensembleMargin": 0.005,
+    "ensembleMembers": {
+     "model": [
+      "platt",
+      "beta"
+     ],
+     "add-channel": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "aggregate": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "coerce": [
+      "platt",
+      "beta"
+     ],
+     "axis": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "shape": [
+      "platt",
+      "isotonic"
+     ]
+    },
+    "poolMode": "complete-filter",
+    "pool": {
+     "candidates": 113298,
+     "oracleHits": 646,
+     "oracleRate": 0.8613333333333333
+    },
+    "floorGridPct": [
+     0,
+     0.005,
+     0.01,
+     0.02,
+     0.03,
+     0.05,
+     0.08,
+     0.12
+    ],
+    "floorGridF1Pct": [
+     42.1,
+     42.17,
+     42.23,
+     42.31,
+     42.16,
+     41.98,
+     41.73,
+     41.67
+    ]
+   },
+   "full": {
+    "chatDev": {
+     "baseline": 0.3195968253968263,
+     "f1": 0.42309206349206413,
+     "deltaPp": 10.349523809523781,
+     "ciPp": [
+      8.611111111111104,
+      12.086666666666664
+     ],
+     "p": 1.7449045276511964e-13,
+     "discordant": {
+      "baselineOnly": 8,
+      "gvsOnly": 70
+     },
+     "fallback": 6
+    },
+    "reasonerDev": {
+     "baseline": 0.3526158730158736,
+     "f1": 0.4633777777777779,
+     "deltaPp": 11.076190476190428,
+     "ciPp": [
+      9.237460317460302,
+      12.879682539682536
+     ],
+     "p": 3.418320890290292e-15,
+     "discordant": {
+      "baselineOnly": 6,
+      "gvsOnly": 71
+     },
+     "fallback": 12
+    },
+    "meanDeltaPp": 10.712857142857104
+   },
+   "rosters": {
+    "full": {
+     "chatDevF1": 0.42309206349206413,
+     "reasonerDevF1": 0.4633777777777779,
+     "meanDeltaPp": 10.712857142857104
+    },
+    "preserve": {
+     "chatDevF1": 0.34060317460317563,
+     "reasonerDevF1": 0.40339047619047697,
+     "meanDeltaPp": 3.589047619047633
+    },
+    "preserve-score": {
+     "chatDevF1": 0.3772095238095244,
+     "reasonerDevF1": 0.44203492063492095,
+     "meanDeltaPp": 7.35158730158727
+    },
+    "model-rerank": {
+     "chatDevF1": 0.3617460317460325,
+     "reasonerDevF1": 0.3936222222222225,
+     "meanDeltaPp": 4.157777777777752
+    }
+   },
+   "exploratoryChatTest": {
+    "baseline": 0.3301692980787532,
+    "f1": 0.4011128019783151,
+    "deltaPp": 7.094350389956189,
+    "ciPp": [
+     5.468898611375303,
+     8.711242153319374
+    ],
+    "p": 1.8477591781478763e-12,
+    "discordant": {
+     "baselineOnly": 13,
+     "gvsOnly": 78
+    },
+    "fallback": 4,
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 76,
+     "duplicateGvs": 3,
+     "chartsBaseline": 2124,
+     "chartsGvs": 2213
+    },
+    "chosen": 2204,
+    "sources": {
+     "model": 1294,
+     "swap": 223,
+     "add-channel": 117,
+     "aggregate": 196,
+     "replace": 113,
+     "mirror": 74,
+     "shape": 45,
+     "axis": 108,
+     "coerce": 28,
+     "filter": 6
+    },
+    "pool": {
+     "candidates": 108357,
+     "oracleHits": 622,
+     "oracleRate": 0.8282290279627164
+    }
+   },
+   "verdict": "closed as a text2viz lever \u2014 reasoner-dev 46.34% fails the > 47.41% promotion gate and chat-dev OOF 42.31% fails the >= 42.97% gate; chat test 40.11% fails the >= 41.06% test gate with 0 malformed and duplicates 3; CNY 0.0171 and zero model calls; the pool oracle rose to 86.13% / 85.60% / 82.83% on 113,298 / 110,308 / 108,357 candidates, but top-3 selection fell 0.16pp / 0.57pp / 0.45pp against the champion and only 6 filter-source charts entered the test output: raw oracle coverage did not convert into selectable coverage"
+  }
+ },
+ "champion": {
+  "chatDev": 0.4247460317460324,
+  "chatTest": 0.40564326929173833,
+  "reasonerDev": 0.4691111111111115,
+  "mechanism": "veto-ensemble-aware-zero (unchanged from round 532: overlap exponent 0, floor 0.02, per-source deduplicated best-ensemble calibration behind the W_AGG_UNGROUNDED veto gate, ensemble margin 0.005)",
+  "previous": {
+   "chatDev": 0.4247460317460324,
+   "chatTest": 0.40564326929173833,
+   "reasonerDev": 0.4691111111111115
+  }
+ },
+ "spendCny": 0.034225,
+ "registeredArmsSpendCny": 0.034225,
+ "cumulativePaidCny": 24.871725,
+ "lever": {
+  "closedCount": 52,
+  "text2vizCount": 27,
+  "closedThisRound": [
+   "complete",
+   "complete-filter"
+  ]
+ },
+ "infrastructure": {
+  "mechanisms": "round 533: new core/pool-complete.ts (COMPLETE_POOL_MAX = 200, COMPLETE_FILTER_POOL_MAX = 260, synthesizedFiltersOf, enumerateCompletePool) and core/pool-mode.ts (CandidatePoolMode, enumeratePoolFor); the composed prefix stays byte-identical, wave 3 offers colour-any over every unused category column and size-any on point charts (count / sum / mean over every unused quantitative column) round-robin across the two families behind isTemplateChart and signature deduplication, wave 4 walks the completed pool and pushes append and replace transforms for every synthesized filter (grounding numeric cues on grounded quantitative columns, ascending range for between A and B, oneOf from matched column examples, numeric-list oneOf in number and string form); colour/size carry source add-channel and filters carry source filter so the 166-feature channel basis and frozen policies load unchanged; fit-gvs, replay-gvs and the nvbench2-gvs workflow accept pool modes complete and complete-filter",
+  "tests": "new test/nvbench2-pool-complete.test.ts (14 tests) plus fit-gvs, replay-gvs and workflow assertions (220 tests across the affected suites); changed-files coverage 100/100/100/100 (core/pool-complete.ts, core/pool-mode.ts, fit-gvs.ts, replay-gvs.ts); typecheck and config / changelog / doc-inventory / secrets / commands gates green",
+  "ci": "pre-registration head c0ee6aef CI run 53264179853 (in progress at readback write-up; see the readback commit for the outcome); docs POC reproduction run 53264224208 succeeded",
+  "arms": "runs 53264291826 (complete, 352 s) and 53264307119 (complete-filter, 629 s); both success at CNY 0.0171 each, zero model calls, 18 embedding calls / 19,107 texts / 34,225 tokens per arm"
+ },
+ "files": {
+  "new": [
+   "eval/nvbench2/core/pool-complete.ts",
+   "eval/nvbench2/core/pool-mode.ts",
+   "test/nvbench2-pool-complete.test.ts",
+   "docs/guide/99-completed-candidate-pool-and-filter-wave.md",
+   "readings/533-nvbench/complete/fit-report.json",
+   "readings/533-nvbench/complete/fitted-policy.json",
+   "readings/533-nvbench/complete-filter/fit-report.json",
+   "readings/533-nvbench/complete-filter/fitted-policy.json",
+   "readings/533-nvbench/outcome.json"
+  ],
+  "modified": [
+   "eval/nvbench2/fit-gvs.ts",
+   "eval/nvbench2/replay-gvs.ts",
+   "test/nvbench2-fit-gvs.test.ts",
+   "test/nvbench2-replay-gvs.test.ts",
+   "test/nvbench2-gvs-workflow.test.ts",
+   ".github/workflows/nvbench2-gvs.yml",
+   "docs/design/nvbench2-gvs-preregistration.md",
+   "docs/benchmarks.md",
+   "CHANGELOG.md",
+   "README.md",
+   "eval/baseline/closed-levers.json",
+   "eval/prearms/designs.json",
+   "test/bird-slice-rebucket.test.ts",
+   "test/prearms.test.ts"
+  ],
+  "docsRepo": [
+   "readings/533-nvbench/outcome.json",
+   "readings/533-nvbench/complete/fit-report.json",
+   "readings/533-nvbench/complete/fitted-policy.json",
+   "readings/533-nvbench/complete-filter/fit-report.json",
+   "readings/533-nvbench/complete-filter/fitted-policy.json",
+   "\u8fdb\u5ea6\u8ffd\u8e2a\u62a5\u544a.md",
+   "\u9879\u76ee\u63a8\u8fdb\u8ba1\u5212.md",
+   "\u6280\u672f\u8bbe\u8ba1\u65b9\u6848.md",
+   "Text2Viz-nvBench2-\u53cd\u8d85\u8bbe\u8ba1\u4e0e\u63a8\u8fdb\u8ba1\u5212.md"
+  ]
+ },
+ "productMaturity": "100% / ready-to-publish (npm publishing left to owner and not performed this round)",
+ "sota": {
+  "isSota": false,
+  "reading": {
+   "chatDev": 0.4247460317460324,
+   "chatTest": 0.40564326929173833,
+   "reasonerDev": 0.4691111111111115
+  },
+  "oracle": {
+   "chatDev": 86.13,
+   "chatTest": 82.83,
+   "reasonerDev": 85.6,
+   "gapPp": [
+    39.8,
+    38.67,
+    35.76
+   ]
+  },
+  "competitors": [
+   {
+    "name": "Step-Text2Vis",
+    "metric": "F1@3",
+    "valuePct": 81.5,
+    "gapPp": [
+     -39.03,
+     -40.94,
+     -34.59
+    ]
+   },
+   {
+    "name": "GPT-4o prompting",
+    "metric": "F1@3",
+    "valuePct": 58.96,
+    "gapPp": [
+     -16.49,
+     -18.4,
+     -12.05
+    ]
+   },
+   {
+    "name": "GPT-4o + -Step",
+    "metric": "F1@5",
+    "valuePct": 60.78,
+    "gapPp": [
+     -18.31,
+     -20.22,
+     -13.87
+    ]
+   }
+  ]
+ }
+}
