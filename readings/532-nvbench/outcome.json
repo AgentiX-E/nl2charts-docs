@@ -1,0 +1,664 @@
+{
+ "round": 532,
+ "roundsCovered": [
+  532
+ ],
+ "date": "2027-01-02",
+ "scope": "three arms on the round-530 veto champion base from one commit: veto-graded-zero (hard W_AGG_UNGROUNDED gate plus vetoPenalties { W_UNGROUNDED: 0.5, W_FILTER_UNGROUNDED: 0.5 } scaling the selection probability of the other ungrounded carriers), veto-ensemble-aware-zero (deduplicated best-ensemble calibration behind the W_AGG_UNGROUNDED veto with vetoAwareCalibration true) and veto-ensemble-margin-zero (same ensemble/veto base with ensembleMargin fitted on the pre-registered grid [0.002, 0.005, 0.01, 0.02] by row-weighted out-of-fold log-loss); veto-ensemble-aware-zero clears the promotion bar and becomes the new champion, the other two close as text2viz levers",
+ "arms": {
+  "veto-graded-zero": {
+   "run": {
+    "id": 53254738768,
+    "workflow": "nvbench2-gvs.yml",
+    "head": "34c2adfa5bd0dc223069b0fdc54fe4a7aee983ed",
+    "durationSeconds": 390,
+    "conclusion": "success"
+   },
+   "spendCny": 0.0171125,
+   "embedding": {
+    "calls": 18,
+    "texts": 19107,
+    "promptTokens": 34225,
+    "totalTokens": 34225,
+    "model": "embedding-3"
+   },
+   "fit": {
+    "rows": 55226,
+    "positives": 2097,
+    "folds": 5,
+    "chosenCalibrator": "platt",
+    "oofLogLoss": {
+     "platt": 0.0935105721532479,
+     "isotonic": 0.0971134927249371
+    },
+    "goldPrior": 3,
+    "chosenRoster": "full",
+    "overlapExponent": 0,
+    "templateCalibrators": [],
+    "sourceCalibrators": [
+     "add-channel",
+     "aggregate",
+     "axis",
+     "coerce",
+     "filter",
+     "model",
+     "replace",
+     "shape",
+     "swap",
+     "transform"
+    ],
+    "sourceTemplateCalibrators": [],
+    "sourceCalibratorKinds": {
+     "add-channel": "beta",
+     "aggregate": "beta",
+     "axis": "beta",
+     "coerce": "beta",
+     "filter": "beta",
+     "model": "beta",
+     "replace": "beta",
+     "shape": "platt",
+     "swap": "isotonic",
+     "transform": "platt"
+    },
+    "probabilityFloor": 0.02,
+    "vetoWarnings": [
+     "W_AGG_UNGROUNDED"
+    ],
+    "vetoPenalties": {
+     "W_UNGROUNDED": 0.5,
+     "W_FILTER_UNGROUNDED": 0.5
+    }
+   },
+   "full": {
+    "chatDev": {
+     "baseline": 0.3195968253968263,
+     "f1": 0.4183269841269846,
+     "deltaPp": 9.873015873015827,
+     "ciPp": [
+      7.983809523809517,
+      11.740952380952374
+     ],
+     "p": 1.445015766748674e-10,
+     "discordant": {
+      "baselineOnly": 14,
+      "gvsOnly": 72
+     },
+     "fallback": 5
+    },
+    "reasonerDev": {
+     "baseline": 0.3526158730158736,
+     "f1": 0.4532158730158733,
+     "deltaPp": 10.059999999999969,
+     "ciPp": [
+      8.154920634920616,
+      11.974603174603176
+     ],
+     "p": 1.3812783597891096e-12,
+     "discordant": {
+      "baselineOnly": 9,
+      "gvsOnly": 69
+     },
+     "fallback": 13
+    },
+    "meanDeltaPp": 9.966507936507899
+   },
+   "rosters": {
+    "full": {
+     "chatDevF1": 0.4183269841269846,
+     "reasonerDevF1": 0.4532158730158733,
+     "meanDeltaPp": 9.966507936507899
+    },
+    "preserve": {
+     "chatDevF1": 0.339968253968255,
+     "reasonerDevF1": 0.40132698412698475,
+     "meanDeltaPp": 3.45412698412699
+    },
+    "preserve-score": {
+     "chatDevF1": 0.37535238095238166,
+     "reasonerDevF1": 0.4395269841269845,
+     "meanDeltaPp": 7.133333333333311
+    },
+    "model-rerank": {
+     "chatDevF1": 0.36052380952381025,
+     "reasonerDevF1": 0.393177777777778,
+     "meanDeltaPp": 4.074444444444417
+    }
+   },
+   "exploratoryChatTest": {
+    "baseline": 0.3301692980787532,
+    "f1": 0.39323124722592145,
+    "deltaPp": 6.306194914716823,
+    "ciPp": [
+     4.491154650941603,
+     8.067021748779398
+    ],
+    "p": 5.13116239379527e-12,
+    "discordant": {
+     "baselineOnly": 19,
+     "gvsOnly": 89
+    },
+    "fallback": 5,
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 76,
+     "duplicateGvs": 3,
+     "chartsBaseline": 2124,
+     "chartsGvs": 2200
+    },
+    "chosen": 2188,
+    "sources": {
+     "swap": 244,
+     "model": 1152,
+     "replace": 158,
+     "aggregate": 196,
+     "mirror": 67,
+     "shape": 50,
+     "add-channel": 138,
+     "axis": 153,
+     "coerce": 29,
+     "transform": 1
+    }
+   },
+   "verdict": "closed — reasoner-dev 45.32% misses the 46.90% promotion bar, chat-dev 41.83% misses 42.37% and chat test 39.32% misses 40.04% (duplicates 3)"
+  },
+  "veto-ensemble-aware-zero": {
+   "run": {
+    "id": 53254754397,
+    "workflow": "nvbench2-gvs.yml",
+    "head": "34c2adfa5bd0dc223069b0fdc54fe4a7aee983ed",
+    "durationSeconds": 312,
+    "conclusion": "success"
+   },
+   "spendCny": 0.0171125,
+   "embedding": {
+    "calls": 18,
+    "texts": 19107,
+    "promptTokens": 34225,
+    "totalTokens": 34225,
+    "model": "embedding-3"
+   },
+   "fit": {
+    "rows": 55227,
+    "positives": 2097,
+    "folds": 5,
+    "chosenCalibrator": "platt",
+    "oofLogLoss": {
+     "platt": 0.09673045187890578,
+     "isotonic": 0.0999869020179795
+    },
+    "goldPrior": 3,
+    "chosenRoster": "full",
+    "overlapExponent": 0,
+    "templateCalibrators": [],
+    "sourceCalibrators": [
+     "add-channel",
+     "aggregate",
+     "axis",
+     "coerce",
+     "filter",
+     "model",
+     "replace",
+     "shape",
+     "swap",
+     "transform"
+    ],
+    "sourceTemplateCalibrators": [],
+    "sourceCalibratorKinds": {
+     "add-channel": "ensemble",
+     "aggregate": "ensemble",
+     "axis": "ensemble",
+     "coerce": "ensemble",
+     "filter": "ensemble",
+     "model": "ensemble",
+     "replace": "ensemble",
+     "shape": "ensemble",
+     "swap": "isotonic",
+     "transform": "platt"
+    },
+    "probabilityFloor": 0.02,
+    "vetoWarnings": [
+     "W_AGG_UNGROUNDED"
+    ],
+    "vetoAwareCalibration": true,
+    "vetoCalibrationRows": 52255,
+    "ensembleMargin": 0.005,
+    "ensembleMembers": {
+     "add-channel": [
+      "platt",
+      "beta"
+     ],
+     "aggregate": [
+      "platt",
+      "beta"
+     ],
+     "axis": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "coerce": [
+      "platt",
+      "beta"
+     ],
+     "filter": [
+      "platt",
+      "beta"
+     ],
+     "model": [
+      "platt",
+      "beta"
+     ],
+     "replace": [
+      "platt",
+      "beta"
+     ],
+     "shape": [
+      "platt",
+      "isotonic"
+     ]
+    }
+   },
+   "full": {
+    "chatDev": {
+     "baseline": 0.3195968253968263,
+     "f1": 0.4247460317460324,
+     "deltaPp": 10.51492063492061,
+     "ciPp": [
+      8.732698412698403,
+      12.292063492063486
+     ],
+     "p": 6.11831045524052e-11,
+     "discordant": {
+      "baselineOnly": 11,
+      "gvsOnly": 67
+     },
+     "fallback": 5
+    },
+    "reasonerDev": {
+     "baseline": 0.3526158730158736,
+     "f1": 0.4691111111111115,
+     "deltaPp": 11.649523809523787,
+     "ciPp": [
+      9.73746031746031,
+      13.509206349206357
+     ],
+     "p": 1.7993441704367062e-12,
+     "discordant": {
+      "baselineOnly": 10,
+      "gvsOnly": 71
+     },
+     "fallback": 13
+    },
+    "meanDeltaPp": 11.0822222222222
+   },
+   "rosters": {
+    "full": {
+     "chatDevF1": 0.4247460317460324,
+     "reasonerDevF1": 0.4691111111111115,
+     "meanDeltaPp": 11.0822222222222
+    },
+    "preserve": {
+     "chatDevF1": 0.33906031746031845,
+     "reasonerDevF1": 0.403638095238096,
+     "meanDeltaPp": 3.524285714285727
+    },
+    "preserve-score": {
+     "chatDevF1": 0.37513333333333404,
+     "reasonerDevF1": 0.4422825396825402,
+     "meanDeltaPp": 7.260158730158716
+    },
+    "model-rerank": {
+     "chatDevF1": 0.3612126984126992,
+     "reasonerDevF1": 0.3936222222222225,
+     "meanDeltaPp": 4.131111111111088
+    }
+   },
+   "exploratoryChatTest": {
+    "baseline": 0.3301692980787532,
+    "f1": 0.40564326929173833,
+    "deltaPp": 7.54739712129851,
+    "ciPp": [
+     5.886120093843119,
+     9.1839452159026
+    ],
+    "p": 2.4575158375112673e-13,
+    "discordant": {
+     "baselineOnly": 14,
+     "gvsOnly": 84
+    },
+    "fallback": 5,
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 76,
+     "duplicateGvs": 3,
+     "chartsBaseline": 2124,
+     "chartsGvs": 2208
+    },
+    "chosen": 2196,
+    "sources": {
+     "model": 1229,
+     "swap": 232,
+     "aggregate": 208,
+     "replace": 115,
+     "axis": 126,
+     "mirror": 71,
+     "add-channel": 142,
+     "coerce": 27,
+     "shape": 46
+    }
+   },
+   "verdict": "promoted — reasoner-dev 46.91% clears 46.90%, chat-dev 42.47% clears 42.37%, chat test 40.56% clears 40.04% with 0 malformed and duplicates 3, CNY 0.0171 and zero model calls; new champion"
+  },
+  "veto-ensemble-margin-zero": {
+   "run": {
+    "id": 53254763378,
+    "workflow": "nvbench2-gvs.yml",
+    "head": "34c2adfa5bd0dc223069b0fdc54fe4a7aee983ed",
+    "durationSeconds": 331,
+    "conclusion": "success"
+   },
+   "spendCny": 0.0171125,
+   "embedding": {
+    "calls": 18,
+    "texts": 19107,
+    "promptTokens": 34225,
+    "totalTokens": 34225,
+    "model": "embedding-3"
+   },
+   "fit": {
+    "rows": 55227,
+    "positives": 2097,
+    "folds": 5,
+    "chosenCalibrator": "platt",
+    "oofLogLoss": {
+     "platt": 0.09351278641199887,
+     "isotonic": 0.09698616933805743
+    },
+    "goldPrior": 3,
+    "chosenRoster": "full",
+    "overlapExponent": 0,
+    "templateCalibrators": [],
+    "sourceCalibrators": [
+     "add-channel",
+     "aggregate",
+     "axis",
+     "coerce",
+     "filter",
+     "model",
+     "replace",
+     "shape",
+     "swap",
+     "transform"
+    ],
+    "sourceTemplateCalibrators": [],
+    "sourceCalibratorKinds": {
+     "add-channel": "ensemble",
+     "aggregate": "ensemble",
+     "axis": "ensemble",
+     "coerce": "ensemble",
+     "filter": "ensemble",
+     "model": "ensemble",
+     "replace": "ensemble",
+     "shape": "ensemble",
+     "swap": "isotonic",
+     "transform": "platt"
+    },
+    "probabilityFloor": 0.02,
+    "vetoWarnings": [
+     "W_AGG_UNGROUNDED"
+    ],
+    "ensembleMargin": 0.02,
+    "ensembleMembers": {
+     "add-channel": [
+      "platt",
+      "beta"
+     ],
+     "aggregate": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "axis": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "coerce": [
+      "platt",
+      "beta"
+     ],
+     "filter": [
+      "platt",
+      "beta"
+     ],
+     "model": [
+      "platt",
+      "beta"
+     ],
+     "replace": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "shape": [
+      "platt",
+      "isotonic"
+     ]
+    }
+   },
+   "full": {
+    "chatDev": {
+     "baseline": 0.3195968253968263,
+     "f1": 0.42283174603174684,
+     "deltaPp": 10.32349206349205,
+     "ciPp": [
+      8.548571428571421,
+      12.09111111111111
+     ],
+     "p": 1.201648635082027e-10,
+     "discordant": {
+      "baselineOnly": 12,
+      "gvsOnly": 68
+     },
+     "fallback": 5
+    },
+    "reasonerDev": {
+     "baseline": 0.3526158730158736,
+     "f1": 0.46656825396825435,
+     "deltaPp": 11.395238095238074,
+     "ciPp": [
+      9.539682539682522,
+      13.210476190476186
+     ],
+     "p": 9.70811491825464e-12,
+     "discordant": {
+      "baselineOnly": 10,
+      "gvsOnly": 68
+     },
+     "fallback": 13
+    },
+    "meanDeltaPp": 10.859365079365062
+   },
+   "rosters": {
+    "full": {
+     "chatDevF1": 0.42283174603174684,
+     "reasonerDevF1": 0.46656825396825435,
+     "meanDeltaPp": 10.859365079365062
+    },
+    "preserve": {
+     "chatDevF1": 0.3404603174603185,
+     "reasonerDevF1": 0.40152380952381034,
+     "meanDeltaPp": 3.488571428571446
+    },
+    "preserve-score": {
+     "chatDevF1": 0.376533333333334,
+     "reasonerDevF1": 0.4401682539682545,
+     "meanDeltaPp": 7.224444444444428
+    },
+    "model-rerank": {
+     "chatDevF1": 0.3612126984126992,
+     "reasonerDevF1": 0.3936222222222225,
+     "meanDeltaPp": 4.131111111111088
+    }
+   },
+   "exploratoryChatTest": {
+    "baseline": 0.3301692980787532,
+    "f1": 0.40717139052691687,
+    "deltaPp": 7.700209244816364,
+    "ciPp": [
+     6.070001902225594,
+     9.32153953458879
+    ],
+    "p": 3.3046946373720168e-15,
+    "discordant": {
+     "baselineOnly": 10,
+     "gvsOnly": 82
+    },
+    "fallback": 6,
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 76,
+     "duplicateGvs": 3,
+     "chartsBaseline": 2124,
+     "chartsGvs": 2209
+    },
+    "chosen": 2194,
+    "sources": {
+     "swap": 238,
+     "model": 1247,
+     "aggregate": 161,
+     "replace": 111,
+     "axis": 150,
+     "mirror": 70,
+     "add-channel": 140,
+     "coerce": 27,
+     "shape": 50
+    }
+   },
+   "verdict": "closed — reasoner-dev 46.66% misses the 46.90% promotion bar and chat-dev 42.28% misses 42.37% (chat test 40.72% clears 40.04% and is the highest test read so far, duplicates 3)"
+  }
+ },
+ "champion": {
+  "chatDev": 0.4247460317460324,
+  "chatTest": 0.40564326929173833,
+  "reasonerDev": 0.4691111111111115,
+  "mechanism": "veto-ensemble-aware-zero (overlap exponent 0, floor 0.02, per-source deduplicated best-ensemble calibration fitted on the 52,255 rows surviving the W_AGG_UNGROUNDED veto gate, veto warnings ['W_AGG_UNGROUNDED'], ensemble margin 0.005); promoted from veto-agg-ungrounded-zero on reasoner-dev 46.91% > 46.90% with chat-dev 42.47% >= 42.37% and chat test 40.56% >= 40.04%",
+  "previous": {
+   "chatDev": 0.42669841269841347,
+   "chatTest": 0.40535159469913173,
+   "reasonerDev": 0.469034920634921
+  }
+ },
+ "spendCny": 0.0513,
+ "registeredArmsSpendCny": 0.0513,
+ "cumulativePaidCny": 24.8375,
+ "lever": {
+  "closedCount": 50,
+  "text2vizCount": 25,
+  "closedThisRound": [
+   "veto-graded-zero",
+   "veto-ensemble-margin-zero"
+  ]
+ },
+ "infrastructure": {
+  "mechanisms": "round 532: selectPolicy gains vetoPenalties (warning code -> factor in (0, 1) multiplied into the selection probability before filtering, ranking and floor checks; the smallest factor wins when a candidate carries several penalized codes; a hard vetoWarnings entry still drops the carrier); ChannelPolicy/ChannelFitOptions/FittedChannelPolicy carry vetoPenalties (JSON-validated: known warning codes only, factors strictly in (0, 1)) and ensembleMargin (validated positive finite number); ENSEMBLE_MARGIN_GRID = [0.002, 0.005, 0.01, 0.02]; chooseEnsembleMargin picks the margin with the lowest row-weighted out-of-fold log-loss of the source ensembles (a tie keeps the smaller margin); fitChannelPolicy with sourceCalibration best-ensemble records the chosen margin in the fitted policy, fit report, policy JSON and replay report, and keeps ENSEMBLE_LOSS_MARGIN as the default when ensembleMargin is absent; fit-gvs CHANNEL_ARMS extended to twenty-two with ARM_BASE_EXPONENT zero for the three round-532 arms and log lines veto penalties CODE=FACTOR, ... and ensemble margin M; replay-gvs carries vetoPenalties and ensembleMargin; workflow arm choices extended to twenty-two",
+  "tests": "affected suites 195 passed across policy, channel, fit-gvs and replay-gvs; changed-files coverage 100/100/100/100 (core/policy.ts, core/channel.ts, fit-gvs.ts, replay-gvs.ts); added tests for the penalty scaling and smallest-factor rule, unlisted codes and empty maps, hard-veto precedence, validation of vetoPenalties and ensembleMargin through both fit options and channelPolicyFromJson, the fitted margin grid with default 0.005, tie toward the smaller margin, the empty source set and the recomputed margin reproducing the same source maps, frozen/fold/replay propagation, the three workflow options and two new CLI arm runs",
+  "ci": "pre-registration head 34c2adfa CI run 53254729940 result recorded in the readback",
+  "arms": "runs 53254738768 (veto-graded, 390 s), 53254754397 (veto-ensemble-aware, 312 s), 53254763378 (veto-ensemble-margin, 331 s); all success at CNY 0.0171 each"
+ },
+ "files": {
+  "new": [
+   "docs/guide/98-graded-veto-and-fitted-ensemble-margin.md",
+   "readings/532-nvbench/veto-graded-zero/fit-report.json",
+   "readings/532-nvbench/veto-graded-zero/fitted-policy.json",
+   "readings/532-nvbench/veto-ensemble-aware-zero/fit-report.json",
+   "readings/532-nvbench/veto-ensemble-aware-zero/fitted-policy.json",
+   "readings/532-nvbench/veto-ensemble-margin-zero/fit-report.json",
+   "readings/532-nvbench/veto-ensemble-margin-zero/fitted-policy.json",
+   "readings/532-nvbench/outcome.json"
+  ],
+  "modified": [
+   "eval/nvbench2/core/policy.ts",
+   "eval/nvbench2/core/channel.ts",
+   "eval/nvbench2/fit-gvs.ts",
+   "eval/nvbench2/replay-gvs.ts",
+   "test/nvbench2-policy.test.ts",
+   "test/nvbench2-channel.test.ts",
+   "test/nvbench2-fit-gvs.test.ts",
+   "test/nvbench2-replay-gvs.test.ts",
+   "test/nvbench2-gvs-workflow.test.ts",
+   ".github/workflows/nvbench2-gvs.yml",
+   "docs/design/nvbench2-gvs-preregistration.md",
+   "docs/benchmarks.md",
+   "CHANGELOG.md",
+   "README.md",
+   "eval/baseline/closed-levers.json",
+   "eval/prearms/designs.json",
+   "test/bird-slice-rebucket.test.ts",
+   "test/prearms.test.ts"
+  ],
+  "docsRepo": [
+   "readings/532-nvbench/outcome.json",
+   "readings/532-nvbench/*/fit-report.json",
+   "readings/532-nvbench/*/fitted-policy.json",
+   "进度追踪报告.md",
+   "项目推进计划.md",
+   "技术设计方案.md",
+   "Text2Viz-nvBench2-反超设计与推进计划.md"
+  ]
+ },
+ "productMaturity": "100% / ready-to-publish (npm publishing left to owner and not performed this round)",
+ "sota": {
+  "isSota": false,
+  "reading": {
+   "chatDev": 0.4247460317460324,
+   "chatTest": 0.40564326929173833,
+   "reasonerDev": 0.4691111111111115
+  },
+  "oracle": {
+   "chatDev": 82.27,
+   "chatTest": 79.23,
+   "reasonerDev": 82.67,
+   "gapPp": [
+    39.8,
+    38.67,
+    35.76
+   ]
+  },
+  "competitors": [
+   {
+    "name": "Step-Text2Vis",
+    "metric": "F1@3",
+    "valuePct": 81.5,
+    "gapPp": [
+     -39.03,
+     -40.94,
+     -34.59
+    ]
+   },
+   {
+    "name": "GPT-4o prompting",
+    "metric": "F1@3",
+    "valuePct": 58.96,
+    "gapPp": [
+     -16.49,
+     -18.4,
+     -12.05
+    ]
+   },
+   {
+    "name": "GPT-4o + -Step",
+    "metric": "F1@5",
+    "valuePct": 60.78,
+    "gapPp": [
+     -18.31,
+     -20.22,
+     -13.87
+    ]
+   }
+  ]
+ }
+}

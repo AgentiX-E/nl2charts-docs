@@ -1153,3 +1153,15 @@ R531 三臂（全告警否决 42.55/35.89、去重集成 46.86/40.56、否决感
 | `veto-ensemble-margin-zero` | `best-ensemble` + `vetoWarnings: W_AGG_UNGROUNDED` + `ensembleMargin: 'fit'`（网格 [0.002,0.005,0.01,0.02] 按行加权 OOF log-loss argmin，平局取小） | 把写死的 `ENSEMBLE_LOSS_MARGIN=0.005` 换为预注册网格拟合是否改善排序兑现 |
 
 文献扫描见主仓 `docs/guide/98-graded-veto-and-fitted-ensemble-margin.md`（arXiv:2605.19369 加权 Platt 校准、SMART ICML 2026 arXiv:2506.23492、arXiv:2611.01512 弃权审计、arXiv:2512.12844 选择性 CRC、OpenML 校准-选择政策、Manokhin arXiv:2601.19944、crBH arXiv:2612.43268）。门槛：promotion reasoner-dev > 46.90% 且 chat-dev OOF ≥ 42.37%；test chat ≥ 40.04%、0 malformed、dup ≤3；每臂嵌入 ≤¥0.05、零模型调用。四文件覆盖 100/100/100/100（195 测试），全部门禁通过。
+
+## 44. R532 读回：`veto-ensemble-aware-zero` 以 46.91% 过岗成为新 champion（42.47 / 40.56 / 46.91）；关闭杠杆 50
+
+三臂自 head `34c2adfa`（提交 `57d62f00`）并行派发，均 success、各 ¥0.0171、零模型调用（本轮 ¥0.0513，累计 ¥24.8375）：
+
+| 臂 | 运行（耗时） | floor | chat-dev OOF | reasoner-dev | chat test | dup | 判定 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `veto-graded-zero` | `53254738768`（390s） | 0.02 | 41.83% | 45.32% | 39.32% | 3 | promotion 与 test 双失败 → 关闭 |
+| `veto-ensemble-aware-zero` | `53254754397`（312s） | 0.02 | 42.47% | **46.91%** | **40.56%** | 3 | 全门槛通过（46.91 > 46.90、42.47 ≥ 42.37、40.56 ≥ 40.04）→ **新 champion** |
+| `veto-ensemble-margin-zero` | `53254763378`（331s） | 0.02 | 42.28% | 46.66% | **40.72%**（迄今最高） | 3 | promotion 失败 → 关闭 |
+
+三条结论（详见 `readings/532-nvbench/outcome.json` 与主仓 `docs/guide/98-graded-veto-and-fitted-ensemble-margin.md`）：① 0.5 梯度否决使两非选择性无据码在任意强度下都不如忽略（对 R530 champion −0.84 / −1.58pp）；② 去重集成 + 否决感知校准组合越过门槛，但仅 +0.01pp reasoner-dev、chat-dev −0.20pp，是噪声级近 tie 基线；③ 保证金按 OOF log-loss 拟合选最宽 0.02 反而降 reasoner-dev 0.25pp 并抬高 chat test 至 40.72%——校准损失与 top-3 选择不对齐。champion：42.47 / 40.56 / 46.91；oracle 82.27 / 79.23 / 82.67（差距 39.80 / 38.67 / 35.76pp）；关闭杠杆 48 → 50（text2viz 25/50）。SOTA 差距：Step-Text2Vis 81.50 F1@3 −39.03 / −40.94 / −34.59pp，GPT-4o prompting 58.96 −16.49 / −18.40 / −12.05pp，GPT-4o + `-Step` F1@5 60.78 −18.31 / −20.22 / −13.87pp。下一步 R533：零调用拆分 oracle 损失（池不含 vs 池含未选中），据此选生成侧编辑算子（竖直轴/排序/筛选，零调用）或冻结强模型端到端对比臂；提升门槛提到 ≥0.5pp 退出噪声带。仍 Runner 零模型调用 + 每臂嵌入 ≤¥0.05；剩余约 1–3 轮 / 1–3 h（不含 D1）。
