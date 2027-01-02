@@ -1238,3 +1238,13 @@ R535 champion `query-basis-rescue`（44.26 / 47.74 / 43.07，dup 0，fallback 2�
 1. **文献**：BandRank（Qin 等，arXiv:2612.36574，ICLR 2027）证明 ListMLE 平移不变使全局阈值原点漂移、pointwise BCE 把困难负例压进窄带（36% 样本挤在 0.13±0.05），双目标（排序项 + pointwise 族锚定）同底座 +5.4 nDCG@5、全池阈值迁移 +6.1pp；推理期按题均值归一化在 TREC DL 上反跌 12.4pp。Scaling Laws for Reranking（2026）显示 pairwise 在深层重排扩展性最佳。我们的 OOF 全局/分源校准器与 floor 重选即锚定层，故排序目标可直接定价。
 2. **机制**：`weightObjective: 'pointwise' | 'pairwise' | 'hybrid'`（`policy.ts` 新增 `fitWeightVectorFor` / `fitPairwiseVector` / `PAIRWISE_PAIRS_PER_GROUP = 128`）。pairwise 用题组内正-负差分行 `d = x_neg − x_pos`（标签 0）的 `softplus(d·w)`，复用 R535 稀疏 Newton IRLS；等距确定性采样 ≤128 对/题；bias 保持 0、ridge 覆盖全部斜率。hybrid 把 pointwise 行与差分行合并为同一凸目标（等权），pointwise 行锚定绝对尺度、配对行磨锐题内次序。channel/fit-gvs/replay/workflow 全链路接线，旧策略逐字节不变。
 3. **两臂与门槛**：`query-basis-pairwise`、`query-basis-hybrid`（同提交、池 `complete-filter`、零模型调用、每臂嵌入 ≤ ¥0.05）。promotion：reasoner-dev > 48.24% 且 chat-dev OOF ≥ 44.76%；test gate：chat test ≥ 43.57%、0 malformed、重复字段 ≤ 3；缺门槛即关闭为 text2viz 杠杆（维持 54 / text2viz 29）；通过臂按 reasoner-dev → chat-dev OOF → chat test 排序。预测：pairwise 磨锐排序、hybrid 更稳，方向不定。
+
+
+## 52. R536 读回：权重目标两臂关闭，champion 不变（44.26 / 47.74 / 43.07）
+
+| 臂 | 运行（耗时） | 校准器 | floor | chat-dev OOF | reasoner-dev | chat test | dup / fallback | 判定 |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `query-basis-pairwise` | `53295869602`（265s） | isotonic 0.11107 | 0.12（网格上界） | 37.25% | 41.19% | 34.23% | 0 / 2 | 未过 promotion / test → 关闭 |
+| `query-basis-hybrid` | `53295885921`（297s） | Platt 0.06387 | 0.005 | 43.21% | 47.28% | 41.97% | 0 / 2 | 未过 promotion / test → 关闭 |
+
+三条结论（详见 `readings/536-nvbench/outcome.json`、主库 §36 读回与指南 102）：① 纯 `pairwise`（RankNet）逐题平移不变，丢掉绝对尺度（较 champion 低 7.01 / 6.55 / 8.84pp），校准层无法挽回，floor 顶到网格上界 0.12；② `hybrid`（pointwise + 配对行）保住锚点（+8.95pp vs baseline）但相对 champion 仍低 1.05 / 0.46 / 1.10pp，且同基座下低于纯 pointwise（R535 dedup 44.10 / 47.71 / 43.12），配对项在 242 列特征集上无净增益；③ 按预注册两臂均关闭为 text2viz 杠杆（关闭杠杆 54 → 56，text2viz 29 → 31，sha256 `bced8416…`，`designs.json` 与计数测试同步），champion `query-basis-rescue` 不变（44.26 / 47.74 / 43.07），本轮 ¥0.034225、累计 ¥24.9744。**权重目标轴封板**；R537 方向：候选池缺口零调用诊断（oracle 82.82% 天花板）、query-relative 的 within-source 标准化诊断、按题难度分箱校准。仍零模型调用 + 每臂嵌入 ≤¥0.05，剩余约 1–2 轮 / 1–2 h（不含 D1）；产品成熟度 100% / ready-to-publish（不发布 npm）；仍非 SOTA（oracle 差距 41.87 / 39.76 / 37.86pp；Step-Text2Vis 81.50 F1@3 差距 −37.24 / −38.43 / −33.76pp；GPT-4o prompting 58.96 差距 −14.70 / −15.89 / −11.22pp；GPT-4o + `-Step` F1@5 60.78 差距 −16.52 / −17.71 / −13.04pp）。
