@@ -1,0 +1,551 @@
+{
+ "round": 535,
+ "roundsCovered": [
+  535
+ ],
+ "date": "2027-01-02",
+ "scope": "two arms on the round-534 query-basis base from one commit (e1223c54): query-basis-dedup (dedupeFallback on) and query-basis-rescue (dedupeFallback + rescueVerified) on the round-533 complete-filter pool; both arms clear every pre-registered gate with 0 duplicate fields; query-basis-rescue ranks first on reasoner-dev (47.74% > 47.71%) and becomes the new champion, query-basis-dedup passes every gate and is second by reasoner-dev; champion moves to query-basis-rescue",
+ "arms": {
+  "query-basis-dedup": {
+   "run": {
+    "id": 53286144110,
+    "workflow": "nvbench2-gvs.yml",
+    "head": "e1223c5473488e2f25472ca75cab4037ee7bccac",
+    "durationSeconds": 715,
+    "conclusion": "success"
+   },
+   "spendCny": 0.0171125,
+   "embedding": {
+    "calls": 18,
+    "texts": 19107,
+    "promptTokens": 34225,
+    "totalTokens": 34225,
+    "model": "embedding-3"
+   },
+   "fit": {
+    "rows": 94821,
+    "positives": 2214,
+    "folds": 5,
+    "chosenCalibrator": "platt",
+    "oofLogLoss": {
+     "platt": 0.0590459576604088,
+     "isotonic": 0.06060398905990103
+    },
+    "goldPrior": 3,
+    "chosenRoster": "full",
+    "overlapExponent": 0,
+    "templateCalibrators": [],
+    "sourceCalibrators": [
+     "add-channel",
+     "aggregate",
+     "axis",
+     "coerce",
+     "filter",
+     "model",
+     "replace",
+     "shape",
+     "swap",
+     "transform"
+    ],
+    "sourceTemplateCalibrators": [],
+    "sourceCalibratorKinds": {
+     "model": "ensemble",
+     "add-channel": "ensemble",
+     "replace": "ensemble",
+     "swap": "isotonic",
+     "aggregate": "ensemble",
+     "transform": "platt",
+     "filter": "platt",
+     "coerce": "ensemble",
+     "axis": "ensemble",
+     "shape": "ensemble"
+    },
+    "probabilityFloor": 0.03,
+    "vetoWarnings": [
+     "W_AGG_UNGROUNDED"
+    ],
+    "vetoAwareCalibration": true,
+    "vetoCalibrationRows": 88202,
+    "ensembleMargin": 0.005,
+    "ensembleMembers": {
+     "model": [
+      "platt",
+      "beta"
+     ],
+     "add-channel": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "replace": [
+      "platt",
+      "beta"
+     ],
+     "aggregate": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "coerce": [
+      "platt",
+      "beta"
+     ],
+     "axis": [
+      "platt",
+      "beta"
+     ],
+     "shape": [
+      "platt",
+      "isotonic"
+     ]
+    },
+    "poolMode": "complete-filter",
+    "pool": {
+     "candidates": 113295,
+     "oracleHits": 646,
+     "oracleRate": 0.8613333333333333
+    },
+    "floorGridPct": [
+     0,
+     0.005,
+     0.01,
+     0.02,
+     0.03,
+     0.05,
+     0.08,
+     0.12
+    ],
+    "floorGridF1Pct": [
+     44.01,
+     44.05,
+     44.02,
+     44.03,
+     44.1,
+     44.08,
+     43.97,
+     43.31
+    ],
+    "supportFeatures": true,
+    "queryFeatures": true,
+    "dedupeFallback": true
+   },
+   "full": {
+    "chatDev": {
+     "baseline": 0.3195968253968263,
+     "f1": 0.4410253968253974,
+     "deltaPp": 12.142857142857105,
+     "ciPp": [
+      10.350476190476183,
+      13.95555555555556
+     ],
+     "p": 2.1688614442545304e-16,
+     "discordant": {
+      "baselineOnly": 9,
+      "gvsOnly": 84
+     },
+     "fallback": 9
+    },
+    "reasonerDev": {
+     "baseline": 0.3526158730158736,
+     "f1": 0.47710158730158736,
+     "deltaPp": 12.448571428571375,
+     "ciPp": [
+      10.545079365079344,
+      14.321904761904767
+     ],
+     "p": 3.8474091166397966e-18,
+     "discordant": {
+      "baselineOnly": 7,
+      "gvsOnly": 85
+     },
+     "fallback": 17
+    },
+    "meanDeltaPp": 12.29571428571424
+   },
+   "rosters": {
+    "full": {
+     "chatDevF1": 0.4410253968253974,
+     "reasonerDevF1": 0.47710158730158736,
+     "meanDeltaPp": 12.29571428571424
+    },
+    "preserve": {
+     "chatDevF1": 0.343800000000001,
+     "reasonerDevF1": 0.4100158730158734,
+     "meanDeltaPp": 4.080158730158723
+    },
+    "preserve-score": {
+     "chatDevF1": 0.38040634920634975,
+     "reasonerDevF1": 0.4481269841269843,
+     "meanDeltaPp": 7.816031746031706
+    },
+    "model-rerank": {
+     "chatDevF1": 0.3617460317460325,
+     "reasonerDevF1": 0.3930888888888892,
+     "meanDeltaPp": 4.131111111111088
+    }
+   },
+   "exploratoryChatTest": {
+    "baseline": 0.3301692980787532,
+    "f1": 0.43124088516898135,
+    "deltaPp": 10.107158709022812,
+    "ciPp": [
+     8.347282987762334,
+     11.869887768689367
+    ],
+    "p": 5.846728714479001e-22,
+    "discordant": {
+     "baselineOnly": 11,
+     "gvsOnly": 111
+    },
+    "fallback": 12,
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 76,
+     "duplicateGvs": 0,
+     "chartsBaseline": 2124,
+     "chartsGvs": 2188
+    },
+    "chosen": 2164,
+    "sources": {
+     "model": 1139,
+     "add-channel": 194,
+     "swap": 221,
+     "aggregate": 182,
+     "shape": 74,
+     "replace": 110,
+     "axis": 132,
+     "mirror": 74,
+     "coerce": 32,
+     "filter": 6
+    },
+    "pool": {
+     "candidates": 108357,
+     "oracleHits": 622,
+     "oracleRate": 0.8282290279627164
+    }
+   },
+   "verdict": "passes every gate; second by reasoner-dev (47.71% <= 47.74%) -> not champion (chat-dev OOF 44.10% >= 42.97%, reasoner-dev 47.71% > 47.41%, chat test 43.12% >= 41.06% with 0 malformed and 0 duplicate fields; dedupeFallback alone turns the 11 duplicates into 0 and raises chat test 43.09 -> 43.12% with duplicate fields 0; CNY 0.0171 and zero model calls)"
+  },
+  "query-basis-rescue": {
+   "run": {
+    "id": 53286161603,
+    "workflow": "nvbench2-gvs.yml",
+    "head": "e1223c5473488e2f25472ca75cab4037ee7bccac",
+    "durationSeconds": 869,
+    "conclusion": "success"
+   },
+   "spendCny": 0.0171125,
+   "embedding": {
+    "calls": 18,
+    "texts": 19107,
+    "promptTokens": 34225,
+    "totalTokens": 34225,
+    "model": "embedding-3"
+   },
+   "fit": {
+    "rows": 94821,
+    "positives": 2214,
+    "folds": 5,
+    "chosenCalibrator": "platt",
+    "oofLogLoss": {
+     "platt": 0.05905610911438398,
+     "isotonic": 0.061106680610310396
+    },
+    "goldPrior": 3,
+    "chosenRoster": "full",
+    "overlapExponent": 0,
+    "templateCalibrators": [],
+    "sourceCalibrators": [
+     "add-channel",
+     "aggregate",
+     "axis",
+     "coerce",
+     "filter",
+     "model",
+     "replace",
+     "shape",
+     "swap",
+     "transform"
+    ],
+    "sourceTemplateCalibrators": [],
+    "sourceCalibratorKinds": {
+     "model": "ensemble",
+     "add-channel": "ensemble",
+     "replace": "ensemble",
+     "swap": "isotonic",
+     "aggregate": "ensemble",
+     "transform": "platt",
+     "filter": "platt",
+     "coerce": "ensemble",
+     "axis": "ensemble",
+     "shape": "ensemble"
+    },
+    "probabilityFloor": 0.03,
+    "vetoWarnings": [
+     "W_AGG_UNGROUNDED"
+    ],
+    "vetoAwareCalibration": true,
+    "vetoCalibrationRows": 88201,
+    "ensembleMargin": 0.005,
+    "ensembleMembers": {
+     "model": [
+      "platt",
+      "beta"
+     ],
+     "add-channel": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "replace": [
+      "platt",
+      "beta"
+     ],
+     "aggregate": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "coerce": [
+      "platt",
+      "beta"
+     ],
+     "axis": [
+      "platt",
+      "isotonic",
+      "beta"
+     ],
+     "shape": [
+      "platt",
+      "isotonic"
+     ]
+    },
+    "poolMode": "complete-filter",
+    "pool": {
+     "candidates": 113295,
+     "oracleHits": 646,
+     "oracleRate": 0.8613333333333333
+    },
+    "floorGridPct": [
+     0,
+     0.005,
+     0.01,
+     0.02,
+     0.03,
+     0.05,
+     0.08,
+     0.12
+    ],
+    "floorGridF1Pct": [
+     44.17,
+     44.2,
+     44.17,
+     44.18,
+     44.26,
+     44.23,
+     44.22,
+     44.01
+    ],
+    "supportFeatures": true,
+    "queryFeatures": true,
+    "dedupeFallback": true,
+    "rescueVerified": true
+   },
+   "full": {
+    "chatDev": {
+     "baseline": 0.3195968253968263,
+     "f1": 0.4425587301587306,
+     "deltaPp": 12.296190476190427,
+     "ciPp": [
+      10.486349206349207,
+      14.092380952380951
+     ],
+     "p": 2.1688614442545304e-16,
+     "discordant": {
+      "baselineOnly": 9,
+      "gvsOnly": 84
+     },
+     "fallback": 3
+    },
+    "reasonerDev": {
+     "baseline": 0.3526158730158736,
+     "f1": 0.47741269841269857,
+     "deltaPp": 12.479682539682496,
+     "ciPp": [
+      10.563174603174593,
+      14.360317460317464
+     ],
+     "p": 1.236158694645569e-17,
+     "discordant": {
+      "baselineOnly": 8,
+      "gvsOnly": 86
+     },
+     "fallback": 12
+    },
+    "meanDeltaPp": 12.387936507936463
+   },
+   "rosters": {
+    "full": {
+     "chatDevF1": 0.4425587301587306,
+     "reasonerDevF1": 0.47741269841269857,
+     "meanDeltaPp": 12.387936507936463
+    },
+    "preserve": {
+     "chatDevF1": 0.3433555555555566,
+     "reasonerDevF1": 0.4120857142857146,
+     "meanDeltaPp": 4.161428571428563
+    },
+    "preserve-score": {
+     "chatDevF1": 0.37996190476190533,
+     "reasonerDevF1": 0.45019682539682554,
+     "meanDeltaPp": 7.8973015873015475
+    },
+    "model-rerank": {
+     "chatDevF1": 0.3617460317460325,
+     "reasonerDevF1": 0.3930888888888892,
+     "meanDeltaPp": 4.131111111111088
+    }
+   },
+   "exploratoryChatTest": {
+    "baseline": 0.3301692980787532,
+    "f1": 0.4306892397438339,
+    "deltaPp": 10.051994166508067,
+    "ciPp": [
+     8.301629573267375,
+     11.792213556527805
+    ],
+    "p": 5.85515720264212e-23,
+    "discordant": {
+     "baselineOnly": 9,
+     "gvsOnly": 109
+    },
+    "fallback": 2,
+    "shape": {
+     "malformedBaseline": 0,
+     "malformedGvs": 0,
+     "duplicateBaseline": 76,
+     "duplicateGvs": 0,
+     "chartsBaseline": 2124,
+     "chartsGvs": 2191
+    },
+    "chosen": 2191,
+    "sources": {
+     "model": 1154,
+     "add-channel": 199,
+     "swap": 219,
+     "aggregate": 193,
+     "shape": 82,
+     "replace": 112,
+     "axis": 116,
+     "mirror": 76,
+     "coerce": 33,
+     "filter": 6,
+     "transform": 1
+    },
+    "pool": {
+     "candidates": 108357,
+     "oracleHits": 622,
+     "oracleRate": 0.8282290279627164
+    }
+   },
+   "verdict": "promoted — reasoner-dev 47.74% clears the > 47.41% promotion gate, chat-dev OOF 44.26% clears the >= 42.97% gate and chat test 43.07% clears the >= 41.06% test gate with 0 malformed and 0 duplicate fields, CNY 0.0171 and zero model calls; new champion (chat-dev 44.26% / reasoner-dev 47.74% / chat test 43.07% vs champion 42.47% / 46.91% / 40.56%, +1.78 / +0.83 / +2.50pp chat-dev / reasoner-dev / chat test; rescueVerified moves 10 of the 12-13 abstained test questions onto verified candidates and lifts chat-dev 44.10 -> 44.26% while chat test gives back 0.05pp)"
+  }
+ },
+ "champion": {
+  "chatDev": 0.4425587301587306,
+  "chatTest": 0.4306892397438339,
+  "reasonerDev": 0.47741269841269857,
+  "mechanism": "query-basis-rescue (promoted from veto-ensemble-aware-zero: support 21 + query-relative 48 feature blocks on the 242-column basis, overlap exponent 0, floor 0.03, per-source deduplicated best-ensemble calibration behind the W_AGG_UNGROUNDED veto gate, ensemble margin 0.005, dedupeFallback and rescueVerified on)",
+  "previous": {
+   "chatDev": 0.4247460317460324,
+   "chatTest": 0.40564326929173833,
+   "reasonerDev": 0.4691111111111115
+  }
+ },
+ "spendCny": 0.034225,
+ "registeredArmsSpendCny": 0.034225,
+ "cumulativePaidCny": 24.940175,
+ "lever": {
+  "closedCount": 54,
+  "text2vizCount": 29,
+  "closedThisRound": []
+ },
+ "infrastructure": {
+  "mechanisms": "round 535: ChannelPolicy, ChannelFitOptions and FittedChannelPolicy carry optional boolean dedupeFallback and rescueVerified flags (validated by channelPolicyFromJson, recorded by fitChannelPolicy, passed by frozenChannelPolicyOf and foldChannelPolicyResolverOf); replay-gvs.ts filters duplicate-field charts out of the fallback slice when dedupeFallback is set (same predicate as verifyChart E_DUPLICATE_FIELD, 24 unit cases across the four suites) and when a probabilityFloor abstains with rescueVerified set reruns selectPolicy once over verified candidates with the exact F1-gain rule (preserveModelOrder, modelOrder, dropSources, goldCountPrior, overlapExponent, vetoWarnings, vetoPenalties; no floor); fit-gvs.ts adds the query-basis-dedup and query-basis-rescue arms, logs the two rules and reports both; the GVS workflow offers both arms.",
+  "tests": "test/nvbench2-channel.test.ts 73, test/nvbench2-fit-gvs.test.ts 55, test/nvbench2-replay-gvs.test.ts 36, test/nvbench2-gvs-workflow.test.ts 9 (173 tests); eval/nvbench2/core/channel.ts, eval/nvbench2/fit-gvs.ts and eval/nvbench2/replay-gvs.ts at 100/100/100/100 coverage",
+  "ci": "implementation head e1223c54 CI run 53286137448 failed the quality gates unit job with 1 unhandled [vitest-worker]: Timeout calling \"onTaskUpdate\" while all 586 files / 14,892 tests passed (554.05s on a runner ~1.4x slower than the green round-534 machine: channel 92.4s vs 43.1s, fit-gvs 46.9s vs 25.1s); fixed by the round-535 solver optimisation in eval/nvbench2/core/policy.ts (see the fixed entry) and readback verified by CI",
+  "arms": "query-basis-dedup run 53286144110 (10:42:16Z -> 10:54:11Z, 715s) and query-basis-rescue run 53286161603 (10:42:27Z -> 10:56:56Z, 869s), both success on head e1223c54"
+ },
+ "files": {
+  "new": [
+   "readings/535-nvbench/query-basis-dedup/fit-report.json",
+   "readings/535-nvbench/query-basis-dedup/fitted-policy.json",
+   "readings/535-nvbench/query-basis-rescue/fit-report.json",
+   "readings/535-nvbench/query-basis-rescue/fitted-policy.json",
+   "readings/535-nvbench/outcome.json"
+  ],
+  "modified": [
+   "docs/design/nvbench2-gvs-preregistration.md",
+   "docs/guide/101-valid-fallback-and-verified-rescue.md",
+   "docs/benchmarks.md",
+   "CHANGELOG.md",
+   "README.md"
+  ],
+  "docsRepo": [
+   "readings/535-nvbench/*",
+   "progress reports (round 535 reading)"
+  ]
+ },
+ "productMaturity": "100% / ready-to-publish (npm publishing left to owner and not performed this round)",
+ "sota": {
+  "isSota": false,
+  "reading": {
+   "chatDev": 0.4425587301587306,
+   "chatTest": 0.4306892397438339,
+   "reasonerDev": 0.47741269841269857
+  },
+  "oracle": {
+   "chatDev": 86.13,
+   "chatTest": 82.83,
+   "reasonerDev": 85.6,
+   "gapPp": [
+    41.87,
+    39.76,
+    37.86
+   ]
+  },
+  "competitors": [
+   {
+    "name": "Step-Text2Vis",
+    "metric": "F1@3",
+    "valuePct": 81.5,
+    "gapPp": [
+     37.24,
+     38.43,
+     33.76
+    ]
+   },
+   {
+    "name": "GPT-4o prompting",
+    "metric": "F1@3",
+    "valuePct": 58.96,
+    "gapPp": [
+     14.7,
+     15.89,
+     11.22
+    ]
+   },
+   {
+    "name": "GPT-4o + -Step",
+    "metric": "F1@5",
+    "valuePct": 60.78,
+    "gapPp": [
+     16.52,
+     17.71,
+     13.04
+    ]
+   }
+  ]
+ }
+}
