@@ -474,7 +474,7 @@
  "infrastructure": {
   "mechanisms": "round 535: ChannelPolicy, ChannelFitOptions and FittedChannelPolicy carry optional boolean dedupeFallback and rescueVerified flags (validated by channelPolicyFromJson, recorded by fitChannelPolicy, passed by frozenChannelPolicyOf and foldChannelPolicyResolverOf); replay-gvs.ts filters duplicate-field charts out of the fallback slice when dedupeFallback is set (same predicate as verifyChart E_DUPLICATE_FIELD, 24 unit cases across the four suites) and when a probabilityFloor abstains with rescueVerified set reruns selectPolicy once over verified candidates with the exact F1-gain rule (preserveModelOrder, modelOrder, dropSources, goldCountPrior, overlapExponent, vetoWarnings, vetoPenalties; no floor); fit-gvs.ts adds the query-basis-dedup and query-basis-rescue arms, logs the two rules and reports both; the GVS workflow offers both arms.",
   "tests": "test/nvbench2-channel.test.ts 73, test/nvbench2-fit-gvs.test.ts 55, test/nvbench2-replay-gvs.test.ts 36, test/nvbench2-gvs-workflow.test.ts 9 (173 tests); eval/nvbench2/core/channel.ts, eval/nvbench2/fit-gvs.ts and eval/nvbench2/replay-gvs.ts at 100/100/100/100 coverage",
-  "ci": "implementation head e1223c54 CI run 53286137448 failed the quality gates unit job with 1 unhandled [vitest-worker]: Timeout calling \"onTaskUpdate\" while all 586 files / 14,892 tests passed (554.05s on a runner ~1.4x slower than the green round-534 machine: channel 92.4s vs 43.1s, fit-gvs 46.9s vs 25.1s); fixed by the round-535 solver optimisation in eval/nvbench2/core/policy.ts (see the fixed entry) and readback verified by CI",
+  "ci": "implementation head e1223c54 CI run 53286137448 failed the quality gates unit job with 1 unhandled [vitest-worker]: Timeout calling \"onTaskUpdate\" while all 586 files / 14,892 tests passed (554.05s on a runner ~1.4x slower than the green round-534 machine: channel 92.4s vs 43.1s, fit-gvs 46.9s vs 25.1s); fixed by the round-535 solver optimisation in eval/nvbench2/core/policy.ts (sparse rows, upper-triangle Hessian, Cholesky factorisation, one precomputed logit delta for the 21-step trial grid: four fitted suites 80s -> 11.5s under v8 coverage, all four files 100/100/100/100); readback commit ef4fe694 (remote d5241bda) passes CI run 53290009151 (11:19:19Z -> 11:39:40Z, quality gates 17m36s: unit suite 435s, eval coverage ratchet 450s) with Pages run 53290009142 and docs POC run 53290090627 green",
   "arms": "query-basis-dedup run 53286144110 (10:42:16Z -> 10:54:11Z, 715s) and query-basis-rescue run 53286161603 (10:42:27Z -> 10:56:56Z, 869s), both success on head e1223c54"
  },
  "files": {
@@ -521,9 +521,9 @@
     "metric": "F1@3",
     "valuePct": 81.5,
     "gapPp": [
-     37.24,
-     38.43,
-     33.76
+     -37.24,
+     -38.43,
+     -33.76
     ]
    },
    {
@@ -531,9 +531,9 @@
     "metric": "F1@3",
     "valuePct": 58.96,
     "gapPp": [
-     14.7,
-     15.89,
-     11.22
+     -14.7,
+     -15.89,
+     -11.22
     ]
    },
    {
@@ -541,9 +541,9 @@
     "metric": "F1@5",
     "valuePct": 60.78,
     "gapPp": [
-     16.52,
-     17.71,
-     13.04
+     -16.52,
+     -17.71,
+     -13.04
     ]
    }
   ]
