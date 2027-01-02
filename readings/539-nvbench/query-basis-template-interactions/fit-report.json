@@ -1,0 +1,1881 @@
+{
+  "fitted": {
+    "rows": 94825,
+    "positives": 2214,
+    "folds": 5,
+    "weights": {
+      "bias": -17.610623737170876,
+      "xBeforeY": 0.816045547269204,
+      "rectXBeforeY": 0.4246310380581501,
+      "questionOrderAgrees": 3.7516307943565845,
+      "xDate": 4.853499964353705,
+      "yDate": -3.800769947174669,
+      "xQuant": 0.6588153514982713,
+      "yQuant": -1.3295455260414009,
+      "xCat": -2.032466238499444,
+      "yCat": -5.918441158914523,
+      "xId": -4.463767740671731,
+      "yId": -4.731777053296349,
+      "bothId": -6.11504216969907,
+      "namedShare": 2.5906965555694006,
+      "strongShare": -3.295208122917197,
+      "unmentionedShare": -0.37482390799186577,
+      "maxMentionUsed": 1.4698949505179304,
+      "topQuantPlaced": 1.5033934096361465,
+      "topCatPlaced": 1.5274530366360786,
+      "markCue": 5.502276701913558,
+      "aggMatch": 0.561825381611884,
+      "binCue": 10.26048842179977,
+      "groupCue": -0.35374422772202474,
+      "filterCue": 0.3273359177229866,
+      "literalMismatch": -4.625583890981947,
+      "typeViolation": 0,
+      "fieldCountNorm": -7.567283137964857,
+      "colorCountOnRect": 0.2495632157671368,
+      "modelAuthored": 1.1505444244541305,
+      "sourceAddChannel": 0.20646662174558125,
+      "sourceReplace": 0.2764546230213565,
+      "sourceSwap": 1.889511340258106,
+      "sourceMirror": 0,
+      "sourceAggregate": 0.29206631501799574,
+      "sourceTransform": -3.6754263861489105,
+      "sourceFilter": -2.83810187435209,
+      "sourceCoerce": 2.205065762737724,
+      "sourceAxis": 0.3937411912874198,
+      "sourceShape": 0.09967798161398736,
+      "topQuantPlacedSq": -0.6958033540998905,
+      "rectXBeforeY_xDate": -10.59921378736123,
+      "fieldCountNormSq": 1.0420590511392314,
+      "xQuant_yCat": 0.18928748523456754,
+      "yCat_colorCountOnRect": 0.608029706960806,
+      "xCat_aggMatch": -1.1236592307793671,
+      "aggMatchSq": -2.2548270811892794,
+      "rectXBeforeY_aggMatch": 0.7661303111218178,
+      "topCatPlacedSq": -2.1435479988494612,
+      "yCat_fieldCountNorm": 6.221004508240909,
+      "yCat_markCue": -1.7030449904082432,
+      "filterCueSq": -0.14367754191627674,
+      "rectXBeforeYSq": 0.24668294095430615,
+      "binCueSq": -17.313324843642597,
+      "rectXBeforeY_yCat": 2.003289541642343,
+      "markCueSq": -4.94070784741359,
+      "yDate_binCue": -8.06633351775844,
+      "binCue_fieldCountNorm": 5.241057623854494,
+      "binCue_colorCountOnRect": 1.2984265293770263,
+      "topCatPlaced_fieldCountNorm": 0.8834571219918402,
+      "yCat_aggMatch": 1.3588287309865874,
+      "unmentionedShare_fieldCountNorm": 1.0693304928064304,
+      "colorCountOnRectSq": 0.24956321576713683,
+      "rectXBeforeY_xQuant": -2.6926224625884747,
+      "modelAuthoredSq": 1.1505444244541305,
+      "xCat_colorCountOnRect": 0.8183020581158272,
+      "markCue_fieldCountNorm": 0.15436093457227282,
+      "markCue_literalMismatch": -2.895243578958037,
+      "questionOrderAgrees_colorCountOnRect": 0.12541746501812084,
+      "rectXBeforeY_yQuant": -5.2026518460527145,
+      "xDate_binCue": -5.783491808809989,
+      "xQuant_aggMatch": -0.821914116502322,
+      "xBeforeY_rectXBeforeY": 0.4423901954402031,
+      "yId_fieldCountNorm": 7.757592492061209,
+      "rectXBeforeY_topQuantPlaced": -0.07937514591355917,
+      "markCue_aggMatch": -0.38865859666217706,
+      "yQuant_colorCountOnRect": -0.2321569938098973,
+      "yQuant_topCatPlaced": -0.7101744359120575,
+      "xCat_topCatPlaced": 0.7899577172279445,
+      "xDate_filterCue": 1.5290822338604775,
+      "xCat_yCat": -6.107728644264151,
+      "fieldCountNorm_modelAuthored": -1.4888030547800812,
+      "bothId_colorCountOnRect": 1.8303291396145065,
+      "yQuant_aggMatch": 1.407656291848528,
+      "xDate_colorCountOnRect": 2.5661280077557875,
+      "xId_colorCountOnRect": -2.2458701439578053,
+      "questionOrderAgrees_filterCue": 0.8582247186590464,
+      "rectXBeforeY_colorCountOnRect": 0.8378837875801902,
+      "xBeforeY_colorCountOnRect": 0.8378837875801902,
+      "xDate_yCat": 3.442264014722565,
+      "rectXBeforeY_xCat": 2.4304280571790313,
+      "xDate_aggMatch": 0.48364843442164074,
+      "markCue_filterCue": -1.1538290047607822,
+      "groupCue_fieldCountNorm": 0.3180878735408283,
+      "xQuant_unmentionedShare": -0.6862275166130513,
+      "yQuant_topQuantPlaced": 1.7889700074950774,
+      "yCat_topCatPlaced": -1.3297307552884854,
+      "yDate_yId": 6.622041319734059,
+      "maxMentionUsed_literalMismatch": 5.593216227302249,
+      "xCat_binCue": -4.15159708187941,
+      "rectXBeforeY_groupCue": -0.3161471882380374,
+      "xId_literalMismatch": -8.815503590990945,
+      "yDate_xId": 5.200979714872881,
+      "unmentionedShare_aggMatch": -0.10888922257320463,
+      "xQuant_markCue": 1.350065295874792,
+      "bothId_aggMatch": -3.5259459720645943,
+      "rectXBeforeY_topCatPlaced": 0.7519848985875454,
+      "yCat_topQuantPlaced": 2.0350423329903844,
+      "literalMismatch_colorCountOnRect": -3.1560246790215403,
+      "rectXBeforeY_filterCue": -0.8365600339837691,
+      "maxMentionUsed_topQuantPlaced": -0.423367607558301,
+      "xCat_groupCue": -0.5204677898053539,
+      "topQuantPlaced_literalMismatch": 7.845038299567667,
+      "yCat_literalMismatch": -0.03889135650736838,
+      "rectXBeforeY_xId": 8.93083662038883,
+      "yQuant_unmentionedShare": -0.5470158595310348,
+      "xBeforeY_markCue": 0.09649604014464064,
+      "xId_aggMatch": 0.7109803630197556,
+      "yCat_unmentionedShare": 0.8364056095286078,
+      "questionOrderAgrees_aggMatch": 2.232054577008715,
+      "questionOrderAgrees_bothId": -6.134080973366957,
+      "xCat_filterCue": -0.918728432045899,
+      "xQuant_topCatPlaced": 0.24485199798088772,
+      "markCue_groupCue": 0.22642874170258903,
+      "topCatPlaced_aggMatch": -1.1638753563343103,
+      "questionOrderAgrees_topCatPlaced": -0.5789499802231082,
+      "yId_topQuantPlaced": 0.4451205051778137,
+      "questionOrderAgrees_xQuant": -4.167191088673276,
+      "colorCountOnRect_modelAuthored": 0.8317742727906152,
+      "unmentionedShare_colorCountOnRect": -0.3601032861117514,
+      "binCue_modelAuthored": 1.8116858958157034,
+      "unmentionedShare_binCue": -1.3249114042683003,
+      "yQuant_modelAuthored": 1.2038587829431946,
+      "xCat_literalMismatch": -0.09990428417623491,
+      "unmentionedShare_maxMentionUsed": -0.08605794075127329,
+      "aggMatch_groupCue": 0.35867130217545456,
+      "yQuant_filterCue": 0.9251799225520759,
+      "yQuant_fieldCountNorm": 1.8610176517073667,
+      "rectXBeforeY_literalMismatch": -0.7458916733425106,
+      "rectXBeforeY_maxMentionUsed": 0.11242538199118972,
+      "topQuantPlaced_aggMatch": 0.42724934777563356,
+      "topQuantPlaced_topCatPlaced": 0.02795908445691948,
+      "xId_binCue": -0.25010916890258417,
+      "strongShare_literalMismatch": -8.290859036754815,
+      "namedShare_literalMismatch": -8.290859036754815,
+      "xQuant_colorCountOnRect": -0.5687388423980696,
+      "groupCue_filterCue": -0.3419106212514249,
+      "maxMentionUsed_fieldCountNorm": -0.2882261813602633,
+      "xBeforeYSq": -0.995951123710438,
+      "xDate_yId": -0.29403176054043567,
+      "questionOrderAgrees_topQuantPlaced": -2.676715634697683,
+      "unmentionedShare_markCue": -0.4734755490242802,
+      "bothId_filterCue": -0.6607630095710698,
+      "topQuantPlaced_markCue": 0.32191685201676606,
+      "topCatPlaced_markCue": 0.2627918498748412,
+      "questionOrderAgrees_unmentionedShare": -0.641893573249377,
+      "bothId_groupCue": 2.189575811904896,
+      "xBeforeY_yId": 1.1838223643792225,
+      "xDate_fieldCountNorm": -0.15801874615934203,
+      "markCue_modelAuthored": -0.6846748496908873,
+      "bothId_binCue": 11.472140962771336,
+      "literalMismatchSq": -4.625583890981947,
+      "questionOrderAgrees_literalMismatch": -1.3737020390588988,
+      "xBeforeY_yCat": 0.07713661855034992,
+      "groupCue_colorCountOnRect": -0.05753073089845829,
+      "bothId_markCue": -0.2362217772403459,
+      "yId_groupCue": -0.5532411603437878,
+      "rectXBeforeY_yDate": 1.738070463789709,
+      "originRankNorm": 0,
+      "warnUngrounded": 0,
+      "warnAggUngrounded": 0,
+      "warnFilterUngrounded": 0,
+      "warnUngroundedModel": 0,
+      "warnAggUngroundedModel": 0,
+      "warnFilterUngroundedModel": 0,
+      "yRaw": 6.943296225651234,
+      "yCount": 5.26256880868229,
+      "ySum": 6.762392073347072,
+      "yMean": 7.028980803807385,
+      "thetaRaw": 8.130286205819482,
+      "thetaCount": 7.444923743203414,
+      "thetaSum": 7.198417367856641,
+      "thetaMean": 7.5988351114698744,
+      "sizePresent": -1.140179620365304,
+      "sizeMention": 2.288899546792881,
+      "xMention": 0.8763347099017551,
+      "yMention": 0.7418884734494081,
+      "thetaMention": 1.4868618213577887,
+      "colorMention": 1.2140159080008075,
+      "hasFilter": -1.8840538393119817,
+      "filterLiteralSupport": 2.1139526342410266,
+      "filterFieldMention": -0.44710082491799735,
+      "markPhrase": 1.0972221464331433,
+      "rawWhenNoAggCue": -0.05702936875276442,
+      "coveredMass": 1.2480799690653501,
+      "missesStrongest": -0.8603497919792251,
+      "query_xBeforeY": -0.1464117340870178,
+      "query_rectXBeforeY": 0.47662552350777443,
+      "query_questionOrderAgrees": -0.447366959306035,
+      "query_xDate": -0.37592735993180276,
+      "query_yDate": 0.397149829750865,
+      "query_xQuant": -0.05566648072944784,
+      "query_yQuant": 0.4625994949249408,
+      "query_xCat": 0.0785599794622606,
+      "query_yCat": 0.12971058438227848,
+      "query_xId": 0.037200388731132225,
+      "query_yId": -0.16911427760903847,
+      "query_bothId": 0.22326704306230796,
+      "query_namedShare": -1.3777204544385904,
+      "query_strongShare": 1.6114506225405787,
+      "query_unmentionedShare": 0.4682572347656658,
+      "query_maxMentionUsed": 0.017569127662556482,
+      "query_topQuantPlaced": -0.4883511375719009,
+      "query_topCatPlaced": -0.05155739344633778,
+      "query_markCue": 0.419190556596058,
+      "query_aggMatch": 1.0272385009834504,
+      "query_binCue": -0.4301648352667523,
+      "query_groupCue": 0.320793467119384,
+      "query_filterCue": 0.16940450664741288,
+      "query_literalMismatch": 0.4275311046179398,
+      "query_typeViolation": 0,
+      "query_fieldCountNorm": 0.30149900237461025,
+      "query_colorCountOnRect": -0.49538705482690015,
+      "query_yRaw": 0.34366330926984373,
+      "query_yCount": 0.2271458683772608,
+      "query_ySum": -0.07208756695737316,
+      "query_yMean": -0.052462046490253295,
+      "query_thetaRaw": -0.32969386500210685,
+      "query_thetaCount": -0.23237731435493267,
+      "query_thetaSum": -0.18869242175072984,
+      "query_thetaMean": -0.2608193774399896,
+      "query_sizePresent": -0.001391743025894724,
+      "query_sizeMention": 0.25649466370526985,
+      "query_xMention": 0.19836144049453183,
+      "query_yMention": 0.05041434655386326,
+      "query_thetaMention": 0.042008200917216985,
+      "query_colorMention": 0.22308587550786207,
+      "query_hasFilter": -0.16940450664666867,
+      "query_filterLiteralSupport": 0.5077349396287747,
+      "query_filterFieldMention": 0.010036828585644293,
+      "query_markPhrase": 1.0256493338843178,
+      "query_rawWhenNoAggCue": -0.29923031323587124,
+      "query_coveredMass": 0.2814926919840155,
+      "query_missesStrongest": 0.5297017998090375,
+      "within_xBeforeY": 0,
+      "within_rectXBeforeY": 0,
+      "within_questionOrderAgrees": 0,
+      "within_xDate": 0,
+      "within_yDate": 0,
+      "within_xQuant": 0,
+      "within_yQuant": 0,
+      "within_xCat": 0,
+      "within_yCat": 0,
+      "within_xId": 0,
+      "within_yId": 0,
+      "within_bothId": 0,
+      "within_namedShare": 0,
+      "within_strongShare": 0,
+      "within_unmentionedShare": 0,
+      "within_maxMentionUsed": 0,
+      "within_topQuantPlaced": 0,
+      "within_topCatPlaced": 0,
+      "within_markCue": 0,
+      "within_aggMatch": 0,
+      "within_binCue": 0,
+      "within_groupCue": 0,
+      "within_filterCue": 0,
+      "within_literalMismatch": 0,
+      "within_typeViolation": 0,
+      "within_fieldCountNorm": 0,
+      "within_colorCountOnRect": 0,
+      "within_yRaw": 0,
+      "within_yCount": 0,
+      "within_ySum": 0,
+      "within_yMean": 0,
+      "within_thetaRaw": 0,
+      "within_thetaCount": 0,
+      "within_thetaSum": 0,
+      "within_thetaMean": 0,
+      "within_sizePresent": 0,
+      "within_sizeMention": 0,
+      "within_xMention": 0,
+      "within_yMention": 0,
+      "within_thetaMention": 0,
+      "within_colorMention": 0,
+      "within_hasFilter": 0,
+      "within_filterLiteralSupport": 0,
+      "within_filterFieldMention": 0,
+      "within_markPhrase": 0,
+      "within_rawWhenNoAggCue": 0,
+      "within_coveredMass": 0,
+      "within_missesStrongest": 0,
+      "filterEvidenceAny": -2.422928648172002,
+      "filterEvidenceShare": -0.6560248868938277,
+      "filterEvidenceCoverage": -2.6414374052257474,
+      "filterEvidenceGap": -1.1731005372636016,
+      "filterEvidenceRank": 0.7766547046743069,
+      "filterEvidenceField": 1.3076271406479336,
+      "filterEvidenceList": -1.1957928509819087,
+      "filterEvidenceAnchored": 4.2357808850891745,
+      "template_arc": 1.3736508864352648,
+      "template_rect": 0.37587271312476495,
+      "template_boxplot": 2.707054178023529,
+      "template_point": -6.157949406294242,
+      "template_xy": 3.0610448666595667,
+      "template_none": -1.359673238784612,
+      "template_arc__xBeforeY": 0.6868254432176324,
+      "template_arc__rectXBeforeY": 0.6868254432176324,
+      "template_arc__questionOrderAgrees": 0.6868254432176324,
+      "template_arc__xDate": 0,
+      "template_arc__yDate": 0,
+      "template_arc__xQuant": 0,
+      "template_arc__yQuant": 0,
+      "template_arc__xCat": 0,
+      "template_arc__yCat": 0,
+      "template_arc__xId": 0,
+      "template_arc__yId": 0,
+      "template_arc__bothId": 0,
+      "template_arc__namedShare": -5.5922856508865415,
+      "template_arc__strongShare": 6.152949119874852,
+      "template_arc__unmentionedShare": 0.03516792512940375,
+      "template_arc__maxMentionUsed": -1.1351575389291773,
+      "template_arc__topQuantPlaced": 2.1718698086294466,
+      "template_arc__topCatPlaced": 0.4926433216209155,
+      "template_arc__markCue": 1.4918618121150211,
+      "template_arc__aggMatch": 2.507398729240474,
+      "template_arc__binCue": -3.0916183362644265,
+      "template_arc__groupCue": 0.11487667695144316,
+      "template_arc__filterCue": 0.8203879384698971,
+      "template_arc__literalMismatch": -4.636412382957943,
+      "template_arc__typeViolation": 0,
+      "template_arc__fieldCountNorm": -1.5658739901244965,
+      "template_arc__colorCountOnRect": 0,
+      "template_rect__xBeforeY": 0.9010385362643334,
+      "template_rect__rectXBeforeY": 0.9010385362643334,
+      "template_rect__questionOrderAgrees": 0.18857221369871124,
+      "template_rect__xDate": 2.5732447652746817,
+      "template_rect__yDate": -3.8681535725484357,
+      "template_rect__xQuant": -0.5664067024486062,
+      "template_rect__yQuant": -0.2321569938098973,
+      "template_rect__xCat": 0.9422794155231039,
+      "template_rect__yCat": 0.608029706960806,
+      "template_rect__xId": -2.242942197252142,
+      "template_rect__yId": 0.37605720171530826,
+      "template_rect__bothId": 1.8303291396145065,
+      "template_rect__namedShare": 13.596505026761701,
+      "template_rect__strongShare": -13.86759538899551,
+      "template_rect__unmentionedShare": -0.35305246023357056,
+      "template_rect__maxMentionUsed": 0.08417280051423877,
+      "template_rect__topQuantPlaced": -0.7778707732892266,
+      "template_rect__topCatPlaced": -0.4699627798762445,
+      "template_rect__markCue": 1.7297371072295338,
+      "template_rect__aggMatch": -1.48951976890929,
+      "template_rect__binCue": 1.3615812780576169,
+      "template_rect__groupCue": -0.05753073089845829,
+      "template_rect__filterCue": 0.0677773182080614,
+      "template_rect__literalMismatch": -3.156024672445922,
+      "template_rect__typeViolation": 0,
+      "template_rect__fieldCountNorm": 0.25058180878690517,
+      "template_rect__colorCountOnRect": 0.37587271312476495,
+      "template_boxplot__xBeforeY": 0.19217223997601884,
+      "template_boxplot__rectXBeforeY": 1.3535270890117646,
+      "template_boxplot__questionOrderAgrees": 0.03684921881083672,
+      "template_boxplot__xDate": 0.6903591279136386,
+      "template_boxplot__yDate": -0.5815640272938303,
+      "template_boxplot__xQuant": -0.4847065979584829,
+      "template_boxplot__yQuant": 0.006215652990748459,
+      "template_boxplot__xCat": 3.191760775945268,
+      "template_boxplot__yCat": 2.7008385249962976,
+      "template_boxplot__xId": 0.5272780562982665,
+      "template_boxplot__yId": 0.42466845623402,
+      "template_boxplot__bothId": -5.934096569700398,
+      "template_boxplot__namedShare": -3.2081008833211393,
+      "template_boxplot__strongShare": 3.292528685202119,
+      "template_boxplot__unmentionedShare": 0.56235513299732,
+      "template_boxplot__maxMentionUsed": -0.5497061360761748,
+      "template_boxplot__topQuantPlaced": 0.033882026246347,
+      "template_boxplot__topCatPlaced": -0.2591016689427573,
+      "template_boxplot__markCue": 1.8682844442833033,
+      "template_boxplot__aggMatch": -2.6016923184132006,
+      "template_boxplot__binCue": -0.07463037650636113,
+      "template_boxplot__groupCue": 0.2742282678357355,
+      "template_boxplot__filterCue": -1.2001174774829924,
+      "template_boxplot__literalMismatch": 3.9046481570371254,
+      "template_boxplot__typeViolation": 0,
+      "template_boxplot__fieldCountNorm": 1.804702785287339,
+      "template_boxplot__colorCountOnRect": 0,
+      "template_point__xBeforeY": 0.25588414640100726,
+      "template_point__rectXBeforeY": -3.078974703147121,
+      "template_point__questionOrderAgrees": 2.055704815755705,
+      "template_point__xDate": -0.2707872117672163,
+      "template_point__yDate": -0.5955312367540304,
+      "template_point__xQuant": 1.1866538569528409,
+      "template_point__yQuant": 2.1394543923657667,
+      "template_point__xCat": -7.3446032634482545,
+      "template_point__yCat": -8.29740379883931,
+      "template_point__xId": -1.3691750108216203,
+      "template_point__yId": -1.7676500016476164,
+      "template_point__bothId": -5.71107342272597e-9,
+      "template_point__namedShare": -0.20497884770135422,
+      "template_point__strongShare": -0.20497884345411116,
+      "template_point__unmentionedShare": 0.49949285226359347,
+      "template_point__maxMentionUsed": 5.091066172304289,
+      "template_point__topQuantPlaced": -0.0007704892588116846,
+      "template_point__topCatPlaced": 1.0719329136553177,
+      "template_point__markCue": 1.428183255364795,
+      "template_point__aggMatch": 1.7134374296048875,
+      "template_point__binCue": 12.02610220055866,
+      "template_point__groupCue": -0.9337137975000817,
+      "template_point__filterCue": 0.3572080191457683,
+      "template_point__literalMismatch": -0.43429085729694344,
+      "template_point__typeViolation": 0,
+      "template_point__fieldCountNorm": -6.135923895659792,
+      "template_point__colorCountOnRect": 0,
+      "template_xy__xBeforeY": -0.2913883532197434,
+      "template_xy__rectXBeforeY": 1.5305224333297833,
+      "template_xy__questionOrderAgrees": 1.4336802792335317,
+      "template_xy__xDate": 1.8679518866404865,
+      "template_xy__yDate": 1.3009001831349734,
+      "template_xy__xQuant": 0.8999943627972472,
+      "template_xy__yQuant": -2.1720729902488034,
+      "template_xy__xCat": 2.1610505043633066,
+      "template_xy__yCat": -0.807882297606348,
+      "template_xy__xId": -0.5509366663100587,
+      "template_xy__yId": -3.7207207033094396,
+      "template_xy__bothId": -2.0112672423751112,
+      "template_xy__namedShare": -1.5583611463231837,
+      "template_xy__strongShare": 1.7739702474425796,
+      "template_xy__unmentionedShare": -0.7325220319380368,
+      "template_xy__maxMentionUsed": -1.1722213885110344,
+      "template_xy__topQuantPlaced": 1.1315642892877766,
+      "template_xy__topCatPlaced": 0.8481642245575849,
+      "template_xy__markCue": -0.2749855540675826,
+      "template_xy__aggMatch": 1.3988296563438505,
+      "template_xy__binCue": 0.7188902750473596,
+      "template_xy__groupCue": 0.3108941453950712,
+      "template_xy__filterCue": 0.538874162523037,
+      "template_xy__literalMismatch": -0.3035041287424178,
+      "template_xy__typeViolation": 0,
+      "template_xy__fieldCountNorm": -1.0653685140302351,
+      "template_xy__colorCountOnRect": 0,
+      "template_none__xBeforeY": -0.928486465430303,
+      "template_none__rectXBeforeY": -0.968307761039516,
+      "template_none__questionOrderAgrees": -0.6500011767903194,
+      "template_none__xDate": -0.00726860373681464,
+      "template_none__yDate": -0.05642129371474112,
+      "template_none__xQuant": -0.3767195676602291,
+      "template_none__yQuant": -1.0709855870574079,
+      "template_none__xCat": -0.9829536711243841,
+      "template_none__yCat": -0.12202329459902896,
+      "template_none__xId": -0.827991922687139,
+      "template_none__yId": -0.04413200634532982,
+      "template_none__bothId": -0.000007491534443059132,
+      "template_none__namedShare": -0.44208194301329323,
+      "template_none__strongShare": -0.44208194301329323,
+      "template_none__unmentionedShare": -0.3862653264200785,
+      "template_none__maxMentionUsed": -0.8482589595801525,
+      "template_none__topQuantPlaced": -1.0552814522259375,
+      "template_none__topCatPlaced": -0.15622297439734403,
+      "template_none__markCue": -0.7408043630848734,
+      "template_none__aggMatch": -0.9666283462536431,
+      "template_none__binCue": -0.679836619392306,
+      "template_none__groupCue": -0.06249878955656271,
+      "template_none__filterCue": -0.2567940431077958,
+      "template_none__literalMismatch": -6.5756182222415685e-9,
+      "template_none__typeViolation": 0,
+      "template_none__fieldCountNorm": -0.8554013324935693,
+      "template_none__colorCountOnRect": -0.12630949736288427
+    },
+    "calibrator": {
+      "kind": "platt",
+      "slope": 0.8175370047850067,
+      "intercept": -0.30481486865577995
+    },
+    "oofLogLoss": {
+      "platt": 0.05484219920500204,
+      "isotonic": 0.0548931225963915
+    },
+    "chosenCalibrator": "platt"
+  },
+  "goldPrior": 3,
+  "pool": "complete-filter",
+  "selector": "channel",
+  "arm": "query-basis-template-interactions",
+  "embedding": {
+    "providerId": "http:https://open.bigmodel.cn/api/paas/v4",
+    "model": "embedding-3",
+    "usage": {
+      "calls": 18,
+      "texts": 19107,
+      "promptTokens": 34225,
+      "totalTokens": 34225,
+      "reported": true
+    },
+    "costCny": 0.0171125
+  },
+  "chosen": "full",
+  "prices": [
+    {
+      "name": "full",
+      "fitDev": {
+        "questions": 750,
+        "k": 3,
+        "baseline": {
+          "hit": {
+            "1": 0.4666666666666667,
+            "3": 0.5813333333333334,
+            "5": 0.5853333333333334
+          },
+          "recall": {
+            "1": 0.16557777777777774,
+            "3": 0.32508888888888887,
+            "5": 0.3518222222222221
+          },
+          "precision": {
+            "1": 0.4666666666666667,
+            "3": 0.33555555555555605,
+            "5": 0.33084444444444483
+          },
+          "f1": {
+            "1": 0.23928888888888938,
+            "3": 0.3195968253968263,
+            "5": 0.32639153439153523
+          },
+          "questions": 750
+        },
+        "gvs": {
+          "hit": {
+            "1": 0.6,
+            "3": 0.6973333333333334,
+            "5": 0.6973333333333334
+          },
+          "recall": {
+            "1": 0.21306666666666638,
+            "3": 0.4731333333333331,
+            "5": 0.4731333333333331
+          },
+          "precision": {
+            "1": 0.6,
+            "3": 0.48022222222222255,
+            "5": 0.48022222222222255
+          },
+          "f1": {
+            "1": 0.3078222222222226,
+            "3": 0.4614126984126985,
+            "5": 0.4614126984126985
+          },
+          "questions": 750
+        },
+        "delta": {
+          "f1": {
+            "1": 0.06853333333333322,
+            "3": 0.14181587301587217,
+            "5": 0.13502116402116326
+          },
+          "ci95": {
+            "lower": 0.1224539682539682,
+            "upper": 0.16119999999999993
+          },
+          "mcnemarP": 4.8165830075002e-19,
+          "discordant": {
+            "baselineOnly": 10,
+            "gvsOnly": 97
+          }
+        },
+        "poolMode": "complete-filter",
+        "pool": {
+          "candidates": 113298,
+          "oracleHits": 646,
+          "oracleRate": 0.8613333333333333
+        },
+        "selection": {
+          "chosen": 2132,
+          "fallback": 3
+        },
+        "sources": {
+          "model": 1217,
+          "add-channel": 226,
+          "axis": 116,
+          "replace": 76,
+          "coerce": 55,
+          "swap": 200,
+          "aggregate": 153,
+          "shape": 88,
+          "filter": 1
+        },
+        "verification": {
+          "rejected": 18473,
+          "codes": {
+            "W_UNGROUNDED": 50209,
+            "E_DUPLICATE_FIELD": 18240,
+            "W_AGG_UNGROUNDED": 8048,
+            "E_AGG_ILLEGAL": 153,
+            "E_TYPE_CHANNEL": 142,
+            "W_FILTER_UNGROUNDED": 2101
+          }
+        },
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 33,
+          "duplicateGvs": 0,
+          "chartsBaseline": 2132,
+          "chartsGvs": 2132
+        },
+        "embedding": true,
+        "channelPolicy": {
+          "calibrator": "platt",
+          "preserveModelOrder": false,
+          "modelOrder": "origin",
+          "dropSources": [],
+          "goldCountPrior": 3,
+          "probabilityFloor": 0.08,
+          "vetoWarnings": [
+            "W_AGG_UNGROUNDED"
+          ],
+          "vetoAwareCalibration": true,
+          "ensembleMargin": 0.005,
+          "supportFeatures": true,
+          "queryFeatures": true,
+          "dedupeFallback": true,
+          "rescueVerified": true,
+          "filterEvidence": true,
+          "templateInteractions": true,
+          "overlapExponent": 0,
+          "sourceCalibrators": [
+            "add-channel",
+            "aggregate",
+            "axis",
+            "coerce",
+            "filter",
+            "model",
+            "replace",
+            "shape",
+            "swap",
+            "transform"
+          ]
+        },
+        "constraints": [
+          "count-group-color"
+        ],
+        "resamples": 10000,
+        "seed": 20270101
+      },
+      "confirmDev": {
+        "questions": 750,
+        "k": 3,
+        "baseline": {
+          "hit": {
+            "1": 0.508,
+            "3": 0.6026666666666667,
+            "5": 0.608
+          },
+          "recall": {
+            "1": 0.18206666666666657,
+            "3": 0.3272888888888889,
+            "5": 0.3563333333333331
+          },
+          "precision": {
+            "1": 0.508,
+            "3": 0.44555555555555565,
+            "5": 0.4438888888888889
+          },
+          "f1": {
+            "1": 0.2624444444444449,
+            "3": 0.3526158730158736,
+            "5": 0.3626888888888892
+          },
+          "questions": 750
+        },
+        "gvs": {
+          "hit": {
+            "1": 0.652,
+            "3": 0.7253333333333334,
+            "5": 0.7253333333333334
+          },
+          "recall": {
+            "1": 0.2309111111111109,
+            "3": 0.5135555555555553,
+            "5": 0.5135555555555553
+          },
+          "precision": {
+            "1": 0.652,
+            "3": 0.5206666666666676,
+            "5": 0.5206666666666676
+          },
+          "f1": {
+            "1": 0.3338666666666669,
+            "3": 0.5004412698412698,
+            "5": 0.5004412698412698
+          },
+          "questions": 750
+        },
+        "delta": {
+          "f1": {
+            "1": 0.071422222222222,
+            "3": 0.1478253968253962,
+            "5": 0.13775238095238057
+          },
+          "ci95": {
+            "lower": 0.12839047619047617,
+            "upper": 0.16736825396825405
+          },
+          "mcnemarP": 9.904811308210189e-25,
+          "discordant": {
+            "baselineOnly": 3,
+            "gvsOnly": 95
+          }
+        },
+        "poolMode": "complete-filter",
+        "pool": {
+          "candidates": 110308,
+          "oracleHits": 642,
+          "oracleRate": 0.856
+        },
+        "selection": {
+          "chosen": 2085,
+          "fallback": 12
+        },
+        "sources": {
+          "model": 1025,
+          "add-channel": 279,
+          "replace": 139,
+          "shape": 92,
+          "swap": 217,
+          "axis": 134,
+          "aggregate": 175,
+          "coerce": 24
+        },
+        "verification": {
+          "rejected": 18963,
+          "codes": {
+            "W_UNGROUNDED": 47893,
+            "E_DUPLICATE_FIELD": 18828,
+            "W_AGG_UNGROUNDED": 7555,
+            "E_AGG_ILLEGAL": 76,
+            "E_TYPE_CHANNEL": 82,
+            "W_FILTER_UNGROUNDED": 2265
+          }
+        },
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 0,
+          "duplicateGvs": 0,
+          "chartsBaseline": 1612,
+          "chartsGvs": 2085
+        },
+        "embedding": true,
+        "channelPolicy": {
+          "calibrator": "platt",
+          "preserveModelOrder": false,
+          "modelOrder": "origin",
+          "dropSources": [],
+          "goldCountPrior": 3,
+          "probabilityFloor": 0.08,
+          "vetoWarnings": [
+            "W_AGG_UNGROUNDED"
+          ],
+          "vetoAwareCalibration": true,
+          "ensembleMargin": 0.005,
+          "supportFeatures": true,
+          "queryFeatures": true,
+          "dedupeFallback": true,
+          "rescueVerified": true,
+          "filterEvidence": true,
+          "templateInteractions": true,
+          "overlapExponent": 0,
+          "sourceCalibrators": [
+            "add-channel",
+            "aggregate",
+            "axis",
+            "coerce",
+            "filter",
+            "model",
+            "replace",
+            "shape",
+            "swap",
+            "transform"
+          ]
+        },
+        "constraints": [
+          "count-group-color"
+        ],
+        "resamples": 10000,
+        "seed": 20270101
+      },
+      "meanDeltaPp": 14.482063492063418
+    },
+    {
+      "name": "preserve",
+      "fitDev": {
+        "questions": 750,
+        "k": 3,
+        "baseline": {
+          "hit": {
+            "1": 0.4666666666666667,
+            "3": 0.5813333333333334,
+            "5": 0.5853333333333334
+          },
+          "recall": {
+            "1": 0.16557777777777774,
+            "3": 0.32508888888888887,
+            "5": 0.3518222222222221
+          },
+          "precision": {
+            "1": 0.4666666666666667,
+            "3": 0.33555555555555605,
+            "5": 0.33084444444444483
+          },
+          "f1": {
+            "1": 0.23928888888888938,
+            "3": 0.3195968253968263,
+            "5": 0.32639153439153523
+          },
+          "questions": 750
+        },
+        "gvs": {
+          "hit": {
+            "1": 0.48533333333333334,
+            "3": 0.6146666666666667,
+            "5": 0.6146666666666667
+          },
+          "recall": {
+            "1": 0.17184444444444444,
+            "3": 0.3604222222222218,
+            "5": 0.3604222222222218
+          },
+          "precision": {
+            "1": 0.48533333333333334,
+            "3": 0.34933333333333366,
+            "5": 0.34933333333333366
+          },
+          "f1": {
+            "1": 0.24848888888888934,
+            "3": 0.3452253968253977,
+            "5": 0.3452253968253977
+          },
+          "questions": 750
+        },
+        "delta": {
+          "f1": {
+            "1": 0.009199999999999958,
+            "3": 0.02562857142857139,
+            "5": 0.01883386243386248
+          },
+          "ci95": {
+            "lower": 0.01673968253968255,
+            "upper": 0.03519365079365079
+          },
+          "mcnemarP": 5.960464477539063e-8,
+          "discordant": {
+            "baselineOnly": 0,
+            "gvsOnly": 25
+          }
+        },
+        "poolMode": "complete-filter",
+        "pool": {
+          "candidates": 113298,
+          "oracleHits": 646,
+          "oracleRate": 0.8613333333333333
+        },
+        "selection": {
+          "chosen": 2201,
+          "fallback": 3
+        },
+        "sources": {
+          "model": 1948,
+          "shape": 56,
+          "replace": 20,
+          "swap": 49,
+          "axis": 29,
+          "add-channel": 51,
+          "aggregate": 47,
+          "coerce": 1
+        },
+        "verification": {
+          "rejected": 18473,
+          "codes": {
+            "W_UNGROUNDED": 50209,
+            "E_DUPLICATE_FIELD": 18240,
+            "W_AGG_UNGROUNDED": 8048,
+            "E_AGG_ILLEGAL": 153,
+            "E_TYPE_CHANNEL": 142,
+            "W_FILTER_UNGROUNDED": 2101
+          }
+        },
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 33,
+          "duplicateGvs": 0,
+          "chartsBaseline": 2132,
+          "chartsGvs": 2201
+        },
+        "embedding": true,
+        "channelPolicy": {
+          "calibrator": "platt",
+          "preserveModelOrder": true,
+          "modelOrder": "origin",
+          "dropSources": [],
+          "goldCountPrior": 3,
+          "probabilityFloor": 0.08,
+          "vetoWarnings": [
+            "W_AGG_UNGROUNDED"
+          ],
+          "vetoAwareCalibration": true,
+          "ensembleMargin": 0.005,
+          "supportFeatures": true,
+          "queryFeatures": true,
+          "dedupeFallback": true,
+          "rescueVerified": true,
+          "filterEvidence": true,
+          "templateInteractions": true,
+          "overlapExponent": 0,
+          "sourceCalibrators": [
+            "add-channel",
+            "aggregate",
+            "axis",
+            "coerce",
+            "filter",
+            "model",
+            "replace",
+            "shape",
+            "swap",
+            "transform"
+          ]
+        },
+        "constraints": [
+          "count-group-color"
+        ],
+        "resamples": 10000,
+        "seed": 20270101
+      },
+      "confirmDev": {
+        "questions": 750,
+        "k": 3,
+        "baseline": {
+          "hit": {
+            "1": 0.508,
+            "3": 0.6026666666666667,
+            "5": 0.608
+          },
+          "recall": {
+            "1": 0.18206666666666657,
+            "3": 0.3272888888888889,
+            "5": 0.3563333333333331
+          },
+          "precision": {
+            "1": 0.508,
+            "3": 0.44555555555555565,
+            "5": 0.4438888888888889
+          },
+          "f1": {
+            "1": 0.2624444444444449,
+            "3": 0.3526158730158736,
+            "5": 0.3626888888888892
+          },
+          "questions": 750
+        },
+        "gvs": {
+          "hit": {
+            "1": 0.5266666666666666,
+            "3": 0.68,
+            "5": 0.68
+          },
+          "recall": {
+            "1": 0.18837777777777762,
+            "3": 0.4332888888888885,
+            "5": 0.4332888888888885
+          },
+          "precision": {
+            "1": 0.5266666666666666,
+            "3": 0.4220000000000002,
+            "5": 0.4220000000000002
+          },
+          "f1": {
+            "1": 0.27164444444444497,
+            "3": 0.41561904761904794,
+            "5": 0.41561904761904794
+          },
+          "questions": 750
+        },
+        "delta": {
+          "f1": {
+            "1": 0.009200000000000041,
+            "3": 0.06300317460317434,
+            "5": 0.052930158730158716
+          },
+          "ci95": {
+            "lower": 0.04909523809523807,
+            "upper": 0.07737777777777755
+          },
+          "mcnemarP": 6.938893903907228e-18,
+          "discordant": {
+            "baselineOnly": 0,
+            "gvsOnly": 58
+          }
+        },
+        "poolMode": "complete-filter",
+        "pool": {
+          "candidates": 110308,
+          "oracleHits": 642,
+          "oracleRate": 0.856
+        },
+        "selection": {
+          "chosen": 2123,
+          "fallback": 12
+        },
+        "sources": {
+          "model": 1499,
+          "replace": 97,
+          "shape": 52,
+          "swap": 99,
+          "axis": 88,
+          "add-channel": 151,
+          "aggregate": 133,
+          "coerce": 4
+        },
+        "verification": {
+          "rejected": 18963,
+          "codes": {
+            "W_UNGROUNDED": 47893,
+            "E_DUPLICATE_FIELD": 18828,
+            "W_AGG_UNGROUNDED": 7555,
+            "E_AGG_ILLEGAL": 76,
+            "E_TYPE_CHANNEL": 82,
+            "W_FILTER_UNGROUNDED": 2265
+          }
+        },
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 0,
+          "duplicateGvs": 0,
+          "chartsBaseline": 1612,
+          "chartsGvs": 2123
+        },
+        "embedding": true,
+        "channelPolicy": {
+          "calibrator": "platt",
+          "preserveModelOrder": true,
+          "modelOrder": "origin",
+          "dropSources": [],
+          "goldCountPrior": 3,
+          "probabilityFloor": 0.08,
+          "vetoWarnings": [
+            "W_AGG_UNGROUNDED"
+          ],
+          "vetoAwareCalibration": true,
+          "ensembleMargin": 0.005,
+          "supportFeatures": true,
+          "queryFeatures": true,
+          "dedupeFallback": true,
+          "rescueVerified": true,
+          "filterEvidence": true,
+          "templateInteractions": true,
+          "overlapExponent": 0,
+          "sourceCalibrators": [
+            "add-channel",
+            "aggregate",
+            "axis",
+            "coerce",
+            "filter",
+            "model",
+            "replace",
+            "shape",
+            "swap",
+            "transform"
+          ]
+        },
+        "constraints": [
+          "count-group-color"
+        ],
+        "resamples": 10000,
+        "seed": 20270101
+      },
+      "meanDeltaPp": 4.431587301587286
+    },
+    {
+      "name": "preserve-score",
+      "fitDev": {
+        "questions": 750,
+        "k": 3,
+        "baseline": {
+          "hit": {
+            "1": 0.4666666666666667,
+            "3": 0.5813333333333334,
+            "5": 0.5853333333333334
+          },
+          "recall": {
+            "1": 0.16557777777777774,
+            "3": 0.32508888888888887,
+            "5": 0.3518222222222221
+          },
+          "precision": {
+            "1": 0.4666666666666667,
+            "3": 0.33555555555555605,
+            "5": 0.33084444444444483
+          },
+          "f1": {
+            "1": 0.23928888888888938,
+            "3": 0.3195968253968263,
+            "5": 0.32639153439153523
+          },
+          "questions": 750
+        },
+        "gvs": {
+          "hit": {
+            "1": 0.5346666666666666,
+            "3": 0.6186666666666667,
+            "5": 0.6186666666666667
+          },
+          "recall": {
+            "1": 0.1898666666666665,
+            "3": 0.3976222222222217,
+            "5": 0.3976222222222217
+          },
+          "precision": {
+            "1": 0.5346666666666666,
+            "3": 0.3884444444444447,
+            "5": 0.3884444444444447
+          },
+          "f1": {
+            "1": 0.2744000000000004,
+            "3": 0.3827206349206353,
+            "5": 0.3827206349206353
+          },
+          "questions": 750
+        },
+        "delta": {
+          "f1": {
+            "1": 0.03511111111111104,
+            "3": 0.06312380952380897,
+            "5": 0.05632910052910006
+          },
+          "ci95": {
+            "lower": 0.05111111111111111,
+            "upper": 0.07572380952380944
+          },
+          "mcnemarP": 7.450580596923828e-9,
+          "discordant": {
+            "baselineOnly": 0,
+            "gvsOnly": 28
+          }
+        },
+        "poolMode": "complete-filter",
+        "pool": {
+          "candidates": 113298,
+          "oracleHits": 646,
+          "oracleRate": 0.8613333333333333
+        },
+        "selection": {
+          "chosen": 2201,
+          "fallback": 3
+        },
+        "sources": {
+          "model": 1948,
+          "shape": 56,
+          "replace": 20,
+          "swap": 49,
+          "axis": 29,
+          "add-channel": 51,
+          "aggregate": 47,
+          "coerce": 1
+        },
+        "verification": {
+          "rejected": 18473,
+          "codes": {
+            "W_UNGROUNDED": 50209,
+            "E_DUPLICATE_FIELD": 18240,
+            "W_AGG_UNGROUNDED": 8048,
+            "E_AGG_ILLEGAL": 153,
+            "E_TYPE_CHANNEL": 142,
+            "W_FILTER_UNGROUNDED": 2101
+          }
+        },
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 33,
+          "duplicateGvs": 0,
+          "chartsBaseline": 2132,
+          "chartsGvs": 2201
+        },
+        "embedding": true,
+        "channelPolicy": {
+          "calibrator": "platt",
+          "preserveModelOrder": true,
+          "modelOrder": "score",
+          "dropSources": [],
+          "goldCountPrior": 3,
+          "probabilityFloor": 0.08,
+          "vetoWarnings": [
+            "W_AGG_UNGROUNDED"
+          ],
+          "vetoAwareCalibration": true,
+          "ensembleMargin": 0.005,
+          "supportFeatures": true,
+          "queryFeatures": true,
+          "dedupeFallback": true,
+          "rescueVerified": true,
+          "filterEvidence": true,
+          "templateInteractions": true,
+          "overlapExponent": 0,
+          "sourceCalibrators": [
+            "add-channel",
+            "aggregate",
+            "axis",
+            "coerce",
+            "filter",
+            "model",
+            "replace",
+            "shape",
+            "swap",
+            "transform"
+          ]
+        },
+        "constraints": [
+          "count-group-color"
+        ],
+        "resamples": 10000,
+        "seed": 20270101
+      },
+      "confirmDev": {
+        "questions": 750,
+        "k": 3,
+        "baseline": {
+          "hit": {
+            "1": 0.508,
+            "3": 0.6026666666666667,
+            "5": 0.608
+          },
+          "recall": {
+            "1": 0.18206666666666657,
+            "3": 0.3272888888888889,
+            "5": 0.3563333333333331
+          },
+          "precision": {
+            "1": 0.508,
+            "3": 0.44555555555555565,
+            "5": 0.4438888888888889
+          },
+          "f1": {
+            "1": 0.2624444444444449,
+            "3": 0.3526158730158736,
+            "5": 0.3626888888888892
+          },
+          "questions": 750
+        },
+        "gvs": {
+          "hit": {
+            "1": 0.5933333333333334,
+            "3": 0.6853333333333333,
+            "5": 0.6853333333333333
+          },
+          "recall": {
+            "1": 0.21131111111111095,
+            "3": 0.47102222222222184,
+            "5": 0.47102222222222184
+          },
+          "precision": {
+            "1": 0.5933333333333334,
+            "3": 0.46200000000000013,
+            "5": 0.46200000000000013
+          },
+          "f1": {
+            "1": 0.30520000000000036,
+            "3": 0.4538190476190477,
+            "5": 0.4538190476190477
+          },
+          "questions": 750
+        },
+        "delta": {
+          "f1": {
+            "1": 0.042755555555555436,
+            "3": 0.10120317460317407,
+            "5": 0.09113015873015845
+          },
+          "ci95": {
+            "lower": 0.08508888888888863,
+            "upper": 0.11748888888888886
+          },
+          "mcnemarP": 4.336808689942018e-19,
+          "discordant": {
+            "baselineOnly": 0,
+            "gvsOnly": 62
+          }
+        },
+        "poolMode": "complete-filter",
+        "pool": {
+          "candidates": 110308,
+          "oracleHits": 642,
+          "oracleRate": 0.856
+        },
+        "selection": {
+          "chosen": 2123,
+          "fallback": 12
+        },
+        "sources": {
+          "model": 1499,
+          "replace": 97,
+          "shape": 52,
+          "swap": 99,
+          "axis": 88,
+          "add-channel": 151,
+          "aggregate": 133,
+          "coerce": 4
+        },
+        "verification": {
+          "rejected": 18963,
+          "codes": {
+            "W_UNGROUNDED": 47893,
+            "E_DUPLICATE_FIELD": 18828,
+            "W_AGG_UNGROUNDED": 7555,
+            "E_AGG_ILLEGAL": 76,
+            "E_TYPE_CHANNEL": 82,
+            "W_FILTER_UNGROUNDED": 2265
+          }
+        },
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 0,
+          "duplicateGvs": 0,
+          "chartsBaseline": 1612,
+          "chartsGvs": 2123
+        },
+        "embedding": true,
+        "channelPolicy": {
+          "calibrator": "platt",
+          "preserveModelOrder": true,
+          "modelOrder": "score",
+          "dropSources": [],
+          "goldCountPrior": 3,
+          "probabilityFloor": 0.08,
+          "vetoWarnings": [
+            "W_AGG_UNGROUNDED"
+          ],
+          "vetoAwareCalibration": true,
+          "ensembleMargin": 0.005,
+          "supportFeatures": true,
+          "queryFeatures": true,
+          "dedupeFallback": true,
+          "rescueVerified": true,
+          "filterEvidence": true,
+          "templateInteractions": true,
+          "overlapExponent": 0,
+          "sourceCalibrators": [
+            "add-channel",
+            "aggregate",
+            "axis",
+            "coerce",
+            "filter",
+            "model",
+            "replace",
+            "shape",
+            "swap",
+            "transform"
+          ]
+        },
+        "constraints": [
+          "count-group-color"
+        ],
+        "resamples": 10000,
+        "seed": 20270101
+      },
+      "meanDeltaPp": 8.216349206349152
+    },
+    {
+      "name": "model-rerank",
+      "fitDev": {
+        "questions": 750,
+        "k": 3,
+        "baseline": {
+          "hit": {
+            "1": 0.4666666666666667,
+            "3": 0.5813333333333334,
+            "5": 0.5853333333333334
+          },
+          "recall": {
+            "1": 0.16557777777777774,
+            "3": 0.32508888888888887,
+            "5": 0.3518222222222221
+          },
+          "precision": {
+            "1": 0.4666666666666667,
+            "3": 0.33555555555555605,
+            "5": 0.33084444444444483
+          },
+          "f1": {
+            "1": 0.23928888888888938,
+            "3": 0.3195968253968263,
+            "5": 0.32639153439153523
+          },
+          "questions": 750
+        },
+        "gvs": {
+          "hit": {
+            "1": 0.524,
+            "3": 0.5853333333333334,
+            "5": 0.5853333333333334
+          },
+          "recall": {
+            "1": 0.18664444444444422,
+            "3": 0.36062222222222196,
+            "5": 0.36062222222222196
+          },
+          "precision": {
+            "1": 0.524,
+            "3": 0.3904444444444446,
+            "5": 0.3904444444444446
+          },
+          "f1": {
+            "1": 0.26951111111111153,
+            "3": 0.3626349206349213,
+            "5": 0.3626349206349213
+          },
+          "questions": 750
+        },
+        "delta": {
+          "f1": {
+            "1": 0.03022222222222215,
+            "3": 0.04303809523809499,
+            "5": 0.03624338624338608
+          },
+          "ci95": {
+            "lower": 0.03395555555555555,
+            "upper": 0.05306984126984129
+          },
+          "mcnemarP": 0.25,
+          "discordant": {
+            "baselineOnly": 0,
+            "gvsOnly": 3
+          }
+        },
+        "poolMode": "complete-filter",
+        "pool": {
+          "candidates": 113298,
+          "oracleHits": 646,
+          "oracleRate": 0.8613333333333333
+        },
+        "selection": {
+          "chosen": 1948,
+          "fallback": 33
+        },
+        "sources": {
+          "model": 1948
+        },
+        "verification": {
+          "rejected": 18473,
+          "codes": {
+            "W_UNGROUNDED": 50209,
+            "E_DUPLICATE_FIELD": 18240,
+            "W_AGG_UNGROUNDED": 8048,
+            "E_AGG_ILLEGAL": 153,
+            "E_TYPE_CHANNEL": 142,
+            "W_FILTER_UNGROUNDED": 2101
+          }
+        },
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 33,
+          "duplicateGvs": 0,
+          "chartsBaseline": 2132,
+          "chartsGvs": 2023
+        },
+        "embedding": true,
+        "channelPolicy": {
+          "calibrator": "platt",
+          "preserveModelOrder": true,
+          "modelOrder": "score",
+          "dropSources": [
+            "add-channel",
+            "replace",
+            "swap",
+            "mirror",
+            "aggregate",
+            "transform",
+            "filter",
+            "coerce",
+            "axis",
+            "shape"
+          ],
+          "goldCountPrior": 3,
+          "probabilityFloor": 0.08,
+          "vetoWarnings": [
+            "W_AGG_UNGROUNDED"
+          ],
+          "vetoAwareCalibration": true,
+          "ensembleMargin": 0.005,
+          "supportFeatures": true,
+          "queryFeatures": true,
+          "dedupeFallback": true,
+          "rescueVerified": true,
+          "filterEvidence": true,
+          "templateInteractions": true,
+          "overlapExponent": 0,
+          "sourceCalibrators": [
+            "add-channel",
+            "aggregate",
+            "axis",
+            "coerce",
+            "filter",
+            "model",
+            "replace",
+            "shape",
+            "swap",
+            "transform"
+          ]
+        },
+        "constraints": [
+          "count-group-color"
+        ],
+        "resamples": 10000,
+        "seed": 20270101
+      },
+      "confirmDev": {
+        "questions": 750,
+        "k": 3,
+        "baseline": {
+          "hit": {
+            "1": 0.508,
+            "3": 0.6026666666666667,
+            "5": 0.608
+          },
+          "recall": {
+            "1": 0.18206666666666657,
+            "3": 0.3272888888888889,
+            "5": 0.3563333333333331
+          },
+          "precision": {
+            "1": 0.508,
+            "3": 0.44555555555555565,
+            "5": 0.4438888888888889
+          },
+          "f1": {
+            "1": 0.2624444444444449,
+            "3": 0.3526158730158736,
+            "5": 0.3626888888888892
+          },
+          "questions": 750
+        },
+        "gvs": {
+          "hit": {
+            "1": 0.5786666666666667,
+            "3": 0.608,
+            "5": 0.608
+          },
+          "recall": {
+            "1": 0.20626666666666646,
+            "3": 0.36302222222222197,
+            "5": 0.36302222222222197
+          },
+          "precision": {
+            "1": 0.5786666666666667,
+            "3": 0.4955555555555558,
+            "5": 0.4955555555555558
+          },
+          "f1": {
+            "1": 0.29786666666666706,
+            "3": 0.393177777777778,
+            "5": 0.393177777777778
+          },
+          "questions": 750
+        },
+        "delta": {
+          "f1": {
+            "1": 0.03542222222222213,
+            "3": 0.04056190476190441,
+            "5": 0.030488888888888788
+          },
+          "ci95": {
+            "lower": 0.031044444444444447,
+            "upper": 0.0503968253968254
+          },
+          "mcnemarP": 0.125,
+          "discordant": {
+            "baselineOnly": 0,
+            "gvsOnly": 4
+          }
+        },
+        "poolMode": "complete-filter",
+        "pool": {
+          "candidates": 110308,
+          "oracleHits": 642,
+          "oracleRate": 0.856
+        },
+        "selection": {
+          "chosen": 1499,
+          "fallback": 42
+        },
+        "sources": {
+          "model": 1499
+        },
+        "verification": {
+          "rejected": 18963,
+          "codes": {
+            "W_UNGROUNDED": 47893,
+            "E_DUPLICATE_FIELD": 18828,
+            "W_AGG_UNGROUNDED": 7555,
+            "E_AGG_ILLEGAL": 76,
+            "E_TYPE_CHANNEL": 82,
+            "W_FILTER_UNGROUNDED": 2265
+          }
+        },
+        "shape": {
+          "malformedBaseline": 0,
+          "malformedGvs": 0,
+          "duplicateBaseline": 0,
+          "duplicateGvs": 0,
+          "chartsBaseline": 1612,
+          "chartsGvs": 1556
+        },
+        "embedding": true,
+        "channelPolicy": {
+          "calibrator": "platt",
+          "preserveModelOrder": true,
+          "modelOrder": "score",
+          "dropSources": [
+            "add-channel",
+            "replace",
+            "swap",
+            "mirror",
+            "aggregate",
+            "transform",
+            "filter",
+            "coerce",
+            "axis",
+            "shape"
+          ],
+          "goldCountPrior": 3,
+          "probabilityFloor": 0.08,
+          "vetoWarnings": [
+            "W_AGG_UNGROUNDED"
+          ],
+          "vetoAwareCalibration": true,
+          "ensembleMargin": 0.005,
+          "supportFeatures": true,
+          "queryFeatures": true,
+          "dedupeFallback": true,
+          "rescueVerified": true,
+          "filterEvidence": true,
+          "templateInteractions": true,
+          "overlapExponent": 0,
+          "sourceCalibrators": [
+            "add-channel",
+            "aggregate",
+            "axis",
+            "coerce",
+            "filter",
+            "model",
+            "replace",
+            "shape",
+            "swap",
+            "transform"
+          ]
+        },
+        "constraints": [
+          "count-group-color"
+        ],
+        "resamples": 10000,
+        "seed": 20270101
+      },
+      "meanDeltaPp": 4.1799999999999695
+    }
+  ],
+  "floor": {
+    "floor": 0.08,
+    "prices": [
+      {
+        "floor": 0,
+        "f1": 0.45932063492063513
+      },
+      {
+        "floor": 0.005,
+        "f1": 0.459809523809524
+      },
+      {
+        "floor": 0.01,
+        "f1": 0.46043174603174625
+      },
+      {
+        "floor": 0.02,
+        "f1": 0.46083174603174626
+      },
+      {
+        "floor": 0.03,
+        "f1": 0.4602031746031749
+      },
+      {
+        "floor": 0.05,
+        "f1": 0.461320634920635
+      },
+      {
+        "floor": 0.08,
+        "f1": 0.4614126984126985
+      },
+      {
+        "floor": 0.12,
+        "f1": 0.46072698412698415
+      }
+    ]
+  },
+  "exponent": 0,
+  "sourceCalibrators": [
+    "add-channel",
+    "aggregate",
+    "axis",
+    "coerce",
+    "filter",
+    "model",
+    "replace",
+    "shape",
+    "swap",
+    "transform"
+  ],
+  "vetoWarnings": [
+    "W_AGG_UNGROUNDED"
+  ],
+  "vetoAwareCalibration": true,
+  "vetoCalibrationRows": 88205,
+  "ensembleMargin": 0.005,
+  "supportFeatures": true,
+  "queryFeatures": true,
+  "dedupeFallback": true,
+  "rescueVerified": true,
+  "filterEvidence": true,
+  "templateInteractions": true,
+  "test": {
+    "questions": 751,
+    "k": 3,
+    "baseline": {
+      "hit": {
+        "1": 0.45272969374167776,
+        "3": 0.5352862849533955,
+        "5": 0.5352862849533955
+      },
+      "recall": {
+        "1": 0.16291611185086555,
+        "3": 0.3340878828229024,
+        "5": 0.3340878828229024
+      },
+      "precision": {
+        "1": 0.45272969374167776,
+        "3": 0.3477585441633381,
+        "5": 0.3477585441633381
+      },
+      "f1": {
+        "1": 0.2340434975588104,
+        "3": 0.3301692980787532,
+        "5": 0.3301692980787532
+      },
+      "questions": 751
+    },
+    "gvs": {
+      "hit": {
+        "1": 0.5685752330226365,
+        "3": 0.6844207723035952,
+        "5": 0.6844207723035952
+      },
+      "recall": {
+        "1": 0.2010652463382158,
+        "3": 0.465912117177097,
+        "5": 0.465912117177097
+      },
+      "precision": {
+        "1": 0.5685752330226365,
+        "3": 0.47958277851753284,
+        "5": 0.47958277851753284
+      },
+      "f1": {
+        "1": 0.29023524189968936,
+        "3": 0.4579481326485326,
+        "5": 0.4579481326485326
+      },
+      "questions": 751
+    },
+    "delta": {
+      "f1": {
+        "1": 0.05619174434087895,
+        "3": 0.1277788345697794,
+        "5": 0.1277788345697794
+      },
+      "ci95": {
+        "lower": 0.10977109885232388,
+        "upper": 0.14636991947244948
+      },
+      "mcnemarP": 2.106744039965381e-27,
+      "discordant": {
+        "baselineOnly": 7,
+        "gvsOnly": 119
+      }
+    },
+    "poolMode": "complete-filter",
+    "pool": {
+      "candidates": 108358,
+      "oracleHits": 622,
+      "oracleRate": 0.8282290279627164
+    },
+    "selection": {
+      "chosen": 2127,
+      "fallback": 2
+    },
+    "sources": {
+      "model": 1056,
+      "axis": 111,
+      "add-channel": 220,
+      "swap": 272,
+      "aggregate": 180,
+      "mirror": 80,
+      "shape": 96,
+      "replace": 80,
+      "coerce": 30,
+      "transform": 2
+    },
+    "verification": {
+      "rejected": 18375,
+      "codes": {
+        "W_UNGROUNDED": 51195,
+        "E_DUPLICATE_FIELD": 18252,
+        "E_TYPE_CHANNEL": 157,
+        "W_AGG_UNGROUNDED": 7130,
+        "E_AGG_ILLEGAL": 40,
+        "W_FILTER_UNGROUNDED": 2497
+      }
+    },
+    "shape": {
+      "malformedBaseline": 0,
+      "malformedGvs": 0,
+      "duplicateBaseline": 76,
+      "duplicateGvs": 0,
+      "chartsBaseline": 2124,
+      "chartsGvs": 2127
+    },
+    "embedding": true,
+    "channelPolicy": {
+      "calibrator": "platt",
+      "preserveModelOrder": false,
+      "modelOrder": "origin",
+      "dropSources": [],
+      "goldCountPrior": 3,
+      "probabilityFloor": 0.08,
+      "vetoWarnings": [
+        "W_AGG_UNGROUNDED"
+      ],
+      "vetoAwareCalibration": true,
+      "ensembleMargin": 0.005,
+      "supportFeatures": true,
+      "queryFeatures": true,
+      "dedupeFallback": true,
+      "rescueVerified": true,
+      "filterEvidence": true,
+      "templateInteractions": true,
+      "overlapExponent": 0,
+      "sourceCalibrators": [
+        "add-channel",
+        "aggregate",
+        "axis",
+        "coerce",
+        "filter",
+        "model",
+        "replace",
+        "shape",
+        "swap",
+        "transform"
+      ]
+    },
+    "constraints": [
+      "count-group-color"
+    ],
+    "resamples": 10000,
+    "seed": 20270101
+  }
+}

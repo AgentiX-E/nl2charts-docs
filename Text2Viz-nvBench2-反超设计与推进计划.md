@@ -1295,3 +1295,12 @@ R538 之后 champion `query-basis-filter-evidence`（45.52 / 49.15 / 44.28）。
 3. **两臂与门槛**：`query-basis-template-interactions`（`templateInteractions: true`）、`query-basis-template-main`（`templateMain: true`）均 champion 基座 + 池 `complete-filter`；promotion reasoner-dev > 49.65% 且 chat-dev OOF ≥ 46.02%；test gate chat test ≥ 44.78%、0 malformed、dup ≤ 3；每臂嵌入 ≤ ¥0.05、零模型调用。本地零调用：champion 45.43 / 48.33 / 43.99 → interactions 46.14 / 49.74 / 45.54（floor 0.12，143 模板权重 |w|>0.05）、main 45.74 / 48.78 / 45.15（floor 0.08）；交互臂超三处预注册门槛，main 臂 chat-dev/reasoner 未达门槛、test 过门槛。
 
 
+
+## 58. R539 读回：template-conditioned channel basis 过双门槛，champion 移至 `query-basis-template-interactions`（46.14 / 50.04 / 45.79），main 消融臂关闭（59 / text2viz 34）
+
+| 臂 | 运行（耗时） | 校准器 | floor | chat-dev OOF | reasoner-dev | chat test | dup / fallback | 判定 |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `query-basis-template-interactions` | `53325613583`（447s） | Platt 0.05484 | 0.08 | **46.14%** | **50.04%** | **45.79%** | 0 / 2 | 过双门槛 → 新 champion |
+| `query-basis-template-main` | `53325627041`（552s） | Platt 0.05590 | 0.08 | 45.82% | 48.77% | 44.85% | 0 / 2 | 仅过 test gate → 关闭为 text2viz 杠杆 |
+
+三条结论（详见 `readings/539-nvbench/outcome.json`、主库 §39 读回与指南 105）：① 168 列模板块（6 one-hot + 162 模板×channel）在 filter-evidence champion 基座上把三读抬升 +0.62 / +0.89 / +1.51pp（46.14 / 50.04 / 45.79），过预注册 promotion 与 test gate，成为新 champion；② 消融臂仅 6 主效应非零（162 乘积列全 0）读 45.82 / 48.77 / 44.85，未过 promotion（chat-dev < 46.02%、reasoner-dev ≤ 49.65%）而仅过 test gate，按预注册关闭为 text2viz 杠杆（关闭杠杆 58 → 59、text2viz 33 → 34，`closed-levers.json` sha256 `d1e03da6...`），证明增量来自权重层模板条件化而非模板主效应；③ Runner 读数与离线容量实验方向一致：交互臂 133/162 template-channel 列 |w|>0.05（`template_rect__strongShare` −13.87、`template_rect__namedShare` +13.60、`template_point__binCue` +12.03 等），与离线 467 维 LR 46.72 / 49.19 / 45.06（vs 299 维 44.78 / 47.71 / 43.58）一致；本轮 ¥0.034225、累计 ¥25.077075。下一步：题内排序容量（离线 HGB 47.57 / 53.75 / 45.37 需新训练器，可预注册）、零调用筛选后的模板条件特征扩展、池召回缺口。仍零模型调用 + 每臂嵌入 ≤ ¥0.05，剩余约 1–2 轮 / 1–2 h（不含 D1）；产品成熟度 100% / ready-to-publish（不发布 npm）；仍非 SOTA（oracle 差距 39.99 / 37.04 / 35.56pp；Step-Text2Vis 81.50 F1@3 差距 −35.36 / −35.71 / −31.46pp；GPT-4o prompting 58.96 差距 −12.82 / −13.17 / −8.92pp；GPT-4o + `-Step` F1@5 60.78 差距 −14.64 / −14.99 / −10.74pp）。
