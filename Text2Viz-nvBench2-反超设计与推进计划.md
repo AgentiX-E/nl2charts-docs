@@ -1141,3 +1141,15 @@ R530 champion 为 chat-dev 42.67% / chat-test 40.54% / reasoner-dev 46.90% F1@3�
 | `veto-aware-calibration-zero` | `53241403056`（342s） | 0.02 | 42.50% | 46.80% | 40.59% | 3 | dev/chat-dev/test 过，promotion 差 0.10pp → 关闭 |
 
 三条结论（详见 `readings/531-nvbench/outcome.json` 与主仓 `docs/guide/97-veto-scope-and-conditional-calibration.md`）：① 把否决扩到 `W_UNGROUNDED`/`W_FILTER_UNGROUNDED` 会把选择器推到 floor 0.12、fallback 91、dup 33，chat-dev 掉到 38.97%——只有 `W_AGG_UNGROUNDED` 是选择性切片；② `sameCalibrator` 去重在 veto-ensemble 生效（`shape=[platt, isotonic]`、`transform` 单 `platt`），chat test 40.56% 为迄今最高，但 46.86% 仍差 0.04pp；③ 否决感知校准剔除 2,972 行后 OOF log-loss 升到 0.09673，chat 读数 42.50/40.59 略高于 champion、reasoner-dev 46.80% 反而低 0.10pp。champion 保持 42.67 / 40.54 / 46.90（oracle 82.27 / 79.23 / 82.67，差距 39.60 / 38.69 / 35.77pp）；关闭杠杆 45 → 48（text2viz 23/48）。下一步 R532：条件性/分级否决（软折扣或第二段门槛）、否决×集成×否决感知组合臂（`ENSEMBLE_LOSS_MARGIN` 入网格）、crBH rank-calibrated FDR top-k 保底选择臂（先证 k=3 不空选）。仍 Runner 零模型调用 + 每臂嵌入 ≤¥0.05；剩余约 1–3 轮 / 1–3 h（不含 D1）。CI：预注册 head 与 CI 补记提交两次因 v8 覆盖率下 2 worker 的 `onTaskUpdate` RPC 60s 上限失败（585 文件全过、0 测试失败），`vitest.config.ts` 改单 worker（`dd3b5410`→远端 `5db824bd`，CI `53247008161` 全绿，20m21s）并把 `quality gates` timeout 提到 40 分钟（远端 `783e3743`，CI `53249281616` 全绿）。
+
+## 43. R532 预注册：分级否决、否决×集成×否决感知组合、拟合集成保证金
+
+R531 三臂（全告警否决 42.55/35.89、去重集成 46.86/40.56、否决感知校准 46.80/40.59）均未跨过 46.90% 门槛且只在 ±0.1pp 摆动，R532 回到 champion 基（`veto-agg-ungrounded-zero` 42.67/40.54/46.90）并行三臂（提交 `57d62f00` → 远端 `34c2adfa`，run `53254738768` / `53254754397` / `53254763378`）：
+
+| 臂 | 机制 | 检验的问题 |
+| --- | --- | --- |
+| `veto-graded-zero` | `W_AGG_UNGROUNDED` 硬否决 + `vetoPenalties { W_UNGROUNDED: 0.5, W_FILTER_UNGROUNDED: 0.5 }`（选择概率乘最小因子，等价第二段门槛 floor/0.5） | 两条非选择性无据码该忽略（champion）还是硬否决（R531 全否决失败）之间存在更优中间态吗 |
+| `veto-ensemble-aware-zero` | `best-ensemble`（去重）+ `W_AGG_UNGROUNDED` + `vetoAwareCalibration: true` | R531 两条近失的增益能否相加 |
+| `veto-ensemble-margin-zero` | `best-ensemble` + `vetoWarnings: W_AGG_UNGROUNDED` + `ensembleMargin: 'fit'`（网格 [0.002,0.005,0.01,0.02] 按行加权 OOF log-loss argmin，平局取小） | 把写死的 `ENSEMBLE_LOSS_MARGIN=0.005` 换为预注册网格拟合是否改善排序兑现 |
+
+文献扫描见主仓 `docs/guide/98-graded-veto-and-fitted-ensemble-margin.md`（arXiv:2605.19369 加权 Platt 校准、SMART ICML 2026 arXiv:2506.23492、arXiv:2611.01512 弃权审计、arXiv:2512.12844 选择性 CRC、OpenML 校准-选择政策、Manokhin arXiv:2601.19944、crBH arXiv:2612.43268）。门槛：promotion reasoner-dev > 46.90% 且 chat-dev OOF ≥ 42.37%；test chat ≥ 40.04%、0 malformed、dup ≤3；每臂嵌入 ≤¥0.05、零模型调用。四文件覆盖 100/100/100/100（195 测试），全部门禁通过。
